@@ -1,13186 +1,4436 @@
--- Visible Hub | Mobile + PC (UNC / Synapse / Fluxus / Solara / Delta / Wave / etc.)
-local Players = game:GetService("Players")
-local TweenService = game:GetService("TweenService")
-local UIS = game:GetService("UserInputService")
-local RunService = game:GetService("RunService")
-local Lighting = game:GetService("Lighting")
-local HS = game:GetService("HttpService")
-local player = Players.LocalPlayer
--- Prevent stacked Heartbeats; allow re-inject by cleaning previous run
-if getgenv then
-    if getgenv()._K7DuelsRunning then
-        pcall(function()
-            local names = {"K7Duels", "K7MobileButtons", "K7InfoBar", "K7StealBar", "AspectStealBar", "RyukStealBarUI", "RyukStealBar", "K7DuelsMogIntro", "K7RagdollCountdown", "K7DemonRecovery_RAGDOLL", "K7DemonRecovery_STONE", "K7DemonRecovery_E01", "K7Demon_E01Timer", "K7HitCountdown", "CrystalHitCountdown", "RaVeRagdollBB", "RagCountdownBillboard"}
-            for _, name in ipairs(names) do
-                pcall(function()
-                    if gethui then
-                        local h = gethui()
-                        local o = h and h:FindFirstChild(name)
-                        if o then o:Destroy() end
-                    end
-                end)
-                pcall(function()
-                    local cg = game:GetService("CoreGui")
-                    local o = cg:FindFirstChild(name)
-                    if o then o:Destroy() end
-                end)
-                pcall(function()
-                    local plr = game:GetService("Players").LocalPlayer
-                    if plr and plr:FindFirstChild("PlayerGui") then
-                        local o = plr.PlayerGui:FindFirstChild(name)
-                        if o then o:Destroy() end
-                    end
-                end)
-            end
-        end)
-    end
-    getgenv()._K7DuelsRunning = true
+loadstring([[function LPH_NO_VIRTUALIZE(f)return f end]])()
+local _I,_U,_C,_TI,_Us,_tw,_ts,_td=Instance.new,UDim2.new,Color3.fromRGB,TweenInfo.new,UDim2.fromScale,task.wait,task.spawn,task.defer
+local _mc,_mf,_ma,_mh,_mr,_mx,_mn,_msq,_mat,_mas,_msin,_mcos,_mpi=math.clamp,math.floor,math.abs,math.huge,math.random,math.max,math.min,math.sqrt,math.atan2,math.asin,math.sin,math.cos,math.pi
+local _ti,_tr,_tf,_V3,_CF,_CSK,_UD=table.insert,table.remove,table.find,Vector3.new,CFrame.new,ColorSequenceKeypoint.new,UDim.new
+local _EGB,_EGBK,_EGS,_EGN=Enum.Font.GothamBold,Enum.Font.GothamBlack,Enum.Font.GothamSemibold,Enum.Font.Gotham
+local _ESQ,_ESB,_ESL,_ESS=Enum.EasingStyle.Quad,Enum.EasingStyle.Back,Enum.EasingStyle.Linear,Enum.EasingStyle.Sine
+local _EDO,_EDI,_EDN=Enum.EasingDirection.Out,Enum.EasingDirection.InOut,Enum.EasingDirection.In
+local _TXL,_TXC,_TXR=Enum.TextXAlignment.Left,Enum.TextXAlignment.Center,Enum.TextXAlignment.Right
+local _UIT,_UIB,_UIM=Enum.UserInputType.Touch,Enum.UserInputType.MouseButton1,Enum.UserInputType.MouseMovement
+local _KC,_HST,_CAP=Enum.KeyCode,Enum.HumanoidStateType,Enum.ContextActionResult.Pass
+local _HR,_TB,_UCR,_USK="HumanoidRootPart","TextButton","UICorner","UIStroke"
+local _TL,_IL,_FR,_SCF,_HM,_IB="TextLabel","ImageLabel","Frame","ScrollingFrame","Humanoid","ImageButton"
+local _RBX="rbxassetid://"
+local _BgT,_BgC,_BSP,_TC3="BackgroundTransparency","BackgroundColor3","BorderSizePixel","TextColor3"
+local _CRad,_TXAl,_ABC,_TST="CornerRadius","TextXAlignment","AutoButtonColor","TextStrokeTransparency"
+local _TSz,_ZI,_TSC="TextSize","ZIndex","TextStrokeColor3"
+local _ClD,_AbS="ClipsDescendants","AbsoluteSize"
+task.spawn(LPH_NO_VIRTUALIZE(function()
+repeat _tw()until game:IsLoaded();local _PL=game:GetService("Players");local _RS=game:GetService("RunService");local UIS=game:GetService("UserInputService")
+pcall(function()if setfpscap then setfpscap(99999)end end);pcall(function()if set_fps_cap then set_fps_cap(99999)end end);pcall(function()if setfflag then setfflag("DFIntTaskSchedulerTargetFps","99999")end end)
+local _TS=game:GetService("TweenService");local _HS=game:GetService("HttpService");local _CP=game:GetService("ContentProvider");local _LT=game:GetService("Lighting");local LP=_PL.LocalPlayer;local _op=print;local _ow=warn;local _cbs=false
+print=function(...) if _cbs then return end;_op(...) end;warn=function(...) if _cbs then return end;_ow(...) end
+do local previous=_G._CRIMSON_CONFIG_AUTOSAVE;if type(previous)=="table"then previous.running=false;for _,conn in ipairs(previous.connections or{})do pcall(function()conn:Disconnect()end)end end end
+local function _sack()
+local cg=game:GetService("CoreGui");local _cbr=false;local function lockConsole() _cbs=true end
+local _armed=false
+local function lockClipboard()
+if _cbr then return end;_cbr=true
+_ts(function()
+while true do
+pcall(function()setclipboard("")end)
+pcall(function()toclipboard("")end) _tw(0.01) end
+end)
 end
-
+local function onDetect(inst)
+lockConsole();lockClipboard()
 pcall(function()
-    if getgenv and type(getgenv()._K7DuelsCfg)=="table" and getgenv()._K7DuelsCfg.introEnabled ~= nil then
-    end
+inst.ChildAdded:Connect(function(child)
+pcall(function()child:Destroy()end)
+end)
+end)
+pcall(function()
+for _,child in ipairs(inst:GetChildren())do
+pcall(function()child:Destroy()end)
+end
+end)
+pcall(function()_PL.LocalPlayer:Kick("nice try lol")end)
+_td(function()
+pcall(function()inst:Destroy()end)
+end)
+end
+local _whitelist={
+RobloxGui=true,RobloxLoadingGui=true,RobloxPromptGui=true,
+CoreScripts=true,VoiceChatInternal=true,
+RobloxActivityHistory=true,PlayerList=true,Chat=true,
+EmotesMenu=true,SettingsHub=true,BubbleChat=true,
+TopBarApp=true,InGameMenu=true,PurchasePromptApp=true,
+RobloxGuiBase=true,DevConsoleMaster=true,BuilderGui=true,
+GraphicalConsole=true,ControlFrame=true,
+}
+local _knownFolders={}
+local function _snapshot()
+for _,inst in ipairs(cg:GetChildren())do if inst:IsA("Folder")then _knownFolders[inst]=true end end
+end
+_ts(function()
+repeat _tw()until game:IsLoaded()
+_tw(3)
+_snapshot()
+_tw(1);_snapshot()
+_armed=true
+cg.ChildAdded:Connect(function(child)
+if not _armed then return end
+if child:IsA("Folder")and not _knownFolders[child]and not _whitelist[child.Name]then onDetect(child) end
+end)
+_ts(function()
+while true do _tw(0.5);if _armed then for _,inst in ipairs(cg:GetChildren())do if inst:IsA("Folder")and not _knownFolders[inst]and not _whitelist[inst.Name]then onDetect(inst) end end end end
+end)
+end)
+_ts(function()
+repeat _tw()until game:IsLoaded()
+_tw(3)
+pcall(function()setclipboard("")end)
+pcall(function()toclipboard("")end)
+while true do
+_tw(0.2)
+if _armed then
+pcall(function()
+local clip=getclipboard and getclipboard();if type(clip)=="string"and#clip>50 and(clip:find("Instance%.new",1,false)or clip:find("ScreenGui",1,true))
+then
+lockConsole();lockClipboard()
+pcall(function()_PL.LocalPlayer:Kick("nice try lol")end)
+end
+end)
+end
+end
+end)
+end
+-- Crimson build: anti-copy/clipboard/kick layer intentionally disabled.
+_tw()
+local _introSource=[[
+local _I,_U,_C,_TI,_Us,_tw,_ts,_UD,_mc,_mf,_ma,_mh,_mx,_mn,_ti,_tr,_EGB,_ESQ,_ESB,_EDO,_EDI,_BgT,_BgC,_BSP,_TC3,_ZI,_TSz=Instance.new,UDim2.new,Color3.fromRGB,TweenInfo.new,UDim2.fromScale,task.wait,task.spawn,UDim.new,math.clamp,math.floor,math.abs,math.huge,math.max,math.min,table.insert,table.remove,Enum.Font.GothamBold,Enum.EasingStyle.Quad,Enum.EasingStyle.Back,Enum.EasingDirection.Out,Enum.EasingDirection.InOut,"BackgroundTransparency","BackgroundColor3","BorderSizePixel","TextColor3","ZIndex","TextSize"
+local Players=game:GetService("Players")
+local TweenService=game:GetService("TweenService")
+local Lighting=game:GetService("Lighting")
+local UserInputService=game:GetService("UserInputService")
+local RunService=game:GetService("RunService")
+local player=Players.LocalPlayer
+local playerGui=player:WaitForChild("PlayerGui")
+
+local screenGui=_I("ScreenGui")
+screenGui.Name="BottegaSpaceIntro"
+screenGui.IgnoreGuiInset=true
+screenGui.ResetOnSpawn=false
+screenGui.ZIndexBehavior=Enum.ZIndexBehavior.Sibling
+screenGui.DisplayOrder=999999
+screenGui.Parent=playerGui
+
+local introSkipped=false
+local skipConnection=nil
+local starConnections={}
+local shootingStars={}
+
+-- Black space background
+local bg=_I("Frame")
+bg.Size=_Us(1,1)
+bg[_BgC]=_C(0,0,0)
+bg[_BgT]=0
+bg[_BSP]=0
+bg[_ZI]=1
+bg.Parent=screenGui
+
+-- Soft vignette
+local vignette=_I("ImageLabel")
+vignette.Size=_Us(1,1)
+vignette[_BgT]=1
+vignette.Image="rbxassetid://195611797"
+vignette.ImageColor3=_C(0,0,0)
+vignette.ImageTransparency=0.45
+vignette[_ZI]=2
+vignette.Parent=screenGui
+
+-- Star field
+local starContainer=_I("Frame")
+starContainer.Size=_Us(1,1)
+starContainer[_BgT]=1
+starContainer[_ZI]=3
+starContainer.Parent=screenGui
+
+local function createStar()
+	local star=_I("Frame")
+	local size=math.random(1,3)
+	star.Size=_U(0,size,0,size)
+	star.Position=_U(math.random(),0,math.random(),0)
+	star.AnchorPoint=Vector2.new(0.5,0.5)
+	star[_BgC]=_C(255,255,255)
+	star[_BgT]=math.random(20,70)/100
+	star[_BSP]=0
+	star[_ZI]=3
+	star.Parent=starContainer
+	local corner=_I("UICorner")
+	corner.CornerRadius=_UD(1,0)
+	corner.Parent=star
+	return star
+end
+
+for i=1,120 do
+	createStar()
+end
+
+-- Twinkle stars
+_ts(function()
+	while not introSkipped and screenGui.Parent do
+		for _,child in ipairs(starContainer:GetChildren()) do
+			if child:IsA("Frame") and math.random()<0.08 then
+				local target=math.random(15,85)/100
+				TweenService:Create(child,_TI(0.4+_mc(math.random()*0.6,0,1),_ESQ),{BackgroundTransparency=target}):Play()
+			end
+		end
+		_tw(0.25)
+	end
 end)
 
--- ============================
--- EXECUTOR COMPAT (PC + Mobile)
--- ============================
-local function _resolve(name)
-    local g = rawget(_G, name) or (getgenv and getgenv()[name])
-    if typeof(g)=="function" then return g end
-    if syn and typeof(syn[name])=="function" then return syn[name] end
-    if fluxus and typeof(fluxus[name])=="function" then return fluxus[name] end
-    return nil
+-- Shooting stars
+local function spawnShootingStar()
+	if introSkipped then return end
+	local trail=_I("Frame")
+	local length=math.random(40,90)
+	trail.Size=_U(0,length,0,2)
+	trail.AnchorPoint=Vector2.new(0,0.5)
+	local startX=math.random(-10,90)/100
+	local startY=math.random(5,40)/100
+	trail.Position=_U(startX,0,startY,0)
+	trail.Rotation=math.random(-25,-8)
+	trail[_BgC]=_C(220,235,255)
+	trail[_BgT]=0.15
+	trail[_BSP]=0
+	trail[_ZI]=4
+	trail.Parent=starContainer
+	local corner=_I("UICorner")
+	corner.CornerRadius=_UD(1,0)
+	corner.Parent=trail
+
+	local glow=_I("Frame")
+	glow.Size=_U(0,length*1.3,0,6)
+	glow.AnchorPoint=Vector2.new(0,0.5)
+	glow.Position=_U(0,0,0.5,0)
+	glow[_BgC]=_C(180,210,255)
+	glow[_BgT]=0.7
+	glow[_BSP]=0
+	glow[_ZI]=3
+	glow.Parent=trail
+	local gCorner=_I("UICorner")
+	gCorner.CornerRadius=_UD(1,0)
+	gCorner.Parent=glow
+
+	local duration=0.7+math.random()*0.5
+	local endX=startX+0.35+math.random()*0.25
+	local endY=startY+0.25+math.random()*0.2
+	TweenService:Create(trail,_TI(duration,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
+		Position=_U(endX,0,endY,0),
+		BackgroundTransparency=1
+	}):Play()
+	TweenService:Create(glow,_TI(duration,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
+		BackgroundTransparency=1
+	}):Play()
+	task.delay(duration+0.1,function()
+		if trail then trail:Destroy() end
+	end)
 end
 
-local _gethui = _resolve("gethui") or (typeof(gethui)=="function" and gethui) or nil
-local _getcustomasset = _resolve("getcustomasset") or (typeof(getcustomasset)=="function" and getcustomasset) or nil
-local _request = _resolve("request")
-    or _resolve("http_request")
-    or (syn and syn.request)
-    or (http and (http.request or http.Request))
-    or (fluxus and fluxus.request)
-    or (typeof(request)=="function" and request)
-    or (typeof(http_request)=="function" and http_request)
-    or nil
+_ts(function()
+	_tw(0.8)
+	while not introSkipped and screenGui.Parent do
+		spawnShootingStar()
+		_tw(1.1+math.random()*1.8)
+	end
+end)
 
-local function protectGui(gui)
-    if not gui then return end
-    pcall(function()
-        if typeof(protect_gui)=="function" then protect_gui(gui)
-        elseif syn and syn.protect_gui then syn.protect_gui(gui)
-        elseif typeof(hide_in_gcoregui)=="function" then hide_in_gcoregui(gui)
-        end
-    end)
+-- Main title container (centered upper area like the video)
+local titleContainer=_I("Frame")
+titleContainer.Size=_U(0,700,0,160)
+titleContainer.AnchorPoint=Vector2.new(0.5,0.5)
+titleContainer.Position=_U(0.5,0,0.38,0)
+titleContainer[_BgT]=1
+titleContainer[_BSP]=0
+titleContainer[_ZI]=10
+titleContainer.Parent=screenGui
+
+-- "Bottega" main text (metallic silver)
+local mainLabel=_I("TextLabel")
+mainLabel.Size=_U(1,0,0,90)
+mainLabel.Position=_U(0,0,0,0)
+mainLabel[_BgT]=1
+mainLabel.Text="Bottega"
+mainLabel[_TC3]=_C(230,235,245)
+mainLabel.Font=Enum.Font.GothamBlack
+mainLabel[_TSz]=78
+mainLabel.TextXAlignment=Enum.TextXAlignment.Center
+mainLabel.TextTransparency=1
+mainLabel.TextStrokeColor3=_C(140,160,190)
+mainLabel.TextStrokeTransparency=0.65
+mainLabel[_ZI]=11
+mainLabel.Parent=titleContainer
+
+-- Soft glow behind title
+local titleGlow=_I("TextLabel")
+titleGlow.Size=_U(1,0,0,90)
+titleGlow.Position=_U(0,0,0,0)
+titleGlow[_BgT]=1
+titleGlow.Text="Bottega"
+titleGlow[_TC3]=_C(180,200,230)
+titleGlow.Font=Enum.Font.GothamBlack
+titleGlow[_TSz]=78
+titleGlow.TextXAlignment=Enum.TextXAlignment.Center
+titleGlow.TextTransparency=1
+titleGlow[_ZI]=10
+titleGlow.Parent=titleContainer
+
+-- "• Hub •" subtitle
+local subLabel=_I("TextLabel")
+subLabel.Size=_U(1,0,0,36)
+subLabel.Position=_U(0,0,0,88)
+subLabel[_BgT]=1
+subLabel.Text="• Hub •"
+subLabel[_TC3]=_C(200,210,225)
+subLabel.Font=Enum.Font.Gotham
+subLabel[_TSz]=22
+subLabel.TextXAlignment=Enum.TextXAlignment.Center
+subLabel.TextTransparency=1
+subLabel[_ZI]=11
+subLabel.Parent=titleContainer
+
+-- Small sparkles around title
+local function addSparkle(parent,xScale,yScale)
+	local s=_I("TextLabel")
+	s.Size=_U(0,18,0,18)
+	s.AnchorPoint=Vector2.new(0.5,0.5)
+	s.Position=_U(xScale,0,yScale,0)
+	s[_BgT]=1
+	s.Text="✦"
+	s[_TC3]=_C(220,230,255)
+	s.Font=Enum.Font.GothamBold
+	s[_TSz]=14
+	s.TextTransparency=1
+	s[_ZI]=12
+	s.Parent=parent
+	return s
 end
 
-local function parentGui(gui)
-    if not gui then return end
-    protectGui(gui)
-    local ok = false
-    if _gethui then
-        ok = pcall(function() gui.Parent = _gethui() end)
-    end
-    if not ok or not gui.Parent then
-        ok = pcall(function() gui.Parent = game:GetService("CoreGui") end)
-    end
-    if not gui.Parent then
-        pcall(function()
-            local plr = Players.LocalPlayer
-            if plr then gui.Parent = plr:WaitForChild("PlayerGui") end
-        end)
-    end
+local spark1=addSparkle(titleContainer,0.18,0.15)
+local spark2=addSparkle(titleContainer,0.82,0.22)
+local spark3=addSparkle(titleContainer,0.72,0.08)
+
+-- Skip button (bottom right, same style as video)
+local skipBtnFrame=_I("Frame")
+skipBtnFrame.Size=_U(0,88,0,34)
+skipBtnFrame.AnchorPoint=Vector2.new(1,1)
+skipBtnFrame.Position=_U(1,-18,1,-18)
+skipBtnFrame[_BgC]=_C(25,28,35)
+skipBtnFrame[_BgT]=0.35
+skipBtnFrame[_BSP]=0
+skipBtnFrame[_ZI]=20
+skipBtnFrame.Parent=screenGui
+local skipCorner=_I("UICorner")
+skipCorner.CornerRadius=_UD(0,8)
+skipCorner.Parent=skipBtnFrame
+local skipStroke=_I("UIStroke")
+skipStroke.Color=_C(160,175,200)
+skipStroke.Thickness=1.2
+skipStroke.Transparency=0.45
+skipStroke.Parent=skipBtnFrame
+
+local skipBtn=_I("TextButton")
+skipBtn.Size=_Us(1,1)
+skipBtn[_BgT]=1
+skipBtn.Text="Skip"
+skipBtn[_TC3]=_C(200,210,225)
+skipBtn.Font=_EGB
+skipBtn[_TSz]=14
+skipBtn.TextXAlignment=Enum.TextXAlignment.Center
+skipBtn[_ZI]=21
+skipBtn.Parent=skipBtnFrame
+
+local function skipIntro()
+	if introSkipped then return end
+	introSkipped=true
+	if skipConnection then skipConnection:Disconnect() end
+
+	local fadeInfo=_TI(0.45,_ESQ,Enum.EasingDirection.In)
+	TweenService:Create(mainLabel,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(titleGlow,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(subLabel,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(spark1,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(spark2,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(spark3,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(bg,fadeInfo,{BackgroundTransparency=1}):Play()
+	TweenService:Create(vignette,fadeInfo,{ImageTransparency=1}):Play()
+	TweenService:Create(skipBtnFrame,fadeInfo,{BackgroundTransparency=1}):Play()
+	TweenService:Create(skipBtn,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(skipStroke,fadeInfo,{Transparency=1}):Play()
+
+	for _,child in ipairs(starContainer:GetChildren()) do
+		if child:IsA("Frame") then
+			TweenService:Create(child,_TI(0.35),{BackgroundTransparency=1}):Play()
+		end
+	end
+
+	_tw(0.5)
+	screenGui:Destroy()
 end
 
-local _isfile = (typeof(isfile)=="function" and isfile)
-    or (syn and syn.isfile)
-    or (fluxus and fluxus.isfile)
-    or (getgenv and getgenv().isfile)
-    or function(p)
-        local ok, data = pcall(function() return readfile(p) end)
-        return ok and data ~= nil
-    end
-local _readfile = (typeof(readfile)=="function" and readfile)
-    or (syn and syn.readfile)
-    or (fluxus and fluxus.readfile)
-    or (getgenv and getgenv().readfile)
-    or function() return nil end
-local _writefile = (typeof(writefile)=="function" and writefile)
-    or (syn and syn.writefile)
-    or (fluxus and fluxus.writefile)
-    or (getgenv and getgenv().writefile)
-    or function() end
-isfile, readfile, writefile = _isfile, _readfile, _writefile
+skipBtn.Activated:Connect(skipIntro)
 
--- ============================
--- UNCAP FPS (all executors — Delta-style aggressive)
--- ============================
+-- Double-tap / click to skip
+local lastTap=0
+skipConnection=UserInputService.InputBegan:Connect(function(input,gp)
+	if gp then return end
+	if input.UserInputType==Enum.UserInputType.Touch or input.UserInputType==Enum.UserInputType.MouseButton1 then
+		local now=tick()
+		if now-lastTap<=0.35 then
+			skipIntro()
+		else
+			lastTap=now
+		end
+	end
+end)
+
+-- Subtle pulse on skip button
+_ts(function()
+	while not introSkipped and skipBtnFrame.Parent do
+		for t=0.35,0.55,0.04 do
+			if introSkipped then break end
+			skipBtnFrame[_BgT]=t
+			_tw(0.05)
+		end
+		for t=0.55,0.35,-0.04 do
+			if introSkipped then break end
+			skipBtnFrame[_BgT]=t
+			_tw(0.05)
+		end
+	end
+end)
+
+-- Play sequence
+local function playIntro()
+	-- Fade in background slightly softer
+	bg[_BgT]=0
+	_tw(0.15)
+
+	-- Title appears with soft scale-ish effect via transparency + slight size pulse
+	TweenService:Create(mainLabel,_TI(1.1,_ESQ,_EDO),{TextTransparency=0}):Play()
+	TweenService:Create(titleGlow,_TI(1.1,_ESQ,_EDO),{TextTransparency=0.55}):Play()
+	_tw(0.55)
+	if introSkipped then return end
+
+	TweenService:Create(subLabel,_TI(0.8,_ESQ,_EDO),{TextTransparency=0.1}):Play()
+	_tw(0.35)
+	if introSkipped then return end
+
+	-- Sparkles pop in
+	TweenService:Create(spark1,_TI(0.4),{TextTransparency=0.15}):Play()
+	_tw(0.12)
+	TweenService:Create(spark2,_TI(0.4),{TextTransparency=0.2}):Play()
+	_tw(0.1)
+	TweenService:Create(spark3,_TI(0.4),{TextTransparency=0.25}):Play()
+
+	-- Hold the full look for a bit (like the video)
+	_tw(3.8)
+	if introSkipped then return end
+
+	-- Slow elegant fade out
+	local fadeInfo=_TI(1.1,_ESQ,Enum.EasingDirection.In)
+	TweenService:Create(mainLabel,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(titleGlow,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(subLabel,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(spark1,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(spark2,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(spark3,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(bg,_TI(1.2),{BackgroundTransparency=1}):Play()
+	TweenService:Create(vignette,_TI(1.2),{ImageTransparency=1}):Play()
+	TweenService:Create(skipBtnFrame,fadeInfo,{BackgroundTransparency=1}):Play()
+	TweenService:Create(skipBtn,fadeInfo,{TextTransparency=1}):Play()
+	TweenService:Create(skipStroke,fadeInfo,{Transparency=1}):Play()
+
+	for _,child in ipairs(starContainer:GetChildren()) do
+		if child:IsA("Frame") then
+			TweenService:Create(child,_TI(0.9),{BackgroundTransparency=1}):Play()
+		end
+	end
+
+	_tw(1.3)
+	if skipConnection then skipConnection:Disconnect() end
+	screenGui:Destroy()
+end
+
+playIntro()
+]]
+
+local _introSkipOnLoad=true
 do
-    local function resolve(name)
-        local g = rawget(_G, name)
-        if type(g) == "function" then return g end
-        pcall(function()
-            if getgenv and type(getgenv()[name]) == "function" then g = getgenv()[name] end
-        end)
-        if type(g) == "function" then return g end
-        pcall(function()
-            if syn and type(syn[name]) == "function" then g = syn[name] end
-        end)
-        if type(g) == "function" then return g end
-        pcall(function()
-            if fluxus and type(fluxus[name]) == "function" then g = fluxus[name] end
-        end)
-        if type(g) == "function" then return g end
-        pcall(function()
-            if delta and type(delta[name]) == "function" then g = delta[name] end
-        end)
-        if type(g) == "function" then return g end
-        pcall(function()
-            if volt and type(volt[name]) == "function" then g = volt[name] end
-        end)
-        if type(g) == "function" then return g end
-        -- bare global (Delta / Volt / UNC often inject these)
-        pcall(function()
-            if typeof(_G[name]) == "function" then g = _G[name] end
-        end)
-        if type(g) == "function" then return g end
-        pcall(function()
-            if typeof and typeof(getfenv()[name]) == "function" then g = getfenv()[name] end
-        end)
-        return type(g) == "function" and g or nil
-    end
+local function _earlyRead(n)local c;pcall(function()if readfile then c=readfile(n)end end);return c end
+local function _earlyExists(n)
+local e=false
+pcall(function()
+if isfile then e=isfile(n)
+elseif readfile then local c=readfile(n);e=(c~=nil)end
+end)
+return e
+end
+local _VALID_THEMES={
+original=true,vampire=true,golden=true,
+forest=true,jungle=true,ocean=true,
+["79809183056960"]=true,["79455822331118"]=true,["16948826915"]=true,
+["101793424727240"]=true,["123540425987418"]=true,["122195659108931"]=true,
+["6457947928"]=true,["102609114992392"]=true,["8180153808"]=true,
+["11761613059"]=true,["139546609567893"]=true,["14430330747"]=true,
+["17256388271"]=true,["132372803152269"]=true,
+}
+_G._VH_introTheme="original"
+if _earlyExists("CrimsonHubConfig.json")then
+local raw=_earlyRead("CrimsonHubConfig.json")
+if raw then
+local ok,d=pcall(function()return game:GetService("HttpService"):JSONDecode(raw)end)
+if ok and type(d)=="table"then
+if d.showIntro==false then _introSkipOnLoad=true end;if type(d.activeBgImg)=="string"and _VALID_THEMES[d.activeBgImg]then _G._VH_introTheme=d.activeBgImg end;_G._VH_monoIntro=(_G._VH_introTheme~="original")
+local favs={};if type(d.favoriteBackgrounds)=="table"then for k,v in pairs(d.favoriteBackgrounds)do local id=type(k)=="number"and v or k;local enabled=type(k)=="number"or v==true;if enabled and type(id)=="string"and _VALID_THEMES[id]then favs[id]=true end end end;_G._VH_bgFavorites=favs
+end
+end
+end
+local _introState=_earlyRead("CrimsonHubIntro.state")
+if _introState=="off"then _introSkipOnLoad=true elseif _introState=="on"then _introSkipOnLoad=false end
+end
+local _introSongId=120267378058133;_G.__VioletteIntroSoundId=_introSongId
+_introSkipOnLoad=false  -- space intro enabled (Bottega Hub)
+-- Run the space-style Bottega Hub intro
+if not _introSkipOnLoad and type(_introSource)=="string" and #_introSource > 50 then
+	local fn, err = loadstring(_introSource)
+	if fn then
+		local ok, e = pcall(fn)
+		if not ok then warn("[BOTTEGA] Intro runtime error:", e) end
+	else
+		warn("[BOTTEGA] Intro compile error:", err)
+	end
+end
+_tw()
+local function _isGamepadType(t)
+return t==Enum.UserInputType.Gamepad1 or t==Enum.UserInputType.Gamepad2 or t==Enum.UserInputType.Gamepad3 or t==Enum.UserInputType.Gamepad4
+end
+local function _isBindableInput(i)
+if i.UserInputType==Enum.UserInputType.Keyboard then return true end
+if _isGamepadType(i.UserInputType)then
+local kc=i.KeyCode;if kc==_KC.Thumbstick1 or kc==_KC.Thumbstick2 then return false end
+return true
+end
+return false
+end
+local function _isTriggerInput(i)
+return i.UserInputType==Enum.UserInputType.Keyboard or _isGamepadType(i.UserInputType)
+end
+local function _wfs(name,data)
+local okWrite=false
+pcall(function()if writefile then writefile(name,data);okWrite=true end end)
+return okWrite
+end
+local function _rfs(name)
+local content=nil
+pcall(function()if readfile then content=readfile(name)end end)
+return content
+end
+local function _isFileSafe(name)
+local exists=false
+pcall(function()
+if isfile then exists=isfile(name)
+elseif readfile then local c=readfile(name);exists=(c~=nil)end
+end)
+return exists
+end
+local _St={
+normalSpeed=61,carrySpeed=29,
+speedToggled=false,autoBatToggled=false,
+autoBatVersion="v1",
+speedChangeMethod="v2",
+speedChangeMethodSaved="v2",
+hittingCooldown=false,infJumpEnabled=false,infJumpMode="hold",
+antiRagdollEnabled=false,
+fpsBoostEnabled=false,
+guiVisible=true,
+safeModeEnabled=true,dropBrainrotMode=false,
+stealBarPos=nil,
+isStealing=false,stealStartTime=nil,lastStealTick=0,stealPausedUntil=0,
+lastKnownHealth=100,
+autoLeftEnabled=false,autoRightEnabled=false,
+autoLeftPhase=1,autoRightPhase=1,
+medusaLastUsed=0,medusaDebounce=false,medusaCounterEnabled=false,resetBeforeMedEnabled=false,
+instantResetOnDeathEnabled=false,
+_tpInProgress=false,
+lastMoveDir=_V3(0,0,0),
+unwalkEnabled=false,
+bodyLockEnabled=false,
+bodyLockRadius=48,
+headlessEnabled=false,
+korbloxEnabled=false,
+dropEnabled=false,
+dropType="Jump Drop",
+holdInfJumpEnabled=true,
+batCounterEnabled=false,
+autoSwingEnabled=true,
+burstNormalSpeed=45,burstCarrySpeed=15,
+bypassNormalSpeed=45,bypassCarrySpeed=18,
+laggerMode=0,_prevCarry=nil,_prevSpeed=false,burstPreset="lagger",
+autoBatSpeed=58,
+mirrorTPDownEnabled=false,
+desyncAimbotEnabled=false,
+disablePredictionAt180=true,
+lockedFOV=workspace.CurrentCamera.FieldOfView,fovControlMode="normal",
+stretchRezEnabled=false,stretchedResEnabled=false,stretchFOV=120,
+activeSky="default",
+activeBgImg="original",
+bgFavorites=_G._VH_bgFavorites or{},
+stealMode="semi",
+semiVersion="v2",
+animEnabled=false,
+autoTpDownEnabled=false,tpDownHeight=20,
+sideButtonsVisible=true,
+guiScale=0.90,
+progressBarSize=0.80,
+showProgressBar=true,
+stopOnHitEnabled=true,
+showProgressFPS=true,
+showProgressPing=true,
+sideButtonPositions={},
+sideButtonSizes={},
+sideButtonScale=0.85,
+sideButtonType="square",
+sideButtonLook="black",
+sideButtonDragMode="one",
+sideButtonDragModeSaved="one",
+sideButtonsLocked=false,
+hiddenSideButtons={},
+safetyLocked=false,
+autoPlayMode="normal",
+introEnabled=not _introSkipOnLoad,
+lineEspEnabled=false,
+lineEspColor="red",
+selectedAnim="None",
+espAuraEnabled=true,
+espLineEnabled=true,
+espProfileEnabled=true,
+}
+local setStopOnHit
+local setMirrorTPDown
+local applySideButtonLook
+local setSideButtonDragModeUI
+local setFOVControlModeUI,setNormalFOVVisual
+local _pbPositioned=false
+local function _apbl(forcePos)
+if not pbFrame then return end;_St.showProgressBar=true;_St.showProgressFPS=true;_St.showProgressPing=true;local s=_mc(_St.progressBarSize or 1,0.6,1.4);local statsWidth=158;local frameWidth=352;local frameHeight=57;pbFrame.Size=_U(0,frameWidth*s,0,frameHeight*s)
+if forcePos or not _pbPositioned then
+if _St.stealBarPos then local a,b,c2,d=_St.stealBarPos:match("([^,]+),([^,]+),([^,]+),([^,]+)");if a then pbFrame.Position=_U(tonumber(a),tonumber(b),tonumber(c2),tonumber(d))else pbFrame.Position=_U(0.5,-(frameWidth*s)/2,1,-78)end else pbFrame.Position=_U(0.5,-(frameWidth*s)/2,1,-78)end
+_pbPositioned=true
+end
+pbFrame.Visible=true
+if pbBg then pbBg.Size=_U(0,328*s,0,18*s);pbBg.Position=_U(0,12*s,0,32*s) end;if stealLbl then stealLbl.Visible=false end;if progressPct then progressPct.Size=_U(0,90*s,0,25*s);progressPct.Position=_U(0,13*s,0,4*s);progressPct[_TSz]=16*s end;if _prl then _prl.Visible=true;_prl.Size=_U(0,statsWidth*s,0,24*s);_prl.Position=_U(1,-(statsWidth+13)*s,0,5*s);_prl[_TSz]=11*s end
 
-    local function applyUncap()
-        -- 1) Executor FPS APIs (try uncapped then high caps)
-        local setCap = resolve("setfpscap")
-            or resolve("set_fps_cap")
-            or resolve("setfpslimit")
-            or resolve("setfps")
-        if type(setCap) == "function" then
-            for _, v in ipairs({0, 9999, 1000, 500, 240, 144, 120}) do
-                pcall(setCap, v)
-            end
-        end
+end
+local Keys={
+autoBat=_KC.E,speed=_KC.V,lagger=_KC.Q,
+guiHide=_KC.LeftControl,
+autoLeft=_KC.Z,
+autoRight=_KC.C,
+dropBrainrot=_KC.H,tpDown=_KC.T,
+desyncAimbot=_KC.G,
+instaReset=_KC.Y,
+burst=_KC.Q,
+}
+local SIDE_DEFS={
+{key="drop",label="DROP"},
+{key="autoLeft",label="AUTO\nL"},
+{key="aimbot",label="BAT\nAIMBOT"},
+{key="autoRight",label="AUTO\nR"},
+{key="tpDown",label="TP\nDOWN"},
+{key="carrySpeed",label="CARRY\nSPEED"},
+{key="laggerCarry",label="LAGGER\nCARRY"},
+{key="lagger",label="LAGGER\nSPEED"},
+}
+local SIDE_BUTTON_LAYOUT_VERSION=2
+local _sbr={};local SIDE_BUTTON_BASE_SIZE=58;local SIDE_BUTTON_BASE_GAP=8;local SIDE_BUTTON_MIN_WIDTH=36;local SIDE_BUTTON_MAX_WIDTH=220;local SIDE_BUTTON_MIN_HEIGHT=32;local SIDE_BUTTON_MAX_HEIGHT=130
+local function getSideButtonDefaultSize(def)
+local scale=_mc(tonumber(_St.sideButtonScale)or 1,0.5,1.5);local height=_mf(SIDE_BUTTON_BASE_SIZE*scale+0.5);local width=height;if def and def.wide then width=_mf(SIDE_BUTTON_BASE_SIZE*2*scale+SIDE_BUTTON_BASE_GAP+0.5) end
+return width,height
+end
+local function getSideButtonSize(def)
+local defaultWidth,defaultHeight=getSideButtonDefaultSize(def)
+local saved=def and _St.sideButtonSizes and _St.sideButtonSizes[def.key]
+local width=type(saved)=="table"and tonumber(saved.width)or defaultWidth
+local height=type(saved)=="table"and tonumber(saved.height)or defaultHeight
 
-        -- 2) Roblox TaskScheduler FFlags (breaks many 60 FPS locks)
-        local setFlag = resolve("setfflag")
-            or resolve("setfastflag")
-            or resolve("setfflags")
-        if type(setFlag) == "function" then
-            local flags = {
-                {"DFIntTaskSchedulerTargetFps", "9999"},
-                {"DFIntTaskSchedulerTargetFps", "240"},
-                {"TaskSchedulerTargetFps", "9999"},
-                {"FFlagTaskSchedulerLimitTargetFpsTo2402", "False"},
-                {"FFlagTaskSchedulerLimitTargetFpsToPhysicalCores", "False"},
-                {"TaskSchedulerLimitTargetFpsToPhysicalCores", "False"},
-                {"TaskSchedulerAsyncTasksLimitsEnabled", "False"},
-                {"FFlagGameBasicSettingsFramerateCap", "True"},
-            }
-            for _, pair in ipairs(flags) do
-                pcall(setFlag, pair[1], pair[2])
-            end
-        end
+width=_mc(_mf((width or defaultWidth)+0.5),SIDE_BUTTON_MIN_WIDTH,SIDE_BUTTON_MAX_WIDTH)
+height=_mc(_mf((height or defaultHeight)+0.5),SIDE_BUTTON_MIN_HEIGHT,SIDE_BUTTON_MAX_HEIGHT)
 
-        -- 3) Dedicated unlock helpers if present
-        for _, name in ipairs({"unlockfps", "UnlockFps", "remove_fps_cap", "removefpscap"}) do
-            local fn = resolve(name)
-            if type(fn) == "function" then pcall(fn) end
-        end
-    end
+return width,height
+end
+local function applySideButtonSize(key)
+local ref=_sbr[key];if not(ref and ref.frame)then return end
+for _,def in ipairs(SIDE_DEFS)do
+if def.key==key then
+local width,height=getSideButtonSize(def);ref.frame.Size=_U(0,width,0,height)
+return
+end
+end
+end
+local function applySideButtonType()
+_St.sideButtonType="square"
 
-    pcall(applyUncap)
+for _,def in ipairs(SIDE_DEFS)do
+applySideButtonSize(def.key)
 
-    -- Re-apply several times (some executors ignore first call / reset on load)
-    task.spawn(function()
-        for _ = 1, 8 do
-            task.wait(0.35)
-            pcall(applyUncap)
-        end
-    end)
-    task.spawn(function()
-        pcall(function()
-            if not game:IsLoaded() then game.Loaded:Wait() end
-        end)
-        task.wait(1.25)
-        pcall(applyUncap)
-        task.wait(2)
-        pcall(applyUncap)
-    end)
+local ref=_sbr[def.key]
+if ref and ref.frame then
+local buttonCorner=ref.frame:FindFirstChildOfClass(_UCR)
+if buttonCorner then
+buttonCorner[_CRad]=_UD(0,10)
+end
+end
 end
 
-
--- ============================================================
--- TP BAT (Exe Hub V1 / V2 / V3) — logic only, Visible Hub UI
--- ============================================================
+if _G._VH_refreshMobileSizeUI then
+pcall(_G._VH_refreshMobileSizeUI)
+end
+end
+local function resetSideButtonSizes() _St.sideButtonSizes={};for _,def in ipairs(SIDE_DEFS)do applySideButtonSize(def.key) end;if _G._VH_refreshMobileSizeUI then pcall(_G._VH_refreshMobileSizeUI) end end
+local Steal={
+AutoStealEnabled=false,StealRadius=61,StealDuration=1.3,
+NormalRadius=61,NormalDuration=1.3,SemiRadius=61,SemiDuration=1.3,
+Data={},plotCache={},plotCacheTime={},
+cachedPrompts={},promptCacheTime=0,
+}
+local MOVE_KEYS={
+[_KC.W]=true,[_KC.A]=true,
+[_KC.S]=true,[_KC.D]=true,
+[_KC.Up]=true,[_KC.Left]=true,
+[_KC.Down]=true,[_KC.Right]=true,
+}
+local PLOT_CACHE_DURATION=2;local PROMPT_CACHE_REFRESH=0.15;local STEAL_COOLDOWN=0.1;local AUTO_START_DELAY=0.7;local MEDUSA_COOLDOWN=25;local DROP_AUTO_OFF_DELAY=0.15;local POS={
+L1=_V3(-476.48,-6.28,92.73),L2=_V3(-483.12,-4.95,94.80),
+R1=_V3(-476.16,-6.52,25.62),R2=_V3(-483.04,-5.09,23.14),
+}
+local Conns={
+autoSteal=nil,antiRag=nil,
+autoLeft=nil,autoRight=nil,
+anchor={},progress=nil,batAimbot=nil,autoTpDown=nil,desyncAimbot=nil,
+}
+local _moveCollisionParams=RaycastParams.new()
+_moveCollisionParams.FilterType=Enum.RaycastFilterType.Exclude
+_moveCollisionParams.IgnoreWater=true
+pcall(function()_moveCollisionParams.RespectCanCollide=true end)
+local _requestStepAssist=nil
+local function _isWalkableStep(root,direction,travelDistance,collisionRadius,char)
+local hum=char and char:FindFirstChildOfClass(_HM)
+if not hum or direction.Magnitude<0.01 then return false end
+local groundHit=workspace:Raycast(root.Position,_V3(0,-7,0),_moveCollisionParams)
+if not groundHit or groundHit.Normal.Y<0.45 then return false end
+local maxStepHeight=math.clamp((hum.HipHeight or 2)+0.25,1.35,2.35)
+local ahead=root.Position+direction.Unit*(collisionRadius+math.min(travelDistance,0.65)+0.08)
+local probeOrigin=_V3(ahead.X,groundHit.Position.Y+maxStepHeight+0.25,ahead.Z)
+local topHit=workspace:Raycast(probeOrigin,_V3(0,-maxStepHeight-0.45,0),_moveCollisionParams)
+if not topHit or topHit.Normal.Y<0.55 then return false end
+local rise=topHit.Position.Y-groundHit.Position.Y
+if rise>0.05 and rise<=maxStepHeight then
+local rootGroundOffset=(hum.HipHeight or 2)+(root.Size.Y*0.5)
+return true,topHit.Position.Y+rootGroundOffset+0.06
+end
+return false
+end
+local function _resolveCollisionHorizontal(root,desiredVelocity,dt)
+local resolved=_V3(desiredVelocity.X,0,desiredVelocity.Z)
+if not(root and root.Parent)or resolved.Magnitude<0.01 then return resolved,false end
+local originalMagnitude=resolved.Magnitude
+local char=LP.Character
+_moveCollisionParams.FilterDescendantsInstances=char and{char}or{}
+local frameTime=math.clamp(dt or(1/60),1/240,1/15)
+local collisionRadius=math.clamp(math.max(root.Size.X,root.Size.Z)*0.5,0.90,1.02)
+local collisionSkin=0.14
+local blocked=false
+local firstWallNormal=nil
+local sharpCorner=false
+local firstTravel=resolved.Magnitude*frameTime
+local hasStep,stepTargetY=_isWalkableStep(root,resolved,firstTravel,collisionRadius,char)
+if hasStep and _requestStepAssist then _requestStepAssist(root,stepTargetY)end
+for _=1,2 do
+if resolved.Magnitude<0.02 then break end
+local travelDistance=resolved.Magnitude*frameTime
+local castVector=resolved.Unit*(travelDistance+collisionSkin)
+local hit=nil
+local spherecastWorked=pcall(function()hit=workspace:Spherecast(root.Position,collisionRadius,castVector,_moveCollisionParams)end)
+if not spherecastWorked then hit=workspace:Raycast(root.Position,resolved.Unit*(travelDistance+collisionRadius+collisionSkin),_moveCollisionParams)end
+if not hit then break end
+local hum=char and char:FindFirstChildOfClass(_HM)
+local maxSlopeAngle=hum and hum.MaxSlopeAngle or 45
+local walkableNormalY=math.cos(math.rad(math.clamp(maxSlopeAngle,0,89)))
+if hit.Normal.Y>=walkableNormalY then break end
+local isLowStep,lowStepTargetY=_isWalkableStep(root,resolved,travelDistance,collisionRadius,char)
+if isLowStep then if _requestStepAssist then _requestStepAssist(root,lowStepTargetY)end;break end
+local normal=_V3(hit.Normal.X,0,hit.Normal.Z)
+if normal.Magnitude<0.05 then break end
+normal=normal.Unit
+local intoWall=resolved:Dot(normal)
+if intoWall>=0 then break end
+blocked=true
+if firstWallNormal and firstWallNormal:Dot(normal)<0.55 then sharpCorner=true;resolved=Vector3.zero;break end
+firstWallNormal=firstWallNormal or normal
+resolved=resolved-normal*intoWall
+end
+if resolved.Magnitude<0.04 then resolved=Vector3.zero end
+if resolved.Magnitude>originalMagnitude then resolved=resolved.Unit*originalMagnitude end
+return resolved,blocked,sharpCorner
+end
+local _deadCharacters=setmetatable({},{__mode="k"})
+local function _isAliveRoot(root)
+if not(root and root.Parent)then return false end
+local char=root.Parent
+if char~=LP.Character or _deadCharacters[char]then return false end
+local hum=char:FindFirstChildOfClass(_HM)
+return hum~=nil and hum.Health>0 and hum:GetState()~=_HST.Dead
+end
+local function _cleanupDeadCharacterMotion(char)
+if not char or _deadCharacters[char]then return end
+_deadCharacters[char]=true
+for _,obj in ipairs(char:GetDescendants())do
+local scriptOwned=obj.Name:sub(1,7)=="Vampire"or obj.Name:sub(1,4)=="WAVE"
+if obj:IsA("LinearVelocity")and scriptOwned then
+pcall(function()obj.Enabled=false end);pcall(function()obj.VectorVelocity=Vector3.zero end);pcall(function()obj.PlaneVelocity=Vector2.zero end);pcall(function()obj.LineVelocity=0 end);pcall(function()obj:Destroy()end)
+elseif obj:IsA("Attachment")and scriptOwned then
+pcall(function()obj:Destroy()end)
+elseif obj:IsA("BasePart")then
+pcall(function()obj.AssemblyLinearVelocity=Vector3.zero;obj.AssemblyAngularVelocity=Vector3.zero;obj.Anchored=true end)
+end
+end
+end
+local _namedVectorPulseTokens=setmetatable({},{__mode="k"})
+local function _getNamedVectorLinearVelocity(root,prefix)
+if not _isAliveRoot(root)then return nil end
+local attachmentName=prefix.."Attachment";local velocityName=prefix.."LinearVelocity"
+local attachment=root:FindFirstChild(attachmentName)
+if not(attachment and attachment:IsA("Attachment"))then attachment=_I("Attachment");attachment.Name=attachmentName;attachment.Parent=root end
+local linearVelocity=root:FindFirstChild(velocityName)
+if not(linearVelocity and linearVelocity:IsA("LinearVelocity"))then linearVelocity=_I("LinearVelocity");linearVelocity.Name=velocityName;linearVelocity.Parent=root end
+linearVelocity.Attachment0=attachment;linearVelocity.RelativeTo=Enum.ActuatorRelativeTo.World
+pcall(function()linearVelocity.VelocityConstraintMode=Enum.VelocityConstraintMode.Vector end)
+pcall(function()linearVelocity.ForceLimitsEnabled=false end)
+return linearVelocity
+end
+local function _setNamedVectorLinearVelocity(root,prefix,velocity)
+local linearVelocity=_getNamedVectorLinearVelocity(root,prefix);if not linearVelocity then return nil end
+_namedVectorPulseTokens[linearVelocity]=nil;linearVelocity.VectorVelocity=velocity or Vector3.zero;linearVelocity.Enabled=true
+return linearVelocity
+end
+local function _stopNamedVectorLinearVelocity(root,prefix)
+if not root then return end
+local linearVelocity=root:FindFirstChild(prefix.."LinearVelocity")
+if linearVelocity and linearVelocity:IsA("LinearVelocity")then _namedVectorPulseTokens[linearVelocity]=nil;pcall(function()linearVelocity.Enabled=false;linearVelocity.VectorVelocity=Vector3.zero;linearVelocity.LineVelocity=0;linearVelocity:Destroy()end)end
+local attachment=root:FindFirstChild(prefix.."Attachment")
+if attachment and attachment:IsA("Attachment")then pcall(function()attachment:Destroy()end)end
+end
+local function _pulseNamedVectorLinearVelocity(root,prefix,velocity,duration)
+local linearVelocity=_getNamedVectorLinearVelocity(root,prefix);if not linearVelocity then return nil end
+local token={};_namedVectorPulseTokens[linearVelocity]=token;linearVelocity.VectorVelocity=velocity or Vector3.zero;linearVelocity.Enabled=true
+task.delay(duration or 0.1,function()
+if _namedVectorPulseTokens[linearVelocity]~=token then return end;_namedVectorPulseTokens[linearVelocity]=nil
+if linearVelocity.Parent then _stopNamedVectorLinearVelocity(root,prefix)end
+end)
+return linearVelocity
+end
+local function _getNamedVerticalLinearVelocity(root,prefix)
+if not _isAliveRoot(root)then return nil end
+local attachmentName=prefix.."Attachment";local velocityName=prefix.."LinearVelocity"
+local attachment=root:FindFirstChild(attachmentName)
+if not(attachment and attachment:IsA("Attachment"))then attachment=_I("Attachment");attachment.Name=attachmentName;attachment.Parent=root end
+local linearVelocity=root:FindFirstChild(velocityName)
+if not(linearVelocity and linearVelocity:IsA("LinearVelocity"))then linearVelocity=_I("LinearVelocity");linearVelocity.Name=velocityName;linearVelocity.Parent=root end
+linearVelocity.Attachment0=attachment;linearVelocity.RelativeTo=Enum.ActuatorRelativeTo.World
+linearVelocity.VelocityConstraintMode=Enum.VelocityConstraintMode.Line;linearVelocity.LineDirection=_V3(0,1,0)
+pcall(function()linearVelocity.ForceLimitsEnabled=false end)
+return linearVelocity
+end
+local function _pulseNamedVerticalLinearVelocity(root,prefix,verticalSpeed,duration)
+local linearVelocity=_getNamedVerticalLinearVelocity(root,prefix);if not linearVelocity then return nil end
+local token={};_namedVectorPulseTokens[linearVelocity]=token;linearVelocity.LineVelocity=verticalSpeed or 0;linearVelocity.Enabled=true
+task.delay(duration or 0.1,function()
+if _namedVectorPulseTokens[linearVelocity]~=token then return end;_namedVectorPulseTokens[linearVelocity]=nil
+if linearVelocity.Parent then _stopNamedVectorLinearVelocity(root,prefix)end
+end)
+return linearVelocity
+end
+local function _readRootVelocity(root)
+if not(root and root.Parent)then return Vector3.zero end
+local ok,velocity=pcall(function()return root:GetVelocityAtPosition(root.Position)end)
+return ok and velocity or Vector3.zero
+end
+local _stepAssistStates=setmetatable({},{__mode="k"})
+_requestStepAssist=function(root,targetY)
+if not _isAliveRoot(root)or type(targetY)~="number"or targetY<=root.Position.Y+0.05 then return end
+local now=tick();local current=_stepAssistStates[root]
+if current then current.targetY=math.max(current.targetY,targetY);current.expires=math.max(current.expires,now+0.32);return end
+local state={targetY=targetY,expires=now+0.32};_stepAssistStates[root]=state
+_ts(function()
+while _stepAssistStates[root]==state and _isAliveRoot(root)and tick()<state.expires do
+local remaining=state.targetY-root.Position.Y
+if remaining<=0.05 then break end
+local char=root.Parent;_moveCollisionParams.FilterDescendantsInstances={char}
+if workspace:Raycast(root.Position,_V3(0,3.05+math.min(remaining,2.35),0),_moveCollisionParams)then break end
+local stepLV=_getNamedVerticalLinearVelocity(root,"VampireStep");if not stepLV then break end
+stepLV.LineVelocity=math.clamp(remaining*11,7,17);stepLV.Enabled=true
+_RS.Heartbeat:Wait()
+end
+if _stepAssistStates[root]==state then _stepAssistStates[root]=nil end
+_stopNamedVectorLinearVelocity(root,"VampireStep")
+end)
+end
+batCounterDebounce=false;NORMAL_STRETCH_FOV=70;local LOGO_ID="rbxassetid://92955877858671";local IMG_BG="rbxassetid://92955877858671"
+local Anims={
+idle1=_RBX.."133806214992291",idle2=_RBX.."94970088341563",
+walk=_RBX.."707897309",run=_RBX.."707861613",
+jump=_RBX.."116936326516985",fall=_RBX.."116936326516985",
+climb=_RBX.."116936326516985",swim=_RBX.."116936326516985",
+swimidle=_RBX.."116936326516985",
+}
+local ANIM_PACKS={
+["Tryhard"]=Anims,
+["Adidas Community"]={idle1=_RBX.."122257458498464",idle2=_RBX.."102357151005774",walk=_RBX.."122150855457006",run=_RBX.."82598234841035",jump=_RBX.."75290611992385",fall=_RBX.."98600215928904",climb=_RBX.."88763136693023",swim=_RBX.."133308483266208",swimidle=_RBX.."109346520324160"},
+["Vampire"]={idle1=_RBX.."10921315373",idle2=_RBX.."10921315373",walk=_RBX.."10921326949",run=_RBX.."10921320299",jump=_RBX.."10921322186",fall=_RBX.."10921321317",climb=_RBX.."10921314188",swim=_RBX.."10921324408",swimidle=_RBX.."10921325443"},
+["Catwalk Glam"]={idle1=_RBX.."133806214992291",idle2=_RBX.."94970088341563",walk=_RBX.."109168724482748",run=_RBX.."81024476153754",jump=_RBX.."116936326516985",fall=_RBX.."92294537340807",climb=_RBX.."119377220967554",swim=_RBX.."134591743181628",swimidle=_RBX.."98854111361360"},
+["Astronaut"]={idle1=_RBX.."10921034824",idle2=_RBX.."10921036806",walk=_RBX.."10921046031",run=_RBX.."10921039308",jump=_RBX.."10921042494",fall=_RBX.."10921040576",climb=_RBX.."10921032124",swim=_RBX.."10921044000",swimidle=_RBX.."10921045006"},
+["Elder"]={idle1=_RBX.."10921101664",idle2=_RBX.."10921102574",walk=_RBX.."10921111375",run=_RBX.."10921104374",jump=_RBX.."10921107367",fall=_RBX.."10921105765",climb=_RBX.."10921100400",swim=_RBX.."10921108971",swimidle=_RBX.."10921110146"},
+["Mage"]={idle1=_RBX.."10921144709",idle2=_RBX.."10921145797",walk=_RBX.."10921152678",run=_RBX.."10921148209",jump=_RBX.."10921149743",fall=_RBX.."10921148939",climb=_RBX.."10921143404",swim=_RBX.."10921150788",swimidle=_RBX.."10921151661"},
+["Amazon Unboxed"]={idle1=_RBX.."98281136301627",idle2=_RBX.."98281136301627",walk=_RBX.."90478085024465",run=_RBX.."134824450619865",jump=_RBX.."121454505477205",fall=_RBX.."94788218468396",climb=_RBX.."121145883950231",swim=_RBX.."105962919001086",swimidle=_RBX.."129126268464847"},
+}
+local ANIM_ORDER={"None","Tryhard","Adidas Community","Vampire","Catwalk Glam","Astronaut","Elder","Mage","Amazon Unboxed"}
+local savedAnimate=nil;local originalAnims=nil;local animHeartbeatConn=nil
 do
-    local Players = game:GetService("Players")
-    local RunService = game:GetService("RunService")
-    local localPlayer = Players.LocalPlayer
-
-    local versionConfigs = {
-        V1 = {
-            range = 850,
-            loopDelay = 0.018,
-            smartRotation = true,
-            resetVelocity = true,
-            predictMovement = false,
-            predictionFactor = 0,
-            healthCheck = true,
-            behindTarget = false,
-            behindDistance = 4,
-            antiFling = true,
-            snapDistance = 4,
-            heightOffset = 2.5,
-        },
-        V2 = {
-            range = 430,
-            loopDelay = 0.08,
-            smartRotation = false,
-            resetVelocity = true,
-            predictMovement = true,
-            predictionFactor = 0.25,
-            healthCheck = true,
-            behindTarget = false,
-            behindDistance = 0,
-            antiFling = false,
-        },
-        V3 = {
-            range = 500,
-            loopDelay = 0.03,
-            smartRotation = true,
-            resetVelocity = true,
-            predictMovement = false,
-            predictionFactor = 0,
-            healthCheck = true,
-            behindTarget = false,
-            behindDistance = 4,
-            antiFling = true,
-            heightOffset = 1.2,
-        },
-    }
-
-    _G._VisibleTPBat = _G._VisibleTPBat or {
-        enabled = false,
-        version = "V1",
-        autoBat = true,
-        autoBatDelay = 0.08,
-        cameraLock = true,
-        running = false,
-        thread = nil,
-        ragdollConn = nil,
-        hittingCooldown = false,
-    }
-    local S = _G._VisibleTPBat
-
-    local function getCfg()
-        return versionConfigs[S.version] or versionConfigs.V1
-    end
-
-    local function myRoot()
-        local c = localPlayer.Character
-        return c and c:FindFirstChild("HumanoidRootPart")
-    end
-    local function myHum()
-        local c = localPlayer.Character
-        return c and c:FindFirstChildOfClass("Humanoid")
-    end
-
-    local function recoverFromRagdoll()
-        local hum = myHum()
-        if not hum then return end
-        pcall(function()
-            hum.PlatformStand = false
-            hum.Sit = false
-            hum.AutoRotate = true
-            local st = hum:GetState()
-            if st == Enum.HumanoidStateType.Physics
-                or st == Enum.HumanoidStateType.Ragdoll
-                or st == Enum.HumanoidStateType.FallingDown
-                or st == Enum.HumanoidStateType.PlatformStanding then
-                hum:ChangeState(Enum.HumanoidStateType.GettingUp)
-                hum:ChangeState(Enum.HumanoidStateType.Running)
-            end
-        end)
-    end
-
-    local function isRagdolled()
-        local hum = myHum()
-        if not hum then return false end
-        if hum.PlatformStand or hum.Sit then return true end
-        local st = hum:GetState()
-        return st == Enum.HumanoidStateType.Physics
-            or st == Enum.HumanoidStateType.Ragdoll
-            or st == Enum.HumanoidStateType.FallingDown
-            or st == Enum.HumanoidStateType.GettingUp
-            or st == Enum.HumanoidStateType.PlatformStanding
-    end
-
-    local function isBatTool(tool)
-        if not tool or not tool:IsA("Tool") then return false end
-        local n = string.lower(tool.Name)
-        return string.find(n, "bat", 1, true) ~= nil or string.find(n, "slap", 1, true) ~= nil
-    end
-
-    local function getBat()
-        local char = localPlayer.Character
-        if not char then return nil end
-        for _, child in ipairs(char:GetChildren()) do
-            if isBatTool(child) then return child end
-        end
-        local pack = localPlayer:FindFirstChild("Backpack")
-        if pack then
-            for _, child in ipairs(pack:GetChildren()) do
-                if isBatTool(child) then
-                    pcall(function()
-                        local hum = char:FindFirstChildOfClass("Humanoid")
-                        if hum then hum:EquipTool(child) else child.Parent = char end
-                    end)
-                    return child
-                end
-            end
-        end
-        return char:FindFirstChild("Bat")
-    end
-
-    local function forceHitBat(targetRoot)
-        recoverFromRagdoll()
-        pcall(function()
-            local bat = getBat()
-            if not bat then return end
-            pcall(function() bat:Activate() end)
-            if targetRoot and typeof(firetouchinterest) == "function" then
-                local handle = bat:FindFirstChild("Handle")
-                if handle then
-                    pcall(function()
-                        firetouchinterest(handle, targetRoot, 0)
-                        firetouchinterest(handle, targetRoot, 1)
-                    end)
-                    local torso = targetRoot.Parent and (
-                        targetRoot.Parent:FindFirstChild("UpperTorso")
-                        or targetRoot.Parent:FindFirstChild("Torso")
-                        or targetRoot.Parent:FindFirstChild("Head")
-                    )
-                    if torso then
-                        pcall(function()
-                            firetouchinterest(handle, torso, 0)
-                            firetouchinterest(handle, torso, 1)
-                        end)
-                    end
-                end
-            end
-            for _, ev in ipairs(bat:GetDescendants()) do
-                if ev:IsA("RemoteEvent") then
-                    pcall(function() ev:FireServer() end)
-                end
-            end
-        end)
-    end
-
-    local function tryHitBat(targetRoot)
-        recoverFromRagdoll()
-        local rag = isRagdolled()
-        if S.hittingCooldown and not rag then return end
-        if not rag then S.hittingCooldown = true end
-        forceHitBat(targetRoot)
-        if not rag then
-            task.delay(S.autoBatDelay or 0.08, function() S.hittingCooldown = false end)
-        end
-    end
-
-    local function isValidEnemy(player)
-        local cfg = getCfg()
-        if player == localPlayer or not player.Character then return false end
-        local hum = player.Character:FindFirstChildOfClass("Humanoid")
-        if not hum then return false end
-        if cfg.healthCheck and hum.Health <= 0 then return false end
-        local root = player.Character:FindFirstChild("HumanoidRootPart")
-        if not root then return false end
-        return true, root, hum
-    end
-
-    local function predictPosition(root)
-        local cfg = getCfg()
-        if not cfg.predictMovement then return root.Position end
-        return root.Position + (root.AssemblyLinearVelocity * (cfg.predictionFactor or 0))
-    end
-
-    local function findNearestEnemy()
-        local cfg = getCfg()
-        local me = myRoot()
-        if not me then return nil end
-        local best, bestPlr, bestD = nil, nil, cfg.range
-        for _, plr in ipairs(Players:GetPlayers()) do
-            local ok, root = isValidEnemy(plr)
-            if ok then
-                local d = (root.Position - me.Position).Magnitude
-                if d < bestD then
-                    bestD, best, bestPlr = d, root, plr
-                end
-            end
-        end
-        return best, bestPlr
-    end
-
-    local function applyCamLock(pos)
-        local on = S.cameraLock == true
-        if _G._AmbitiousGetTPBatCameraLock then
-            on = _G._AmbitiousGetTPBatCameraLock() == true
-        end
-        if not on then return end
-        pcall(function()
-            local cam = workspace.CurrentCamera
-            if cam and typeof(pos) == "Vector3" then
-                cam.CFrame = CFrame.new(cam.CFrame.Position, pos)
-            end
-        end)
-    end
-
-    local function teleportTo(targetRoot, targetPlayer)
-        local me = myRoot()
-        local hum = myHum()
-        if not me or not targetRoot then return end
-        -- Clean Hub full TP Bat: Network Owner teleport only (no version modes)
-        pcall(function()
-            if me.SetNetworkOwner then me:SetNetworkOwner(nil) end
-        end)
-        task.wait()
-        local targetPosition = targetRoot.Position + Vector3.new(0, 0.9, 0)
-        me.CFrame = CFrame.new(targetPosition)
-        me.AssemblyLinearVelocity = targetRoot.AssemblyLinearVelocity
-        pcall(function()
-            if me.SetNetworkOwner then me:SetNetworkOwner(localPlayer) end
-        end)
-        if hum then
-            hum.PlatformStand = false
-            hum.Sit = false
-        end
-        applyCamLock(targetRoot.Position)
-    end
-
-
-    function startVisibleTpBat()
-        if S.running then return end
-        S.running = true
-        S.enabled = true
-        S.thread = task.spawn(function()
-            while S.enabled do
-                local target, plr = findNearestEnemy()
-                if target then
-                    recoverFromRagdoll()
-                    teleportTo(target, plr)
-                    if S.autoBat then tryHitBat(target) end
-                end
-                local delayTime = getCfg().loopDelay or 0.08
-                if isRagdolled() then delayTime = 0.03 end
-                task.wait(delayTime)
-            end
-        end)
-        if S.ragdollConn then pcall(function() S.ragdollConn:Disconnect() end) end
-        S.ragdollConn = RunService.Heartbeat:Connect(function()
-            if not S.enabled then return end
-            if not isRagdolled() then return end
-            recoverFromRagdoll()
-            local target = select(1, findNearestEnemy())
-            if target then
-                teleportTo(target)
-                if S.autoBat then forceHitBat(target) end
-            end
-        end)
-    end
-
-    function stopVisibleTpBat()
-        S.enabled = false
-        S.running = false
-        if S.thread then pcall(function() task.cancel(S.thread) end); S.thread = nil end
-        if S.ragdollConn then pcall(function() S.ragdollConn:Disconnect() end); S.ragdollConn = nil end
-    end
-
-    function setVisibleTpBatVersion(v)
-        if v == "V1" or v == "V2" or v == "V3" then
-            S.version = v
-        end
-    end
-    _G._AmbitiousGetTPBatCameraLock = function()
-        return S.cameraLock == true
-    end
-    _G._AmbitiousSetTPBatCameraLock = function(v)
-        S.cameraLock = v == true
-    end
-
-    function toggleVisibleTpBat(on)
-        if on == nil then on = not S.enabled end
-        if on then startVisibleTpBat() else stopVisibleTpBat() end
-        return S.enabled
-    end
-
-    _G.startVisibleTpBat = startVisibleTpBat
-    _G.stopVisibleTpBat = stopVisibleTpBat
-    _G.setVisibleTpBatVersion = setVisibleTpBatVersion
-    _G.toggleVisibleTpBat = toggleVisibleTpBat
-
-    localPlayer.CharacterAdded:Connect(function()
-        if S.enabled then
-            stopVisibleTpBat()
-            task.wait(0.5)
-            startVisibleTpBat()
-        end
-    end)
-    localPlayer.CharacterRemoving:Connect(function()
-        if S.running then
-            -- keep enabled flag, stop loops until CharacterAdded restarts
-            if S.thread then pcall(function() task.cancel(S.thread) end); S.thread = nil end
-            if S.ragdollConn then pcall(function() S.ragdollConn:Disconnect() end); S.ragdollConn = nil end
-            S.running = false
-        end
-    end)
+local function isPackAnim(id)
+if not id then return false end;for _,v in pairs(Anims)do if v==id then return true end end
+return false
 end
-
-
-local function k7HttpGet(url)
-    if _request then
-        local ok, res = pcall(function()
-            return _request({
-                Url = url,
-                Method = "GET",
-                Headers = { ["User-Agent"] = "Mozilla/5.0" },
-            })
-        end)
-        if ok and type(res)=="table" then
-            return res.Body or res.body or res.Data or res.data
-        elseif ok and type(res)=="string" then
-            return res
-        end
-    end
-    local ok2, body = pcall(function() return game:HttpGet(url) end)
-    if ok2 then return body end
-    return nil
-end
-
-local function k7GetCustomAsset(path)
-    if not path then return nil end
-    local asset = nil
-    pcall(function()
-        if _getcustomasset then asset = _getcustomasset(path) end
-    end)
-    if asset and asset ~= "" then return asset end
-    pcall(function()
-        if syn and syn.getcustomasset then asset = syn.getcustomasset(path) end
-    end)
-    if asset and asset ~= "" then return asset end
-    pcall(function()
-        if getcustomasset then asset = getcustomasset(path, true) end
-    end)
-    if asset and asset ~= "" then return asset end
-    return nil
-end
-
-getconnections = getconnections or get_signal_cons or getconnects
-    or (syn and syn.get_signal_cons) or (getgenv and getgenv().getconnections)
-
-local K7_LOGO_RBX = "rbxassetid://135382218880707"
-local _k7LogoAsset = K7_LOGO_RBX
-local function getK7LogoAsset()
-    return K7_LOGO_RBX
-end
-
-local _K7_MINI_LOGO_B64 = table.concat({
-    "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/",
-    "2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAEAAQADASIAAhEBAxEB/8QA",
-    "HQABAAICAwEBAAAAAAAAAAAAAAYHBQgCAwQBCf/EAE8QAAEDAwIEBAMDBwkEBgsAAAECAwQABREGIQcSMUETIlFhFHGBIzKRCBVCUmKhsSQzQ3KSwdHS4RYX",
-    "gvAlU4OywtM0N0RUVXSUoqOz8f/EABsBAAICAwEAAAAAAAAAAAAAAAAEBQYBAgMH/8QAOhEAAQMCAwQIBQIGAgMAAAAAAQACAwQRBSExEkFRYQYTInGBkaHw",
-    "FDKxwdFCghUjM1Jy4SSyYqLC/9oADAMBAAIRAxEAPwDf6lKUISlKUISlKUISlKUISuK1pbbK1dAMmuVD03oQgIIyDkGleO3OFUZTC/5xhRaVj26H8CK9lZIs",
-    "bLANxdKUpWFlKV8CkqGQQa+0ISlKUISlKUISlKUISlcVrS22pa1BKUjJJ6AV0MlUlQfUClv9BJHX9o/3Cs2WLr00pSsLKUpShCUpShCUpShCUpShCUpShCUp",
-    "ShCU7Uri4sNtlR37Aep9KEIhQWgKHeuVcW0lDYSevU/OuVCFhbZIEW7TLZLUEvreU+0o7B1CvT1I6EewrNVgpDqJWuo0RfIExGS8MndS1bDHyAP4123y/wAC",
-    "zMJ+KkJbKtyM749h69qYdG6RzQ0ZkLg2QMaS45BZdSgkZUQBWAveq7ZaI61vym0co3JVVd3/AIlvzXVxYTi46eiUMtGQ+r/gBAT/AMSh8qhkpq+Pc0uPo/8A",
-    "OLp38e+vl0/RpGEJ+uam6LAi4h1Qbcrgept6XULWY5sgilaXnxt78lLk8VJD8yQu1W2bOiIVu6w2VAGpHbOI630jxrJeR8oLp/gmqwiay4nRrfItrVvjxecc",
-    "rRisJZS18gkCs1p3QGobwtMrUV/uslatylUlYA9sA1L1WG0sbCZg1o3WcXE+gCg8PxPFJ5dlrTbftN2QO7tOurTa1vb1DL8G5M/14jg/8NetjWOnn1hH5wQ2",
-    "o/ougoP76w0Thlp9plPiIeUody4rP8a7neG2nXE8uJKR7PK/xqsPbQ3sC7yVsaa3UhvqpUxLiyU8zEhtweqVA13VXj/DFcYlyx3+bDX1AKuYV0idxF0vj42E",
-    "3fYieq2TyuAfLvWvwUcn9CQE8Dkfwt/ipGf1YyOYzH59FZNfCQlJUSABuSajVg1zY7858Mh4xZo+9EkDkcH0PWs9JSXkoYABS4fN6co3P49PrScsD4nbMgsU",
-    "1HKyRu0w3C6+T41wOLP8nScpR+ufU+3oPrXsoNhilcybrcBKUpWFlKUpQhKUpQhKUpQhKUpQhKVwcSVI8v3huPnX1CwtAUP/AOUIXKlKUISsWqYJGqBbkHAj",
-    "tB9f7RVkJH03P4V6Lm+5DgLmtpK/BBUpv9ZPcfOotoOabxKvF8dUAt6R4SUH7zaE9AaZihJjfKdBl4n/AEl5JQJGx7z9AprXW+83HjredUEoQMkmuD0yKw2V",
-    "uyG0JHUlVV9fdWv325OWPTTzYUkhLk5eChj1I/WV6Dt1rNNSPndkMhqdwRPUNiGeu4L7cNXCzKlRbfEM2+zni8IyPMWUkAJ5z2wBWMg6Av2oppuWqp6xznPg",
-    "NkgY9Cf7hUv0zp6waejZbfbflOHmdkuq5luK7kmpKJcXG0hr+0KefW9RdtM2x/uIz8OASYoxNY1BuOG7x4lYi1aQsVojpaiwGU47hIrIvW6KpogMJ6dAOtd/",
-    "xUb/AK9v+0KfFRv+va/tCo10srztOJJUg1jGjZaBZYUwbKg8zhQ2ofoLGFfhWTiNoSR4LRQ2B1UnBJ9ga7w7HUchxsn1yK7AUkZSQflWHyOcLFZa0A3C+0pS",
-    "uS3ShAIwRkUpQhR++6Nsd/bBlRUofTuh9ryrQfUKG4qPsytTaKfDd18W82joJaU5eZT+0B94e43qV3y6ItrLHIoLkOPJQ0wDu5k4I/A5zXtkPRUMESnG0pI3",
-    "CyKeiqJGsDJBtMO4/bglHwsLi5hs4b/zxXG33GFdILcyBIQ+ysZStByK9VVJf9QWXR13Vc7Fdo6A4rMi3lfke90gdF/x716P95WoLvFS5YNLTQ2of+kS0hho",
-    "f8S8Z+lMnB5nASRizDvdlbvv9ko/GKeElkru0Nwz8rZqyZ1wh26P40t9Lac4A6lR9ABuTXCKJckCRKCmUqHljjqkftH19u3vVNSLnfo6H9Sag1bbIrTB8NAh",
-    "MKlLCz0bbJ5UlZ9Bn3wKsfQIv7unDNv0l1bkhXO007y8zSOwUQACfXG1aVWH/Dxbe0Du368Bcefu5RYoysfZgNtd3rmpX0FK6XXilwNNgKcUM4PRI9TXakFK",
-    "ACoqPcnvUWpZfaUrqeUeZtodVqx9BuaELtpSlCEpSlCErzSFGMlUlKVKQN3EpGSR6geor01xWeVBOCcdhQDmsFcWH2ZMdL7DiXG1jKVJOQa7Khk1u96YmP3K",
-    "2pTNtbqi45FGymiepT7VJLNdo17szNwinyODcd0nuDTEsBa3rGm7feRXKOYOdsOyd70XtcbS6yptYylQIIqm+W4acv8Ac9Osy1Q0zCVRncZCT2/w+lXNUL1D",
-    "Fjaj1fBtLKUL+FV48p0foAdE59TTWGz9W5zXDskXPK2hS1dDthrm/MDl46qqpq7WqV+adWrvNunqOEOOXRSIcj2DnL9mT6L2/aqHakuVj0RM+GmaT1RGGObL",
-    "d1wFj9YHkwoe4JrZjUmj7VqO0KhTY6FjlwCRVA6q05qDRUZdpk29rUWl1qJNrnEkNe7Dn3mj7dParbg2JQ1Dg1xN97dogH/E315HLmFSccweriPWxPy42BPj",
-    "lfxHkSoZbOL3DeVIWxL/ANp7eUb+I9dcj6+TI/Cs6viBw9Zt6ZarhqFTCwShxu7c6VY7AhHX2ODVa6p4S2HV9ukXHh4+7OWykuSbFNV4c+MB18Mj+dSPUZ9x",
-    "VGOpvunnn7eIypMJYKn4klBCkBJ+8rG4I/XSf7xVs+CpJbvZtWGo2jcd4OY78wdygY2TzWa2ch3CzfTLP7b81tozxS4bPoym4apbTnGVXIA/9ysnF1poSavl",
-    "jTdV9OYrVcUhIHrnk2+taSQHrdcJJTY0y3pSVZVEkvAHH7GN1/LY+xrYThm3atVfHXK6xHlx7RbzIVZYZDQkrZ+8jm64x5jnJ2OK1dQ0ZidI0uy/8r8uW/iQ",
-    "FpXxV1NbZm14gfhbB2pzSlxtr12bvmo2bdGTlya5cAlkH9XmKPMr2Tkmprw3VcZ9weuMZ27IsYTyMJuiwp54/r4AHKPQHJ9fSq64aWGVxJlxb3f1MN2qGMwb",
-    "TEBTGjD2T+kr1UdzWxceOzFjpYYQlCEjAAFUDHKhsBdTg3dvubhvLmeJ04cVd+jlDUFjZ53d26/+uA8TwHbSlfFEJSVE4A3qqK3ri880wyXXlhCEjJUTsKgu",
-    "oOKFot4ci2hDt1ngEJYiILis/JOaj+sNRqv0mQyhchFhgr5HzHz4k50f0DeN8dOZQ6DbrVOao1BxUi2iW9a7UuwWplK3CEspjIDQ/SI2UcZA71bMIwBs5HXE",
-    "A8CbDu3knkPNUnG+lJp3mClbd3G17fgc8+6ynb981i5cje725bbA4QfDVdZI52k/stJyrPzxUSvPEbSjb/Jd9S3jUkpR5Ux4P8lZUfbGVkfhWsl01yxKvyIF",
-    "6uNwny5C0hTsNQQlGT93Cxv89qi6tbXWdcHIVjaYgtOEsqcZBLriOmFOEk4x2GBV9iwemjeGON3aWaNn1zd6hVlxxKqbtSP2W68fsAfFq2fk8Y4dlUsWqx2y",
-    "0vJ2CWAmRLPzWrm5PmTn2rOWi/XrUtpVrDWc6Tb9Otq5EtpUVvznOzTWdznuRsOtVlw24bWi26WTrbW6nm7WF/ZMAkPT3OoaaHpturoO9XXozTV14i6nj3m9",
-    "x0R4MZIRBgM5DMRr0SO59VHcmuGJGipWOLG2Iyc7U3/tbe9zxJvs96j6PDH1swjBLhz077aW+vcpJoHTFx1rf4+ptQxG4lsheW22psfZxk/+JZ7q71d8p9uB",
-    "bVvBGUtp2QDjPYCkGFHt8FuLHQlCEDAArrehNz05klam8gpbCikbdCcdfWvLq6uNXLtOFmjQcAvXKCgbRQ9XHrvPErnEZkJK35biVPOYHKgeVAHYevU716q6",
-    "2ytGG3Fcx7KxjP8ArXZSBNynwLBKxq3yrVbUbOyIynMDsSoDf99dl4uCbVYZdwUnm8FsqA9T2ry6ejD82JuTzpflzEJdddPy2SB2A9K6sZZhkPd4rm513Bg7",
-    "1mKUpXFdUpSlCEpSlCF4JjzMNtfxOPh3QRk9EnHT5H+NRfh50upYWpUT4jLWRgd84/dXt4iKeRoKUpkHOU5IGcDPWshpSC3bdGQWEDH2IWonuSMmnxZlITvc",
-    "beWaSN3VIH9ov55Ls1FdV2mzl1hAW+6tLLSScDmUcAn2FdtltTdptiWAQt5Xnedxu4s9TUDXcWdScXGIiXlqhR/OEA4Clo749Nx/yKs2tamIwMbGdTmft5La",
-    "nlEznPGgNh90rxXO2xLnAXHltJWgjfIr21HNb6gY05o+VOedCDykJJ/jXCnY98jWx6k5LvM9rGFz9AtZeIGnYTOr1J0+8+i4IfS3CciKKXfGJwEoI361COOU",
-    "2zP6dt1pvryp1+aaU1OvduSlPiPfpJUlOA4Eg4J2J61bEa13ZFuk6hTGQzeZbBMZclQbbtUVQ3edWdkuLB+YTt1NVTdtP6XmaMva9PXJ2+3izJRKdlOtfYcq",
-    "1FKyyg7q5VFPmVsc9K9bwtzHuYJHE7GVxxdlmdzbkZfqNzYgArx/E6omo2om2GpOmnDmN5GgyyuQtRLrb1Wm6qLRylZBbdGUh0Z+8Adx/pV+cBNcNp4oW+RO",
-    "JS44pMWSgYCZDSvKoq/awdz3+fWq9exWnb649c5RRLkJRIRIAJQ6FJG6h1Sffpsdq8uhJb1o1Uwh9BQ7lLoWFA+XrkEbEbdqcija2d1I7JrwR5qermmqoetH",
-    "zDMd4X6M8EydN6mvei3nMmBKW22c/ebPmbV9UkVe1ay2W/Muaw0lruG6lTF7iCBKUnYeOx0P1Qf3Vsu0sOMocByFAGvM+kkLhUCZwzcM/wDIZO9QVYei1WJ6",
-    "MMH6cvDUehC514rtFkTbJJiRZHw7zrZQh3GeQkda9tKr7XFpBG5WRwBFiqNv2g9dQtPkSdeyIduitlKWLc2mKAnrupPmJPUnO5rX7WaRo/hNMmSZD8y56kc8",
-    "TxZTpcW3CbP2Yyrf7RY5j7BNbT8VJ/x5haOZfLRnqKpLif6KOgczq/7II+ZFaQ8f+IKLpfS3b2whtILUROxSy0PInlHQnCfpXp/RiWaVoklA2R2jYAafLprd",
-    "2f7ea80x6GEVbaSnGe83J79eVh3HkqRLcyZPecZZdVOkqSzGQndSipW+O/Tb/iq5+CHDGIvXKGLw20+5FQqRcVlQU1BaSCVZxspwAdM4BwNz0gWn7bK0pZxf",
-    "JrJF/uCwm3tOHK221A80gp6jOcJJ9yOgq/7VaHNC8E4dibKm75qwhyST99mGk9/66v3J96n9h2yX3s95sOV83H9oue+w71cTqrt+Hj+X6/6vYeN9ymGnLZO4",
-    "n66Tc1pWLWyS1bIZ+4wwDgEe56k9TvW1On7FEsFobhxkAco8xA61WvByxi06ebaiMfblI53FDytJ7fM+1W4y0GW+UKUok5KlHJJrzPpFXmafqWZMbkB79lXj",
-    "AcPbTQB1u0dSuS0BYwScdx61y6DalcVqShJUtQSB3NVxTy8xebk21Tgc5cZBUP0VA4/iKxFhv6b8x4LDmVskiQsbY3ISB7kb5qD6j1/Ctsu9WWGhx918lTTb",
-    "Iyc8vmx9d89Kj2hbpqNLr7FkYMhbwShbiwfDCwkAlKuhH+tT0eDv+HdI/LQi/v3ZQkmLMFQ2Fmet7Z9yszV96Q9GXp22nx50n7JSUDm8MHqT9Kz9jt35p09E",
-    "t3MVFlsJJJzvWO0vYRaIalzOV24vKLjzx3JJ7A+lSGoueRob1Meg38TxUlDG4u61+p3cAlKUpVMpSlKEJSlKEKHcS5/weh3mQypxUghA5e3f+6vkrVUK38NW",
-    "Z8d5t1wsJbbTzDzKIwB+NZfVdmN800/CQstu45m1jqlQ3Bqgk2a6ru90iSXHGJdqjOz0wmVfZScA4KQfuEE5Iz8sYqxYZSwVUIDzYsNzzvYfgct6rmL1s1E8",
-    "yMbcOFhyOfv6KccPtHfnKMrUQucmO6XlqaU313PmznsSOnoBVqw5K15jSeVMlseYA/eHZQ9j+6ojwpkRVcN4DLUhLi0o82++akc54HUduZj4VIBUpwD9FrGC",
-    "T9cYpLE3vlqXsf8ApvbwUjh0TIqdhZvtfmSstVNcQr43M16iAqzTbwi2BLjdvZbIRIfO6S4sjlDadiRuScDGAauWuvwGfELnhI5j+lyjNLUVU2mk6wtvlxt7",
-    "8M+a71tKamPqw63r9VQK+HGuNfSDM1lJbjw+YuN2uPkMoPqoZ86v2lZrBT9KWrSXEWyykNhFruiXLNPQegS6OUE/JfKfpWz+NqpTjlYFq05JfYBSh8c4I/Qe",
-    "TulX1xj8KseFYzLU1Ap3nZYcrDIC/wB99+IVfxLBIYaR5ibd2tzqSOP07lp9xb4cy0Jk2x2OFSLJ43K4lOCuMDkYPcIVnbqAr0Fa/WOf4N5EOQ2eVIUGcnBS",
-    "rB2B/a6Y/vrdXiNenYzen+IjDQkW6/QQxdoRzyOuJHhPA+ijuQeucVqHxX07F03xHmW+1rcXGbWHI/ON1tKAWk7dTgirvUvkMMdUR2hrbiDZw8D9VWej85cX",
-    "0b8xuPLd5ixW0XBi7HUXAG62hhxSp1mW3eYo6EFs4cSB/VJz8q3T0Zd273omBcWlZDjST+6vzc/Jo1yi28TISJ6+aLJzGkkn77axyKz9DW8vBeY7bE3bRUte",
-    "X7TLWynPdGcpP1BFV/pZTiaLr2cn+fZd5EA/uUj0ceaOvkpXfqvbzuPO5Hc1W7XVJfbixHJDqglCElRJrtqtOKl+dUzD0fbHCJ11dDGUn7iD95R9AEgn6VQ6",
-    "KmNTMIx48gNT5K611W2lgdM7d6ncPFVHxI1a4NP3O/NEquF/cNqtiM7iOlWFLH9deB8k1qNq26aTt+tXESQu+yIaQhCUL5YiSkY5Tgcy98nbAPTfrVpflAa4",
-    "i2rU3h20gpgR0xLYyVZDTYTjxSB+kTnAPzPatZ7bbJ971W3BYZdcfdWG+UDJ5j+jivXKRogp44oxm7MjluHgAPG5XmtDCaiSStnORvn73HPwNtyvbgTpC4cQ",
-    "uKEjU1/cJt8fMmfIdHlQ2NyB9BsOwFW3BTO1/wAXPz4yxyRZEgRbeyQcJYbwkBI/VSMZPTPucV7NPadi8MuAjVgnvEzb04Fy2oyxzuNJ2SwhQ7rUDlXQJSo1",
-    "dHBnRbsOArVF1jsomyUBLLLaOVuO0PutoHZI/EnJOSaQxLFm00ck4zA7DOf9x8Tv4AW1yMNo3YlWDZyaLE924eX/AGN9FZ9itTVnsjMNoDKU+ZXqayVdbboW",
-    "ShQ5Vjqn+/5V2V5U9xc4udqV6m1oaABouJcSHQ2ThRGQKrbitfXI0Vm1x3HAopLy0trKFLA2CQR0ySB8qmOq5gt+l5M8LKFsjnQsHBCu3+FV1YdL3rVl4Yv9",
-    "8d+wGyQrbmGQdh9O/wC6pXDI44z8VKey31Ki8Te+RvwsQ7Tt/Ab1XrOnJZvke23O2oim4OpK3Qtbi1t/qFSicDmwSB12zWyNntEKzWtqHDZS2hCQNh1qPa2t",
-    "TXwcG5MoSl2NJbAV6AqAqYDZAye1dMVxJ1ZHG7QZ3HPL7LTC8NjonyNbvtn753XSQDcE57Nkj8a766mPOkvHqvp7Dt/z7121ClTASlKVhZSlKUISlKUISqI4",
-    "otXiLr8Isa1sypsbwEOtnBRlaTn36Y+tXvURvdoTK4k2WWWg4EIcKh+rjGD++pTCKoU0xeRfI5HzUXi9H8XB1R3kfVVIxD1Foueww7yRpEhKltPRjyNKUAVc",
-    "imjsMgEZTjBI2q4NCGRL00i7zvNKmedSj1A7J+QrAcWrPJn2aNLisrWWCrJaGVJyMcw/577b16eHOqmbjbk2lbaGlsIAb5VZCgNu4ByCCMVJV0rqyiFQAL37",
-    "VvemmXJIUMIo6x1OSdm3ZB9VP6+FQCwk9T0r7WNvUjwIaPCX/K1LAjoG5Ur0x6Yzn2qttbtGysLnbIuslWC1hao140lLhyQOVScAnse1Z0dK6pLCJMRyO4Mp",
-    "WkpIraKQxvDxuWJGB7S071p3N0+5ceGGsNDSD/K7Q7+d4QPXwlHldA9shJrVzjXaFtC23tLwcdMduLJbB8zDzbaQR8iOUj6jbFbq6hxpjjhbJNwSBGfUq2zC",
-    "obOMujlyfbcH5pNaocbWXdD8Xb7b50Nu4W6Q+fiITwKUdfKUEbpIzsoeuDkZFeuUk5qIHsOjht+dg71Ad4ryyGF1JiWy3nlx3j0Nh/iqa0lc37fdGZLSggqW",
-    "kKCNvr7djX6KaM1MlWvtK6sQ6PA1BbkxpJz/AO1MYQrPuU8pr84ruxAs+pkfBeMuFKYRIbQ9stvnTkAkbEgnr0PpW1nBDU7t64I3K38yjP05KavDAz5vDBDb",
-    "wH0KVfSuIjFRSmB27Lwdl/22T4FSOK3gnirmaA5++648V+gbr6GoapCyAlKebNau6/1kqHb9S65S4ErWVWe1rUehP8+6PphAPuatHVmtubhHDNsV4twuiURo",
-    "qE7lS14A/jWlv5ResUMzGNGWWSHYdoZERBbPlcdG7rp9yrJqC6LYZsvdLMMhr/i05j9xsOY2k30mqzVOjooTrmfH8C55HZVH6xucq+6yUpvLquZIbCd8YAAx",
-    "V/cJ9JOOastGmGizAjMxRLvsoIAcB3cWlSzuOVOE4BG+apbhnDcamS9ZXBKlQrakhJSvlW7IWlQaQg+uQVEjoEk+lbPaatr9j4Sx2VNJZvmrVYIbGCzCSRzY",
-    "7+dW2T1AO9XDrQ5r59HPyHLn+1oJ8lB4r2AyjYLga8+X25Xup7oi0u8TOKruoJTBRa2VBEKOejTCfKnb1IA/fW0cdhuNFQw0kJQgYAFQrhdpVrTej2fsgl11",
-    "IUdugxsKnVeWY7Xiqn2Y/kbkByCvuCYeKKmAPzHM95XjuRLUFUtC0oXHBcBV0IA3B+Yr0sueLHbd5SnnSFcp6jI6VwlssyILzEj+aWgpXvjYjeopZ787arOl",
-    "y8KP5vU4pEaWtWTyA+Xn+fY1GxwmVnZ1B92Um+QMd2tCsprG2Ku2jJ0NC+RRRzJPuN68PD+6s3DSDDCQEvRh4S0d9u/1qJay4h/FR/zfY23Fpc2LmQnxNtkp",
-    "zuc7bgHFSfh1YX7NpdK5hzJfAUsBOAPQYqQlpnQ0X87Ik3A381HxVLZqz+TmALE7uSkN8jIlaflMudPDKgfQjcH8RXc4S6y0wT5nACrHXlxv/h9a+XRTSbNK",
-    "U8rDaWlEn5CuUFKzDbeeILziAVEDpt0HtUXc7A7/AMKTt2l6cYG1KUrmt0pSlCEpSlCEpSlCEryvIT+c4zpG4StAPucH+416q6ZQ+w5x1QQsfT/k1lpzWCub",
-    "zaHWFNuJCkkYINUy1pK9z9Qzblp6QI0Rp1aWXNxzE45seqcj8c1cMhp6Q2plLhaQpJBWN1b+np864W6M3DgIhNICUsjkGOh96dpK11K1xZqUpVUjaktD9Aq5",
-    "01r6RbZLtq1Svk8JZbElRyOYb4J7bYIzUrsdxj6h1FJu0UhcSO2I7KyPvKJyoj9wqA8WtLx4LjerI5WnkcQJTSSSh5vPmSpP6WQTtXHhvrWBaLc5apqVJCnV",
-    "KjuJSeR0KOU8pPsR13qZnoo6im+Lpm9o5EcOPvmoeGukgq/g6k9kZg8eAVykgDc4r7XUv7eIrw1DKk+VXUZ7V0RZi3HfhpLJZkJTzEZylY6ZSe4/xqshpsrH",
-    "tKquO+k03bS350Yb+2YGFKHXHY/Q4rWD8oPTv+2nD2w69aQPiZULwZXqX2fIsH32CvrW+V4gtXGySYbwBQ4gpOa1Ou2nnJGjNdcP30KW7BV+eYSc4PKfI7j8",
-    "Uq+lX3otXbUYjefkNv2vyPkdk+CoXSumMErayP2Rn9NoDmVoZqBp3/ZS0ynPMuM47DdUR5kEK50JPtyk4+o7VaP5N2r2bNxUhi4OgW6YlUCYnsWnRyK2+Ss/",
-    "SoTq6AuJpB+P5lSmriHJXOOgU3hog+4C8++KiWnbs5a5ZebHLyqSdvXNTItT1hhlya4EHysm5YvjKI7Guo+q3xN9n6O09d7leVkjSfi2yAFnZcxeUpUP6rfM",
-    "r6prTTUV7N8vD0qcpTMNtSvEKACpSjvyjPVR/cMmrQ4r8Zo+sNN2SD4JYQzHS9OKDvKlcqUKX8ylCBntg1REUS75dmo6EEoLhS22jJ3J7dyT6/KmKuV0bepF",
-    "usecwNMtPC5Lv3WUdg1EW3qJt2Qvw95eAV98DtLDV0qHZUMiJbXpiZLnOoqLbLSFFx1Z6ZwrrsNsVtdw8tSNfcT3r+I6kWtjlYiNKGzUZvytpHzxk/M1Uml7",
-    "XG0HwSYW0EoumpGkwWCDkoioOX157c6zy/IGtgOF92f07As9oh2F/FwXgSJH2fMkDzKQk+ZSR+tgDJAyaWxiSSOkIi3AtG7TN58xb9p4pXC3RVWIdbKcr3A9",
-    "B9b3335K9UIS22lCBhKRgCuVK4POJaYW4ogBIJJNeU6r07RQ/iDqdi0aedhMr8SbJSW0NoO+O59tqrDWOtUXeyxLUzHDEaPyLebWU8ywMeQJBzk9N/nWIvPx",
-    "uqtdSrfHSJLMlwre2yrkSvAQk9htkjvkelXNYeH+m4duYWLe0pWArJT3q4BlNhUcbpRtP19/bz5Kp7VVij5GxnZj077KN8NtBIQ2NRXhkLlv+ZsKOeRPZP0G",
-    "1WsAEpAAwBXRHjNwmgywOVgdEfqfL2rtUpRWEIIz1J9BVarax9XKZHnu5BWKjpWUsQijGi8sttL/ADh5AWy0nmLZ6LV2z7f89q9LCC3HQ2o5KUgE1xdbyyWx",
-    "1WcE/wAf3V3UqTlZMgZ3SldEqWzEZ53TuTyoSN1LV2AHc1yY8bwuaRy853KU9E+3v86LZXRfOy7aUpWFlKUpQhdb7immS6ElQTuoAZOO+K+tOtvMpdaWlaFD",
-    "KVJOQRXOosxNVYtZrtMg/wAjnkvRlY2Qvuj5HrXWOPrAQNRmub37BF9CpTXTKWlMVaTuVjkSPUnpXFmRzyHY7g5XG8H+sk9D/d9K4RliY78Wk5aGUtfteqv7",
-    "h7fOtA22ZW175L1JHKgJz0GK4N4BWO/MSa7K63PIsOjO2yselarZea4WuJdEIbmth1tB5gg9M+p9apviVpS2WRxq5wmi1zq5X2WcpLjZIyoY/SHUH1q8a80m",
-    "BEmJUmSwh3mGDzjO1SGH4g+kkDrnZ4JCvoGVcRjIzO/gqV0dxLmwUMW+c+xNjeN4KZbK+bA6pC09UqIHQj19KtKNDnXEIvE2S5HdSD8M21gBKT+sP0idtqqL",
-    "iHpFqw3tU63RwluSjohBUErSQpCsD0IO+/U1ZWhtWMahsqYyvJKZSAUk/ex3H4VMYrFG+JtXStyOvv6qKwqWVkrqOqdct05qXuNB+Gph3CgtPKr3yN61t1s+",
-    "dJ8YrNdZoPgeKbfNUejkd0cmT9D+IrZZKuZOcEfOql466QN80U9NjI+3aSdx19aV6PVLI6oRy/K/snxyTWPUrp6R2x8wzHhmtGeNWkv9iOI97hXSGl63yHEN",
-    "KSokZQFZS4kjoQOnzxjetdpsFVrvsmDIQUlpwoJzgHB2P4b/AFrfPinbGuJnCvTNwlslc56G5CS4DumYyMFC/ULCRjuCoH1rUTWlo8KxWaRPjKRMcYUwHebd",
-    "aW3FI8w+XKkHP6O9X+rifUwsnI7bcnd4JB87ewqlgFcxoNNc5aX1ta49NVXjzqnlnxVEBOzaB3q2OCmlmb3qJpb0lLDaHUIdfUeVDDas8yir5DGB61WjFtXO",
-    "v7cGKy4twqDSW0jKlHpgAd81sXo3SbrdygaDsKXn7guSDPcbTlPiYwGwO/JlWT6k+lYwSlc6Z0zzYNvnwtv8E50hrBFSmJmpW09mvOhpmpnrvaraJFr0/ESy",
-    "q7TWwUx2kDCW47R25lKyeY5JJ7VZHDaDcL9dJWvb60puRLAbiR1HPw7A+6n575PuarLT+lIt3vkLQdlObFZ3g5cpKTtNlgbjPdKOg98mtkWWo9ttiW2wlDTS",
-    "MDsBgVUcdqI4h1UN7uFszchu7xdqRuFhrdZ6K0EjgambS9wBpf8A0Mgc95uRZehbiG08y1BI9SarniDreGxEFmt0oqkOH7ZbWPsW+pUSdhtnrUF1TrS/anvS",
-    "bXbwvlMhbLLbOUoVy4ytwg5wCcYGM+tZmz8JpM+Wyb+7ysJw4WGVEJJz1OSSon3Jxjal6fDIaLZmrH2OoHv3zUrPiM9aHQ0TctC4/Zerg7Y3ZEZeopTHhNuZ",
-    "THaO5SnOck9yepPc/SrZRytLcT0TnPyzXVAgxbVbW4UNvkZbHKlIr0NpIypX3lbn2qGr6s1c7pdAdByUzQ0gpYWxDcvqvO0Qk9Rsa4MEKb5wcqJ83sfT6V8d",
-    "PgtqdT235c7KrBTbwrTkxJuy2hBkLUoPjbw1HflPt70tHE6Q7LdUw+QMzdopHXluM9i2W16bJVhtpJUfeolceJtkhym22eZ5tX9KNkn5Hv8ASsEiVc+IGpXY",
-    "rcj4e1sjKkp6qB6Z9/8ASnYsOk+eYbLRmUpJiEZ7EJ2nHLJTWwePdkp1BOQEqdT/ACZnr4LZ7/1j3P0rP15bfBbt1vaiNOOrQ2kJSXFZOBXqpKV4c8kabu5O",
-    "RtLWgHVKUpXNbpSlKEJWKv1lReYCW0uliQ0oOMvpGShQ71laVsx5Y4ObqtXNDhsnRVVervqJK5MVfluURssqUyk5fbV3SP8AnFT3S9wYuOlIT7OBhpKFJH6J",
-    "AwR+6vLeA0zrOzSnEJQhXiNKdI6kjypP1rw6htT9kYfv+n3THdT53owP2To7nHY+4qUkcydjIwNknQ7r6W96KPY18L3SXuBu9b+9VKRKQH1Mu4bWAVAE/eT6",
-    "iu7ZSPUEVEbHf7RrmzOMrAS6nKVIzhSD0JBrA3LU970ikWi4tKWypfKzOJz5O2ffFcG0Ej3mIZPG4/ZdnVsbWCW92HeFZTZJRgnODjPrXOvNBkxpUJt2M4la",
-    "CkbpOa7niRHWU/e5Tj50iWkGxTYNxcLyLhMTJpkvthaUp5EBQ29zUD1TYVacuzWpLKjw0pXl5sHCcZqyEDlbSPQYrHahQ2vS84OpSpIZUSD8qbo6l0cgG45E",
-    "cktVQNkjO4jMHgUsF3Re7CzcEIKCvIUg9UkHBFem4w259seiOpCkuIKSDUS4XeGNEpT4/O8XVKcQTkoOdgam9a1TBDO5rNxyW1M8ywtc7eFqpdNMPt23Weg1",
-    "ozyp/Pdu7EKR5XQn3wUK+lar8Tm5164U2S7S8rmR35MRx5SMEAFCkgnufMo561vrxKhCza6smqko+yQ94MgfrNrBQsH5pJ+oFalcW9Oy7Wm6aVZZLgau5AaT",
-    "nlWlweRY9Ogx869V6P1YrYix36hfxsWu/wDk95XluIw/w7Ehsjf6ajzuR3NVIaGiItsYX9uO8bvJK40JSDyhB5fO9n1AVge5J7VtZw70yvh/oGPLjIUvVWoU",
-    "lq35GVR2Dst/574SfU+1QbhHoG03WZIv98UpnTliSkqX15ko2KQO5WrGPdVbP8K9PS9Takk68vsYNFzDcKNjyxmU7IQn5D99GLVcdBTmHcPm5nUN+7uWW9do",
-    "o34vWhrflG/u3+Gg53P6VOuHOioulNGMw1NAvLRl0q3JJ6596rbXOq7zFvUmyR58tUZTpYZbYSFOK2yRzE7AZAzv16Vbmq9VQtM2wrd87yknkbBx9SegHuaq",
-    "bQ7cK/8AEhMy4LDjilLeRzZKUrJ+4nI9ACfU/KqThjnudLX1Ldoa+Kt2JBoEVBTO2Tobbgsnw107OtN0RertaFx4/ghpoc5cLIySVLJ3JUSSTirkZ8wLpGOb",
-    "oD2HahQPD8JCeVPQn2rtGwxUHXVrqyXrXCxU1Q0TKOIRR6BfCAcZ7b19pXxSglJUogAbkntSScXRu9KxjDbR/tK/0/j8qrLi9dUfySzcw6KkqQPvu8gyEJ9z",
-    "j8M1N73qBiw2Jy4OIW4txX2LKRlSydhge/WqB1BeLrqDUTV3lsFEwLLdviISHgtzoVEg4CUg/iRt1qxYDQukm692TRe3f71O5VzpBXNjgNO09t27krT4eaRj",
-    "O2c3y8Ro70mb9pyhOUJSRsEg58tTC16fhWd1xyAyGudxRKE7ApJ6fTtX3S0ZcPR9vjuAhaGUgpPb2rMVF1tXJLK/tZX8LDRTFJSxwxMa0aBKUpSKbSlKUISl",
-    "KUISlKUIXRLiszIi476ApChjft7j3rEqgyrtZ0W6cpTbSRySFZ8zuNsD2Pc1na+ZSn0FdGSFui0cwO1Vc3jRU+zXJF30lkFKeVUcqJAHtnt7VH52qUX6G5YN",
-    "WwFxpCTlDiU9Md/b/WrmyD3FRW46VgS9XGXJZS4zLYLSk46LG+fqP4VK0uItJ/5AuRod6jaihI/oGwOo3eSrPSV6m6Q1ULbJlF+E6rDeduZBxhYHTYnBx7Gr",
-    "zBS8hC07pOFVTOruG1zhtt3G3zXH2ouS20E5UkEEfXr0qa6C1czeram3ycNTo6QlaCfvAbZpnFo46mNtVAb/AN1kvhj308jqaYWGrfuLqa1wdaQ8jkcSFJzk",
-    "pPQ1zpVdU6o+9bRadRIu1shZbfBbltsjc9wsDuR3+dZ5txDrYW2oKSe9ctq6w2lLvOk8ueoHQ10fIX22tQtGsDb2UY4iWRN90JMi484QVII6gjoRWvurNPnV",
-    "+noWqIsda570EQHEoO/xTboZyfflOa2peQl1hbSsEKGKoa5SJ2jbhfbDboLrsufIRLtKgglDTysocWT2CRyr+YFWbo9WSRgtj+ZpuO45EHloTyCp3SzC/iQ2",
-    "Qd2XHUH6gd6jdo0e1Lulv4Y2JKRa7WpMi7yG+kiVj7me4R0+efStgpL8LSOmWWI7KlqADTLLYypasViOG+jWNJaWbbX9pLd+0edVupSjuST65qTNwQ7c1XCW",
-    "ApaRyMII/m09z8z/AICk8WxIVM2yTdjf/Y7z4nyGSlcGwr4KnsBZ7teXLw9Tmd6g8HRdw1Hek3rV4SoJ/m4o+6O4z7ipwi0W5hxkMQmUFB5gQkZGK9+RTA5i",
-    "e9Rc9ZJNqbAaAaBS8NNHFfZGZ1O8r7SlM0qmErwLWmZJ5dlRWslauy1dh7gdT74rukhx8iO2SlJ/nFjsPQe5qG6wv7q2DpzTiHHZqiELLKfK0n0z0FM00Blf",
-    "st8+A4rhUTCJpcfLjyVf66usrVGtTaIshIRvGZQk5UCo8qnPQADI9STUw0/wrtmnb1b50YcyUpIdSR+ljY/3fhWa0voSBZYyHpJ+ImkhanVDoQc7fWphtUrV",
-    "4sWsFPSmzALHmoykwsF5qKkXeTfu5IlKU55QBnc4r7SlQKmkpSlCEpSlYQlKUrKEpSlCEqJ6405NvVsRJtj6RLihSkR3VLDT4/VVyEEH0UDt79KllK6Qyuie",
-    "Ht1C5yxNlYWO0K1xkahRDeYMVNxti3QR4hnPH4dwHlUlSFKKVFKuo7j51dOj76nVOkWpEkJRMZV4MpCT9x1PUj2OxB7giqm436WfhOO3iCP5POUFEAfzckDA",
-    "+QWkcvzSn1qK8EeJjMe/JZmyQGn+WJLCj0I2ad/8B+aKulRhrcQw34ynF3N13n391QcPrp8MxZ9FVOux3yk+n4V/a41CbDpVQbW2J0n7Fnm6JOMqWf2UgFR+",
-    "VUpBMe4zEv2YXEXea8IsR/41wcyuqnVJBxypSCojGOg71guLXEJy+6zRbbW4XC8oR44Sfus826vmtQz/AFUj1q1eDWmcwhqqU0AgtmNbkkf0Wcrd+a1DP9UJ",
-    "rUUf8Jw4Ty5PfoPzy/BW8lXLjGLiCA2ij1PFYrV1/lQdTzIcu53NSYzzcdHw8pTIx4SFEkJ6klR3rOWzXUu3cKG5bjpkT3pr8SKZCubAQtXmWepCUpye5x71",
-    "U3G28ptXEaYhasBcwKGPZlupIbNMunAiBd4ba3BFmzC8hsFSg24paSsAbnlyDgds12lw+H4SlklFg8/b8rhBX1grq5sRJ2B2QsdK1xIlurkybtdXxzFPifHf",
-    "CoJ9EpSQB8sk+9eZvWTanQlyXdEo6FQvh/zVXdvuk2yPsurtL8pyOXEsvsNoeQpKsZyFJUk/dG+xG9Z9PEa57c1jlAd/+jo//lVYJMJLTaGMFu47VvoVVoMR",
-    "c9u1U1MjXbwG3U1h6iblPhmJKvMiQrCWmGrytxbqycJSACds9T0Aye1S3WbM+w6b07Fus592Spt5cp5l0oUpSUcwAWN8An64qtLDxcetl/YPgtxZKsciJcJp",
-    "CV57cyEpUnPTO/yqZcY9WRLnw/smoo4KEKak8yFdW18oSpJ9wcioWooahlbDG+OzXHjfOx3qyUdZEcNqXQzue8DeLEeCzfDHULszU0qJHkzVxfzcp/lkyFPY",
-    "WF4yCem1QWfrGU2tlUmdeHXXWQ8tTdwcbSCck7DYAV9/J1uX51u0+SFZ/wCjXR/+QVT2qNTph6lTBU04+j4ZLSm2/vHmRjbY+vpT9FhLX4lUQ2+UD770jX1t",
-    "V/CaVzXkOJNyNbK1U62yoAzLtjrkXs7/AP3V6o+t3m3Ati5XptQI+0buXjBPpkHmH4iq7i8V7whhDadPO8iUhIJgME//AKqxV217KkTfjZdudhrcR8OHVsIa",
-    "SlJUFYwhCQSSB1z02qQjwWSR+y+Jtv8AK/pdRc9Y+JhdDVSFw3EWC2f/ANvZ1w4W3Pml4uURyO0qSwOTxG3Vp5XAN+UkEg+hBrBaS1Q+7ru3RotwuS0uTfh3",
-    "UyZankqQULPQ98pG9R3TDjDnBfUdxckIMpUiG2GUKyEMoWnkUD35sqV7Zx2qL8Ib4LlxejR0qBSi5JV1/ZdFV+PC4xTVbmt+Q/UD2FY5MRqnVdBtP+YDatoc",
-    "1ttIS7J5ozLhZT/SOpG+/ZPv79qwWqEI03w0u0i0pEd1mMtaHBurm/WJPU1J0JSlOEjFRniN/wCqq/Y/90XVHpTeVjN1x9V6HUC0bnb7FUDcdXPR7lJZNyve",
-    "GlEFarqtIxnA9q6G9bLKxz3S7Ae16P8Amqr5eqWxrKe0UOPFuSVpS2AshSF5BIIIxkdx3qXMcTbuVJH5sUB/8jH/APLr1mbB3RgBkYOQ1dZeKU1e9wLqipka",
-    "b7hfJWPYblcNQz2LbYrtdlz3lDz/AJzU6iOgbrcWB2A2APUkds1sK0gtsIQpRWUpAKj1PvVF8KdRajvepW24jSG4yfPNPw7SEpRg4GUJHmJ6D0BPpV715xj1",
-    "2z9WQBbgb+q9S6NtBpBIHudfe4W9EpSlQisCUpShCUpShCUpShCUpShCxmobJE1FpuXaJictPtlOR1Seyh7g4NfnvxFh3fhrxEkPPQ0uR3VrZls7hCyR5htu",
-    "AoEKGOmdulfo3VFflDcMmdV2A3ZhhxSyEsyfCbK1AA+RwJG5KSSDjso1bOieL/BVBgkPYfkVWekuGCqhE7W3czzI3+O8LX3gjpi7cSddm53DxAmUpWVDbwo4",
-    "2WoemRhtPzV+rW+MWMxDhNRIzaW2WkBCEJGAkAYAqu+C+gWtEaBZDsXwJspCSttX3mWwPI3n1A3P7SjVlUp0kxY4hVHZPYbkEzgGGChp8xZzsz9h4LRr8qZy",
-    "ajivyRmXFpL2SUgkD7Nv0rYLQuqImk/yeI1zmpCnFOvhpnP84rnUfoBuSewBqcX7h7o7UFzVcrxbUuSFAczgdU3zYGBnBFdr+hNJzNORbK5bEKgxSSyhDigU",
-    "E9fMDnfvTNVjlPVUVPSSMNo9efcuFPhE9PVT1Mbhd97a7zvWn18462mRepC3dIQZSis5dTZ0kK365KwT8yM1iHeOVoSkhOhYJHtZUf562wvfDrhhYISZc+1S",
-    "EpcWG0JafeWpaiCcABW/QmvKrQ/Cd3SLeoDBkmAThJS+6FFRVy8vLnOc7YqYZjmG7I2KZ1tBmot2E1wcQ+obcZnu46LSK76ol61vsZmy2R2CgPF5xQZ8JtGQ",
-    "AcJBISMDJ33JNXlxVtV1s35LttVJZdTLkKlSQ0oeZIWUkA++MH61f+kdCcNZDabzZbIHFNOlAMvnWptaevlWTgisnr5nR79six9WQ3JTZWVMNMpUV5A8xHLv",
-    "gDrXKp6TiWeCKKIhsZvbf4LpB0fEUMsz5G3eNd2oNyea1x/JAElUS5GS2tCxCdGFDH9IK1/1xdnrXxqckPw5T0NttKVBpGSctY2zsevev0DtFu0DoixJv9oi",
-    "qaYuCUIQ4gqdW6DuEgE59TivJB4a8MtSwxeolmK231KOQ64jfJBHLnbBztWIekkcVVNVOjdsvsPLW66yYK6SGOnD27Tbnwcdy05a/KAt0eOhkaJgKCUgZVZW",
-    "yf8Av1GdX8TTrCJ8JbNLqjSXUeCkRoKY6MFSVZISTzHy7dMZNbr6h0Jwl074Ee42aUXHcuIbjuOrXgYBOx6ZIFYqLaOCiJSXFWO4ICTkmSh4tj3Vknb505Bj",
-    "tKLTRU7uRCTqMPkv1M07b8CftZVbw3sF7g/k8X253FCwkNR2U5OQtQf5zj15eYD559KojQHEaZofWD92VCll9L4dZWlnnAI5hgg42837q/SZ2zWS5aX/ADQq",
-    "Gwu1uthIZbHKgp6jGOnbpUUPB3h0hZUbOQVeslz/ADUlSdLIh14qYyRIb2HC2hTc/Rt4EXUPHYGvO97ha7RfytdQvEZiOj3+BH+epnA4oat4gaKu6DESbeIb",
-    "i5Clxg2UJxgEEKO5V0GOgJq2P9znD4nIs7n0kuf5qkNt0fpy0aefskC2NNwpAIebJKi5kYPMTudqSq8YwosHw1LsuuM/e9MU+FYl1l56i7LHLj6L81mdRq0/",
-    "xQuc+dbZElv4lZSlLIcBKXeYcyVbEbYqzY/H2AsDm0PbifT8zt/5q27Xwa4eLOTZFZ9pDn+an+5rh9/8FX/9S5/mqWm6V4dOQ6aFx8UjF0drYW7MUgHn+FSf",
-    "D3jTfLtIbtOmbBGiKdWAGEW9LSVrPTor2JJ7AE1tMz4vw7fjcvico5+Xpnvio1YOHuk9M3Iz7Raw1JKSkOrcU4Ug9ccxOPpUoqo4xW01VNtUsWw31KsWFUlR",
-    "TRkVMm24+QCUpSolSiUpShCUpShCUpShCUpShCHJBwcH1rDT7ZepOfhNQuRh6COhVZmlbMeWG4/K1c0OFioW/pvWi9mtaKHzYCf4VipGi9du9dXrX/2riP4V",
-    "ZNKbbXyt0t5D8JZ1FG7W/mfyqcl8PNZq8z7rN0TnPhu3WU2D+BrO6L0dqe0343CdPRAg8uBao8hyShR9Spwkj5CrGpXaTFp5IzE61j77vRcY8Lgjl65t796q",
-    "fj7cFWrQUCelRSWpoOf+zXVRLc1uzwjYvCm5adNB/wAdCTJTgHxCQop68vNvitor7p6zaltf5uvkBuZG5gvw152I77V0r0pp9zSQ0wu2Mm1BAQIu/KBnPz60",
-    "/QY1HS07IjHch1yTw5c1G4hgTquokm2yLt2RYkZ568RnooTwGmKuPC12eok+PPeXk/SsL+ULcH7TaLNcmm1FCXHW1KAzy8yR/gatiyWK06cs6LXZYTcSIglS",
-    "WkdMnqa53azWu+2xdvu8JmZGX95p1OR86UixGOPEPi9m7bk25JubCzLhvwJdnsgX7lrJqDixp2VwbsFhgvum5wPCLiSny5Sgg4Pfc1dvBwur4O2p91Ckl4uP",
-    "AKGDhTiiP41yb4N8NmnkuJ0rE5knIyVEfgTU2YYZjRkR47SWmm0hKEIGAkDsBXfE8RpJoBBSsI7RcSSN+7JcsOw2oiqXVNS8EloaLAjId6oP8oy7Cz3G0vkr",
-    "AdiusnkPKd1p6HsfeqNh6nairb8N6ehXgqQFPy/GCSQOqebc/wCtbq6j0bprVrbKNQWpmaGc+GVkgpz13BrCRuEHDmJKRIZ0vE50EFPNlQ29iak8M6QUlLSt",
-    "hljJcL6WUVinRqesqXzMkADrcd3osro7xJHCyzJQpxha7e0ApQypJ5Bvv3qA3Hh/rBU91x5Ue+KWrKJT9wkRlIH9RB5R9KuBCEttpQhISlIwANgBX2q5BiEk",
-    "D3Pj3+9cirLUUEdQxrJdyqWJoLXbaQReUxfRKbhIcA/tGsxG0lrtrHNq/H1Wv+NWFStn4nM/W3l+UMw+Jul/MqLRLFqtrHxGrlLHoIyT/Gs9EjTGBiTcFSfm",
-    "2lP8K9dKUkmc/W3kAmWRBml/MlKUpXJdEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpS",
-    "lCEpSlCEpSlYQlKUrKEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCEpSlCF/9k="
-})
-
-local function k7B64Decode(data)
-    local b='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
-    data = tostring(data or ""):gsub("[^"..b.."=]", "")
-    return (data:gsub(".", function(x)
-        if x == "=" then return "" end
-        local r, f = "", (b:find(x) - 1)
-        for i = 6, 1, -1 do r = r .. (f % 2^i - f % 2^(i-1) > 0 and "1" or "0") end
-        return r
-    end):gsub("%d%d%d?%d?%d?%d?%d?%d?", function(x)
-        if #x ~= 8 then return "" end
-        local c = 0
-        for i = 1, 8 do c = c + (x:sub(i, i) == "1" and 2^(8 - i) or 0) end
-        return string.char(c)
-    end))
-end
-
-local _k7MiniLogoAsset = nil
-local function k7GetMiniLogoAsset()
-    if _k7MiniLogoAsset then return _k7MiniLogoAsset end
-    local path = "k7_visible_mini_logo.jpg"
-    pcall(function()
-        if writefile then writefile(path, k7B64Decode(_K7_MINI_LOGO_B64)) end
-    end)
-    local asset = k7GetCustomAsset(path)
-    if asset and asset ~= "" then
-        _k7MiniLogoAsset = asset
-        return asset
-    end
-    return "rbxassetid://135382218880707"
-end
-
-local function k7ApplyMiniLogo(img)
-    if not img then return end
-    pcall(function()
-        img.Image = k7GetMiniLogoAsset()
-        img.ImageTransparency = 0
-        img.ScaleType = Enum.ScaleType.Crop
-        img.Visible = true
-    end)
-end
-
-
-local function destroyOldGui(name)
-    if not name then return end
-    pcall(function()
-        if _gethui then
-            local h = _gethui(); local o = h and h:FindFirstChild(name); if o then o:Destroy() end
-        end
-    end)
-    pcall(function()
-        local cg = game:GetService("CoreGui"); local o = cg:FindFirstChild(name); if o then o:Destroy() end
-    end)
-    pcall(function()
-        local plr = Players.LocalPlayer
-        if plr then
-            local pg = plr:FindFirstChild("PlayerGui")
-            if pg then local o = pg:FindFirstChild(name); if o then o:Destroy() end end
-        end
-    end)
-end
-
--- ============================================================
--- SKY THEME SYSTEM
--- ============================================================
-local K7_SKY_TAG = "K7SkyTheme"
-local currentSkyTheme = "Night"
-local K7_SKY_PRESETS = {
-    ["Off"]={kind="off"},
-    ["Night"]={clock=22,brightness=2,ambient={110,100,130},outAmb={120,110,140},sky={stars=4000,moon=18,sun=0,moonTex=true},atm={dens=0.45,color={120,60,180},decay={60,20,100},glare=0.5,haze=1.2}},
-    ["Aurora"]={clock=14,brightness=3,ambient={150,120,150},outAmb={160,130,150},atm={dens=0.55,color={255,80,200},decay={255,20,150},glare=2.5,haze=3},clouds={cover=0.7,dens=0.7,color={255,240,250}}},
-    ["Sunset"]={clock=17.2,brightness=2.5,ambient={170,120,100},outAmb={180,130,110},sky={stars=0,sun=25,moon=0},atm={dens=0.5,color={255,130,60},decay={255,80,30},glare=2,haze=2.5},clouds={cover=0.55,dens=0.55,color={255,200,140}}},
-    ["Galaxy"]={clock=0,brightness=1.5,ambient={70,60,100},outAmb={80,70,110},sky={stars=10000,moon=30,sun=0},atm={dens=0.15,color={40,20,80},decay={20,10,50},glare=0.3,haze=0.5}},
-    ["Cyber"]={clock=21,brightness=2.2,ambient={90,130,170},outAmb={100,140,180},sky={stars=2000,moon=12},atm={dens=0.4,color={0,200,255},decay={150,0,255},glare=2,haze=2},clouds={cover=0.4,dens=0.6,color={100,200,255}}},
-    ["Sakura"]={clock=11,brightness=3.5,ambient={170,150,160},outAmb={180,160,170},sky={sun=8},atm={dens=0.3,color={255,200,220},decay={255,170,200},glare=1,haze=1.5},clouds={cover=0.6,dens=0.4,color={255,250,252}}},
-    ["Pink Night"]={clock=23,brightness=2.2,ambient={120,60,110},outAmb={140,70,120},sky={stars=5000,moon=22,sun=0,moonTex=true},atm={dens=0.5,color={255,80,180},decay={140,30,100},glare=0.7,haze=1.4},clouds={cover=0.3,dens=0.5,color={180,90,150}}},
-    ["Blood Moon"]={clock=22.5,brightness=1.6,ambient={130,40,40},outAmb={150,50,50},sky={stars=1500,moon=28,sun=0,moonTex=true},atm={dens=0.6,color={220,30,30},decay={120,10,10},glare=1.4,haze=2},clouds={cover=0.5,dens=0.7,color={120,30,30}}},
-    ["Emerald Dawn"]={clock=6.5,brightness=2.8,ambient={130,170,140},outAmb={140,180,150},sky={sun=18,moon=0,stars=0},atm={dens=0.4,color={80,200,140},decay={40,150,90},glare=1.8,haze=2.2},clouds={cover=0.5,dens=0.5,color={200,255,220}}},
-    ["Volcanic"]={clock=19,brightness=2,ambient={180,80,40},outAmb={200,90,50},sky={stars=200,sun=12,moon=0},atm={dens=0.75,color={255,60,0},decay={180,20,0},glare=3,haze=3.5},clouds={cover=0.8,dens=0.9,color={120,40,20}}},
-    ["Arctic"]={clock=9,brightness=3.2,ambient={200,220,235},outAmb={210,230,245},sky={sun=10,stars=0,moon=0},atm={dens=0.3,color={180,220,255},decay={140,200,240},glare=1.5,haze=1.8},clouds={cover=0.7,dens=0.6,color={250,253,255}}},
-    ["Midnight Ocean"]={clock=1.5,brightness=1.7,ambient={60,90,130},outAmb={70,100,140},sky={stars=6000,moon=24,sun=0,moonTex=true},atm={dens=0.5,color={20,60,140},decay={10,30,90},glare=0.6,haze=1.5}},
-    ["Vaporwave"]={clock=19.5,brightness=2.4,ambient={180,120,200},outAmb={190,130,210},sky={stars=1000,moon=14},atm={dens=0.45,color={255,100,220},decay={120,60,255},glare=2.2,haze=2.4},clouds={cover=0.5,dens=0.55,color={200,150,255}}},
-    ["Toxic"]={clock=13,brightness=2.5,ambient={140,180,80},outAmb={150,190,90},atm={dens=0.55,color={100,220,40},decay={60,150,20},glare=1.8,haze=2.6},clouds={cover=0.65,dens=0.7,color={180,255,120}}},
-    ["Solar Eclipse"]={clock=12,brightness=0.9,ambient={50,40,60},outAmb={60,50,70},sky={stars=3500,sun=22,moon=0},atm={dens=0.5,color={255,140,40},decay={30,20,40},glare=2.8,haze=1.8}},
-    ["Hellscape"]={clock=18,brightness=1.8,ambient={200,60,30},outAmb={220,70,40},sky={stars=100,sun=30,moon=0},atm={dens=0.85,color={255,30,0},decay={120,0,0},glare=3.5,haze=4},clouds={cover=0.95,dens=0.95,color={80,20,10}}},
-    ["Heaven"]={clock=12,brightness=4,ambient={240,235,210},outAmb={250,245,220},sky={sun=16,moon=0,stars=0},atm={dens=0.25,color={255,250,220},decay={255,240,200},glare=3,haze=1.5},clouds={cover=0.85,dens=0.5,color={255,255,255}}},
-    ["Storm"]={clock=15,brightness=1.4,ambient={90,90,110},outAmb={100,100,120},sky={stars=0,sun=6,moon=0},atm={dens=0.65,color={80,90,120},decay={40,50,80},glare=0.5,haze=3},clouds={cover=0.95,dens=0.95,color={60,65,80}}},
-    ["Sunrise"]={clock=6.2,brightness=2.8,ambient={220,180,130},outAmb={230,190,140},sky={sun=22,stars=0,moon=0},atm={dens=0.45,color={255,180,100},decay={255,140,80},glare=2.4,haze=2.2},clouds={cover=0.4,dens=0.4,color={255,220,180}}},
-    ["Deep Space"]={clock=0,brightness=1,ambient={30,25,50},outAmb={40,35,60},sky={stars=15000,moon=0,sun=0},atm={dens=0.08,color={15,5,40},decay={5,0,20},glare=0.2,haze=0.3}},
-    ["Lavender Dream"]={clock=18.5,brightness=2.6,ambient={180,160,220},outAmb={190,170,230},sky={stars=800,moon=16,sun=0},atm={dens=0.4,color={200,160,255},decay={160,120,220},glare=1.4,haze=1.8},clouds={cover=0.55,dens=0.5,color={220,200,255}}},
-    ["Inferno"]={clock=17.5,brightness=2.2,ambient={220,100,40},outAmb={235,110,50},sky={sun=26,moon=0,stars=0},atm={dens=0.6,color={255,90,20},decay={200,40,0},glare=3,haze=3.2},clouds={cover=0.7,dens=0.7,color={200,80,40}}},
-    ["Mint Sky"]={clock=10,brightness=3.2,ambient={180,230,210},outAmb={190,240,220},sky={sun=10},atm={dens=0.32,color={150,255,210},decay={100,220,180},glare=1.6,haze=1.6},clouds={cover=0.55,dens=0.45,color={240,255,250}}},
-    ["Clear Sky"]={clock=13.5,brightness=3,ambient={180,200,220},outAmb={190,210,230},sky={sun=12,stars=0,moon=0},atm={dens=0.28,color={140,200,255},decay={90,160,230},glare=1.4,haze=1.4},clouds={cover=0.25,dens=0.35,color={255,255,255}}},
+local function saveOriginalAnims(char)
+local animate=char:FindFirstChild("Animate");if not animate then return end;local function g(o)return o and o.AnimationId or nil end;local ids={
+idle1=g(animate.idle and animate.idle.Animation1),idle2=g(animate.idle and animate.idle.Animation2),
+walk=g(animate.walk and animate.walk.WalkAnim),run=g(animate.run and animate.run.RunAnim),
+jump=g(animate.jump and animate.jump.JumpAnim),fall=g(animate.fall and animate.fall.FallAnim),
+climb=g(animate.climb and animate.climb.ClimbAnim),swim=g(animate.swim and animate.swim.Swim),
+swimidle=g(animate.swimidle and animate.swimidle.SwimIdle),
 }
-local SkyOrder={"Off","Night","Aurora","Sunset","Galaxy","Cyber","Sakura","Pink Night","Blood Moon","Emerald Dawn","Volcanic","Arctic","Midnight Ocean","Vaporwave","Toxic","Solar Eclipse","Hellscape","Heaven","Storm","Sunrise","Deep Space","Lavender Dream","Inferno","Mint Sky","Clear Sky"}
-local function k7SkyColor(rgb) return Color3.fromRGB(rgb[1],rgb[2],rgb[3]) end
-local function K7ApplyCustomSky(mode)
-    for _,child in ipairs(Lighting:GetChildren()) do if child:GetAttribute(K7_SKY_TAG) then pcall(function() child:Destroy() end) end end
-    local terrain=workspace:FindFirstChildOfClass("Terrain")
-    if terrain then for _,child in ipairs(terrain:GetChildren()) do if child:GetAttribute(K7_SKY_TAG) then pcall(function() child:Destroy() end) end end end
-    local preset=K7_SKY_PRESETS[mode]
-    if not preset or preset.kind=="off" then Lighting.ClockTime=14;Lighting.Brightness=2;Lighting.OutdoorAmbient=Color3.fromRGB(127,127,127);Lighting.Ambient=Color3.fromRGB(127,127,127);Lighting.FogEnd=100000;Lighting.GlobalShadows=true;return end
-    Lighting.FogStart=0;Lighting.FogEnd=100000;Lighting.FogColor=Color3.fromRGB(200,200,200);Lighting.ColorShift_Top=Color3.fromRGB(0,0,0);Lighting.ColorShift_Bottom=Color3.fromRGB(0,0,0);Lighting.GlobalShadows=true
-    Lighting.ClockTime=preset.clock or 14;Lighting.Brightness=preset.brightness or 2
-    if preset.outAmb then Lighting.OutdoorAmbient=k7SkyColor(preset.outAmb) end
-    if preset.ambient then Lighting.Ambient=k7SkyColor(preset.ambient) end
-    if preset.sky then
-        local skyInst=Instance.new("Sky");skyInst:SetAttribute(K7_SKY_TAG,true)
-        if preset.sky.stars then skyInst.StarCount=preset.sky.stars end
-        if preset.sky.moon then skyInst.MoonAngularSize=preset.sky.moon end
-        if preset.sky.sun then skyInst.SunAngularSize=preset.sky.sun end
-        if preset.sky.moonTex then skyInst.MoonTextureId="rbxasset://sky/moon.jpg" end
-        skyInst.Parent=Lighting
-    end
-    if preset.atm then
-        local atm=Instance.new("Atmosphere");atm:SetAttribute(K7_SKY_TAG,true)
-        atm.Density=preset.atm.dens or 0.3;atm.Color=k7SkyColor(preset.atm.color);atm.Decay=k7SkyColor(preset.atm.decay);atm.Glare=preset.atm.glare or 1;atm.Haze=preset.atm.haze or 1;atm.Parent=Lighting
-    end
-    if preset.clouds and terrain then
-        local clouds=Instance.new("Clouds");clouds:SetAttribute(K7_SKY_TAG,true)
-        clouds.Cover=preset.clouds.cover or 0.5;clouds.Density=preset.clouds.dens or 0.5;clouds.Color=k7SkyColor(preset.clouds.color);clouds.Parent=terrain
-    end
+if not isPackAnim(ids.walk)then originalAnims=ids end
 end
-
--- ============================================================
--- GUI THEME SYSTEM – FORCED COLD WHITE + ELECTRIC BLUE
--- ============================================================
-currentGuiTheme = "Azure"
-
-GUI_THEME_ORDER = {"Obsidian","Snow","Azure","Jade","Crimson","Violet","Amber","Slate","Blood & Ash","Cure Purple"}
-
-GUI_THEMES = {
-    ["Obsidian"] = {
-        BG=Color3.fromRGB(8,8,10), BG2=Color3.fromRGB(14,14,16), ROW_BG=Color3.fromRGB(16,16,18),
-        ROW_BORDER=Color3.fromRGB(32,32,36), WHITE=Color3.fromRGB(235,235,240), GRAY=Color3.fromRGB(120,120,130),
-        INP=Color3.fromRGB(20,20,22), ACCENT=Color3.fromRGB(255,255,255), ACCENT2=Color3.fromRGB(200,200,210),
-        ACCENT3=Color3.fromRGB(36,36,40), OFF=Color3.fromRGB(24,24,28), SECT=Color3.fromRGB(100,100,110),
-        MOB_ON=Color3.fromRGB(255,255,255), MOB_OFF=Color3.fromRGB(16,16,18), MOB_BORDER_OFF=Color3.fromRGB(40,40,44),
-        MOB_TEXT_OFF=Color3.fromRGB(160,160,170), MOB_TEXT_ON=Color3.fromRGB(10,10,12),
-        STEAL_BG=Color3.fromRGB(10,10,12), STEAL_FILL=Color3.fromRGB(235,235,240), STEAL_ACCENT=Color3.fromRGB(255,255,255),
-        PARTICLE=Color3.fromRGB(200,200,210),
-    },
-    ["Snow"] = {
-        BG=Color3.fromRGB(18,18,20), BG2=Color3.fromRGB(24,24,28), ROW_BG=Color3.fromRGB(28,28,32),
-        ROW_BORDER=Color3.fromRGB(48,48,54), WHITE=Color3.fromRGB(245,245,250), GRAY=Color3.fromRGB(140,140,150),
-        INP=Color3.fromRGB(20,20,24), ACCENT=Color3.fromRGB(230,230,240), ACCENT2=Color3.fromRGB(190,190,200),
-        ACCENT3=Color3.fromRGB(44,44,50), OFF=Color3.fromRGB(34,34,38), SECT=Color3.fromRGB(130,130,140),
-        MOB_ON=Color3.fromRGB(230,230,240), MOB_OFF=Color3.fromRGB(28,28,32), MOB_BORDER_OFF=Color3.fromRGB(50,50,56),
-        MOB_TEXT_OFF=Color3.fromRGB(170,170,180), MOB_TEXT_ON=Color3.fromRGB(16,16,18),
-        STEAL_BG=Color3.fromRGB(20,20,22), STEAL_FILL=Color3.fromRGB(220,220,230), STEAL_ACCENT=Color3.fromRGB(230,230,240),
-        PARTICLE=Color3.fromRGB(210,210,220),
-    },
-    -- Cold White + Electric Blue (default)
-    ["Azure"] = {
-        BG=Color3.fromRGB(6,9,15), BG2=Color3.fromRGB(12,17,28), ROW_BG=Color3.fromRGB(16,22,36),
-        ROW_BORDER=Color3.fromRGB(32,60,110), WHITE=Color3.fromRGB(228,240,255), GRAY=Color3.fromRGB(120,155,205),
-        INP=Color3.fromRGB(10,15,26), ACCENT=Color3.fromRGB(0,190,255), ACCENT2=Color3.fromRGB(0,140,225),
-        ACCENT3=Color3.fromRGB(20,42,76), OFF=Color3.fromRGB(14,20,34), SECT=Color3.fromRGB(0,190,255),
-        MOB_ON=Color3.fromRGB(0,190,255), MOB_OFF=Color3.fromRGB(14,20,34), MOB_BORDER_OFF=Color3.fromRGB(32,60,110),
-        MOB_TEXT_OFF=Color3.fromRGB(180,205,235), MOB_TEXT_ON=Color3.fromRGB(4,10,20),
-        STEAL_BG=Color3.fromRGB(10,15,26), STEAL_FILL=Color3.fromRGB(0,190,255), STEAL_ACCENT=Color3.fromRGB(0,190,255),
-        PARTICLE=Color3.fromRGB(0,190,255),
-    },
-    ["Jade"] = {
-        BG=Color3.fromRGB(8,12,10), BG2=Color3.fromRGB(12,18,14), ROW_BG=Color3.fromRGB(14,22,18),
-        ROW_BORDER=Color3.fromRGB(28,48,36), WHITE=Color3.fromRGB(220,240,230), GRAY=Color3.fromRGB(110,145,125),
-        INP=Color3.fromRGB(10,16,12), ACCENT=Color3.fromRGB(80,190,140), ACCENT2=Color3.fromRGB(60,150,110),
-        ACCENT3=Color3.fromRGB(24,48,34), OFF=Color3.fromRGB(18,28,22), SECT=Color3.fromRGB(100,160,130),
-        MOB_ON=Color3.fromRGB(80,190,140), MOB_OFF=Color3.fromRGB(14,22,18), MOB_BORDER_OFF=Color3.fromRGB(32,52,40),
-        MOB_TEXT_OFF=Color3.fromRGB(140,180,155), MOB_TEXT_ON=Color3.fromRGB(6,18,12),
-        STEAL_BG=Color3.fromRGB(10,16,12), STEAL_FILL=Color3.fromRGB(70,180,130), STEAL_ACCENT=Color3.fromRGB(80,190,140),
-        PARTICLE=Color3.fromRGB(90,180,140),
-    },
-    ["Crimson"] = {
-        BG=Color3.fromRGB(12,8,8), BG2=Color3.fromRGB(18,12,12), ROW_BG=Color3.fromRGB(22,14,14),
-        ROW_BORDER=Color3.fromRGB(48,28,28), WHITE=Color3.fromRGB(245,230,230), GRAY=Color3.fromRGB(150,120,120),
-        INP=Color3.fromRGB(16,10,10), ACCENT=Color3.fromRGB(220,70,70), ACCENT2=Color3.fromRGB(180,55,55),
-        ACCENT3=Color3.fromRGB(48,24,24), OFF=Color3.fromRGB(28,18,18), SECT=Color3.fromRGB(170,110,110),
-        MOB_ON=Color3.fromRGB(220,70,70), MOB_OFF=Color3.fromRGB(22,14,14), MOB_BORDER_OFF=Color3.fromRGB(52,30,30),
-        MOB_TEXT_OFF=Color3.fromRGB(185,140,140), MOB_TEXT_ON=Color3.fromRGB(20,6,6),
-        STEAL_BG=Color3.fromRGB(14,10,10), STEAL_FILL=Color3.fromRGB(200,60,60), STEAL_ACCENT=Color3.fromRGB(220,70,70),
-        PARTICLE=Color3.fromRGB(210,80,80),
-    },
-    ["Violet"] = {
-        BG=Color3.fromRGB(10,8,14), BG2=Color3.fromRGB(16,12,22), ROW_BG=Color3.fromRGB(20,16,28),
-        ROW_BORDER=Color3.fromRGB(42,34,58), WHITE=Color3.fromRGB(235,230,245), GRAY=Color3.fromRGB(135,125,160),
-        INP=Color3.fromRGB(14,10,18), ACCENT=Color3.fromRGB(150,110,220), ACCENT2=Color3.fromRGB(120,85,180),
-        ACCENT3=Color3.fromRGB(36,28,52), OFF=Color3.fromRGB(24,20,34), SECT=Color3.fromRGB(140,120,180),
-        MOB_ON=Color3.fromRGB(150,110,220), MOB_OFF=Color3.fromRGB(20,16,28), MOB_BORDER_OFF=Color3.fromRGB(46,36,62),
-        MOB_TEXT_OFF=Color3.fromRGB(165,150,190), MOB_TEXT_ON=Color3.fromRGB(14,8,22),
-        STEAL_BG=Color3.fromRGB(12,10,16), STEAL_FILL=Color3.fromRGB(140,100,210), STEAL_ACCENT=Color3.fromRGB(150,110,220),
-        PARTICLE=Color3.fromRGB(150,115,210),
-    },
-    ["Amber"] = {
-        BG=Color3.fromRGB(12,10,8), BG2=Color3.fromRGB(18,16,12), ROW_BG=Color3.fromRGB(24,20,14),
-        ROW_BORDER=Color3.fromRGB(52,44,28), WHITE=Color3.fromRGB(245,240,225), GRAY=Color3.fromRGB(155,140,110),
-        INP=Color3.fromRGB(16,14,10), ACCENT=Color3.fromRGB(230,180,70), ACCENT2=Color3.fromRGB(190,145,50),
-        ACCENT3=Color3.fromRGB(48,40,22), OFF=Color3.fromRGB(28,24,16), SECT=Color3.fromRGB(170,150,100),
-        MOB_ON=Color3.fromRGB(230,180,70), MOB_OFF=Color3.fromRGB(24,20,14), MOB_BORDER_OFF=Color3.fromRGB(54,46,30),
-        MOB_TEXT_OFF=Color3.fromRGB(185,170,130), MOB_TEXT_ON=Color3.fromRGB(18,14,4),
-        STEAL_BG=Color3.fromRGB(14,12,8), STEAL_FILL=Color3.fromRGB(210,165,60), STEAL_ACCENT=Color3.fromRGB(230,180,70),
-        PARTICLE=Color3.fromRGB(220,175,80),
-    },
-    ["Slate"] = {
-        BG=Color3.fromRGB(10,11,13), BG2=Color3.fromRGB(16,17,20), ROW_BG=Color3.fromRGB(20,22,26),
-        ROW_BORDER=Color3.fromRGB(38,42,48), WHITE=Color3.fromRGB(225,230,235), GRAY=Color3.fromRGB(125,135,145),
-        INP=Color3.fromRGB(14,15,18), ACCENT=Color3.fromRGB(140,155,175), ACCENT2=Color3.fromRGB(110,125,145),
-        ACCENT3=Color3.fromRGB(32,36,42), OFF=Color3.fromRGB(24,26,30), SECT=Color3.fromRGB(130,140,155),
-        MOB_ON=Color3.fromRGB(140,155,175), MOB_OFF=Color3.fromRGB(20,22,26), MOB_BORDER_OFF=Color3.fromRGB(42,46,54),
-        MOB_TEXT_OFF=Color3.fromRGB(155,165,180), MOB_TEXT_ON=Color3.fromRGB(10,12,14),
-        STEAL_BG=Color3.fromRGB(12,13,15), STEAL_FILL=Color3.fromRGB(130,145,165), STEAL_ACCENT=Color3.fromRGB(140,155,175),
-        PARTICLE=Color3.fromRGB(145,160,180),
-    },
-    ["Blood & Ash"] = {
-        BG=Color3.fromRGB(13,13,13),
-        BG2=Color3.fromRGB(26,26,26),
-        ROW_BG=Color3.fromRGB(26,26,26),
-        ROW_BORDER=Color3.fromRGB(139,0,0),
-        WHITE=Color3.fromRGB(240,240,240),
-        GRAY=Color3.fromRGB(255,153,153),
-        INP=Color3.fromRGB(13,13,13),
-        ACCENT=Color3.fromRGB(227,27,35),
-        ACCENT2=Color3.fromRGB(139,0,0),
-        ACCENT3=Color3.fromRGB(40,10,10),
-        OFF=Color3.fromRGB(26,26,26),
-        SECT=Color3.fromRGB(255,153,153),
-        MOB_ON=Color3.fromRGB(227,27,35),
-        MOB_OFF=Color3.fromRGB(26,26,26),
-        MOB_BORDER_OFF=Color3.fromRGB(139,0,0),
-        MOB_TEXT_OFF=Color3.fromRGB(255,153,153),
-        MOB_TEXT_ON=Color3.fromRGB(240,240,240),
-        STEAL_BG=Color3.fromRGB(13,13,13),
-        STEAL_FILL=Color3.fromRGB(227,27,35),
-        STEAL_ACCENT=Color3.fromRGB(227,27,35),
-        PARTICLE=Color3.fromRGB(227,27,35),
-    },
-    ["Cure Purple"] = {
-        BG=Color3.fromRGB(8,8,10),
-        BG2=Color3.fromRGB(14,14,16),
-        ROW_BG=Color3.fromRGB(18,18,20),
-        ROW_BORDER=Color3.fromRGB(40,40,44),
-        WHITE=Color3.fromRGB(235,235,240),
-        GRAY=Color3.fromRGB(130,130,138),
-        INP=Color3.fromRGB(16,16,18),
-        ACCENT=Color3.fromRGB(200,200,210),
-        ACCENT2=Color3.fromRGB(160,160,170),
-        ACCENT3=Color3.fromRGB(36,36,40),
-        OFF=Color3.fromRGB(28,28,32),
-        SECT=Color3.fromRGB(120,120,128),
-        MOB_ON=Color3.fromRGB(220,220,230),
-        MOB_OFF=Color3.fromRGB(18,18,20),
-        MOB_BORDER_OFF=Color3.fromRGB(40,40,44),
-        MOB_TEXT_OFF=Color3.fromRGB(150,150,158),
-        MOB_TEXT_ON=Color3.fromRGB(10,10,12),
-        STEAL_BG=Color3.fromRGB(10,10,12),
-        STEAL_FILL=Color3.fromRGB(200,200,210),
-        STEAL_ACCENT=Color3.fromRGB(220,220,230),
-        PARTICLE=Color3.fromRGB(180,180,190),
-    },
-}
-function getTheme()
-    return GUI_THEMES["Azure"]
+local function applyAnimPack(char)
+local animate=char:FindFirstChild("Animate");if not animate then return end;local function s(o,id)if o then o.AnimationId=id end end;s(animate.idle and animate.idle.Animation1,Anims.idle1);s(animate.idle and animate.idle.Animation2,Anims.idle2);s(animate.walk and animate.walk.WalkAnim,Anims.walk);s(animate.run and animate.run.RunAnim,Anims.run)
+s(animate.jump and animate.jump.JumpAnim,Anims.jump);s(animate.fall and animate.fall.FallAnim,Anims.fall);s(animate.climb and animate.climb.ClimbAnim,Anims.climb);s(animate.swim and animate.swim.Swim,Anims.swim);s(animate.swimidle and animate.swimidle.SwimIdle,Anims.swimidle)
 end
-
--- ============================================================
--- STATE
--- ============================================================
-TS=TweenService
-LP=Players.LocalPlayer
-
--- ============================================================
--- INFINITE JUMP MODULE
--- ============================================================
-local InfJump = {
-    enabled = false,
-    mode = "manual",
-    holdConn = nil,
-    boostPower = 50,
-    holdBoost = 55,
-    holdThreshold = 35,
-    fallClamp = -120,
-}
-
-local function manualJumpBoost(boost)
-    if not InfJump.enabled or InfJump.mode ~= "manual" then return end
-    local char = LP.Character
-    if not char then return end
-    local root = char:FindFirstChild("HumanoidRootPart")
-    if root then
-        root.Velocity = Vector3.new(root.Velocity.X, boost, root.Velocity.Z)
-    end
+local function restoreOriginalAnims(char)
+if not originalAnims then return end;local animate=char:FindFirstChild("Animate");if not animate then return end
+local function s(o,id)if o and id then o.AnimationId=id end end;s(animate.idle and animate.idle.Animation1,originalAnims.idle1)
+s(animate.idle and animate.idle.Animation2,originalAnims.idle2);s(animate.walk and animate.walk.WalkAnim,originalAnims.walk);s(animate.run and animate.run.RunAnim,originalAnims.run);s(animate.jump and animate.jump.JumpAnim,originalAnims.jump)
+s(animate.fall and animate.fall.FallAnim,originalAnims.fall);s(animate.climb and animate.climb.ClimbAnim,originalAnims.climb);s(animate.swim and animate.swim.Swim,originalAnims.swim);s(animate.swimidle and animate.swimidle.SwimIdle,originalAnims.swimidle);local hum2=char:FindFirstChildOfClass(_HM)
+if hum2 then for _,t in ipairs(hum2:GetPlayingAnimationTracks())do t:Stop(0)end;hum2:ChangeState(_HST.Running) end
 end
-
-local function startHoldMode()
-    if InfJump.holdConn then InfJump.holdConn:Disconnect() end
-    InfJump.holdConn = RunService.Heartbeat:Connect(function()
-        if not InfJump.enabled or InfJump.mode ~= "hold" then return end
-        local char = LP.Character
-        if not char then return end
-        local root = char:FindFirstChild("HumanoidRootPart")
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        if not root or not hum then return end
-        local isJumpHeld = UIS:IsKeyDown(Enum.KeyCode.Space) or (hum.Jump == true)
-        if isJumpHeld and root.Velocity.Y < InfJump.holdThreshold then
-            root.Velocity = Vector3.new(root.Velocity.X, InfJump.holdBoost, root.Velocity.Z)
-        end
-        if root.Velocity.Y < InfJump.fallClamp then
-            root.Velocity = Vector3.new(root.Velocity.X, InfJump.fallClamp, root.Velocity.Z)
-        end
-    end)
+startUnwalk=function()
+if _St.unwalkEnabled then return end;_St.unwalkEnabled=true;local c=LP.Character;if not c then return end;local hum=c:FindFirstChildOfClass(_HM);if hum then for _,t in ipairs(hum:GetPlayingAnimationTracks())do t:Stop()end end;local anim=c:FindFirstChild("Animate");if anim then savedAnimate=anim:Clone();anim:Destroy()end
 end
-
-local function stopHoldMode()
-    if InfJump.holdConn then
-        InfJump.holdConn:Disconnect()
-        InfJump.holdConn = nil
-    end
-end
-
-function InfJump:setMode(mode)
-    if mode ~= "manual" and mode ~= "hold" then return end
-    self.mode = mode
-    if self.enabled and mode == "hold" then
-        startHoldMode()
-    else
-        stopHoldMode()
-    end
-end
-
-function InfJump:toggle(on)
-    self.enabled = on
-    if on then
-        if self.mode == "hold" then startHoldMode() end
-    else
-        stopHoldMode()
-    end
-end
-
-UIS.JumpRequest:Connect(function()
-    manualJumpBoost(InfJump.boostPower)
+stopUnwalk=function()
+if not _St.unwalkEnabled then return end;_St.unwalkEnabled=false;local c=LP.Character;if c and savedAnimate then savedAnimate.Parent=c;savedAnimate.Disabled=false;savedAnimate=nil end
+_ts(function()
+_tw(0.15);local char=LP.Character;if not char then return end;if _St.animEnabled then saveOriginalAnims(char);applyAnimPack(char)
+else restoreOriginalAnims(char)end
 end)
-
-UIS.InputBegan:Connect(function(input)
-    if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode.Space and not UIS:GetFocusedTextBox() then
-        task.delay(0.12, function()
-            if UIS:IsKeyDown(Enum.KeyCode.Space) then
-                manualJumpBoost(InfJump.boostPower)
-            end
-        end)
-    end
+end
+local bodyLockConn=nil
+local function getNearestBodyLockTarget()
+local char=LP.Character;local root=char and char:FindFirstChild(_HR);if not root then return nil end
+local nearest,shortest=nil,_mh
+for _,plr in ipairs(_PL:GetPlayers())do
+if plr~=LP and plr.Character then
+local tr=plr.Character:FindFirstChild(_HR);local hum=plr.Character:FindFirstChildOfClass(_HM)
+if tr and hum and hum.Health>0 then
+local d=(tr.Position-root.Position).Magnitude
+if d<=_St.bodyLockRadius and d<shortest then shortest=d;nearest=plr end
+end
+end
+end
+return nearest
+end
+startBodyLock=function()
+if bodyLockConn then return end;_St.bodyLockEnabled=true
+bodyLockConn=_RS.Heartbeat:Connect(function()
+if not _St.bodyLockEnabled then return end
+local char=LP.Character;local myRoot=char and char:FindFirstChild(_HR);local hum=char and char:FindFirstChildOfClass(_HM)
+if not myRoot or not hum or hum.Health<=0 then return end
+local target=getNearestBodyLockTarget()
+if target and target.Character and target.Character:FindFirstChild(_HR)then
+local targetPos=target.Character[_HR].Position;local myPos=myRoot.Position;local offset=_V3(targetPos.X,myPos.Y,targetPos.Z)-myPos
+if offset.Magnitude>0.1 then
+hum.AutoRotate=false;local lookDir=offset.Unit;local currentDir=myRoot.CFrame.LookVector;local cross=currentDir:Cross(lookDir);local currentVel=myRoot.AssemblyAngularVelocity
+myRoot.AssemblyAngularVelocity=_V3(currentVel.X,cross.Y*40,currentVel.Z)
+end
+else
+hum.AutoRotate=true
+end
 end)
-
-RunService.Heartbeat:Connect(function()
-    if UIS:IsKeyDown(Enum.KeyCode.Space) then
-        manualJumpBoost(InfJump.boostPower)
-    end
+end
+stopBodyLock=function()
+_St.bodyLockEnabled=false;if bodyLockConn then bodyLockConn:Disconnect();bodyLockConn=nil end
+local hum=LP.Character and LP.Character:FindFirstChildOfClass(_HM);if hum then hum.AutoRotate=true end
+end
+local HEADLESS_MESH_ID=_RBX.."1095708";local KORBLOX_MESH_ID=_RBX.."101851696";local KORBLOX_TEXTURE_ID=_RBX.."101851254";local DARK_GREY_COLOR=_C(64,64,64)
+local function _removeFace(head)local face=head:FindFirstChild("face");if face then face:Destroy()end end
+applyHeadlessToChar=function(char,enabled)
+if not char then return end;local head=char:FindFirstChild("Head");if not head then return end
+if enabled then
+head.Transparency=1;head.CanCollide=false;_removeFace(head)
+if head:FindFirstChild("HeadlessMesh")then return end
+for _,child in ipairs(head:GetChildren())do if child:IsA("SpecialMesh")and child.MeshId==HEADLESS_MESH_ID then child:Destroy()end end
+local mesh=_I("SpecialMesh");mesh.MeshType=Enum.MeshType.FileMesh;mesh.MeshId=HEADLESS_MESH_ID;mesh.Scale=_V3(0.001,0.001,0.001);mesh.Name="HeadlessMesh";mesh.Parent=head
+head:GetPropertyChangedSignal("Transparency"):Connect(function()if _St.headlessEnabled and head.Transparency~=1 then head.Transparency=1 end end)
+head.ChildAdded:Connect(function(child)if _St.headlessEnabled and child.Name=="face"and child:IsA("Decal")then child:Destroy()end end)
+else
+head.Transparency=0;head.CanCollide=true
+for _,child in ipairs(head:GetChildren())do if child:IsA("SpecialMesh")and child.Name=="HeadlessMesh"then child:Destroy()end end
+_removeFace(head)
+end
+end
+applyKorbloxToChar=function(char,enabled)
+if not char then return end;local humanoid=char:FindFirstChildOfClass(_HM);if not humanoid then return end
+if enabled then
+if humanoid.RigType==Enum.HumanoidRigType.R6 then
+local rightLeg=char:FindFirstChild("Right Leg")
+if rightLeg then
+if rightLeg:FindFirstChild("KorbloxMesh")then return end
+for _,child in ipairs(rightLeg:GetChildren())do if child:IsA("SpecialMesh")or child:IsA("CharacterMesh")then child:Destroy()end end
+rightLeg.Color=DARK_GREY_COLOR
+rightLeg:GetPropertyChangedSignal("Color"):Connect(function()if _St.korbloxEnabled and rightLeg.Color~=DARK_GREY_COLOR then rightLeg.Color=DARK_GREY_COLOR end end)
+local mesh=_I("SpecialMesh");mesh.MeshType=Enum.MeshType.FileMesh;mesh.MeshId=KORBLOX_MESH_ID;mesh.TextureId=KORBLOX_TEXTURE_ID;mesh.Scale=_V3(1,1,1);mesh.Name="KorbloxMesh";mesh.Parent=rightLeg
+end
+elseif humanoid.RigType==Enum.HumanoidRigType.R15 then
+local rightUpperLeg=char:FindFirstChild("RightUpperLeg")
+if rightUpperLeg then
+if char:FindFirstChild("KorbloxLeg")then return end
+rightUpperLeg.Transparency=1;local rightLowerLeg=char:FindFirstChild("RightLowerLeg");local rightFoot=char:FindFirstChild("RightFoot");if rightLowerLeg then rightLowerLeg.Transparency=1 end;if rightFoot then rightFoot.Transparency=1 end
+local oldK=char:FindFirstChild("KorbloxLeg");if oldK then oldK:Destroy()end
+local korbloxLeg=_I("Part");korbloxLeg.Name="KorbloxLeg";korbloxLeg.Size=_V3(1,2,1);korbloxLeg.Anchored=false;korbloxLeg.CanCollide=false;korbloxLeg.Color=DARK_GREY_COLOR;korbloxLeg.Parent=char
+local mesh=_I("SpecialMesh");mesh.MeshType=Enum.MeshType.FileMesh;mesh.MeshId=KORBLOX_MESH_ID;mesh.TextureId=KORBLOX_TEXTURE_ID;mesh.Scale=_V3(1,1,1);mesh.Name="KorbloxMesh";mesh.Parent=korbloxLeg
+local weld=_I("Weld");weld.Part0=rightUpperLeg;weld.Part1=korbloxLeg;weld.C0=_CF(0,-0.8,0);weld.Name="KorbloxWeld";weld.Parent=korbloxLeg
+end
+end
+else
+if humanoid.RigType==Enum.HumanoidRigType.R6 then
+local rightLeg=char:FindFirstChild("Right Leg")
+if rightLeg then
+for _,child in ipairs(rightLeg:GetChildren())do if child:IsA("SpecialMesh")and child.Name=="KorbloxMesh"then child:Destroy()end end
+rightLeg.Color=_C(255,255,255)
+end
+elseif humanoid.RigType==Enum.HumanoidRigType.R15 then
+local rightUpperLeg=char:FindFirstChild("RightUpperLeg")
+if rightUpperLeg then
+rightUpperLeg.Transparency=0;local rightLowerLeg=char:FindFirstChild("RightLowerLeg");local rightFoot=char:FindFirstChild("RightFoot");if rightLowerLeg then rightLowerLeg.Transparency=0 end;if rightFoot then rightFoot.Transparency=0 end
+local korbloxLeg=char:FindFirstChild("KorbloxLeg");if korbloxLeg then korbloxLeg:Destroy()end
+end
+end
+end
+end
+applyCharterToChar=function(char)
+if not char then return end;applyHeadlessToChar(char,_St.headlessEnabled);applyKorbloxToChar(char,_St.korbloxEnabled)
+end
+startAnim=function()
+if _St.animEnabled then return end;_St.animEnabled=true;if animHeartbeatConn then animHeartbeatConn:Disconnect();animHeartbeatConn=nil end;local char=LP.Character
+if char then
+saveOriginalAnims(char);applyAnimPack(char);local hum=char:FindFirstChildOfClass(_HM);if hum then for _,t in ipairs(hum:GetPlayingAnimationTracks())do t:Stop(0)end;hum:ChangeState(_HST.Running) end
+end
+animHeartbeatConn=game:GetService("RunService").Heartbeat:Connect(function()
+if not _St.animEnabled then return end;local c=LP.Character;if c then applyAnimPack(c)end
 end)
-
--- ===== ANIMATION PACKS + CHARTER =====
--- Ambitious-style: load Animation tracks on Animator + drive via Humanoid events
--- (does NOT rely on patching Animate script asset IDs)
-
-local ANIM_PACKS = {
-    [1] = nil, -- NONE
-    [2] = { -- Adidas Sports
-        idle = "rbxassetid://18537376492",
-        walk = "rbxassetid://18537392113",
-        run  = "rbxassetid://18537384940",
-        jump = "rbxassetid://18537380791",
-        fall = "rbxassetid://18537367238",
-        climb = "rbxassetid://18537363391",
-    },
-    [3] = { -- Adidas Community
-        idle = "rbxassetid://122257458498464",
-        walk = "rbxassetid://122150855457006",
-        run  = "rbxassetid://82598234841035",
-        jump = "rbxassetid://75290611992385",
-        fall = "rbxassetid://98600215928904",
-        climb = "rbxassetid://88763136693023",
-    },
-    [4] = { -- Adidas Aura
-        idle = "rbxassetid://110211186840347",
-        walk = "rbxassetid://83842218823011",
-        run  = "rbxassetid://118320322718866",
-        jump = "rbxassetid://109996626521204",
-        fall = "rbxassetid://95603166884636",
-        climb = "rbxassetid://97824616490448",
-    },
-    [5] = { -- Wicked Popular
-        idle = "rbxassetid://118832222982049",
-        walk = "rbxassetid://92072849924640",
-        run  = "rbxassetid://72301599441680",
-        jump = "rbxassetid://104325245285198",
-        fall = "rbxassetid://121152442762481",
-        climb = "rbxassetid://131326830509784",
-    },
-    [6] = { -- Elder
-        idle = "rbxassetid://10921101664",
-        walk = "rbxassetid://10921111375",
-        run  = "rbxassetid://10921104374",
-        jump = "rbxassetid://10921107367",
-        fall = "rbxassetid://10921105765",
-        climb = "rbxassetid://10921100400",
-    },
-    [7] = { -- Zombie
-        idle = "rbxassetid://10921344533",
-        walk = "rbxassetid://10921355261",
-        run  = "rbxassetid://616163682",
-        jump = "rbxassetid://10921351278",
-        fall = "rbxassetid://10921350320",
-        climb = "rbxassetid://10921343576",
-    },
-    [8] = { -- Mage
-        idle = "rbxassetid://10921144709",
-        walk = "rbxassetid://10921152678",
-        run  = "rbxassetid://10921148209",
-        jump = "rbxassetid://10921149743",
-        fall = "rbxassetid://10921148939",
-        climb = "rbxassetid://10921143404",
-    },
-    [9] = { -- Catwalk Glam
-        idle = "rbxassetid://133806214992291",
-        walk = "rbxassetid://109168724482748",
-        run  = "rbxassetid://81024476153754",
-        jump = "rbxassetid://116936326516985",
-        fall = "rbxassetid://92294537340807",
-        climb = "rbxassetid://119377220967554",
-    },
-    [10] = { -- Astronaut
-        idle = "rbxassetid://10921034824",
-        walk = "rbxassetid://10921046031",
-        run  = "rbxassetid://10921039308",
-        jump = "rbxassetid://10921042494",
-        fall = "rbxassetid://10921040576",
-        climb = "rbxassetid://10921032124",
-    },
-    [11] = { -- Toy
-        idle = "rbxassetid://10921301576",
-        walk = "rbxassetid://10921312010",
-        run  = "rbxassetid://10921306285",
-        jump = "rbxassetid://10921308158",
-        fall = "rbxassetid://10921307241",
-        climb = "rbxassetid://10921300839",
-    },
-    [12] = { -- No Boundaries
-        idle = "rbxassetid://18747067405",
-        walk = "rbxassetid://18747074203",
-        run  = "rbxassetid://18747070484",
-        jump = "rbxassetid://18747069148",
-        fall = "rbxassetid://18747062535",
-        climb = "rbxassetid://18747060903",
-    },
-    [13] = { -- NFL
-        idle = "rbxassetid://92080889861410",
-        walk = "rbxassetid://110358958299415",
-        run  = "rbxassetid://117333533048078",
-        jump = "rbxassetid://119846112151352",
-        fall = "rbxassetid://129773241321032",
-        climb = "rbxassetid://134630013742019",
-    },
-    [14] = { -- Amazon Unboxed
-        idle = "rbxassetid://98281136301627",
-        walk = "rbxassetid://90478085024465",
-        run  = "rbxassetid://134824450619865",
-        jump = "rbxassetid://121454505477205",
-        fall = "rbxassetid://94788218468396",
-        climb = "rbxassetid://121145883950231",
-    },
-    [15] = { -- Vampire
-        idle = "rbxassetid://10921315373",
-        walk = "rbxassetid://10921326949",
-        run  = "rbxassetid://10921320299",
-        jump = "rbxassetid://10921322186",
-        fall = "rbxassetid://10921321317",
-        climb = "rbxassetid://10921314188",
-    },
-    [16] = { -- Ninja
-        idle = "rbxassetid://656117400",
-        walk = "rbxassetid://656121766",
-        run  = "rbxassetid://656118852",
-        jump = "rbxassetid://656117878",
-        fall = "rbxassetid://656115606",
-        climb = "rbxassetid://656114359",
-    },
-    [17] = { -- Robot
-        idle = "rbxassetid://616088211",
-        walk = "rbxassetid://616095330",
-        run  = "rbxassetid://616091570",
-        jump = "rbxassetid://616090535",
-        fall = "rbxassetid://616087089",
-        climb = "rbxassetid://616086039",
-    },
-    [18] = { -- Levitation
-        idle = "rbxassetid://616006778",
-        walk = "rbxassetid://616013216",
-        run  = "rbxassetid://616010382",
-        jump = "rbxassetid://616008936",
-        fall = "rbxassetid://616005863",
-        climb = "rbxassetid://616003713",
-    },
-    [19] = { -- Stylish
-        idle = "rbxassetid://616136790",
-        walk = "rbxassetid://616146177",
-        run  = "rbxassetid://616140816",
-        jump = "rbxassetid://616139451",
-        fall = "rbxassetid://616134815",
-        climb = "rbxassetid://616133594",
-    },
-    [20] = { -- Bubbly
-        idle = "rbxassetid://910004836",
-        walk = "rbxassetid://910034870",
-        run  = "rbxassetid://910025107",
-        jump = "rbxassetid://910016857",
-        fall = "rbxassetid://910001910",
-        climb = "rbxassetid://909997997",
-    },
-    [21] = { -- Cartoon
-        idle = "rbxassetid://742637544",
-        walk = "rbxassetid://742640026",
-        run  = "rbxassetid://742638842",
-        jump = "rbxassetid://742637942",
-        fall = "rbxassetid://742637151",
-        climb = "rbxassetid://742636889",
-    },
-}
-
--- Name aliases for UI (Batman Hub animation presets)
-local PACK_INDEX_BY_NAME = {
-    ["NONE"] = 1,
-    ["Adidas Sports"] = 2,
-    ["Adidas Community"] = 3,
-    ["Adidas Aura"] = 4,
-    ["Wicked Popular"] = 5,
-    ["Elder"] = 6,
-    ["Zombie"] = 7,
-    ["Mage"] = 8,
-    ["Catwalk Glam"] = 9,
-    ["Astronaut"] = 10,
-    ["Toy"] = 11,
-    ["No Boundaries"] = 12,
-    ["NFL"] = 13,
-    ["Amazon Unboxed"] = 14,
-    ["Vampire"] = 15,
-    ["Ninja"] = 16,
-    ["Robot"] = 17,
-    ["Levitation"] = 18,
-    ["Stylish"] = 19,
-    ["Bubbly"] = 20,
-    ["Cartoon"] = 21,
-    ["CUSTOM"] = 22,
-}
-local PACK_NAME_BY_INDEX = {
-    [1] = "NONE",
-    [2] = "Adidas Sports",
-    [3] = "Adidas Community",
-    [4] = "Adidas Aura",
-    [5] = "Wicked Popular",
-    [6] = "Elder",
-    [7] = "Zombie",
-    [8] = "Mage",
-    [9] = "Catwalk Glam",
-    [10] = "Astronaut",
-    [11] = "Toy",
-    [12] = "No Boundaries",
-    [13] = "NFL",
-    [14] = "Amazon Unboxed",
-    [15] = "Vampire",
-    [16] = "Ninja",
-    [17] = "Robot",
-    [18] = "Levitation",
-    [19] = "Stylish",
-    [20] = "Bubbly",
-    [21] = "Cartoon",
-    [22] = "CUSTOM",
-}
-local CUSTOM_ANIM_PACK_INDEX = 22
-
--- Compatibility table for any code still iterating PACKS
-PACKS = {
-    ["Adidas Sports"] = ANIM_PACKS[2],
-    ["Adidas Community"] = ANIM_PACKS[3],
-    ["Adidas Aura"] = ANIM_PACKS[4],
-    ["Wicked Popular"] = ANIM_PACKS[5],
-    ["Elder"] = ANIM_PACKS[6],
-    ["Zombie"] = ANIM_PACKS[7],
-    ["Mage"] = ANIM_PACKS[8],
-    ["Catwalk Glam"] = ANIM_PACKS[9],
-    ["Astronaut"] = ANIM_PACKS[10],
-    ["Toy"] = ANIM_PACKS[11],
-    ["No Boundaries"] = ANIM_PACKS[12],
-    ["NFL"] = ANIM_PACKS[13],
-    ["Amazon Unboxed"] = ANIM_PACKS[14],
-    ["Vampire"] = ANIM_PACKS[15],
-    ["Ninja"] = ANIM_PACKS[16],
-    ["Robot"] = ANIM_PACKS[17],
-    ["Levitation"] = ANIM_PACKS[18],
-    ["Stylish"] = ANIM_PACKS[19],
-    ["Bubbly"] = ANIM_PACKS[20],
-    ["Cartoon"] = ANIM_PACKS[21],
-}
-
-_G.AmbitiousCustomAnimIds = _G.AmbitiousCustomAnimIds or {
-    idle = "", walk = "", run = "", jump = "", fall = "", climb = "",
-}
-_G.AmbitiousCustomAnimSlots = { "idle", "walk", "run", "jump", "fall", "climb" }
-_G._AmbitiousAnimPackConns = _G._AmbitiousAnimPackConns or {}
-
-local selectedAnimPackIndex = 9
-local _animPackSystemEnabled = false
-local _animPackTracks = {}
-local _animPackCurrentAnim = "idle"
-local animPack = "Catwalk Glam"
-local animPackEnabled = false
-local applyingAnim = false
-
-local function _animLoadTrack(animator, id)
-    local animation = Instance.new("Animation")
-    local success, result = pcall(function()
-        if type(game.GetObjects) == "function" then
-            local objects = game:GetObjects(id)
-            for _, obj in pairs(objects) do
-                if obj:IsA("Animation") then return obj.AnimationId end
-                local deep = obj:FindFirstChildWhichIsA("Animation", true)
-                if deep then return deep.AnimationId end
-            end
-        end
-    end)
-    animation.AnimationId = (success and result) and result or id
-    return animator:LoadAnimation(animation)
 end
-
-local function _animStopAll()
-    for _, track in pairs(_animPackTracks) do
-        pcall(function() track:Stop(0) end)
-    end
-    _animPackTracks = {}
-    for _, c in ipairs(_G._AmbitiousAnimPackConns) do
-        pcall(function() c:Disconnect() end)
-    end
-    _G._AmbitiousAnimPackConns = {}
+stopAnim=function() if not _St.animEnabled then return end;_St.animEnabled=false;if animHeartbeatConn then animHeartbeatConn:Disconnect();animHeartbeatConn=nil end;local char=LP.Character;if char then restoreOriginalAnims(char)end end
+local function applySelectedAnimPack(char)
+local pack=ANIM_PACKS[_St.selectedAnim];if not pack then return end;local animate=char:FindFirstChild("Animate");if not animate then return end;local function s(o,id)if o and id then o.AnimationId=id end end
+s(animate.idle and animate.idle.Animation1,pack.idle1);s(animate.idle and animate.idle.Animation2,pack.idle2);s(animate.walk and animate.walk.WalkAnim,pack.walk);s(animate.run and animate.run.RunAnim,pack.run)
+s(animate.jump and animate.jump.JumpAnim,pack.jump);s(animate.fall and animate.fall.FallAnim,pack.fall);s(animate.climb and animate.climb.ClimbAnim,pack.climb);s(animate.swim and animate.swim.Swim,pack.swim);s(animate.swimidle and animate.swimidle.SwimIdle,pack.swimidle)
 end
-
-local function _animCustomPack()
-    local t, any = {}, false
-    for _, slot in ipairs(_G.AmbitiousCustomAnimSlots) do
-        local id = _G.AmbitiousCustomAnimIds[slot]
-        if id and tostring(id) ~= "" then
-            local num = tostring(id):gsub("%D", "")
-            if num ~= "" then
-                t[slot] = "rbxassetid://" .. num
-                any = true
-            end
-        end
-    end
-    if not any then return nil end
-    return t
+setSelectedAnim=function(name)
+_St.selectedAnim=name;local char=LP.Character
+if name=="None"then
+_St.animEnabled=false;if animHeartbeatConn then animHeartbeatConn:Disconnect();animHeartbeatConn=nil end;if char then restoreOriginalAnims(char)end
+return
 end
-
-local function _animRestoreDefault()
-    _animStopAll()
-    local char = LP.Character
-    if char then
-        local Animate = char:FindFirstChild("Animate")
-        if Animate then Animate.Disabled = false end
-        local humanoid = char:FindFirstChildOfClass("Humanoid")
-        if humanoid then
-            local animator = humanoid:FindFirstChildOfClass("Animator")
-            if animator then
-                for _, t in pairs(animator:GetPlayingAnimationTracks()) do
-                    pcall(function() t:Stop(0) end)
-                end
-            end
-        end
-    end
+_St.animEnabled=true;if animHeartbeatConn then animHeartbeatConn:Disconnect();animHeartbeatConn=nil end
+if char then
+saveOriginalAnims(char);applySelectedAnimPack(char);local hum=char:FindFirstChildOfClass(_HM);if hum then for _,t in ipairs(hum:GetPlayingAnimationTracks())do t:Stop(0)end;hum:ChangeState(_HST.Running) end
 end
-
-local function _animStartSystem(char)
-    _animStopAll()
-    if not _animPackSystemEnabled then return end
-    if not char then return end
-
-    local pack
-    if selectedAnimPackIndex == CUSTOM_ANIM_PACK_INDEX then
-        pack = _animCustomPack()
-        if not pack then return end
-    else
-        pack = ANIM_PACKS[selectedAnimPackIndex]
-    end
-    if not pack then return end
-
-    local humanoid = char:FindFirstChildOfClass("Humanoid") or char:WaitForChild("Humanoid", 5)
-    if not humanoid then return end
-    local animator = humanoid:FindFirstChildOfClass("Animator")
-    if not animator then
-        animator = humanoid:WaitForChild("Animator", 5)
-    end
-    if not animator then
-        local ok, a = pcall(function()
-            local an = Instance.new("Animator")
-            an.Parent = humanoid
-            return an
-        end)
-        animator = ok and a or nil
-    end
-    if not animator then return end
-
-    local Animate = char:FindFirstChild("Animate")
-
-    local partial = false
-    if selectedAnimPackIndex == CUSTOM_ANIM_PACK_INDEX then
-        for _, sl in ipairs({"idle", "walk", "run", "jump", "fall"}) do
-            if not pack[sl] then partial = true break end
-        end
-    end
-
-    if not partial then
-        if Animate then Animate.Disabled = true end
-    elseif Animate then
-        Animate.Disabled = false
-    end
-    task.wait(0.1)
-    if not partial then
-        for _, t in pairs(animator:GetPlayingAnimationTracks()) do
-            pcall(function() t:Stop(0) end)
-        end
-    end
-
-    for name, id in pairs(pack) do
-        if type(id) == "string" and (name == "idle" or name == "walk" or name == "run" or name == "jump" or name == "fall" or name == "climb") then
-            local ok, track = pcall(function() return _animLoadTrack(animator, id) end)
-            if ok and track then
-                track.Looped = (name == "idle" or name == "walk" or name == "run" or name == "fall")
-                if partial then
-                    track.Priority = Enum.AnimationPriority.Action
-                elseif name == "idle" then
-                    track.Priority = Enum.AnimationPriority.Idle
-                elseif name == "walk" or name == "run" then
-                    track.Priority = Enum.AnimationPriority.Movement
-                else
-                    track.Priority = Enum.AnimationPriority.Action
-                end
-                _animPackTracks[name] = track
-            end
-        end
-    end
-
-    local function playAnim(name, forceRestart)
-        if not _animPackSystemEnabled then return end
-        if not _animPackTracks[name] then
-            local cur = _animPackTracks[_animPackCurrentAnim]
-            if cur then pcall(function() cur:Stop(0.15) end) end
-            _animPackCurrentAnim = name
-            return
-        end
-        if _animPackCurrentAnim == name and not forceRestart then return end
-        if _animPackTracks[_animPackCurrentAnim] and _animPackCurrentAnim ~= name then
-            pcall(function() _animPackTracks[_animPackCurrentAnim]:Stop(0.15) end)
-        end
-        _animPackCurrentAnim = name
-        if forceRestart then pcall(function() _animPackTracks[name]:Stop() end) end
-        pcall(function() _animPackTracks[name]:Play(0.15) end)
-    end
-
-    local _conns = _G._AmbitiousAnimPackConns
-    table.insert(_conns, humanoid.Running:Connect(function(speed)
-        if not _animPackSystemEnabled then return end
-        local state = humanoid:GetState()
-        if state == Enum.HumanoidStateType.Freefall or state == Enum.HumanoidStateType.Jumping then return end
-        if speed > 14 then playAnim("run")
-        elseif speed > 0.5 then playAnim("walk")
-        else playAnim("idle") end
-    end))
-    table.insert(_conns, humanoid.Jumping:Connect(function(active)
-        if not _animPackSystemEnabled or not active then return end
-        playAnim("jump", true)
-    end))
-    table.insert(_conns, humanoid.FreeFalling:Connect(function(active)
-        if not _animPackSystemEnabled or not active then return end
-        playAnim("fall")
-    end))
-    table.insert(_conns, humanoid.StateChanged:Connect(function(_, newState)
-        if not _animPackSystemEnabled then return end
-        if newState == Enum.HumanoidStateType.Landed then
-            if humanoid.MoveDirection.Magnitude > 0 then
-                if humanoid.WalkSpeed > 14 then playAnim("run") else playAnim("walk") end
-            else
-                playAnim("idle")
-            end
-        end
-    end))
-
-    local currentState = humanoid:GetState()
-    if currentState == Enum.HumanoidStateType.Jumping then
-        _animPackCurrentAnim = "jump"
-        if _animPackTracks.jump then pcall(function() _animPackTracks.jump:Play(0.15) end) end
-    elseif currentState == Enum.HumanoidStateType.Freefall then
-        _animPackCurrentAnim = "fall"
-        if _animPackTracks.fall then pcall(function() _animPackTracks.fall:Play(0.15) end) end
-    elseif humanoid.MoveDirection.Magnitude > 0.1 then
-        if humanoid.WalkSpeed > 14 then
-            _animPackCurrentAnim = "run"
-            if _animPackTracks.run then pcall(function() _animPackTracks.run:Play(0.15) end) end
-        else
-            _animPackCurrentAnim = "walk"
-            if _animPackTracks.walk then pcall(function() _animPackTracks.walk:Play(0.15) end) end
-        end
-    else
-        _animPackCurrentAnim = "idle"
-        if _animPackTracks.idle then pcall(function() _animPackTracks.idle:Play(0.15) end) end
-    end
-end
-
--- Public API matching Visible Hub call sites
-function applyAnimPack(packName)
-    if applyingAnim then return false end
-    applyingAnim = true
-    local ok, err = pcall(function()
-        local index = PACK_INDEX_BY_NAME[packName]
-        if not index then
-            for name, idx in pairs(PACK_INDEX_BY_NAME) do
-                if name:lower() == tostring(packName):lower() then index = idx break end
-            end
-        end
-        index = index or 1
-        selectedAnimPackIndex = index
-        animPack = PACK_NAME_BY_INDEX[index] or packName
-
-        if index == 1 then
-            _animPackSystemEnabled = false
-            animPackEnabled = false
-            _animRestoreDefault()
-            return
-        end
-
-        if index == CUSTOM_ANIM_PACK_INDEX then
-            local custom = _animCustomPack()
-            if not custom then
-                _animPackSystemEnabled = true
-                animPackEnabled = true
-                return
-            end
-        end
-
-        _animPackSystemEnabled = true
-        animPackEnabled = true
-        local char = LP.Character
-        if char then
-            _animStartSystem(char)
-        end
-    end)
-    applyingAnim = false
-    return ok
-end
-
-function stopAnimPack()
-    _animPackSystemEnabled = false
-    animPackEnabled = false
-    selectedAnimPackIndex = 1
-    animPack = "NONE"
-    _animRestoreDefault()
-end
-
--- Re-apply on respawn
-LP.CharacterAdded:Connect(function(newChar)
-    task.spawn(function()
-        task.wait(0.3)
-        pcall(function() newChar:WaitForChild("Animate", 3) end)
-        pcall(function() newChar:WaitForChild("Humanoid", 5) end)
-        if _animPackSystemEnabled and selectedAnimPackIndex ~= 1 then
-            task.wait(0.2)
-            _animStartSystem(newChar)
-        end
-    end)
+animHeartbeatConn=game:GetService("RunService").Heartbeat:Connect(function()
+if not _St.animEnabled then return end;local c=LP.Character;if c then applySelectedAnimPack(c)end
 end)
-
--- Start if already spawned and pack was enabled
-if LP.Character and animPackEnabled and selectedAnimPackIndex ~= 1 then
-    task.spawn(function()
-        task.wait(0.5)
-        if _animPackSystemEnabled then _animStartSystem(LP.Character) end
-    end)
 end
-
-headlessEnabled = headlessEnabled or false
-korbloxEnabled = korbloxEnabled or false
-
-
-local HEADLESS_MESH_ID = "rbxassetid://1095708"
-local KORBLOX_MESH_ID = "rbxassetid://101851696"
-local KORBLOX_TEXTURE_ID = "rbxassetid://101851254"
-local DARK_GREY_COLOR = Color3.fromRGB(64, 64, 64)
-
-local function removeFace(head)
-    local face = head:FindFirstChild("face")
-    if face then face:Destroy() end
 end
-
-function applyHeadlessToChar(char, enabled)
-    if not char then return end
-    local head = char:FindFirstChild("Head")
-    if not head then return end
-    if enabled then
-        head.Transparency = 1
-        head.CanCollide = false
-        removeFace(head)
-        for _, child in ipairs(head:GetChildren()) do
-            if child:IsA("SpecialMesh") and child.MeshId == HEADLESS_MESH_ID then child:Destroy() end
-        end
-        local mesh = Instance.new("SpecialMesh")
-        mesh.MeshType = Enum.MeshType.FileMesh
-        mesh.MeshId = HEADLESS_MESH_ID
-        mesh.Scale = Vector3.new(0.001, 0.001, 0.001)
-        mesh.Name = "HeadlessMesh"
-        mesh.Parent = head
-        head:GetPropertyChangedSignal("Transparency"):Connect(function()
-            if head.Transparency ~= 1 then head.Transparency = 1 end
-        end)
-        head.ChildAdded:Connect(function(child)
-            if child.Name == "face" and child:IsA("Decal") then child:Destroy() end
-        end)
-    else
-        head.Transparency = 0
-        head.CanCollide = true
-        for _, child in ipairs(head:GetChildren()) do
-            if child:IsA("SpecialMesh") and child.Name == "HeadlessMesh" then child:Destroy() end
-        end
-        removeFace(head)
-    end
-end
-
-function applyKorbloxToChar(char, enabled)
-    if not char then return end
-    local humanoid = char:FindFirstChildOfClass("Humanoid")
-    if not humanoid then return end
-    if enabled then
-        if humanoid.RigType == Enum.HumanoidRigType.R6 then
-            local rightLeg = char:FindFirstChild("Right Leg")
-            if rightLeg then
-                for _, child in ipairs(rightLeg:GetChildren()) do
-                    if child:IsA("SpecialMesh") or child:IsA("CharacterMesh") then child:Destroy() end
-                end
-                rightLeg.Color = DARK_GREY_COLOR
-                local mesh = Instance.new("SpecialMesh")
-                mesh.MeshType = Enum.MeshType.FileMesh
-                mesh.MeshId = KORBLOX_MESH_ID
-                mesh.TextureId = KORBLOX_TEXTURE_ID
-                mesh.Scale = Vector3.new(1, 1, 1)
-                mesh.Name = "KorbloxMesh"
-                mesh.Parent = rightLeg
-            end
-        elseif humanoid.RigType == Enum.HumanoidRigType.R15 then
-            local rightUpperLeg = char:FindFirstChild("RightUpperLeg")
-            if rightUpperLeg then
-                rightUpperLeg.Transparency = 1
-                local rightLowerLeg = char:FindFirstChild("RightLowerLeg")
-                local rightFoot = char:FindFirstChild("RightFoot")
-                if rightLowerLeg then rightLowerLeg.Transparency = 1 end
-                if rightFoot then rightFoot.Transparency = 1 end
-                local oldKorblox = char:FindFirstChild("KorbloxLeg")
-                if oldKorblox then oldKorblox:Destroy() end
-                local korbloxLeg = Instance.new("Part")
-                korbloxLeg.Name = "KorbloxLeg"
-                korbloxLeg.Size = Vector3.new(1, 2, 1)
-                korbloxLeg.Anchored = false
-                korbloxLeg.CanCollide = false
-                korbloxLeg.Color = DARK_GREY_COLOR
-                korbloxLeg.Parent = char
-                local mesh = Instance.new("SpecialMesh")
-                mesh.MeshType = Enum.MeshType.FileMesh
-                mesh.MeshId = KORBLOX_MESH_ID
-                mesh.TextureId = KORBLOX_TEXTURE_ID
-                mesh.Scale = Vector3.new(1, 1, 1)
-                mesh.Name = "KorbloxMesh"
-                mesh.Parent = korbloxLeg
-                local weld = Instance.new("Weld")
-                weld.Part0 = rightUpperLeg
-                weld.Part1 = korbloxLeg
-                weld.C0 = CFrame.new(0, -0.8, 0)
-                weld.Name = "KorbloxWeld"
-                weld.Parent = korbloxLeg
-            end
-        end
-    else
-        if humanoid.RigType == Enum.HumanoidRigType.R6 then
-            local rightLeg = char:FindFirstChild("Right Leg")
-            if rightLeg then
-                for _, child in ipairs(rightLeg:GetChildren()) do
-                    if child:IsA("SpecialMesh") and child.Name == "KorbloxMesh" then child:Destroy() end
-                end
-                rightLeg.Color = Color3.fromRGB(255, 255, 255)
-            end
-        elseif humanoid.RigType == Enum.HumanoidRigType.R15 then
-            local rightUpperLeg = char:FindFirstChild("RightUpperLeg")
-            if rightUpperLeg then
-                rightUpperLeg.Transparency = 0
-                local rightLowerLeg = char:FindFirstChild("RightLowerLeg")
-                local rightFoot = char:FindFirstChild("RightFoot")
-                if rightLowerLeg then rightLowerLeg.Transparency = 0 end
-                if rightFoot then rightFoot.Transparency = 0 end
-                local korbloxLeg = char:FindFirstChild("KorbloxLeg")
-                if korbloxLeg then korbloxLeg:Destroy() end
-            end
-        end
-    end
-end
-
-function applyCharterToChar(char)
-    if not char then return end
-    applyHeadlessToChar(char, headlessEnabled)
-    applyKorbloxToChar(char, korbloxEnabled)
-end
-
--- ===== END ANIMATION / CHARTER =====
-
-NS,CS=60,30
-LAGGER_SPEED=15
-LAGGER_CARRY_SPEED=24.5
-carrySpeedActive = false
-laggerModeEnabled = false
-laggerCarryActive = false
-speedCycleMode = "V1"
-
-antiRagdollEnabled=false
-antiRagdollMode="V1"
-tpBatVersion="V1"
-aimbotMode="Default"
-playerEspEnabled,playerTracersEnabled=false,false
-medusaCounterEnabled,batCounterEnabled,unwalkEnabled=false,false,false
-medusaDebounce,medusaLastUsed,dropActive=false,0,false
-autoLeftEnabled,autoRightEnabled=false,false
-autoLeftSetVisual,autoRightSetVisual=nil,nil
-speedLabel=nil
-autoBatEnabled=false
-batAimbotEnabled=false
-antiBatBypassLockEnabled=false
-antiBatV2SpeenEnabled=false
-antiBatV2SpeenSpeed=80
-antiBatV2SpeenConn=nil
-antiDesyncAimbotEnabled=false
-AIMBOT_SPEED=50
-LAGGER_AIMBOT_SPEED=40
-AIMBOT_SPEED=AIMBOT_SPEED or 50
-autoSwingEnabled=true
-autoMoveSwingEnabled=false
-autoMoveSwingInterval=0.3
-_alSwingDebounce=false
-_arSwingDebounce=false
-autoBatSetVisual=nil
-resetAutoBatMotion=nil
-setBatCounterVisual=nil
-startBatCounter,stopBatCounter=nil,nil
-antiLagEnabled,removeAccessoriesEnabled,antiLagDescConn=false,false,nil
-optimizerEnabled=false
-optimizerMode="Ultra"
-optimizerJobs,optimizerConn=nil,nil
-setOptimizerVisual=nil
-enableOptimizer,disableOptimizer,setOptimizerMode=nil,nil,nil
-antiDieEnabled=false
-setAntiDieVisual=nil
-unwalkSavedAnimate,_anyKeyListening=false,false
-autoTPEnabled,autoTPHeight,autoTPConn,setAutoTPVisual=false,30,nil,nil
-mirrorTPDownEnabled,mirrorTPPreviousY,mirrorTPLastTeleport=false,{},0
-MIRROR_TP_DROP_THRESHOLD,MIRROR_TP_DOWN_Y=3,-7.00
-setMirrorTPVisual=nil
-guiTransparencyEnabled,mobileButtonsEnabled,mobileButtonsLocked=false,true,false
-mobileButtonsSize=80
-stealBarPos = nil
-stealBarScale = 1
-circleButtonsEnabled=false
-stealBarFrame=nil
-progressFill=nil
-setStealStatusText=nil
-mobBtnRefs={}
-mobGuiRef=nil
-fovValue=70
-fovOptions={70,80,100,120,140,180}
-fovIndex=1
-laggerModePillRef=nil
-carryModePillRef=nil
-autoSwitchSpeedEnabled = false
-tabLayoutMode = "Top"
-mobBtnTransparencyEnabled=false
-perButtonDragEnabled=true
-antiKickEnabled=false
-safeModeEnabled=false
-setSafeModeVisual=nil
-antiKickSetVisual=nil
-brainrotDetected=false
-activeBatBillboard=nil
-activeMedusaBillboard=nil
-ragdollGuiEnabled=true
-noCamCollisionEnabled=false
-introEnabled=true
-selectedIntroMusic=1
-keepMusicEnabled=false
-keepMusicIndex=1
-keepMusicSound=nil
-keepMusicLoopConn=nil
-setKeepMusicVisual=nil
-musicUI=nil
-persistentRagdollGui=nil
-uiLocked=false
-uiScale=0.80
-DROP_ASCEND_DURATION=0.2
-DROP_ASCEND_SPEED=150
-
-MOB_POS_FILE="k7duels_btnpos.json"
-forceDefaultBtnPos=false
-activeMobDrag=nil
-local function loadBtnPositions()
-    local data={}
-    pcall(function()
-        local raw=readfile(MOB_POS_FILE)
-        if raw and #raw>2 then
-            local decoded=HS:JSONDecode(raw)
-            if type(decoded)=="table" then data=decoded end
-        end
-    end)
-    if not data or next(data)==nil then
-        pcall(function()
-            local raw=readfile("k7duels.json")
-            if raw then
-                local cfg=HS:JSONDecode(raw)
-                if type(cfg)=="table" and type(cfg.btnPositions)=="table" and next(cfg.btnPositions)~=nil then
-                    data=cfg.btnPositions
-                end
-            end
-        end)
-    end
-    return data or {}
-end
-local function saveBtnPositions()
-    if not mobGuiRef then return end
-    local out={}
-    for _,child in ipairs(mobGuiRef:GetDescendants()) do
-        if child:IsA("Frame") and child:GetAttribute("BtnKey") then
-            local key=child:GetAttribute("BtnKey")
-            out[key]={xs=0,xo=child.Position.X.Offset,ys=0,yo=child.Position.Y.Offset}
-        end
-    end
-    if next(out)==nil then return end
-    if writefile then
-        pcall(function() writefile(MOB_POS_FILE,HS:JSONEncode(out)) end)
-    end
-    if writefile and isfile and isfile("k7duels.json") then
-        pcall(function()
-            local cfg=HS:JSONDecode(readfile("k7duels.json"))
-            if type(cfg)=="table" then
-                cfg.btnPositions=out
-                writefile("k7duels.json",HS:JSONEncode(cfg))
-            end
-        end)
-    end
-end
-task.spawn(function()
-    while true do
-        task.wait(2)
-        pcall(saveBtnPositions)
-    end
-end)
-
-refreshSpeedModeLabel,saveConfig=nil,nil
-startUnwalk,stopUnwalk,setupMedusa,stopMedusaCounter=nil,nil,nil,nil
-startAntiRagdoll,stopAntiRagdoll,startAutoLeft,stopAutoLeft,startAutoRight,stopAutoRight=nil,nil,nil,nil,nil,nil
-startAutoTP,stopAutoTP,enableAntiLag,disableAntiLag=nil,nil,nil,nil
-enableOptimizer,disableOptimizer,setOptimizerMode=nil,nil,nil
-startBatAimbot,stopBatAimbot,queueAutoBatStart,runDrop,runTPFloor=nil,nil,nil,nil,nil
-startAutoSteal,stopAutoSteal,enableAntiKick,disableAntiKick,toggleCarryMode,toggleLaggerMode,toggleLaggerCarryMode=nil,nil,nil,nil,nil,nil,nil
-
-local function addShimmerToLabel(lbl,color1,color2)
-    local gr=Instance.new("UIGradient",lbl)
-    gr.Color=ColorSequence.new({ColorSequenceKeypoint.new(0,color1 or Color3.fromRGB(200,200,210)),ColorSequenceKeypoint.new(0.5,color2 or Color3.fromRGB(255,255,255)),ColorSequenceKeypoint.new(1,color1 or Color3.fromRGB(200,200,210))})
-    gr.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,0.3,0),NumberSequenceKeypoint.new(0.5,0,0),NumberSequenceKeypoint.new(1,0.3,0)})
-    return gr
-end
-
--- ============================================================
--- FOV — 7UP lock (property signal + RenderStepped fallback + reattach)
--- ============================================================
-fovConn = nil
-fovPropConn = nil
-fovValue = tonumber(fovValue) or 70
-fovOptions = fovOptions or {70,80,100,120,140,180}
-fovIndex = fovIndex or 1
-
-local function _fovTarget()
-    return tonumber(fovValue) or 70
-end
-
-local function _attachFOVLock(cam)
-    if not cam then return end
-    if fovPropConn then pcall(function() fovPropConn:Disconnect() end); fovPropConn = nil end
-    pcall(function() cam.FieldOfView = _fovTarget() end)
-    fovPropConn = cam:GetPropertyChangedSignal("FieldOfView"):Connect(function()
-        local target = _fovTarget()
-        if cam.FieldOfView ~= target then
-            pcall(function() cam.FieldOfView = target end)
-        end
-    end)
-end
-
-local function applyFOV()
-    if fovConn then pcall(function() fovConn:Disconnect() end); fovConn = nil end
-    _attachFOVLock(workspace.CurrentCamera)
-    fovConn = RunService.RenderStepped:Connect(function()
-        local cam = workspace.CurrentCamera
-        if not cam then return end
-        local target = _fovTarget()
-        if cam.FieldOfView ~= target then
-            pcall(function() cam.FieldOfView = target end)
-        end
-    end)
-end
-
-applyFOV()
-workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
-    task.wait()
-    _attachFOVLock(workspace.CurrentCamera)
-end)
-LP.CharacterAdded:Connect(function()
-    task.wait(0.3)
-    _attachFOVLock(workspace.CurrentCamera)
-end)
-
--- ============================================================
--- ANTI-DIE SYSTEM
--- ============================================================
-local AntiDie = {
-    enabled = false, _connection = nil, _healthConn = nil, _charConn = nil,
-    HEAL_THRESHOLD = 100, VOID_OFFSET = 10, SAFE_Y = 50, INVINCIBILITY = 1.0, _invincibleUntil = 0,
+for _,n in pairs({"VAMPIRE HUB","VampireHub","VHub","FROSTY HUB","FrostyHub","CRIMSON HUB","CrimsonHub"})do local o=game:GetService("CoreGui"):FindFirstChild(n);if o then o:Destroy()end end;if _G._VH_ESP and _G._VH_ESP.cleanup then pcall(_G._VH_ESP.cleanup)end;local C={
+void=_C(0,0,0),
+ink=_C(0,0,0),
+card=_C(0,0,0),
+row=_C(34,7,10),
+purple=_C(235,35,55),
+dpurple=_C(145,5,20),
+lpurple=_C(255,100,115),
+white=_C(255,255,255),
+dim=_C(225,225,230),
+gold=_C(255,65,80),
+border=_C(0,0,0),
+on=_C(235,35,55),
+off=_C(0,0,0),
+stkBg=_C(18,2,5),
+stkBrd=_C(110,10,25),
+stkAct=_C(185,20,40),
 }
-
-local function _antiDieHeal(hum)
-    if not hum or not hum.Parent then return end
-    local maxH = hum.MaxHealth
-    if not maxH or maxH <= 0 then maxH = 100 end
-    pcall(function() hum.Health = maxH end)
-    AntiDie._invincibleUntil = tick() + AntiDie.INVINCIBILITY
-end
-
-local function _antiDieOnChar(char)
-    if not AntiDie.enabled or not char then return end
-    local hum = char:FindFirstChildOfClass("Humanoid")
-    if not hum then hum = char:WaitForChild("Humanoid", 3) end
-    if not hum then return end
-    if AntiDie._healthConn then pcall(function() AntiDie._healthConn:Disconnect() end); AntiDie._healthConn = nil end
-    if AntiDie.enabled then
-        pcall(function()
-            hum.BreakJointsOnDeath = false
-            hum:SetStateEnabled(Enum.HumanoidStateType.Dead, false)
-            hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
-            hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
-            hum:SetStateEnabled(Enum.HumanoidStateType.Physics, false)
-            if hum.MaxHealth < 100 then hum.MaxHealth = 100 end
-        end)
-        AntiDie._healthConn = hum:GetPropertyChangedSignal("Health"):Connect(function()
-            if not AntiDie.enabled or not hum.Parent then return end
-            if hum.Health <= 0 or hum.Health < AntiDie.HEAL_THRESHOLD then
-                _antiDieHeal(hum)
-            end
-        end)
-        _antiDieHeal(hum)
-    end
-end
-
-function AntiDie:_run()
-    if self._connection then return end
-    self._connection = RunService.Heartbeat:Connect(function()
-        if not self.enabled then return end
-        local char = player.Character
-        if not char then return end
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        if not hum then return end
-        if hum.Health <= 0 then
-            _antiDieHeal(hum)
-            pcall(function()
-                hum:ChangeState(Enum.HumanoidStateType.GettingUp)
-                hum:ChangeState(Enum.HumanoidStateType.Running)
-            end)
-        elseif hum.Health < self.HEAL_THRESHOLD then
-            _antiDieHeal(hum)
-        elseif tick() < self._invincibleUntil and hum.Health < (hum.MaxHealth or 100) then
-            _antiDieHeal(hum)
-        end
-        local st = hum:GetState()
-        if st == Enum.HumanoidStateType.Physics or st == Enum.HumanoidStateType.Ragdoll
-            or st == Enum.HumanoidStateType.FallingDown or st == Enum.HumanoidStateType.Dead then
-            pcall(function()
-                hum:ChangeState(Enum.HumanoidStateType.GettingUp)
-                hum:ChangeState(Enum.HumanoidStateType.Running)
-            end)
-            _antiDieHeal(hum)
-        end
-        local root = char:FindFirstChild("HumanoidRootPart")
-        if root then
-            local voidY = workspace.FallenPartsDestroyHeight or -500
-            if root.Position.Y < voidY + self.VOID_OFFSET then
-                local spawn = workspace:FindFirstChild("SpawnLocation")
-                if spawn then root.CFrame = spawn.CFrame + Vector3.new(0, 3, 0)
-                else root.CFrame = CFrame.new(0, self.SAFE_Y, 0) end
-                pcall(function()
-                    root.AssemblyLinearVelocity = Vector3.zero
-                    root.AssemblyAngularVelocity = Vector3.zero
-                end)
-            end
-        end
-    end)
-    if self._charConn then pcall(function() self._charConn:Disconnect() end); self._charConn = nil end
-    self._charConn = player.CharacterAdded:Connect(function(char)
-        if not self.enabled then return end
-        task.defer(function() task.wait(0.05); _antiDieOnChar(char) end)
-    end)
-    task.defer(function() _antiDieOnChar(player.Character) end)
-end
-
-function AntiDie:stop()
-    self.enabled = false
-    if self._connection then self._connection:Disconnect(); self._connection = nil end
-    if self._healthConn then pcall(function() self._healthConn:Disconnect() end); self._healthConn = nil end
-    if self._charConn then pcall(function() self._charConn:Disconnect() end); self._charConn = nil end
-    local char = player.Character
-    if char then
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        if hum then pcall(function()
-            hum.BreakJointsOnDeath = true
-            hum:SetStateEnabled(Enum.HumanoidStateType.Dead, true)
-        end) end
-    end
-end
-
-function AntiDie:toggle(state)
-    if state == true then self.enabled = true; self:_run()
-    else self:stop() end
-end
-
-function AntiDie:start() self:toggle(true) end
-
--- ============================================================
--- ANTI BAT (Batman Hub engine as V1) + Visible Hub Aka V2
--- ============================================================
-_G.AmbitiousAntiBatEnabled = _G.AmbitiousAntiBatEnabled == true
+local _ARROW_CLOSED=utf8.char(0x276F);local _ARROW_OPEN=utf8.char(0x2304);local _treg={}
 do
-    antiBatMode = antiBatMode or "V1"
-
-    -- Shared state (compatible with existing UI / config)
-    local AB_MIN_POWER = 10000
-    local AB_MAX_POWER = 20000
-    local AB_RAGDOLL_POWER = 100
-    local abCurrentPower = math.random(AB_MIN_POWER, AB_MAX_POWER)
-    local abRagdollPowerUntil = 0
-    local abAngle = 0
-    local abPendingRestore = nil
-    local AntiBatConn = nil
-    local abRestoreBinding = "VisibleBatmanAntiBatRestore"
-
-    local function antiBatIsRagdolled()
-        local character = LP.Character
-        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-        if not humanoid then return false end
-        if humanoid.PlatformStand then return true end
-        local state = humanoid:GetState()
-        if state == Enum.HumanoidStateType.Ragdoll or state == Enum.HumanoidStateType.FallingDown then return true end
-        if character:GetAttribute("Ragdolled") or character:GetAttribute("Ragdoll") then return true end
-        local endT = LP:GetAttribute("RagdollEndTime") or character:GetAttribute("RagdollEndTime")
-        if endT then
-            local ok, now = pcall(function() return workspace:GetServerTimeNow() end)
-            if ok and tonumber(endT) and tonumber(endT) - now > 0 then return true end
-        end
-        return false
-    end
-
-    -- Power loop (Batman): low power while ragdolled, high random otherwise
-    _G.__VISIBLE_AB_GEN = (_G.__VISIBLE_AB_GEN or 0) + 1
-    local abGen = _G.__VISIBLE_AB_GEN
-    task.spawn(function()
-        while abGen == _G.__VISIBLE_AB_GEN do
-            task.wait(0.1)
-            if not _G.AmbitiousAntiBatEnabled or antiBatMode ~= "V1" then
-                continue
-            end
-            if antiBatIsRagdolled() then
-                abRagdollPowerUntil = os.clock() + 1
-            end
-            if os.clock() < abRagdollPowerUntil then
-                abCurrentPower = AB_RAGDOLL_POWER
-            else
-                abCurrentPower = math.random(AB_MIN_POWER, AB_MAX_POWER)
-            end
-        end
-    end)
-
-    local function restoreAntiBatVelocity()
-        local pending = abPendingRestore
-        abPendingRestore = nil
-        if not pending or not pending.root or not pending.root.Parent then return end
-        pcall(function()
-            local current = pending.root.AssemblyLinearVelocity
-            -- Only restore if our fake values are still on the root (Batman behavior)
-            if current.X == pending.fake.X and current.Z == pending.fake.Z then
-                pending.root.AssemblyLinearVelocity = Vector3.new(pending.real.X, current.Y, pending.real.Z)
-            end
-        end)
-    end
-
-    pcall(function()
-        RunService:UnbindFromRenderStep(abRestoreBinding)
-    end)
-    pcall(function()
-        RunService:BindToRenderStep(abRestoreBinding, Enum.RenderPriority.First.Value - 1, restoreAntiBatVelocity)
-    end)
-
-    -- ===== V2 (Aka) kept as-is =====
-    local AkaAntiBatConn, AkaAntiBatRag
-    local function stopAkaAntiBat()
-        if AkaAntiBatConn then pcall(function() AkaAntiBatConn:Disconnect() end) AkaAntiBatConn = nil end
-        if AkaAntiBatRag then pcall(function() AkaAntiBatRag:Disconnect() end) AkaAntiBatRag = nil end
-    end
-    local function startAkaAntiBat()
-        stopAkaAntiBat()
-        local function hookRoot()
-            local char = LP.Character
-            local root = char and char:FindFirstChild("HumanoidRootPart")
-            if not root then return end
-            if AkaAntiBatConn then pcall(function() AkaAntiBatConn:Disconnect() end) end
-            AkaAntiBatConn = RunService.Heartbeat:Connect(function()
-                if not _G.AmbitiousAntiBatEnabled or antiBatMode ~= "V2" then return end
-                if _G._VisibleTPDownUntil and os.clock() < _G._VisibleTPDownUntil then return end
-                if not root.Parent then return end
-                local vx, vz = root.Velocity.X, root.Velocity.Z
-                root.Velocity = Vector3.new(1000, root.Velocity.Y, 1000)
-                RunService.RenderStepped:Wait()
-                if root.Parent then
-                    root.Velocity = Vector3.new(vx, root.Velocity.Y, vz)
-                end
-            end)
-        end
-        hookRoot()
-        AkaAntiBatRag = RunService.Heartbeat:Connect(function()
-            if not _G.AmbitiousAntiBatEnabled or antiBatMode ~= "V2" then return end
-            local char = LP.Character
-            if not char then return end
-            local hum = char:FindFirstChildOfClass("Humanoid")
-            local root = char:FindFirstChild("HumanoidRootPart")
-            if hum then
-                local st = hum:GetState()
-                if st == Enum.HumanoidStateType.Physics or st == Enum.HumanoidStateType.Ragdoll or st == Enum.HumanoidStateType.FallingDown then
-                    hum:ChangeState(Enum.HumanoidStateType.Running)
-                    pcall(function() workspace.CurrentCamera.CameraSubject = hum end)
-                    if root then
-                        root.Velocity = Vector3.zero
-                        root.RotVelocity = Vector3.zero
-                    end
-                end
-            end
-            for _, d in ipairs(char:GetDescendants()) do
-                if d:IsA("Motor6D") and not d.Enabled then
-                    d.Enabled = true
-                end
-            end
-        end)
-        LP.CharacterAdded:Connect(function()
-            task.wait(0.3)
-            if _G.AmbitiousAntiBatEnabled and antiBatMode == "V2" then hookRoot() end
-        end)
-    end
-
-    local function stopAntiBat()
-        if AntiBatConn then pcall(function() AntiBatConn:Disconnect() end) AntiBatConn = nil end
-        if stopAkaAntiBat then pcall(stopAkaAntiBat) end
-        restoreAntiBatVelocity()
-        _G._AmbitiousAntiBatHookRoot = nil
-        _G._AmbitiousAntiBatSpiking = false
-        abPendingRestore = nil
-    end
-
-    -- ===== V1 = Batman Hub Anti Bat engine =====
-    local function startAntiBat()
-        stopAntiBat()
-        stopAkaAntiBat()
-        if antiBatMode == "V2" then
-            startAkaAntiBat()
-            return
-        end
-
-        AntiBatConn = RunService.Heartbeat:Connect(function()
-            restoreAntiBatVelocity()
-            if not _G.AmbitiousAntiBatEnabled then return end
-            if antiBatMode ~= "V1" then return end
-            if _G._VisibleTPDownUntil and os.clock() < _G._VisibleTPDownUntil then return end
-            if _G.__BatmanInstantResetBusy or _G._VisibleInstantResetBusy then return end
-
-            local character = LP.Character
-            if not character then return end
-            local humanoid = character:FindFirstChildOfClass("Humanoid")
-            if humanoid and humanoid.Health <= 0 then return end
-            local humanoidRootPart = character:FindFirstChild("HumanoidRootPart")
-            if not humanoidRootPart then return end
-
-            local ok, currentVelocity = pcall(function()
-                return humanoidRootPart.AssemblyLinearVelocity
-            end)
-            if not ok or not currentVelocity then return end
-
-            local realHorizontal = Vector3.new(currentVelocity.X, 0, currentVelocity.Z)
-            abAngle = math.rad(math.random(0, 360))
-            local power = abCurrentPower
-            local fakeVelocity = Vector3.new(
-                math.cos(abAngle) * power,
-                currentVelocity.Y,
-                math.sin(abAngle) * power
-            )
-
-            _G._AmbitiousAntiBatFakeLinear = fakeVelocity
-            _G._AmbitiousAntiBatHookRoot = humanoidRootPart
-            _G._AmbitiousAntiBatSpiking = true
-
-            if not pcall(function()
-                humanoidRootPart.AssemblyLinearVelocity = fakeVelocity
-            end) then
-                _G._AmbitiousAntiBatSpiking = false
-                return
-            end
-
-            abPendingRestore = {
-                root = humanoidRootPart,
-                real = realHorizontal,
-                fake = Vector3.new(fakeVelocity.X, 0, fakeVelocity.Z),
-            }
-            _G._AmbitiousAntiBatSpiking = false
-        end)
-    end
-
-    -- Metatable velocity spoof (same as Batman / VX7)
-    pcall(function()
-        if type(getrawmetatable) ~= "function" then return end
-        local v10 = getrawmetatable(game)
-        if type(v10) ~= "table" then return end
-        local v11 = setreadonly or make_writeable
-        local v12 = isreadonly or iswriteable
-        local fn12 = newcclosure or function(cb) return cb end
-        local v13 = checkcaller
-        local fn13 = rawequal or function(a, b) return a == b end
-        if type(v13) ~= "function" then return end
-        if v12 and v11 and v12(v10) then pcall(v11, v10, false) end
-        local index, newindex = v10.__index, v10.__newindex
-        v10.__index = fn12(function(arg, arg2)
-            if (arg2 == "AssemblyLinearVelocity" or arg2 == "Velocity" or arg2 == "AssemblyAngularVelocity" or arg2 == "RotVelocity")
-                and _G.AmbitiousAntiBatEnabled and not v13()
-                and _G._AmbitiousAntiBatHookRoot and fn13(arg, _G._AmbitiousAntiBatHookRoot)
-            then
-                if arg2 == "AssemblyLinearVelocity" or arg2 == "Velocity" then
-                    return _G._AmbitiousAntiBatFakeLinear or Vector3.zero
-                end
-                return _G._AmbitiousAntiBatFakeAngular or Vector3.zero
-            end
-            if type(index) == "function" then return index(arg, arg2) end
-            if type(index) == "table" then return index[arg2] end
-            return nil
-        end)
-        v10.__newindex = fn12(function(arg, arg2, val)
-            if (arg2 == "AssemblyLinearVelocity" or arg2 == "Velocity" or arg2 == "AssemblyAngularVelocity" or arg2 == "RotVelocity")
-                and _G.AmbitiousAntiBatEnabled and not v13()
-                and _G._AmbitiousAntiBatHookRoot and fn13(arg, _G._AmbitiousAntiBatHookRoot)
-            then
-                if arg2 == "AssemblyLinearVelocity" or arg2 == "Velocity" then
-                    _G._AmbitiousAntiBatFakeLinear = val
-                else
-                    _G._AmbitiousAntiBatFakeAngular = val
-                end
-                return
-            end
-            if type(newindex) == "function" then return newindex(arg, arg2, val) end
-            if type(newindex) == "table" then newindex[arg2] = val end
-        end)
-        if v11 then pcall(v11, v10, true) end
-    end)
-
-    _G._AmbitiousAntiBatFakeLinear = Vector3.zero
-    _G._AmbitiousAntiBatFakeAngular = Vector3.zero
-    _G.AmbitiousAntiBat = {
-        setEnabled = function(on)
-            on = on == true
-            _G.AmbitiousAntiBatEnabled = on
-            if on then startAntiBat() else stopAntiBat() end
-        end,
-        isEnabled = function() return _G.AmbitiousAntiBatEnabled == true end,
-    }
-    if _G.AmbitiousAntiBatEnabled then startAntiBat() end
-    LP.CharacterAdded:Connect(function()
-        if _G.AmbitiousAntiBatEnabled then startAntiBat() else stopAntiBat() end
-    end)
+tw=function(o,t,p,s,d) _TS:Create(o,_TI(t,s or _ESQ,d or _EDO),p):Play() end;gui=_I("ScreenGui")
+gui.Name="CrimsonHub";gui.ResetOnSpawn=false;gui.DisplayOrder=10;gui.IgnoreGuiInset=false;gui.Enabled=false
+pcall(function()if syn and syn.protect_gui then syn.protect_gui(gui)end end)
+if not pcall(function()gui.Parent=game:GetService("CoreGui")end)then gui.Parent=LP:WaitForChild("PlayerGui") end;root=_I("CanvasGroup",gui)
+root.Name="CrimsonHub_Root";root.AnchorPoint=Vector2.new(0,0.5);root.Size=_U(0,356,0,566);root.Position=_U(0,20,0.5,0);root.Visible=false;root[_BgC]=C.ink;root[_BgT]=0;root[_BSP]=0;root.Active=true;root[_ClD]=false;_I(_UCR,root)[_CRad]=_UD(0,14);local rootStroke=_I(_USK,root);rootStroke.Color=_C(125,8,22);rootStroke.Transparency=0.22;rootStroke.Thickness=1.25;local uiScale=_I("UIScale",root);uiScale.Scale=_St.guiScale
+local function _removeCrimsonOutline(obj)
+if obj and obj:IsA(_USK)then pcall(function()obj.Enabled=false end);pcall(function()obj.Thickness=0 end)end
 end
-
--- ============================================================
--- ANTI BAT V2 SPEEN BODY
--- ============================================================
-local function stopAntiBatV2Speen()
-    antiBatV2SpeenEnabled = false
-    if antiBatV2SpeenConn then
-        pcall(function() antiBatV2SpeenConn:Disconnect() end)
-        antiBatV2SpeenConn = nil
-    end
-    pcall(function()
-        RunService:UnbindFromRenderStep("VisibleSpeenBody")
-    end)
-    pcall(function()
-        local char = LP.Character
-        local root = char and char:FindFirstChild("HumanoidRootPart")
-        if root then
-            root.AssemblyAngularVelocity = Vector3.zero
-            pcall(function() root.RotVelocity = Vector3.zero end)
-        end
-        local hum = char and char:FindFirstChildOfClass("Humanoid")
-        if hum then hum.AutoRotate = true end
-    end)
+_removeCrimsonOutline(rootStroke);for _,obj in ipairs(root:GetDescendants())do _removeCrimsonOutline(obj)end
+root.DescendantAdded:Connect(_removeCrimsonOutline)
+makeDraggable=function(frame,sh,isMain)
+local drag,inp2,ds,sp=false,nil,nil,nil;local ss,sc
+frame.InputBegan:Connect(function(i)
+if i.UserInputType==_UIB or i.UserInputType==_UIT then
+drag=true;ds=i.Position;sp=frame.Position;if sh then ss=sh.Position end
+i.Changed:Connect(function()if i.UserInputState==Enum.UserInputState.End then drag=false end end)
 end
-
-local function startAntiBatV2Speen()
-    -- do not call full stop (it flips enabled false mid-toggle); clear only connections
-    if antiBatV2SpeenConn then
-        pcall(function() antiBatV2SpeenConn:Disconnect() end)
-        antiBatV2SpeenConn = nil
-    end
-    pcall(function() RunService:UnbindFromRenderStep("VisibleSpeenBody") end)
-
-    antiBatV2SpeenEnabled = true
-
-    local function applySpin()
-        if not antiBatV2SpeenEnabled then return end
-        local char = LP.Character
-        local root = char and char:FindFirstChild("HumanoidRootPart")
-        local hum = char and char:FindFirstChildOfClass("Humanoid")
-        if not root or not root.Parent then return end
-
-        local spd = tonumber(antiBatV2SpeenSpeed) or 80
-        if spd < 1 then spd = 1 end
-        if spd > 500 then spd = 500 end
-
-        pcall(function()
-            if hum then
-                hum.AutoRotate = false
-                hum.PlatformStand = false
-            end
-            -- force full Y spin (anti-fling is told to ignore this while speen is on)
-            root.AssemblyAngularVelocity = Vector3.new(0, spd, 0)
-            pcall(function() root.RotVelocity = Vector3.new(0, spd, 0) end)
-        end)
-    end
-
-    applySpin()
-    -- Heartbeat + last RenderStep so spin wins over aimbot/anti-fling same frame
-    antiBatV2SpeenConn = RunService.Heartbeat:Connect(applySpin)
-    pcall(function()
-        RunService:BindToRenderStep("VisibleSpeenBody", Enum.RenderPriority.Last.Value, applySpin)
-    end)
-end
-
-local function toggleAntiBatV2Speen(on)
-    if on == nil then on = not antiBatV2SpeenEnabled end
-    if on then startAntiBatV2Speen() else stopAntiBatV2Speen() end
-    if setAntiBatV2SpeenVisual then pcall(setAntiBatV2SpeenVisual, antiBatV2SpeenEnabled) end
-    if mobBtnRefs and mobBtnRefs.antiBatV2 then pcall(mobBtnRefs.antiBatV2, antiBatV2SpeenEnabled) end
-    pcall(saveConfig)
-end
-_G.toggleAntiBatV2Speen = toggleAntiBatV2Speen
-_G.startAntiBatV2Speen = startAntiBatV2Speen
-_G.stopAntiBatV2Speen = stopAntiBatV2Speen
-
-
--- ============================================================
--- E01 WARNING + flags (ragdoll timers handled by VX7 RagdollTimer below)
--- ============================================================
-enemyRagdollTimerEnabled = enemyRagdollTimerEnabled ~= false
-e01WarningEnabled = (e01WarningEnabled ~= false)
-e01WarningScale = tonumber(e01WarningScale) or 1
-
-do
-    local gen, board, timer = 0, nil, nil
-    local lastCarry = false
-    local lastTriggered = -math.huge
-    local elapsed = 0
-    local function e01Clear()
-        gen += 1
-        if timer then pcall(function() timer:Disconnect() end) timer = nil end
-        if board then pcall(function() board:Destroy() end) board = nil end
-    end
-    local function e01Show()
-        e01Clear()
-        local myGen = gen
-        local sg = Instance.new("ScreenGui")
-        sg.Name = "Visible_WARNING_E01"
-        sg.ResetOnSpawn = false
-        sg.IgnoreGuiInset = true
-        sg.DisplayOrder = 10050
-        sg.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-        pcall(function()
-            if parentGui then parentGui(sg)
-            else
-                local ok = pcall(function() sg.Parent = game:GetService("CoreGui") end)
-                if not ok then sg.Parent = LP:WaitForChild("PlayerGui") end
-            end
-        end)
-        board = sg
-        local f = Instance.new("Frame", sg)
-        f.AnchorPoint = Vector2.new(0.5, 0)
-        f.Position = UDim2.new(0.5, 0, 0, 58)
-        f.Size = UDim2.fromOffset(158, 38)
-        f.BackgroundColor3 = Color3.fromRGB(8, 14, 28)
-        f.BackgroundTransparency = 0.08
-        f.BorderSizePixel = 0
-        f.ZIndex = 10051
-        Instance.new("UICorner", f).CornerRadius = UDim.new(0, 12)
-        local st = Instance.new("UIStroke", f)
-        st.Color = Color3.fromRGB(70, 170, 255)
-        st.Thickness = 1.4
-        st.Transparency = 0.08
-        local title = Instance.new("TextLabel", f)
-        title.Size = UDim2.new(1, 0, 0, 16)
-        title.Position = UDim2.fromOffset(0, 1)
-        title.BackgroundTransparency = 1
-        title.Text = "WARNING E01"
-        title.Font = Enum.Font.GothamBlack
-        title.TextSize = 10
-        title.TextColor3 = Color3.fromRGB(255, 255, 255)
-        title.ZIndex = 10052
-        local sub = Instance.new("TextLabel", f)
-        sub.Size = UDim2.new(1, 0, 0, 18)
-        sub.Position = UDim2.fromOffset(0, 16)
-        sub.BackgroundTransparency = 1
-        sub.Font = Enum.Font.GothamBold
-        sub.TextSize = 11
-        sub.TextColor3 = Color3.fromRGB(120, 200, 255)
-        sub.ZIndex = 10052
-        local now = os.clock()
-        timer = RunService.RenderStepped:Connect(function()
-            if myGen ~= gen or not board or not board.Parent then return end
-            local left = math.max(0, 3 - (os.clock() - now))
-            if left > 0 then
-                sub.Text = string.format("SAFE IN %.2fs", left)
-                return
-            end
-            sub.Text = "READY TO STEAL"
-            sub.TextColor3 = Color3.fromRGB(40, 220, 90)
-            st.Color = Color3.fromRGB(40, 220, 90)
-            if timer then timer:Disconnect() timer = nil end
-            task.delay(1.6, function()
-                if myGen == gen then e01Clear() end
-            end)
-        end)
-    end
-    local function holding()
-        local char = LP.Character
-        if not char then return false end
-        for _, attr in ipairs({"Carrying", "IsCarrying", "HasBrainrot", "Holding", "Stealing"}) do
-            if char:GetAttribute(attr) == true or LP:GetAttribute(attr) == true then
-                return true
-            end
-        end
-        for _, t in ipairs(char:GetChildren()) do
-            if t:IsA("Tool") or t:IsA("Model") then
-                local n = string.lower(t.Name)
-                if string.find(n, "bat", 1, true) or string.find(n, "slap", 1, true) then
-                    continue
-                end
-                if string.find(n, "brain", 1, true) or string.find(n, "animal", 1, true)
-                    or string.find(n, "pet", 1, true) or t:GetAttribute("Brainrot")
-                    or t:FindFirstChild("PromptAttachment", true) then
-                    return true
-                end
-                if t:IsA("Tool") and not string.find(n, "bat", 1, true) then
-                    return true
-                end
-            end
-        end
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        if hum and hum.Sit then return true end
-        return false
-    end
-    RunService.Heartbeat:Connect(function(dt)
-        elapsed += dt
-        if elapsed < 0.08 then return end
-        elapsed = 0
-        if not e01WarningEnabled then return end
-        local nowHold = holding()
-        if nowHold ~= lastCarry and os.clock() - lastTriggered > 2.4 then
-            lastTriggered = os.clock()
-            e01Show()
-        end
-        lastCarry = nowHold
-    end)
-    LP.CharacterAdded:Connect(function()
-        lastCarry = false
-        lastTriggered = -math.huge
-        e01Clear()
-    end)
-    _G._VisibleE01Show = e01Show
-    
-_G._VisibleE01Stop = e01Clear
-end
-
--- BODY LOCK (Zurich)
-bodyLockEnabled = bodyLockEnabled == true
-do
-    local conn, target, lastScan = nil, nil, 0
-    local RANGE = 20
-    local controlledHum, controlledRoot, origAuto
-    local function release()
-        if controlledRoot and controlledRoot.Parent then
-            local av = controlledRoot.AssemblyAngularVelocity
-            controlledRoot.AssemblyAngularVelocity = Vector3.new(av.X, 0, av.Z)
-        end
-        if controlledHum and controlledHum.Parent and origAuto ~= nil then
-            controlledHum.AutoRotate = origAuto
-        end
-        controlledHum, controlledRoot, origAuto = nil, nil, nil
-    end
-    local function valid(plr)
-        if not plr or plr == LP or not plr.Character then return false end
-        local hum = plr.Character:FindFirstChildOfClass("Humanoid")
-        local root = plr.Character:FindFirstChild("HumanoidRootPart")
-        return hum and hum.Health > 0 and root
-    end
-    local function closest(myRoot)
-        local best, bestD = nil, RANGE
-        for _, plr in ipairs(Players:GetPlayers()) do
-            if valid(plr) then
-                local root = plr.Character:FindFirstChild("HumanoidRootPart")
-                local d = (root.Position - myRoot.Position).Magnitude
-                if d <= bestD then best, bestD = plr, d end
-            end
-        end
-        return best
-    end
-    local function stop()
-        if conn then pcall(function() conn:Disconnect() end) conn = nil end
-        release()
-        target = nil
-    end
-    local function start()
-        if conn then return end
-        conn = RunService.RenderStepped:Connect(function()
-            if not bodyLockEnabled then return end
-            local char = LP.Character
-            local hum = char and char:FindFirstChildOfClass("Humanoid")
-            local root = char and char:FindFirstChild("HumanoidRootPart")
-            if not hum or hum.Health <= 0 or not root then release() return end
-            if hum.PlatformStand or hum:GetState() == Enum.HumanoidStateType.Ragdoll then release() return end
-            if LP:GetAttribute("Stealing") == true and (autoBatEnabled or batAimbotEnabled) then
-                release(); target = nil; return
-            end
-            local now = os.clock()
-            if not valid(target) or now - lastScan >= 0.15 then
-                target = closest(root)
-                lastScan = now
-            end
-            local tRoot = target and target.Character and target.Character:FindFirstChild("HumanoidRootPart")
-            if not tRoot then release() return end
-            if (tRoot.Position - root.Position).Magnitude > RANGE then
-                release(); target = nil; return
-            end
-            local look = Vector3.new(tRoot.Position.X, root.Position.Y, tRoot.Position.Z)
-            local dir = look - root.Position
-            if dir.Magnitude > 0.05 then
-                if controlledHum ~= hum then
-                    release()
-                    controlledHum, controlledRoot, origAuto = hum, root, hum.AutoRotate
-                    hum.AutoRotate = false
-                end
-                dir = dir.Unit
-                local cur = math.rad(root.Orientation.Y)
-                local want = math.atan2(-dir.X, -dir.Z)
-                local ang = math.atan2(math.sin(want - cur), math.cos(want - cur))
-                local av = root.AssemblyAngularVelocity
-                root.AssemblyAngularVelocity = Vector3.new(av.X, math.clamp(ang * 18, -30, 30), av.Z)
-            end
-        end)
-    end
-    _G._VisibleSetBodyLock = function(on)
-        bodyLockEnabled = on == true
-        if bodyLockEnabled then start() else stop() end
-    end
-    LP.CharacterAdded:Connect(function()
-        release(); target = nil
-    end)
-    if bodyLockEnabled then start() end
-end
-
--- MEDUSA STEAL DELAY (Zurich)
-medusaStealDelayEnabled = medusaStealDelayEnabled ~= false
-do
-    local ignoreUntil = 0
-    local function ignoring()
-        return medusaStealDelayEnabled == true and tick() < ignoreUntil
-    end
-    _G._VisibleMedusaIgnoreUntil = function()
-        return ignoring()
-    end
-    _G._VisibleMedusaHit = function()
-        if not medusaStealDelayEnabled then return false end
-        ignoreUntil = tick() + 4.2
-        if Steal and Steal.AutoStealEnabled and type(stopAutoSteal) == "function" and type(startAutoSteal) == "function" then
-            -- keep steal running through the stone window; restart after delay
-            task.delay(4.2, function()
-                if not medusaStealDelayEnabled then return end
-                if Steal.AutoStealEnabled then
-                    pcall(stopAutoSteal)
-                    pcall(startAutoSteal)
-                end
-            end)
-        end
-        return true
-    end
-    LP.CharacterAdded:Connect(function(char)
-        task.defer(function()
-            local function watch(part)
-                if not part or not part:IsA("BasePart") then return end
-                part:GetPropertyChangedSignal("Anchored"):Connect(function()
-                    if part.Anchored and medusaStealDelayEnabled then
-                        pcall(_G._VisibleMedusaHit)
-                    end
-                end)
-            end
-            for _, d in ipairs(char:GetDescendants()) do watch(d) end
-            char.DescendantAdded:Connect(watch)
-        end)
-    end)
-end
-
-
--- ============================================================
--- X-RAY SUITE (Ambitious): Plot X-Ray + Brainrot X-Ray + Transparent Tools
--- One master toggle drives all three.
--- ============================================================
-local xraySuiteEnabled = false
-_G.AmbitiousBrainrotXRayEnabled = false
-_G.AmbitiousTransparentToolsEnabled = false
-
-_G._AmbitiousXRayFolders = {
-    "Base", "PlotSign", "FriendPanel", "Cash", "Laser",
-    "Decorations", "Skin", "Unlock", "Purchases"
-}
-_G._AmbitiousXRayOrigTrans = {}
-_G._AmbitiousXRayConns = {}
-_G._AmbitiousXRayLoopId = 0
-
-local function setXRayTargetTransparency(instance, alphaPercent, loopId)
-    if not instance then return end
-    if loopId and loopId ~= _G._AmbitiousXRayLoopId then return end
-    local function apply(obj)
-        if not obj or not obj.Parent then return end
-        if obj:IsA("BasePart") then
-            if _G._AmbitiousXRayOrigTrans[obj] == nil then
-                _G._AmbitiousXRayOrigTrans[obj] = obj.Transparency
-            end
-            local orig = _G._AmbitiousXRayOrigTrans[obj]
-            if type(orig) == "number" and orig < 1 then
-                local target = orig + (1 - orig) * alphaPercent
-                if math.abs(obj.Transparency - target) > 0.01 then obj.Transparency = target end
-            end
-        elseif obj:IsA("TextLabel") or obj:IsA("TextButton") then
-            if _G._AmbitiousXRayOrigTrans[obj] == nil then
-                _G._AmbitiousXRayOrigTrans[obj] = { text = obj.TextTransparency, bg = obj.BackgroundTransparency }
-            end
-            local orig = _G._AmbitiousXRayOrigTrans[obj]
-            if type(orig) == "table" then
-                if orig.text and orig.text < 1 then
-                    local t = orig.text + (1 - orig.text) * alphaPercent
-                    if math.abs(obj.TextTransparency - t) > 0.01 then obj.TextTransparency = t end
-                end
-                if orig.bg and orig.bg < 1 then
-                    local t = orig.bg + (1 - orig.bg) * alphaPercent
-                    if math.abs(obj.BackgroundTransparency - t) > 0.01 then obj.BackgroundTransparency = t end
-                end
-            end
-        elseif obj:IsA("Frame") or obj:IsA("ScrollingFrame") then
-            if _G._AmbitiousXRayOrigTrans[obj] == nil then
-                _G._AmbitiousXRayOrigTrans[obj] = obj.BackgroundTransparency
-            end
-            local orig = _G._AmbitiousXRayOrigTrans[obj]
-            if type(orig) == "number" and orig < 1 then
-                local t = orig + (1 - orig) * alphaPercent
-                if math.abs(obj.BackgroundTransparency - t) > 0.01 then obj.BackgroundTransparency = t end
-            end
-        elseif obj:IsA("ImageLabel") or obj:IsA("ImageButton") then
-            if _G._AmbitiousXRayOrigTrans[obj] == nil then
-                _G._AmbitiousXRayOrigTrans[obj] = { img = obj.ImageTransparency, bg = obj.BackgroundTransparency }
-            end
-            local orig = _G._AmbitiousXRayOrigTrans[obj]
-            if type(orig) == "table" then
-                if orig.img and orig.img < 1 then
-                    local t = orig.img + (1 - orig.img) * alphaPercent
-                    if math.abs(obj.ImageTransparency - t) > 0.01 then obj.ImageTransparency = t end
-                end
-                if orig.bg and orig.bg < 1 then
-                    local t = orig.bg + (1 - orig.bg) * alphaPercent
-                    if math.abs(obj.BackgroundTransparency - t) > 0.01 then obj.BackgroundTransparency = t end
-                end
-            end
-        elseif obj:IsA("Decal") or obj:IsA("Texture") then
-            if _G._AmbitiousXRayOrigTrans[obj] == nil then
-                _G._AmbitiousXRayOrigTrans[obj] = obj.Transparency
-            end
-            local orig = _G._AmbitiousXRayOrigTrans[obj]
-            if type(orig) == "number" and orig < 1 then
-                local t = orig + (1 - orig) * alphaPercent
-                if math.abs(obj.Transparency - t) > 0.01 then obj.Transparency = t end
-            end
-        end
-    end
-    pcall(apply, instance)
-    for _, d in ipairs(instance:GetDescendants()) do
-        if loopId and loopId ~= _G._AmbitiousXRayLoopId then return end
-        pcall(apply, d)
-    end
-end
-
-local function trackXRaySubtree(root, alphaPercent, loopId)
-    if not root then return end
-    if loopId ~= _G._AmbitiousXRayLoopId then return end
-    setXRayTargetTransparency(root, alphaPercent, loopId)
-    table.insert(_G._AmbitiousXRayConns, root.DescendantAdded:Connect(function(obj)
-        if loopId ~= _G._AmbitiousXRayLoopId then return end
-        setXRayTargetTransparency(obj, alphaPercent, loopId)
-    end))
-end
-
-local function processPlotXRay(plot, alphaPercent, loopId)
-    if not plot or loopId ~= _G._AmbitiousXRayLoopId then return end
-    for _, fname in ipairs(_G._AmbitiousXRayFolders) do
-        if loopId ~= _G._AmbitiousXRayLoopId then return end
-        trackXRaySubtree(plot:FindFirstChild(fname), alphaPercent, loopId)
-    end
-    local animalPodiums = plot:FindFirstChild("AnimalPodiums")
-    if animalPodiums then
-        local function processPodium(podium)
-            for _, child in ipairs(podium:GetChildren()) do
-                if child.Name == "Claim" then
-                    trackXRaySubtree(child, alphaPercent, loopId)
-                elseif child.Name == "Base" then
-                    trackXRaySubtree(child:FindFirstChild("Decorations"), alphaPercent, loopId)
-                elseif child:IsA("Model") and child.Name ~= "Decorations" then
-                    trackXRaySubtree(child, alphaPercent, loopId)
-                end
-            end
-        end
-        for _, podium in ipairs(animalPodiums:GetChildren()) do processPodium(podium) end
-        table.insert(_G._AmbitiousXRayConns, animalPodiums.ChildAdded:Connect(function(podium)
-            if loopId ~= _G._AmbitiousXRayLoopId then return end
-            task.wait(0.1)
-            processPodium(podium)
-        end))
-    end
-end
-
-local function applyTransparencyToAllPlotsXRay(alphaPercent, loopId)
-    local plotsFolder = workspace:FindFirstChild("Plots")
-    if not plotsFolder then return end
-    for _, plot in ipairs(plotsFolder:GetChildren()) do
-        if loopId ~= _G._AmbitiousXRayLoopId then return end
-        processPlotXRay(plot, alphaPercent, loopId)
-        task.wait()
-    end
-    table.insert(_G._AmbitiousXRayConns, plotsFolder.ChildAdded:Connect(function(plot)
-        if loopId ~= _G._AmbitiousXRayLoopId then return end
-        task.wait(0.2)
-        processPlotXRay(plot, alphaPercent, loopId)
-    end))
-end
-
-local function setPlotXRay(enabled)
-    for _, conn in ipairs(_G._AmbitiousXRayConns) do
-        if typeof(conn) == "RBXScriptConnection" then pcall(function() conn:Disconnect() end) end
-    end
-    _G._AmbitiousXRayConns = {}
-    _G._AmbitiousXRayLoopId = _G._AmbitiousXRayLoopId + 1
-    local currentLoopId = _G._AmbitiousXRayLoopId
-    if enabled then
-        local alphaPercent = 0.5
-        task.spawn(function()
-            while currentLoopId == _G._AmbitiousXRayLoopId and not workspace:FindFirstChild("Plots") do
-                task.wait(0.5)
-            end
-            if currentLoopId ~= _G._AmbitiousXRayLoopId then return end
-            pcall(applyTransparencyToAllPlotsXRay, alphaPercent, currentLoopId)
-        end)
-    else
-        local snapshot = _G._AmbitiousXRayOrigTrans
-        _G._AmbitiousXRayOrigTrans = {}
-        for obj, orig in pairs(snapshot) do
-            pcall(function()
-                if not obj or not obj.Parent then return end
-                if obj:IsA("BasePart") and type(orig) == "number" then
-                    obj.Transparency = orig
-                elseif (obj:IsA("TextLabel") or obj:IsA("TextButton")) and type(orig) == "table" then
-                    obj.TextTransparency = orig.text
-                    obj.BackgroundTransparency = orig.bg
-                elseif (obj:IsA("Frame") or obj:IsA("ScrollingFrame")) and type(orig) == "number" then
-                    obj.BackgroundTransparency = orig
-                elseif (obj:IsA("ImageLabel") or obj:IsA("ImageButton")) and type(orig) == "table" then
-                    obj.ImageTransparency = orig.img
-                    obj.BackgroundTransparency = orig.bg
-                elseif (obj:IsA("Decal") or obj:IsA("Texture")) and type(orig) == "number" then
-                    obj.Transparency = orig
-                end
-            end)
-        end
-    end
-end
-
--- Brainrot X-Ray
-_G._AmbitiousBrainrotXRay = {
-    enabled = false,
-    trans = 0.85,
-    saved = {},
-    conns = {},
-    scanId = 0,
-    names = nil,
-}
-_G._AmbitiousBrainrotXRay.loadNames = function()
-    local BRX = _G._AmbitiousBrainrotXRay
-    if BRX.names then return end
-    BRX.names = {}
-    pcall(function()
-        local RS = game:GetService("ReplicatedStorage")
-        local datas = RS:FindFirstChild("Datas") or RS:FindFirstChild("Data")
-        local animals = datas and (datas:FindFirstChild("Animals") or datas:FindFirstChild("Animal"))
-        if animals then
-            for _, child in ipairs(animals:GetChildren()) do
-                BRX.names[child.Name] = true
-            end
-        end
-        for _, m in ipairs(RS:GetDescendants()) do
-            if m.Name == "Animals" or m.Name == "AnimalList" then
-                pcall(function()
-                    local ok, t = pcall(require, m)
-                    if ok and type(t) == "table" then
-                        for k, v in pairs(t) do
-                            if type(k) == "string" then BRX.names[k] = true end
-                            if type(v) == "table" and type(v.Name) == "string" then BRX.names[v.Name] = true end
-                            if type(v) == "string" then BRX.names[v] = true end
-                        end
-                    end
-                end)
-            end
-        end
-    end)
-    if not next(BRX.names) then
-        BRX.names = setmetatable({}, { __index = function() return true end })
-    end
-end
-_G._AmbitiousBrainrotXRay.isHitbox = function(o)
-    local n = string.lower(o.Name or "")
-    return (string.find(n, "hit") or string.find(n, "target") or string.find(n, "box")
-        or string.find(n, "root") or string.find(n, "collect") or string.find(n, "prompt")) ~= nil
-end
-_G._AmbitiousBrainrotXRay.applyOne = function(o)
-    local BRX = _G._AmbitiousBrainrotXRay
-    if not (o:IsA("BasePart") or o:IsA("Decal") or o:IsA("Texture")) then return end
-    local orig = BRX.saved[o]
-    if orig == nil then
-        orig = o.Transparency
-        if orig > 0.5 and orig < 0.99 and o:IsA("BasePart") and BRX.isHitbox(o) then orig = 1 end
-        BRX.saved[o] = orig
-    end
-    if orig < 0.5 and o.Transparency ~= BRX.trans then
-        o.Transparency = BRX.trans
-    end
-end
-_G._AmbitiousBrainrotXRay.applyModel = function(m)
-    for _, o in ipairs(m:GetDescendants()) do
-        _G._AmbitiousBrainrotXRay.applyOne(o)
-    end
-end
-_G._AmbitiousBrainrotXRay.isAnimal = function(m)
-    local BRX = _G._AmbitiousBrainrotXRay
-    return m:IsA("Model") and BRX.names and BRX.names[m.Name] == true
-end
-_G._AmbitiousBrainrotXRay.animalAncestor = function(inst)
-    local BRX = _G._AmbitiousBrainrotXRay
-    local p = inst.Parent
-    for _ = 1, 5 do
-        if not p or p == workspace then return nil end
-        if p:IsA("Model") and BRX.names and BRX.names[p.Name] then return p end
-        p = p.Parent
-    end
-    return nil
-end
-_G._AmbitiousBrainrotXRay.restoreAll = function()
-    local BRX = _G._AmbitiousBrainrotXRay
-    local snapshot = BRX.saved
-    BRX.saved = {}
-    for o, orig in pairs(snapshot) do
-        pcall(function()
-            if o and o.Parent then o.Transparency = orig end
-        end)
-    end
-end
-function _G.AmbitiousSetBrainrotXRay(on)
-    local BRX = _G._AmbitiousBrainrotXRay
-    on = on and true or false
-    BRX.enabled = on
-    _G.AmbitiousBrainrotXRayEnabled = on
-    for _, c in ipairs(BRX.conns) do pcall(function() c:Disconnect() end) end
-    BRX.conns = {}
-    BRX.scanId = BRX.scanId + 1
-    if not on then BRX.restoreAll(); return end
-    BRX.loadNames()
-    local myScan = BRX.scanId
-    task.spawn(function()
-        local n = 0
-        for _, d in ipairs(workspace:GetDescendants()) do
-            if BRX.scanId ~= myScan then return end
-            if BRX.isAnimal(d) then BRX.applyModel(d) end
-            if d:IsA("Model") and d.Parent and d.Parent.Name == "AnimalPodiums" then
-                if d.Name ~= "Base" and d.Name ~= "Decorations" then BRX.applyModel(d) end
-            end
-            n = n + 1
-            if n % 500 == 0 then task.wait() end
-        end
-    end)
-    table.insert(BRX.conns, workspace.DescendantAdded:Connect(function(inst)
-        if not BRX.enabled then return end
-        if inst:IsA("Model") then
-            if BRX.isAnimal(inst) then BRX.applyModel(inst)
-            elseif inst.Parent and inst.Parent.Name == "AnimalPodiums" and inst.Name ~= "Base" then
-                BRX.applyModel(inst)
-            end
-        elseif inst:IsA("BasePart") or inst:IsA("Decal") or inst:IsA("Texture") then
-            if BRX.animalAncestor(inst) then BRX.applyOne(inst) end
-        end
-    end))
-end
-
--- Transparent Tools (simple)
-local _ttConns = {}
-local _ttSaved = {}
-local function setTransparentTools(on)
-    _G.AmbitiousTransparentToolsEnabled = on == true
-    for _, c in ipairs(_ttConns) do pcall(function() c:Disconnect() end) end
-    _ttConns = {}
-    if not on then
-        local snap = _ttSaved
-        _ttSaved = {}
-        for o, orig in pairs(snap) do
-            pcall(function() if o and o.Parent then o.Transparency = orig end end)
-        end
-        return
-    end
-    local TRANSP = 0.5
-    local function applyTool(tool)
-        if not tool or not tool:IsA("Tool") then return end
-        for _, d in ipairs(tool:GetDescendants()) do
-            if d:IsA("BasePart") and d.Transparency < 1 then
-                if _ttSaved[d] == nil then _ttSaved[d] = d.Transparency end
-                d.Transparency = TRANSP
-            end
-        end
-        table.insert(_ttConns, tool.DescendantAdded:Connect(function(d)
-            if d:IsA("BasePart") and d.Transparency < 1 then
-                if _ttSaved[d] == nil then _ttSaved[d] = d.Transparency end
-                d.Transparency = TRANSP
-            end
-        end))
-    end
-    local function watchContainer(container)
-        if not container then return end
-        for _, ch in ipairs(container:GetChildren()) do
-            if ch:IsA("Tool") then applyTool(ch) end
-        end
-        table.insert(_ttConns, container.ChildAdded:Connect(function(ch)
-            if ch:IsA("Tool") then applyTool(ch) end
-        end))
-    end
-    watchContainer(LP:FindFirstChildOfClass("Backpack"))
-    if LP.Character then watchContainer(LP.Character) end
-    table.insert(_ttConns, LP.CharacterAdded:Connect(function(char)
-        if not _G.AmbitiousTransparentToolsEnabled then return end
-        task.wait(0.2)
-        watchContainer(char)
-        watchContainer(LP:FindFirstChildOfClass("Backpack"))
-    end))
-end
-
--- Master toggle
-function setXRaySuite(on)
-    xraySuiteEnabled = on == true
-    setPlotXRay(xraySuiteEnabled)
-    if _G.AmbitiousSetBrainrotXRay then _G.AmbitiousSetBrainrotXRay(xraySuiteEnabled) end
-    setTransparentTools(xraySuiteEnabled)
-end
-setXRay = setPlotXRay -- alias
-
--- ============================================================
--- KEEP MUSIC + INTRO SONG
--- ============================================================
-local KEEP_MUSIC_SONGS = {
-    "https://files.catbox.moe/f0wih0.mp3",
-    "https://files.catbox.moe/lprp3g.mp3",
-    "https://files.catbox.moe/akvg2m.mp3",
-    "https://files.catbox.moe/dtsp9i.mp3",
-    "https://files.catbox.moe/ddnbup.mp3",
-    "https://files.catbox.moe/h3cuo6.mp3",
-    "https://files.catbox.moe/2mw4g9.mp3",
-    "https://files.catbox.moe/x0zr5p.mp3",
-    "https://files.catbox.moe/24b3c5.mp3",
-    "https://files.catbox.moe/jvpu0j.mp3",
-    "rbxassetid://111051961329728",
-    "rbxassetid://75168161337918",
-    "rbxassetid://104260039274085",
-    "rbxassetid://92893445219567",
-}
-local KEEP_MUSIC_NAMES = {
-    "Song 1", "Song 2", "Song 3", "Song 4", "Song 5",
-    "Song 6", "Song 7", "Song 8", "Song 9", "Song 10",
-    "Song 11", "Song 12", "Song 13", "Song 14",
-}
-local previewLoading = false
-local previewSound = nil
-local previewCacheFile = "K7MusicPreview_cache"
-local keepMusicCacheFile = "K7KeepMusic_cache"
-
-local function stopKeepMusic()
-    keepMusicEnabled = false
-    if keepMusicLoopConn then pcall(function() keepMusicLoopConn:Disconnect() end); keepMusicLoopConn = nil end
-    if keepMusicSound and keepMusicSound.Parent then
-        pcall(function() keepMusicSound:Stop(); keepMusicSound:Destroy() end)
-    end
-    keepMusicSound = nil
-end
-
-local function stopPreview()
-    pcall(function()
-        if previewSound and previewSound.Parent then
-            previewSound:Stop()
-            previewSound:Destroy()
-            previewSound = nil
-        end
-    end)
-end
-
-local function playPreview(idx)
-    if previewLoading then return end
-    if not idx or idx < 1 or idx > #KEEP_MUSIC_SONGS then return end
-    previewLoading = true
-    stopPreview()
-    task.spawn(function()
-        pcall(function()
-            local url = KEEP_MUSIC_SONGS[idx]
-            local asset = nil
-            if type(url) == "string" and url:match("^rbxassetid://") then
-                asset = url
-            else
-                local contentBody = nil
-                if type(k7HttpGet) == "function" then
-                    contentBody = k7HttpGet(url)
-                end
-                if not contentBody then
-                    local ok, body = pcall(function() return game:HttpGet(url) end)
-                    if ok then contentBody = body end
-                end
-                if not contentBody or #contentBody < 100 then return end
-                if writefile then writefile(previewCacheFile, contentBody) end
-                asset = k7GetCustomAsset and k7GetCustomAsset(previewCacheFile) or nil
-                if not asset and getcustomasset then
-                    pcall(function() asset = getcustomasset(previewCacheFile) end)
-                end
-            end
-            if not asset then return end
-            local snd = Instance.new("Sound", game:GetService("SoundService"))
-            snd.SoundId = asset
-            snd.Volume = 0.7
-            snd.Looped = false
-            previewSound = snd
-            snd:Play()
-            task.delay(12, function()
-                if previewSound == snd then stopPreview() end
-            end)
-        end)
-        previewLoading = false
-    end)
-end
-
-local function startKeepMusic(songIdx)
-    stopKeepMusic()
-    keepMusicEnabled = true
-    keepMusicIndex = songIdx or keepMusicIndex or 1
-    if keepMusicIndex < 1 or keepMusicIndex > #KEEP_MUSIC_SONGS then keepMusicIndex = 1 end
-    task.spawn(function()
-        pcall(function()
-            local url = KEEP_MUSIC_SONGS[keepMusicIndex]
-            local asset = nil
-            if type(url) == "string" and url:match("^rbxassetid://") then
-                asset = url
-            else
-                local contentBody = nil
-                if type(k7HttpGet) == "function" then
-                    contentBody = k7HttpGet(url)
-                end
-                if not contentBody then
-                    local ok, body = pcall(function() return game:HttpGet(url) end)
-                    if ok then contentBody = body end
-                end
-                if not contentBody or #contentBody < 100 then return end
-                if not keepMusicEnabled then return end
-                if writefile then writefile(keepMusicCacheFile, contentBody) end
-                asset = k7GetCustomAsset and k7GetCustomAsset(keepMusicCacheFile) or nil
-                if not asset and getcustomasset then
-                    pcall(function() asset = getcustomasset(keepMusicCacheFile) end)
-                end
-            end
-            if not asset or not keepMusicEnabled then return end
-            local snd = Instance.new("Sound", game:GetService("SoundService"))
-            snd.Name = "K7KeepMusic"
-            snd.SoundId = asset
-            snd.Volume = 0.65
-            snd.Looped = true
-            snd.PlaybackSpeed = 1
-            keepMusicSound = snd
-            local t0 = os.clock()
-            while not snd.IsLoaded and (os.clock() - t0) < 15 do
-                task.wait(0.1)
-                if not keepMusicEnabled then return end
-            end
-            if not keepMusicEnabled then return end
-            snd:Play()
-            keepMusicLoopConn = snd.Stopped:Connect(function()
-                if keepMusicEnabled and keepMusicSound == snd then
-                    task.wait(0.15)
-                    if keepMusicEnabled and keepMusicSound == snd then
-                        pcall(function()
-                            snd.TimePosition = 0
-                            snd:Play()
-                        end)
-                    end
-                end
-            end)
-            task.spawn(function()
-                while keepMusicEnabled and keepMusicSound == snd do
-                    task.wait(2)
-                    if keepMusicEnabled and keepMusicSound == snd and not snd.IsPlaying then
-                        pcall(function()
-                            snd.TimePosition = 0
-                            snd:Play()
-                        end)
-                    end
-                end
-            end)
-        end)
-    end)
-end
-
-local function playIntroSong()
-    if not introEnabled then return end
-    while not game:IsLoaded() do task.wait(0.1) end
-    local SoundService = game:GetService("SoundService")
-    local introSong = Instance.new("Sound", SoundService)
-    introSong.Name = "IntroSong"
-    introSong.SoundId = "rbxassetid://96888529539074"
-    introSong.Volume = 0.55
-    introSong.TimePosition = 14
-    introSong:Play()
-    task.delay(15, function()
-        if introSong then introSong:Stop(); introSong:Destroy() end
-    end)
-end
-
--- ============================================================
---  VX7 Ragdoll Timer (All-in-One)
---  Player + Enemy ragdoll/medusa countdown billboards.
---  Default ragdoll = 2.5s | Medusa = 3.5s
---  Uses RagdollEndTime attribute when available for real time.
--- ============================================================
-
-local RagdollTimer = {}
-_G._VisibleRagdollTimer = RagdollTimer
-
-RagdollTimer.Config = {
-    playerEnabled        = false,
-    enemyEnabled         = false,
-    defaultRagdollTime   = 2.5,
-    defaultMedusaTime    = 3.5,
-    medusaPartThreshold  = 3,
-    updateInterval       = 0.05,
-    tickInterval         = 0.1,
-}
-
-local function _rtGuiParent()
-    local pg = nil
-    if parentGui then
-        local sg = Instance.new("Folder")
-        -- just resolve host via existing helper when parenting ScreenGuis
-    end
-    if _gethui then
-        pcall(function() pg = _gethui() end)
-    end
-    if not pg then
-        pcall(function() pg = game:GetService("CoreGui") end)
-    end
-    if not pg then
-        pcall(function() pg = LP:FindFirstChild("PlayerGui") or LP:WaitForChild("PlayerGui", 2) end)
-    end
-    return pg
-end
-
-local function isMedusa(char)
-    if not char then return false end
-    local count = 0
-    for _, d in ipairs(char:GetDescendants()) do
-        if d:IsA("BasePart") and d.Anchored and d.Transparency == 1 then
-            count += 1
-            if count >= RagdollTimer.Config.medusaPartThreshold then
-                return true
-            end
-        end
-    end
-    return false
-end
-
-local function getRagdollRemaining(char, hum, plr)
-    if not hum or hum.Health <= 0 then return false, nil end
-    local state = hum:GetState()
-    if state == Enum.HumanoidStateType.Physics
-        or state == Enum.HumanoidStateType.Ragdoll then
-        return true, nil
-    end
-    if hum.PlatformStand then return true, nil end
-
-    local serverTime = workspace:GetServerTimeNow()
-    local attr = nil
-    if plr then
-        attr = plr:GetAttribute("RagdollEndTime")
-    end
-    attr = attr or char:GetAttribute("RagdollEndTime") or hum:GetAttribute("RagdollEndTime")
-    if type(attr) == "number" and attr > serverTime then
-        return true, attr - serverTime
-    end
-    if state == Enum.HumanoidStateType.FallingDown then
-        return true, nil
-    end
-    return false, nil
-end
-
--- PLAYER RAGDOLL TIMER
-do
-    local connection, charConn
-    local generation = 0
-    local billboard
-
-    local function clearBillboard()
-        generation += 1
-        if billboard then
-            pcall(function() billboard:Destroy() end)
-            billboard = nil
-        end
-    end
-
-    local function showBillboard(seconds)
-        local char = LP.Character
-        local hrp  = char and char:FindFirstChild("HumanoidRootPart")
-        if not hrp then return end
-
-        generation += 1
-        local myGen = generation
-
-        local host = _rtGuiParent()
-        if host then
-            local old = host:FindFirstChild("RagCountdownBillboard")
-            if old then pcall(function() old:Destroy() end) end
-        end
-        pcall(function()
-            local pg = LP:FindFirstChild("PlayerGui")
-            if pg then
-                local old = pg:FindFirstChild("RagCountdownBillboard")
-                if old then old:Destroy() end
-            end
-        end)
-
-        local gui = Instance.new("BillboardGui")
-        gui.Name          = "RagCountdownBillboard"
-        gui.Adornee       = hrp
-        gui.Size          = UDim2.new(0, 64, 0, 32)
-        gui.StudsOffset   = Vector3.new(0, 2.3, 0)
-        gui.AlwaysOnTop   = true
-        gui.MaxDistance   = 120
-        local parented = false
-        if host then parented = pcall(function() gui.Parent = host end) end
-        if not parented or not gui.Parent then
-            pcall(function()
-                local pg = LP:FindFirstChild("PlayerGui") or LP:WaitForChild("PlayerGui", 1)
-                if pg then gui.Parent = pg end
-            end)
-        end
-        billboard = gui
-
-        local lbl = Instance.new("TextLabel")
-        lbl.Size                   = UDim2.fromScale(1, 1)
-        lbl.BackgroundTransparency = 1
-        lbl.Font                   = Enum.Font.GothamBlack
-        lbl.TextScaled             = false
-        lbl.TextSize               = 18
-        lbl.TextColor3             = Color3.fromRGB(255, 255, 255)
-        lbl.TextStrokeColor3       = Color3.new(0, 0, 0)
-        lbl.TextStrokeTransparency = 0
-        lbl.Parent = gui
-
-        task.spawn(function()
-            local remaining = tonumber(seconds) or RagdollTimer.Config.defaultRagdollTime
-            while myGen == generation and gui.Parent and remaining > 0 do
-                lbl.Text = string.format("%.1f", math.max(remaining, 0))
-                task.wait(RagdollTimer.Config.tickInterval)
-                remaining -= RagdollTimer.Config.tickInterval
-            end
-            if remaining <= 0 and myGen == generation and gui.Parent then
-                lbl.Text = "READY!"
-                task.wait(0.5)
-            end
-            if myGen == generation then
-                if gui.Parent then gui:Destroy() end
-                if billboard == gui then billboard = nil end
-            end
-        end)
-    end
-
-    local function startLoop()
-        if connection then connection:Disconnect(); connection = nil end
-        if charConn   then charConn:Disconnect();   charConn   = nil end
-        if not RagdollTimer.Config.playerEnabled then return end
-
-        local wasRagdolled = false
-        local acc = 0
-
-        connection = RunService.Heartbeat:Connect(function(dt)
-            if not RagdollTimer.Config.playerEnabled then
-                clearBillboard()
-                return
-            end
-            acc += dt or (1/60)
-            if acc < RagdollTimer.Config.updateInterval then return end
-            acc = 0
-
-            local char = LP.Character
-            if not char then return end
-            local hum = char:FindFirstChildOfClass("Humanoid")
-            if not hum or hum.Health <= 0 then return end
-
-            local ragdolled, remaining = getRagdollRemaining(char, hum, LP)
-            if ragdolled and not wasRagdolled then
-                showBillboard(remaining)
-            end
-            wasRagdolled = ragdolled
-        end)
-
-        charConn = LP.CharacterAdded:Connect(function()
-            task.wait(0.5)
-            wasRagdolled = false
-            clearBillboard()
-        end)
-    end
-
-    function RagdollTimer.SetPlayerEnabled(on)
-        RagdollTimer.Config.playerEnabled = on == true
-        ragdollGuiEnabled = RagdollTimer.Config.playerEnabled
-        if RagdollTimer.Config.playerEnabled then
-            startLoop()
-        else
-            if connection then connection:Disconnect(); connection = nil end
-            if charConn   then charConn:Disconnect();   charConn   = nil end
-            clearBillboard()
-        end
-    end
-end
-
--- ENEMY RAGDOLL TIMER
-do
-    local connection, removeConn
-    local tracked = {}
-    local active  = {}
-    local acc = 0
-
-    local function clearOne(player)
-        local data = active[player]
-        if not data then return end
-        data.token += 1
-        if data.positionConn then
-            data.positionConn:Disconnect()
-            data.positionConn = nil
-        end
-        if data.gui then
-            pcall(function() data.gui:Destroy() end)
-        end
-        active[player] = nil
-    end
-
-    local function clearAll()
-        local keys = {}
-        for k in pairs(active) do table.insert(keys, k) end
-        for _, p in ipairs(keys) do clearOne(p) end
-        table.clear(tracked)
-    end
-
-    local function showCountdown(player, char, seconds, kind)
-        local head = char and (char:FindFirstChild("Head") or char:FindFirstChild("HumanoidRootPart"))
-        if not head then return end
-
-        seconds = tonumber(seconds) or RagdollTimer.Config.defaultRagdollTime
-        kind    = kind == "medusa" and "medusa" or "ragdoll"
-
-        clearOne(player)
-
-        local host = _rtGuiParent()
-        local gui = Instance.new("BillboardGui")
-        gui.Name = "VisibleEnemyRagdoll"
-        gui.Adornee = head
-        gui.Size = UDim2.fromOffset(90, 28)
-        gui.StudsOffset = Vector3.new(0, 3.2, 0)
-        gui.AlwaysOnTop = true
-        gui.MaxDistance = 220
-        gui.LightInfluence = 0
-        local parented = false
-        if host then
-            parented = pcall(function() gui.Parent = host end)
-        end
-        if not parented or not gui.Parent then
-            pcall(function()
-                local pg = LP:FindFirstChild("PlayerGui")
-                if pg then gui.Parent = pg else gui.Parent = head end
-            end)
-        end
-        if not gui.Parent then
-            pcall(function() gui.Parent = head end)
-        end
-
-        local f = Instance.new("Frame", gui)
-        f.Size = UDim2.fromScale(1, 1)
-        f.BackgroundColor3 = Color3.fromRGB(8, 16, 28)
-        f.BackgroundTransparency = 0.72
-        f.BorderSizePixel = 0
-        Instance.new("UICorner", f).CornerRadius = UDim.new(0, 8)
-
-        local stroke = Instance.new("UIStroke", f)
-        stroke.Color = Color3.fromRGB(255, 255, 255)
-        stroke.Thickness = 1
-        stroke.Transparency = 0.15
-
-        local lab = Instance.new("TextLabel", f)
-        lab.Name = "T"
-        lab.Size = UDim2.fromScale(1, 1)
-        lab.BackgroundTransparency = 1
-        lab.Font = Enum.Font.GothamBold
-        lab.TextSize = 13
-        lab.TextColor3 = Color3.fromRGB(255, 255, 255)
-        lab.TextStrokeColor3 = Color3.new(0, 0, 0)
-        lab.TextStrokeTransparency = 0.2
-        lab.Text = ""
-
-        local data = { gui = gui, token = 1, effectType = kind, positionConn = nil }
-        active[player] = data
-        local myToken = data.token
-
-        task.spawn(function()
-            local remaining = seconds
-            while RagdollTimer.Config.enemyEnabled
-                and active[player] == data
-                and data.token == myToken
-                and gui.Parent
-                and remaining > 0
-            do
-                lab.Text = string.format("%.1fs", math.max(remaining, 0))
-                local c = player.Character
-                local h = c and (c:FindFirstChild("Head") or c:FindFirstChild("HumanoidRootPart"))
-                if h and gui.Adornee ~= h then
-                    gui.Adornee = h
-                end
-                task.wait(RagdollTimer.Config.tickInterval)
-                remaining -= RagdollTimer.Config.tickInterval
-            end
-
-            if RagdollTimer.Config.enemyEnabled
-                and active[player] == data
-                and data.token == myToken
-                and gui.Parent
-            then
-                lab.Text = "STEAL!"
-                while RagdollTimer.Config.enemyEnabled
-                    and active[player] == data
-                    and data.token == myToken
-                    and gui.Parent
-                do
-                    task.wait(RagdollTimer.Config.tickInterval)
-                    local c = player.Character
-                    local hum = c and c:FindFirstChildOfClass("Humanoid")
-                    if not hum or hum.Health <= 0 or c ~= char then break end
-                    local still
-                    if kind == "medusa" then
-                        still = isMedusa(c)
-                    else
-                        still = select(1, getRagdollRemaining(c, hum, player))
-                    end
-                    if not still then break end
-                    local h = c:FindFirstChild("Head") or c:FindFirstChild("HumanoidRootPart")
-                    if h and gui.Adornee ~= h then
-                        gui.Adornee = h
-                    end
-                end
-            end
-
-            if active[player] == data and data.token == myToken then
-                if gui.Parent then pcall(function() gui:Destroy() end) end
-                active[player] = nil
-            end
-        end)
-    end
-
-    local function startLoop()
-        if connection then connection:Disconnect(); connection = nil end
-        if removeConn then removeConn:Disconnect(); removeConn = nil end
-        clearAll()
-        if not RagdollTimer.Config.enemyEnabled then return end
-        acc = 0
-
-        connection = RunService.Heartbeat:Connect(function(dt)
-            if not RagdollTimer.Config.enemyEnabled then return end
-            acc += dt
-            if acc < RagdollTimer.Config.updateInterval then return end
-            acc = 0
-
-            local seen = {}
-            for _, player in ipairs(Players:GetPlayers()) do
-                if player ~= LP then
-                    seen[player] = true
-                    local char = player.Character
-                    local hum  = char and char:FindFirstChildOfClass("Humanoid")
-                    local state = tracked[player]
-
-                    if not state or state.character ~= char then
-                        state = { character = char, ragdolled = false, stoned = false }
-                        tracked[player] = state
-                        clearOne(player)
-                    end
-
-                    if hum and hum.Health > 0 then
-                        local ragdolled = getRagdollRemaining(char, hum, player)
-                        local stoned    = isMedusa(char)
-
-                        if stoned and not state.stoned then
-                            showCountdown(player, char, RagdollTimer.Config.defaultMedusaTime, "medusa")
-                        elseif ragdolled and not state.ragdolled and not stoned then
-                            local activeData = active[player]
-                            if not activeData or activeData.effectType ~= "medusa" then
-                                local _, remaining = getRagdollRemaining(char, hum, player)
-                                showCountdown(player, char, remaining or RagdollTimer.Config.defaultRagdollTime, "ragdoll")
-                            end
-                        end
-                        state.stoned    = stoned
-                        state.ragdolled = ragdolled
-                    else
-                        state.ragdolled = false
-                        state.stoned    = false
-                        clearOne(player)
-                    end
-                end
-            end
-
-            for p in pairs(tracked) do
-                if not seen[p] then
-                    tracked[p] = nil
-                    clearOne(p)
-                end
-            end
-        end)
-
-        removeConn = Players.PlayerRemoving:Connect(function(player)
-            tracked[player] = nil
-            clearOne(player)
-        end)
-    end
-
-    function RagdollTimer.SetEnemyEnabled(on)
-        RagdollTimer.Config.enemyEnabled = on == true
-        enemyRagdollTimerEnabled = RagdollTimer.Config.enemyEnabled
-        if RagdollTimer.Config.enemyEnabled then
-            startLoop()
-        else
-            if connection then connection:Disconnect(); connection = nil end
-            if removeConn then removeConn:Disconnect(); removeConn = nil end
-            clearAll()
-        end
-    end
-end
-
-function RagdollTimer.SetPlayerTime(seconds)
-    RagdollTimer.Config.defaultRagdollTime = tonumber(seconds) or 2.5
-end
-
-function RagdollTimer.SetMedusaTime(seconds)
-    RagdollTimer.Config.defaultMedusaTime = tonumber(seconds) or 3.5
-end
-
-function RagdollTimer.Destroy()
-    RagdollTimer.SetPlayerEnabled(false)
-    RagdollTimer.SetEnemyEnabled(false)
-end
-
--- legacy stubs so old callers don't error
-function createRagdollBillboard(duration, labelText, color)
-    return nil
-end
-function setupRagdollTriggers()
-end
-local function showStealCountdown(char)
-end
-_G._K7ShowStealCountdown = showStealCountdown
-
--- boot from current flags
--- Always on (no UI toggles)
-ragdollGuiEnabled = true
-enemyRagdollTimerEnabled = true
-task.defer(function()
-    RagdollTimer.SetPlayerEnabled(true)
-    RagdollTimer.SetEnemyEnabled(true)
 end)
-
-local function getSpeedThemeColors()
-    local th=getTheme()
-    local accent=th and th.ACCENT or Color3.fromRGB(0,190,255)
-    local accent2=th and th.ACCENT2 or Color3.fromRGB(0,140,225)
-    local gray=th and th.GRAY or Color3.fromRGB(120,155,205)
-    return accent,accent2,gray
-end
-local function setupSpeedIndicator(char)
-    local head=char:WaitForChild("Head",5);if not head then return end
-    local root=char:FindFirstChild("HumanoidRootPart") or head
-    pcall(function()
-        local old=head:FindFirstChild("K7SpeedBB")
-        if old then old:Destroy() end
-    end)
-    speedLabel=nil
-    local accent,accent2,gray=getSpeedThemeColors()
-    local bb=Instance.new("BillboardGui")
-    bb.Name="K7SpeedBB";bb.Size=UDim2.new(0,130,0,48);bb.StudsOffset=Vector3.new(0,3.2,0)
-    bb.Adornee=root
-    bb.AlwaysOnTop=true;bb.MaxDistance=80;bb.Parent=root
-    local discordLabel=Instance.new("TextLabel",bb)
-    discordLabel.Name="DiscordLbl";discordLabel.Size=UDim2.new(1,0,0.38,0)
-    discordLabel.BackgroundTransparency=1;discordLabel.Text=".gg/VisibleHub"
-    discordLabel.TextColor3=gray;discordLabel.Font=Enum.Font.GothamBold
-    discordLabel.TextScaled=true;discordLabel.TextStrokeTransparency=0.4
-    speedLabel=Instance.new("TextLabel",bb)
-    speedLabel.Name="SpeedLbl";speedLabel.Size=UDim2.new(1,0,0.55,0)
-    speedLabel.Position=UDim2.new(0,0,0.38,0);speedLabel.BackgroundTransparency=1
-    speedLabel.Text="0.0";speedLabel.TextColor3=accent
-    speedLabel.Font=Enum.Font.GothamBold;speedLabel.TextScaled=true
-    speedLabel.TextStrokeTransparency=0.35
-    local gr1=addShimmerToLabel(speedLabel,accent2,accent)
-    local gr2=addShimmerToLabel(discordLabel,gray,accent)
-    task.spawn(function()
-        local t=0
-        while bb and bb.Parent do
-            t=t+0.03
-            pcall(function()
-                gr1.Offset=Vector2.new(math.sin(t)*0.4,0)
-                gr2.Offset=Vector2.new(math.sin(t)*0.4,0)
-            end)
-            task.wait(0.05)
-        end
-    end)
-end
-local function getActiveMoveSpeed()
-    if laggerCarryActive or (laggerModeEnabled and carrySpeedActive) then return LAGGER_CARRY_SPEED
-    elseif laggerModeEnabled then return LAGGER_SPEED
-    elseif carrySpeedActive then return CS
-    else return NS end
-end
-
--- ============================================================
--- Movement helpers
--- ============================================================
-local _moveDt = 1/60
-local _speedActive = false
-local _lastHorizSpeed = 0
-local _actualSpeed = 0
-local _lastPos = nil
-local _lastPosT = 0
-
-local function applyImpulseVel(part, targetVel)
-    if not part or not part.Parent then return end
-    pcall(function()
-        local mass = part.AssemblyMass
-        if not mass or mass ~= mass or mass <= 0 then mass = 1 end
-        local current = part.AssemblyLinearVelocity
-        local delta = targetVel - current
-        part:ApplyImpulse(delta * mass)
-    end)
-end
-
-local function applyVel(part, targetVel)
-    applyImpulseVel(part, targetVel)
-end
-
-local function applyAngVel(part, targetAng)
-    if not part or not part.Parent then return end
-    pcall(function()
-        local mass = part.AssemblyMass
-        if not mass or mass <= 0 then mass = 1 end
-        local current = part.AssemblyAngularVelocity
-        local target = targetAng or Vector3.zero
-        part:ApplyAngularImpulse((target - current) * mass * 0.35)
-    end)
-end
-
--- ============================================================
--- ANTI-DIE / SPEED system
--- ============================================================
-local function isRagdollState(hum)
-    if not hum then return true end
-    local st=hum:GetState()
-    return hum.PlatformStand or st==Enum.HumanoidStateType.Physics or st==Enum.HumanoidStateType.Ragdoll
-end
-
-local MOVE_KEYS = {
-    [Enum.KeyCode.W] = true, [Enum.KeyCode.A] = true,
-    [Enum.KeyCode.S] = true, [Enum.KeyCode.D] = true,
-    [Enum.KeyCode.Up] = true, [Enum.KeyCode.Down] = true,
-    [Enum.KeyCode.Left] = true, [Enum.KeyCode.Right] = true,
-}
-
-lastMoveDir = lastMoveDir or Vector3.zero
-
-local velChecked = {}
-local hookedVelParts = {}
-
-local function setupVelChecked(char)
-    velChecked = {}
-    if not char then return end
-    local hrp = char:FindFirstChild("HumanoidRootPart") or char:WaitForChild("HumanoidRootPart", 5)
-    if hrp then velChecked[hrp] = true end
-    return hrp
-end
-
-local function hookVelHRP(hrp)
-    if not hrp or hookedVelParts[hrp] then return end
-    if type(getrawmetatable) ~= "function" or type(setreadonly) ~= "function" then return end
-    hookedVelParts[hrp] = true
-    local mt = getrawmetatable(hrp)
-    if not mt then return end
-    pcall(function()
-        setreadonly(mt, false)
-        local originalVelIndex = rawget(mt, "__index")
-        local wrapper = function(self, key)
-            if type(checkcaller) == "function" and not checkcaller() and velChecked[self] and (key == "AssemblyLinearVelocity" or key == "Velocity") then
-                local real
-                if type(originalVelIndex) == "function" then real = originalVelIndex(self, key)
-                elseif type(originalVelIndex) == "table" then real = originalVelIndex[key] end
-                if typeof(real) == "Vector3" and real.Magnitude > 20 then return real.Unit * 20 end
-                return real
-            end
-            if type(originalVelIndex) == "function" then return originalVelIndex(self, key)
-            elseif type(originalVelIndex) == "table" then return originalVelIndex[key] end
-        end
-        if type(newcclosure) == "function" then mt.__index = newcclosure(wrapper)
-        else mt.__index = wrapper end
-        setreadonly(mt, true)
-    end)
-end
-
-local function hookCharacterVelocity(char)
-    hookedVelParts = {}
-    local hrp = setupVelChecked(char)
-    hookVelHRP(hrp)
-end
-
-if LP.Character then task.defer(function() hookCharacterVelocity(LP.Character) end) end
-LP.CharacterAdded:Connect(function(char) task.defer(function() hookCharacterVelocity(char) end) end)
-
-local function applyASVelocitySpeed(dir, speed)
-    local char = LP.Character
-    local hum = char and char:FindFirstChildOfClass("Humanoid")
-    local root = char and char:FindFirstChild("HumanoidRootPart")
-    if not char or not hum or not root or hum.Health <= 0 then return end
-    if dir and dir.Magnitude > 0.05 then
-        pcall(function() if root.SetNetworkOwner then root:SetNetworkOwner(LP) end end)
-        local unit = dir.Unit
-        root.AssemblyLinearVelocity = Vector3.new(unit.X * speed, root.AssemblyLinearVelocity.Y, unit.Z * speed)
-        pcall(function() root.Velocity = Vector3.new(unit.X * speed, root.Velocity.Y, unit.Z * speed) end)
-    else
-        root.AssemblyLinearVelocity = Vector3.new(0, root.AssemblyLinearVelocity.Y, 0)
-        pcall(function() root.Velocity = Vector3.new(0, root.Velocity.Y, 0) end)
-    end
-end
-
-local _displaySpeed = 0
-local _speedConn = nil
-
-local function applyVelocitySpeed()
-    local char = LP.Character
-    local hum = char and char:FindFirstChildOfClass("Humanoid")
-    local root = char and char:FindFirstChild("HumanoidRootPart")
-    if not char or not hum or not root or hum.Health <= 0 then _displaySpeed = 0; return end
-    if autoBatEnabled or autoLeftEnabled or autoRightEnabled then
-        local hv = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z)
-        _displaySpeed = hv.Magnitude
-        return
-    end
-    pcall(function()
-        if hum.CameraOffset and hum.CameraOffset.Magnitude > 0.05 then
-            hum.CameraOffset = Vector3.new(0, 0, 0)
-        end
-    end)
-    if isRagdollState(hum) then
-        lastMoveDir = Vector3.zero
-        _displaySpeed = 0
-        return
-    end
-    local spd = getActiveMoveSpeed()
-    local md = hum.MoveDirection
-    local dir = nil
-    if md.Magnitude > 0.05 then
-        lastMoveDir = md
-        dir = md
-    elseif lastMoveDir.Magnitude > 0.05 then
-        local anyHeld = false
-        for key in pairs(MOVE_KEYS) do
-            if UIS:IsKeyDown(key) then anyHeld = true break end
-        end
-        if anyHeld then dir = lastMoveDir end
-    end
-    if dir and dir.Magnitude > 0.05 then
-        applyASVelocitySpeed(dir, spd)
-        _displaySpeed = spd
-    else
-        applyASVelocitySpeed(nil, 0)
-        _displaySpeed = 0
-    end
-end
-
-if _speedConn then pcall(function() _speedConn:Disconnect() end) end
-_speedConn = RunService.RenderStepped:Connect(function()
-    applyVelocitySpeed()
-    if speedLabel then speedLabel.Text = string.format("%.1f", _displaySpeed or 0) end
+frame.InputChanged:Connect(function(i)
+if i.UserInputType==_UIM or i.UserInputType==_UIT then inp2=i end
 end)
-
-LP.CharacterAdded:Connect(function(char)
-    task.wait(0.5)
-    setupSpeedIndicator(char)
-    setupRagdollTriggers()
-    if medusaCounterEnabled then setupMedusa(char) end
-    if batCounterEnabled then startBatCounter() end
-    if unwalkEnabled then task.wait(0.5); startUnwalk() end
-    hookCharacterVelocity(char)
+UIS.InputChanged:Connect(function(i)
+if i==inp2 and drag then local dx=i.Position.X-ds.X;local dy=i.Position.Y-ds.Y;frame.Position=_U(sp.X.Scale,sp.X.Offset+dx,sp.Y.Scale,sp.Y.Offset+dy);if sh and ss then sh.Position=_U(ss.X.Scale,ss.X.Offset+dx,ss.Y.Scale,ss.Y.Offset+dy)end end
 end)
-if LP.Character then
-    setupSpeedIndicator(LP.Character)
-    setupRagdollTriggers()
 end
-
-opponentSpeedEnabled = opponentSpeedEnabled ~= false
+makeDraggable(root,nil,true);local girlImg
+girlImg=_I(_IL,root);girlImg.Size=_Us(1,1);girlImg.Position=_U(0,0,0,0);girlImg[_BgT]=1;girlImg.Image="rbxassetid://92955877858671";girlImg.ScaleType=Enum.ScaleType.Crop;girlImg.ImageTransparency=0;girlImg[_ZI]=1;girlImg[_BSP]=0;girlImg[_ClD]=true;_I(_UCR,girlImg)[_CRad]=_UD(0,14)
+local bgShade=_I(_FR,root);bgShade.Size=_Us(1,1);bgShade.Position=_U(0,0,0,0);bgShade[_BgC]=_C(0,0,0);bgShade[_BgT]=1;bgShade[_BSP]=0;bgShade[_ZI]=1;_I(_UCR,bgShade)[_CRad]=_UD(0,14)
+local portrait=_I(_FR,root);portrait.Size=_U(1,0,0,122);portrait.Position=_U(0,0,0,0);portrait[_BgT]=1;portrait[_BSP]=0;portrait[_ClD]=false;portrait[_ZI]=2
 do
-    local oppGuis, lastPos, lastT, smooth = {}, {}, {}, {}
-    local host = LP:FindFirstChild("PlayerGui") or game:GetService("CoreGui")
-    local function oppClear(plr)
-        local g = oppGuis[plr]
-        if g then pcall(function() g:Destroy() end) oppGuis[plr] = nil end
-        lastPos[plr], lastT[plr], smooth[plr] = nil, nil, nil
-    end
-    local function oppMake(plr, head)
-        local bb = Instance.new("BillboardGui")
-        bb.Name = "VisibleOppSpeed"
-        bb.Adornee = head
-        bb.Size = UDim2.fromOffset(70, 20)
-        bb.StudsOffset = Vector3.new(0, 2.6, 0)
-        bb.AlwaysOnTop = true
-        bb.MaxDistance = 300
-        bb.ResetOnSpawn = false
-        bb.Parent = host
-        local lab = Instance.new("TextLabel", bb)
-        lab.Name = "S"
-        lab.Size = UDim2.fromScale(1, 1)
-        lab.BackgroundTransparency = 1
-        lab.Font = Enum.Font.GothamBold
-        lab.TextScaled = true
-        lab.TextColor3 = Color3.fromRGB(80, 200, 255)
-        lab.TextStrokeTransparency = 0.35
-        lab.Text = "0"
-        oppGuis[plr] = bb
-        return bb
-    end
-    RunService.Heartbeat:Connect(function()
-        if not opponentSpeedEnabled then
-            for plr in pairs(oppGuis) do oppClear(plr) end
-            return
-        end
-        local now = os.clock()
-        local seen = {}
-        for _, plr in ipairs(Players:GetPlayers()) do
-            if plr ~= LP and plr.Character then
-                seen[plr] = true
-                local head = plr.Character:FindFirstChild("Head")
-                local root = plr.Character:FindFirstChild("HumanoidRootPart")
-                if head and root then
-                    local g = oppGuis[plr]
-                    if not g or not g.Parent then g = oppMake(plr, head) end
-                    g.Adornee = head
-                    local pos = root.Position
-                    local prev, pt = lastPos[plr], lastT[plr]
-                    local measured
-                    if prev and pt and now - pt > 0.02 then
-                        local d = pos - prev
-                        measured = Vector3.new(d.X, 0, d.Z).Magnitude / math.max(now - pt, 1/120)
-                    else
-                        local v = root.AssemblyLinearVelocity
-                        measured = Vector3.new(v.X, 0, v.Z).Magnitude
-                    end
-                    lastPos[plr], lastT[plr] = pos, now
-                    local sm = smooth[plr] or measured
-                    sm = sm + (measured - sm) * 0.35
-                    if sm < 1.2 then sm = 0 end
-                    smooth[plr] = sm
-                    local lab = g:FindFirstChild("S")
-                    if lab then lab.Text = string.format("%.0f", sm) end
-                else
-                    oppClear(plr)
-                end
-            end
-        end
-        for plr in pairs(oppGuis) do
-            if not seen[plr] then oppClear(plr) end
-        end
-    end)
+local crimsonTitle=_I(_TL,portrait);crimsonTitle.Size=_U(1,0,0,30);crimsonTitle.Position=_U(0,0,0,10);crimsonTitle[_BgT]=1;crimsonTitle.Text="BOTTEGA";crimsonTitle[_TC3]=_C(0,0,0);crimsonTitle[_TSC]=_C(0,0,0);crimsonTitle[_TST]=0.35;crimsonTitle.Font=Enum.Font.FredokaOne;crimsonTitle[_TSz]=27;crimsonTitle[_TXAl]=_TXC;crimsonTitle[_ZI]=6
+local titleGrad=_I("UIGradient",crimsonTitle);titleGrad.Color=ColorSequence.new(_C(0,0,0));local crimsonGlow=_I(_USK,crimsonTitle);crimsonGlow.Color=_C(0,0,0);crimsonGlow.Transparency=0.08;crimsonGlow.Thickness=0.9
+local profileImage="rbxthumb://type=AvatarHeadShot&id="..tostring(LP.UserId).."&w=150&h=150";pcall(function()local img=_PL:GetUserThumbnailAsync(LP.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size150x150);if img and img~=""then profileImage=img end end)
+local halo=_I(_FR,portrait);halo.AnchorPoint=Vector2.new(0.5,0);halo.Position=_U(0.5,0,0,40);halo.Size=_U(0,80,0,80);halo[_BgC]=C.purple;halo[_BgT]=1;halo.Visible=false;halo[_BSP]=0;halo[_ZI]=4;_I(_UCR,halo)[_CRad]=_UD(0,40)
+local profileBg=_I(_FR,portrait);profileBg.AnchorPoint=Vector2.new(0.5,0);profileBg.Position=_U(0.5,0,0,44);profileBg.Size=_U(0,72,0,72);profileBg[_BgC]=C.dpurple;profileBg[_BgT]=1;profileBg.Visible=false;profileBg[_BSP]=0;profileBg[_ZI]=5;_I(_UCR,profileBg)[_CRad]=_UD(0,36);local pbs=_I(_USK,profileBg);pbs.Color=C.lpurple;pbs.Transparency=1;pbs.Thickness=1.7;local pbg=_I("UIGradient",profileBg);pbg.Color=ColorSequence.new({_CSK(0,_C(5,0,1)),_CSK(0.4,_C(105,3,18)),_CSK(0.72,_C(230,25,48)),_CSK(1,_C(20,0,4))});pbg.Rotation=45
+local avatar=_I(_IL,portrait);avatar.AnchorPoint=Vector2.new(0.5,0);avatar.Position=_U(0.5,0,0,48);avatar.Size=_U(0,64,0,64);avatar[_BgC]=C.void;avatar[_BgT]=0;avatar[_BSP]=0;avatar.Image=profileImage;avatar.ScaleType=Enum.ScaleType.Crop;avatar[_ZI]=6;_I(_UCR,avatar)[_CRad]=_UD(0,32);local avs=_I(_USK,avatar);avs.Color=C.border;avs.Transparency=1;avs.Thickness=0
 end
-
--- AUTO SWITCH ON CARRY
-local _autoSwitchWasSteal = false
-local _autoSwitchApplied = false
-
-local function isAutoSwitchEnabled()
-    if autoSwitchSpeedEnabled == true then return true end
-    if getgenv and getgenv().AntiSammyAutoSwitchSpeed == true then return true end
-    return false
+local headerDivider=_I(_FR,root);headerDivider.Size=_U(1,-34,0,1);headerDivider.Position=_U(0,17,0,122);headerDivider[_BgC]=_C(135,8,25);headerDivider[_BgT]=1;headerDivider[_BSP]=0;headerDivider[_ZI]=6;headerDivider.Visible=false
+ctrl=_I(_FR,root);ctrl.Size=_U(1,-26,1,-144);ctrl.Position=_U(0,13,0,132);ctrl[_BgT]=1;ctrl[_BSP]=0;ctrl[_ClD]=true;ctrl[_ZI]=2
+local TAB_NAMES={"Main","Move","Custom","Config"};local tabBtns={};local activePage=nil;tabStack=_I(_FR,root);tabStack.Size=_U(1,0,0,122);tabStack.Position=_U(0,0,0,0)
+tabStack[_BgT]=1;tabStack[_BSP]=0;tabStack[_ZI]=8;pageHost=_I(_FR,ctrl);pageHost.Size=_Us(1,1);pageHost.Position=_U(0,0,0,0);pageHost[_BgT]=1;pageHost[_BSP]=0;pageHost[_ClD]=true;pageHost[_ZI]=4
+local function makePage()
+local sf=_I(_SCF,pageHost);sf.Size=_U(1,0,1,0);sf[_BgT]=1;sf[_BSP]=0;sf.ScrollBarThickness=0;sf.ScrollBarImageColor3=C.purple;sf.AutomaticCanvasSize=Enum.AutomaticSize.Y;sf.CanvasSize=_U(0,0,0,0)
+sf.Visible=false;sf[_ZI]=4;local ll=_I("UIListLayout",sf);ll.SortOrder=Enum.SortOrder.LayoutOrder;ll.Padding=_UD(0,4);local pp=_I("UIPadding",sf);pp.PaddingLeft=_UD(0,10);pp.PaddingRight=_UD(0,16);pp.PaddingTop=_UD(0,10);pp.PaddingBottom=_UD(0,52)
+return sf
 end
-
-local function detectStealOrCarry(char, hum)
-    local okAttr, stealing = pcall(function()
-        return LP:GetAttribute("Stealing") == true
-            or char:GetAttribute("Stealing") == true
-            or char:GetAttribute("IsStealing") == true
-            or char:GetAttribute("Carrying") == true
-            or char:GetAttribute("IsCarrying") == true
-    end)
-    if okAttr and stealing then return true end
-    for _, child in ipairs(char:GetChildren()) do
-        if child:IsA("Tool") then
-            local n = child.Name:lower()
-            if not (n:find("bat", 1, true) or n:find("slap", 1, true) or n:find("medusa", 1, true)
-                or n:find("head", 1, true) or n:find("stone", 1, true)) then
-                return true
-            end
-        elseif child:IsA("Model") and child:FindFirstChildWhichIsA("BasePart", true) then
-            local n = child.Name:lower()
-            if n:find("brainrot", 1, true) or n:find("animal", 1, true) or n:find("carry", 1, true)
-                or n:find("grab", 1, true) or n:find("steal", 1, true) or n:find("hold", 1, true)
-                or n:find("skibidi", 1, true) or n:find("toilet", 1, true) then
-                return true
-            end
-        end
-    end
-    if hum then
-        local ws = hum.WalkSpeed
-        if type(ws) == "number" and ws > 0 and ws <= 25 and ws ~= 16 then return true end
-    end
-    return false
+local pages={};for _,n in ipairs(TAB_NAMES)do pages[n]=makePage()end
+local function switchTab(name)
+if activePage then activePage.Visible=false end;activePage=pages[name];activePage.Visible=true
+for n,btn in pairs(tabBtns)do
+if n==name then
+tw(btn,0.15,{BackgroundColor3=C.void,BackgroundTransparency=0});btn[_TC3]=C.white;local st=btn:FindFirstChildOfClass(_USK);if st then tw(st,0.15,{Color=C.border,Transparency=0.06,Thickness=1.5})end
+else
+tw(btn,0.15,{BackgroundColor3=C.void,BackgroundTransparency=0});btn[_TC3]=C.dim;local st=btn:FindFirstChildOfClass(_USK);if st then tw(st,0.15,{Color=C.border,Transparency=0.48,Thickness=1.15})end
 end
-
-function updateAutoSwitchSpeed()
-    if not isAutoSwitchEnabled() then
-        if _autoSwitchApplied then _autoSwitchApplied = false; _autoSwitchWasSteal = false end
-        return
-    end
-    local char = LP.Character
-    if not char then return end
-    local hum = char:FindFirstChildOfClass("Humanoid")
-    if not hum then return end
-    local isSteal = detectStealOrCarry(char, hum)
-    if isSteal == _autoSwitchWasSteal then return end
-    _autoSwitchWasSteal = isSteal
-    if isSteal then
-        carrySpeedActive = true
-        _autoSwitchApplied = true
-        if laggerCarryActive and not laggerModeEnabled then laggerModeEnabled = true end
-    else
-        if _autoSwitchApplied then
-            carrySpeedActive = false
-            _autoSwitchApplied = false
-        end
-    end
-    if type(refreshSpeedModeLabel) == "function" then pcall(refreshSpeedModeLabel) end
-    if mobBtnRefs then
-        if mobBtnRefs.carrySpeed then pcall(mobBtnRefs.carrySpeed, carrySpeedActive) end
-        if mobBtnRefs.lagger then pcall(mobBtnRefs.lagger, laggerModeEnabled) end
-        if mobBtnRefs.laggerCarry then
-            local lc = laggerCarryActive or (laggerModeEnabled and carrySpeedActive)
-            pcall(mobBtnRefs.laggerCarry, lc)
-        end
-    end
 end
-task.spawn(function()
-    while true do task.wait(0.1); pcall(updateAutoSwitchSpeed) end
+end
+_treg={}
+local function _ibp(btn)
+if not pages then return false end
+for _,page in pairs(pages)do
+if btn:IsDescendantOf(page)then
+return page~=activePage
+end
+end
+return false
+end
+pcall(function()
+game:GetService("ContextActionService"):BindActionAtPriority(
+"VH_GlobalTap",
+function(_,state,inp)
+if state~=Enum.UserInputState.Begin then return _CAP end;local x,y=inp.Position.X,inp.Position.Y;local tapInsideRoot=false;if root and root.Visible then local rp=root.AbsolutePosition;local rs=root[_AbS];tapInsideRoot=(x>=rp.X and x<=rp.X+rs.X and y>=rp.Y and y<=rp.Y+rs.Y) end
+for _,e in ipairs(_treg)do
+if not e.cd and not e.ibFired and e.btn[_AbS].X>0 and not _ibp(e.btn)then
+if tapInsideRoot and not e.btn:IsDescendantOf(root)then
+else
+local ap=e.btn.AbsolutePosition;local as=e.btn[_AbS];if x>=ap.X and x<=ap.X+as.X and y>=ap.Y and y<=ap.Y+as.Y then if e.fire then _ts(e.fire)end end
+end
+end
+end
+return _CAP
+end,
+false,2001,_UIT
+)
 end)
-
--- ============================================================
--- AUTO LEFT / AUTO RIGHT — 7UP path logic
--- ============================================================
-alConn, arConn = nil, nil
-alPhase, arPhase = 1, 1
-
-AP_L1 = Vector3.new(-476.48, -6.28, 92.73)
-AP_L2 = Vector3.new(-483.12, -4.95, 94.80)
-AP_R1 = Vector3.new(-476.16, -6.52, 25.62)
-AP_R2 = Vector3.new(-483.06, -5.03, 25.48)
-
-local AP_REACH_THRESHOLD = 1.5
-
-stopAutoLeft = function()
-    if alConn then alConn:Disconnect(); alConn = nil end
-    alPhase = 1
-    autoLeftEnabled = false
-    local char = LP.Character
-    local hrp = char and char:FindFirstChild("HumanoidRootPart")
-    local hum = char and char:FindFirstChildOfClass("Humanoid")
-    if hum then hum:Move(Vector3.zero, false) end
-    if hrp then hrp.AssemblyLinearVelocity = Vector3.new(0, hrp.AssemblyLinearVelocity.Y, 0) end
-    if autoLeftSetVisual then autoLeftSetVisual(false) end
-    if mobBtnRefs and mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(false) end
-    carrySpeedActive = true
-    if mobBtnRefs and mobBtnRefs.carrySpeed then mobBtnRefs.carrySpeed(true) end
-    if type(refreshSpeedModeLabel) == "function" then pcall(refreshSpeedModeLabel) end
+local function _ppop(btn)
+if not btn then return end
+local ok,isGui=pcall(function()return btn:IsA("GuiObject")end)
+if not ok or not isGui then return end;local okT,txt=pcall(function()return btn.Text end) if btn[_BgT]>=1 and(not okT or txt==nil or txt=="")then return end;local sc=btn:FindFirstChild("VHPop");if not sc then sc=_I("UIScale");sc.Name="VHPop";sc.Parent=btn end;sc.Scale=0.93;tw(sc,0.13,{Scale=1},_ESB) end
+local function _tc(btn,cb)
+local entry={btn=btn,cb=cb,cd=false,ibFired=false}
+local function fire()
+if entry.cd then return end;if _ibp(btn)then return end;if not(btn and btn.Parent)then return end;if btn[_AbS].X<=0 or btn[_AbS].Y<=0 then return end
+entry.cd=true;task.delay(0.25,function()entry.cd=false;entry.ibFired=false end) _ppop(btn);pcall(cb) end;entry.fire=fire;_ti(_treg,entry)
+local _pressedInside=false
+btn.InputBegan:Connect(function(i)
+if i.UserInputType==_UIB or i.UserInputType==_UIT then
+local ap=btn.AbsolutePosition;local as=btn[_AbS];local px,py=i.Position.X,i.Position.Y
+if px>=ap.X and px<=ap.X+as.X and py>=ap.Y and py<=ap.Y+as.Y then _pressedInside=true end
 end
-
-stopAutoRight = function()
-    if arConn then arConn:Disconnect(); arConn = nil end
-    arPhase = 1
-    autoRightEnabled = false
-    local char = LP.Character
-    local hrp = char and char:FindFirstChild("HumanoidRootPart")
-    local hum = char and char:FindFirstChildOfClass("Humanoid")
-    if hum then hum:Move(Vector3.zero, false) end
-    if hrp then hrp.AssemblyLinearVelocity = Vector3.new(0, hrp.AssemblyLinearVelocity.Y, 0) end
-    if autoRightSetVisual then autoRightSetVisual(false) end
-    if mobBtnRefs and mobBtnRefs.autoRight then mobBtnRefs.autoRight(false) end
-    carrySpeedActive = true
-    if mobBtnRefs and mobBtnRefs.carrySpeed then mobBtnRefs.carrySpeed(true) end
-    if type(refreshSpeedModeLabel) == "function" then pcall(refreshSpeedModeLabel) end
+end)
+btn.InputEnded:Connect(function(i)
+if i.UserInputType==_UIB or i.UserInputType==_UIT then
+if _pressedInside then
+local ap=btn.AbsolutePosition;local as=btn[_AbS];local px,py=i.Position.X,i.Position.Y
+if px>=ap.X and px<=ap.X+as.X and py>=ap.Y and py<=ap.Y+as.Y then entry.ibFired=true;fire() end
 end
-
-startAutoLeft = function()
-    if safeModeTryStart and not safeModeTryStart() then return end
-    if autoRightEnabled then stopAutoRight() end
-    if alConn then alConn:Disconnect(); alConn = nil end
-    alPhase = 1
-    autoLeftEnabled = true
-    carrySpeedActive = false
-    if mobBtnRefs and mobBtnRefs.carrySpeed then mobBtnRefs.carrySpeed(false) end
-    if type(refreshSpeedModeLabel) == "function" then pcall(refreshSpeedModeLabel) end
-
-    alConn = RunService.Heartbeat:Connect(function()
-        if not autoLeftEnabled then return end
-        local char = LP.Character
-        if not char then return end
-        local hrp = char:FindFirstChild("HumanoidRootPart")
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        if not hrp or not hum then return end
-        if isRagdollState(hum) then hum:Move(Vector3.zero, false); return end
-
-        local spd = tonumber(NS) or 60
-
-        if alPhase == 1 then
-            local tgt = Vector3.new(AP_L1.X, hrp.Position.Y, AP_L1.Z)
-            if (tgt - hrp.Position).Magnitude < AP_REACH_THRESHOLD then
-                alPhase = 2
-                return
-            end
-            local d = AP_L1 - hrp.Position
-            local mv = Vector3.new(d.X, 0, d.Z)
-            if mv.Magnitude > 0.1 then
-                mv = mv.Unit
-                hum:Move(mv, false)
-                hrp.AssemblyLinearVelocity = Vector3.new(mv.X * spd, hrp.AssemblyLinearVelocity.Y, mv.Z * spd)
-            end
-        else
-            local tgt = Vector3.new(AP_L2.X, hrp.Position.Y, AP_L2.Z)
-            if (tgt - hrp.Position).Magnitude < AP_REACH_THRESHOLD then
-                stopAutoLeft()
-                return
-            end
-            local d = AP_L2 - hrp.Position
-            local mv = Vector3.new(d.X, 0, d.Z)
-            if mv.Magnitude > 0.1 then
-                mv = mv.Unit
-                hum:Move(mv, false)
-                hrp.AssemblyLinearVelocity = Vector3.new(mv.X * spd, hrp.AssemblyLinearVelocity.Y, mv.Z * spd)
-            end
-        end
-    end)
+_pressedInside=false
 end
-
-startAutoRight = function()
-    if safeModeTryStart and not safeModeTryStart() then return end
-    if autoLeftEnabled then stopAutoLeft() end
-    if arConn then arConn:Disconnect(); arConn = nil end
-    arPhase = 1
-    autoRightEnabled = true
-    carrySpeedActive = false
-    if mobBtnRefs and mobBtnRefs.carrySpeed then mobBtnRefs.carrySpeed(false) end
-    if type(refreshSpeedModeLabel) == "function" then pcall(refreshSpeedModeLabel) end
-
-    arConn = RunService.Heartbeat:Connect(function()
-        if not autoRightEnabled then return end
-        local char = LP.Character
-        if not char then return end
-        local hrp = char:FindFirstChild("HumanoidRootPart")
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        if not hrp or not hum then return end
-        if isRagdollState(hum) then hum:Move(Vector3.zero, false); return end
-
-        local spd = tonumber(NS) or 60
-
-        if arPhase == 1 then
-            local tgt = Vector3.new(AP_R1.X, hrp.Position.Y, AP_R1.Z)
-            if (tgt - hrp.Position).Magnitude < AP_REACH_THRESHOLD then
-                arPhase = 2
-                return
-            end
-            local d = AP_R1 - hrp.Position
-            local mv = Vector3.new(d.X, 0, d.Z)
-            if mv.Magnitude > 0.1 then
-                mv = mv.Unit
-                hum:Move(mv, false)
-                hrp.AssemblyLinearVelocity = Vector3.new(mv.X * spd, hrp.AssemblyLinearVelocity.Y, mv.Z * spd)
-            end
-        else
-            local tgt = Vector3.new(AP_R2.X, hrp.Position.Y, AP_R2.Z)
-            if (tgt - hrp.Position).Magnitude < AP_REACH_THRESHOLD then
-                stopAutoRight()
-                return
-            end
-            local d = AP_R2 - hrp.Position
-            local mv = Vector3.new(d.X, 0, d.Z)
-            if mv.Magnitude > 0.1 then
-                mv = mv.Unit
-                hum:Move(mv, false)
-                hrp.AssemblyLinearVelocity = Vector3.new(mv.X * spd, hrp.AssemblyLinearVelocity.Y, mv.Z * spd)
-            end
-        end
-    end)
+end)
 end
-
-local ANTI_FLING_AIMBOT_LIN = 95
-local ANTI_FLING_AIMBOT_ANG = 20
-local function applyAimbotAntiFling(root)
-    if not root or not root.Parent then return end
-    pcall(function()
-        local v = root.AssemblyLinearVelocity
-        if v.Magnitude > ANTI_FLING_AIMBOT_LIN then root.AssemblyLinearVelocity = v.Unit * ANTI_FLING_AIMBOT_LIN end
-        if not antiBatV2SpeenEnabled and root.AssemblyAngularVelocity.Magnitude > ANTI_FLING_AIMBOT_ANG then root.AssemblyAngularVelocity = Vector3.zero end
-        local char = LP.Character
-        if char then
-            for _, p in ipairs(char:GetChildren()) do
-                if p:IsA("BasePart") and p ~= root then
-                    local pv = p.AssemblyLinearVelocity
-                    if pv.Magnitude > ANTI_FLING_AIMBOT_LIN * 1.15 then p.AssemblyLinearVelocity = pv.Unit * ANTI_FLING_AIMBOT_LIN end
-                    if not antiBatV2SpeenEnabled and p.AssemblyAngularVelocity.Magnitude > ANTI_FLING_AIMBOT_ANG then p.AssemblyAngularVelocity = Vector3.zero end
-                end
-            end
-        end
-    end)
+local _bindCaptureSeq=0;local _gpbk={
+_KC.ButtonA,_KC.ButtonB,_KC.ButtonX,_KC.ButtonY,
+_KC.ButtonL1,_KC.ButtonR1,_KC.ButtonL2,_KC.ButtonR2,
+_KC.ButtonL3,_KC.ButtonR3,_KC.ButtonSelect,_KC.ButtonStart,
+_KC.DPadLeft,_KC.DPadRight,_KC.DPadUp,_KC.DPadDown,
+}
+local function _bbc(onPicked,onCancel)
+_bindCaptureSeq=_bindCaptureSeq+1;local casName="VH_Bind_".._bindCaptureSeq;local active=true;local conn
+local function finish(kc,cancelled)
+if not active then return end;active=false;if conn then conn:Disconnect();conn=nil end
+pcall(function()game:GetService("ContextActionService"):UnbindAction(casName)end)
+if cancelled then if onCancel then onCancel()end
+elseif onPicked then onPicked(kc)end
 end
-
-runDrop=function()
-    if dropActive then return end
-    local char=LP.Character;if not char then return end
-    local root=char:FindFirstChild("HumanoidRootPart");if not root then return end
-    dropActive=true
-    local brainrot = nil
-    for _,tool in ipairs(char:GetChildren()) do
-        if tool:IsA("Tool") then brainrot = tool; break end
-    end
-    if brainrot then
-        local bp = LP:FindFirstChild("Backpack")
-        if bp then brainrot.Parent = bp end
-    end
-    local t0=tick();local dc
-    dc=RunService.Heartbeat:Connect(function()
-        local r=char and char:FindFirstChild("HumanoidRootPart")
-        if not r then dc:Disconnect();dropActive=false;return end
-        if tick()-t0>=DROP_ASCEND_DURATION then
-            dc:Disconnect()
-            local rp=RaycastParams.new();rp.FilterDescendantsInstances={char};rp.FilterType=Enum.RaycastFilterType.Exclude
-            local rr=workspace:Raycast(r.Position,Vector3.new(0,-2000,0),rp)
-            if rr then
-                local hum2=char:FindFirstChildOfClass("Humanoid")
-                local off=(hum2 and hum2.HipHeight or 2)+(r.Size.Y/2)
-                r.CFrame=CFrame.new(r.Position.X,rr.Position.Y+off,r.Position.Z)
-                r.AssemblyLinearVelocity=Vector3.new(0,0,0)
-            end
-            dropActive=false;return
-        end
-        r.AssemblyLinearVelocity=Vector3.new(r.AssemblyLinearVelocity.X,DROP_ASCEND_SPEED,r.AssemblyLinearVelocity.Z)
-    end)
-end
-
-local autoTPPaused = false
-local function doAutoTPDown(force)
-    local char = LP.Character
-    if not char then return end
-    local hrp = char:FindFirstChild("HumanoidRootPart")
-    if not hrp then return end
-    local hum2 = char:FindFirstChildOfClass("Humanoid")
-    if not hum2 then return end
-    if not force then
-        if hum2.FloorMaterial ~= Enum.Material.Air then return end
-        if not (hrp.Position.Y >= autoTPHeight) then return end
-    end
-    local yaw = select(2, hrp.CFrame:ToEulerAnglesYXZ())
-    local dest = CFrame.new(hrp.Position.X, -7.00, hrp.Position.Z) * CFrame.Angles(0, yaw, 0)
-    _G._VisibleTPDownUntil = os.clock() + 0.4
-    hrp.CFrame = dest
-    hrp.Velocity = Vector3.zero
-    hrp.AssemblyLinearVelocity = Vector3.zero
-    task.defer(function()
-        if hrp and hrp.Parent then
-            hrp.CFrame = dest
-            hrp.Velocity = Vector3.zero
-            hrp.AssemblyLinearVelocity = Vector3.zero
-        end
-    end)
-end
-local function pauseAutoTP() autoTPPaused = true end
-local function resumeAutoTP() autoTPPaused = false end
-startAutoTP = function()
-    if autoTPConn then task.cancel(autoTPConn); autoTPConn = nil end
-    autoTPConn = task.spawn(function()
-        while autoTPEnabled do
-            task.wait(0.1)
-            if not autoTPPaused then pcall(function() doAutoTPDown(false) end) end
-        end
-    end)
-end
-stopAutoTP = function()
-    autoTPEnabled = false
-    autoTPPaused = false
-    if autoTPConn then task.cancel(autoTPConn); autoTPConn = nil end
-end
-runTPFloor = function() pcall(function() doAutoTPDown(true) end) end
-
--- MIRROR TP DOWN
-local function mirrorTPAimbotActive()
-    return autoBatEnabled == true or batAimbotEnabled == true
-end
-local function mirrorTPTeleportDown(targetRoot)
-    local char = LP.Character
-    local root = char and char:FindFirstChild("HumanoidRootPart")
-    local humanoid = char and char:FindFirstChildOfClass("Humanoid")
-    if not root or not humanoid or humanoid.Health <= 0 then return end
-    local now = tick()
-    if now - (mirrorTPLastTeleport or 0) < 0.08 then return end
-    mirrorTPLastTeleport = now
-    local _, yaw = root.CFrame:ToEulerAnglesYXZ()
-    local y
-    if targetRoot then
-        y = targetRoot.Position.Y
-    else
-        y = (MIRROR_TP_DOWN_Y or -7)
-    end
-    root.CFrame = CFrame.new(root.Position.X, y, root.Position.Z) * CFrame.Angles(0, yaw, 0)
-    pcall(function()
-        root.AssemblyLinearVelocity = Vector3.new(root.AssemblyLinearVelocity.X, 0, root.AssemblyLinearVelocity.Z)
-    end)
+local _captureOpenedAt=tick()
+conn=UIS.InputBegan:Connect(function(i)
+if not active then return end;if tick()-_captureOpenedAt<0.03 then return end
+if i.UserInputType==Enum.UserInputType.Keyboard then
+if i.KeyCode==_KC.Escape then finish(nil,true)else finish(i.KeyCode,false)end
+elseif _isGamepadType(i.UserInputType)then local kc=i.KeyCode;if kc~=_KC.Thumbstick1 and kc~=_KC.Thumbstick2 then finish(kc,false)end end
+end)
+pcall(function()
+game:GetService("ContextActionService"):BindActionAtPriority(casName,function(_,state,obj)
+if active and state==Enum.UserInputState.Begin then finish(obj.KeyCode,false)end
+return Enum.ContextActionResult.Sink
+end,false,3000,table.unpack(_gpbk))
+end)
+return function()finish(nil,true)end
 end
 do
-    local flagName = "_K7MirrorTPStarted"
-    if not _G[flagName] then
-        _G[flagName] = true
-        RunService.Heartbeat:Connect(function()
-            if not mirrorTPDownEnabled or not mirrorTPAimbotActive() then
-                if next(mirrorTPPreviousY) then table.clear(mirrorTPPreviousY) end
-                return
-            end
-            for _, plr in ipairs(Players:GetPlayers()) do
-                if plr ~= LP and plr.Character then
-                    local root = plr.Character:FindFirstChild("HumanoidRootPart")
-                    if root then
-                        local currentY = root.Position.Y
-                        local previousY = mirrorTPPreviousY[plr.UserId]
-                        if previousY and previousY - currentY >= (MIRROR_TP_DROP_THRESHOLD or 3) then
-                            pcall(mirrorTPTeleportDown, root)
-                            table.clear(mirrorTPPreviousY)
-                            return
-                        end
-                        mirrorTPPreviousY[plr.UserId] = currentY
-                    end
-                end
-            end
-        end)
-    end
+UIS.TouchStarted:Connect(function(touch)
+local pos=touch.Position
+for _,e in ipairs(_treg)do
+if not e.cd and e.btn and e.btn.Parent and e.btn[_AbS].X>0 and e.btn[_AbS].Y>0 then
+local ap=e.btn.AbsolutePosition;local as=e.btn[_AbS];if pos.X>=ap.X and pos.X<=ap.X+as.X and pos.Y>=ap.Y and pos.Y<=ap.Y+as.Y then if e.fire then _ts(e.fire)end;break end
 end
-local function setMirrorTPDown(enabled)
-    mirrorTPDownEnabled = enabled == true
-    if not mirrorTPDownEnabled then table.clear(mirrorTPPreviousY) end
-    if setMirrorTPVisual then setMirrorTPVisual(mirrorTPDownEnabled) end
 end
-
-defLightBrightness,defLightClock,defLightAmbient=nil,nil,nil
--- ============================================================
--- AMBITIOUS-STYLE ANTI LAG (no optimizer)
--- ============================================================
-local function applyAntiLagDerender(obj)
-    pcall(function()
-        if not obj or not obj.Parent then return end
-        if obj:IsA("Sky") or obj:IsA("Atmosphere") or obj:IsA("Clouds") then return end
-        if obj:IsA("Accessory") or obj:IsA("Hat") then
-            local char = LP.Character
-            if char and obj:IsDescendantOf(char) then return end
-            pcall(function() obj:Destroy() end)
-            return
-        end
-        if obj:IsA("BasePart") then
-            local char = LP.Character
-            if char and obj:IsDescendantOf(char) then return end
-            local model = obj:FindFirstAncestorOfClass("Model")
-            if model and Players:GetPlayerFromCharacter(model) then return end
-            obj.Material = Enum.Material.Plastic
-            obj.Reflectance = 0
-            obj.CastShadow = false
-            pcall(function()
-                obj.TopSurface = Enum.SurfaceType.Smooth
-                obj.BottomSurface = Enum.SurfaceType.Smooth
-                obj.FrontSurface = Enum.SurfaceType.Smooth
-                obj.BackSurface = Enum.SurfaceType.Smooth
-                obj.LeftSurface = Enum.SurfaceType.Smooth
-                obj.RightSurface = Enum.SurfaceType.Smooth
-            end)
-            for _, child in ipairs(obj:GetChildren()) do
-                if child:IsA("Decal") or child:IsA("Texture") then
-                    child.Transparency = 0.5
-                end
-            end
-        elseif obj:IsA("Decal") or obj:IsA("Texture") then
-            obj.Transparency = 0.5
-        elseif obj:IsA("ParticleEmitter") or obj:IsA("Trail") or obj:IsA("Beam")
-            or obj:IsA("Fire") or obj:IsA("Smoke") or obj:IsA("Sparkles") then
-            obj.Enabled = false
-        elseif obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("SurfaceLight") then
-            obj.Enabled = false
-        end
-    end)
-end
-
-enableAntiLag = function()
-    removeAccessoriesEnabled = true
-    antiLagEnabled = true
-    defLightBrightness = defLightBrightness or Lighting.Brightness
-    defLightClock = defLightClock or Lighting.ClockTime
-    defLightAmbient = defLightAmbient or Lighting.OutdoorAmbient
-    pcall(function()
-        settings().Rendering.QualityLevel = 1
-    end)
-    pcall(function()
-        Lighting.GlobalShadows = false
-        Lighting.FogEnd = 1e10
-        Lighting.Brightness = 1
-        Lighting.EnvironmentDiffuseScale = 0
-        Lighting.EnvironmentSpecularScale = 0
-        for _, e in ipairs(Lighting:GetChildren()) do
-            if e:IsA("BlurEffect") or e:IsA("SunRaysEffect") or e:IsA("ColorCorrectionEffect")
-                or e:IsA("BloomEffect") or e:IsA("DepthOfFieldEffect") then
-                e.Enabled = false
-            end
-        end
-    end)
-    pcall(function()
-        local t = workspace:FindFirstChildOfClass("Terrain")
-        if t then
-            t.WaterWaveSize = 0
-            t.WaterWaveSpeed = 0
-            t.WaterReflectance = 0
-            t.WaterTransparency = 0
-            t.Decoration = false
-        end
-    end)
-    for _, obj in ipairs(workspace:GetDescendants()) do
-        applyAntiLagDerender(obj)
-    end
-    if antiLagDescConn then pcall(function() antiLagDescConn:Disconnect() end) end
-    antiLagDescConn = workspace.DescendantAdded:Connect(function(obj)
-        if removeAccessoriesEnabled and antiLagEnabled then
-            applyAntiLagDerender(obj)
-        end
-    end)
-end
-
-disableAntiLag = function()
-    removeAccessoriesEnabled = false
-    antiLagEnabled = false
-    if antiLagDescConn then pcall(function() antiLagDescConn:Disconnect() end); antiLagDescConn = nil end
-    pcall(function()
-        if defLightBrightness then Lighting.Brightness = defLightBrightness end
-        if defLightClock then Lighting.ClockTime = defLightClock end
-        if defLightAmbient then Lighting.OutdoorAmbient = defLightAmbient end
-        Lighting.ExposureCompensation = 0
-        Lighting.GlobalShadows = true
-        Lighting.EnvironmentDiffuseScale = 1
-        Lighting.EnvironmentSpecularScale = 1
-    end)
-end
-
-enableOptimizer = function() end
-disableOptimizer = function() end
-setOptimizerMode = function() end
-
-local function findMedusa()
-    local c=LP.Character;if not c then return nil end
-    for _,t in ipairs(c:GetChildren()) do if t:IsA("Tool") then local n=t.Name:lower();if n:find("medusa") or n:find("head") or n:find("stone") then return t end end end
-    local bp=LP:FindFirstChild("Backpack");if bp then for _,t in ipairs(bp:GetChildren()) do if t:IsA("Tool") then local n=t.Name:lower();if n:find("medusa") or n:find("head") or n:find("stone") then return t end end end end
-    return nil
-end
-local function useMedusaCounter()
-    if medusaDebounce then return end;if MEDUSA_COOLDOWN>(tick()-medusaLastUsed) then return end
-    local c=LP.Character;if not c then return end;medusaDebounce=true
-    local med=findMedusa();if not med then medusaDebounce=false;return end
-    if med.Parent~=c then local hum2=c:FindFirstChildOfClass("Humanoid");if hum2 then hum2:EquipTool(med) end end
-    pcall(function() med:Activate() end);medusaLastUsed=tick();medusaDebounce=false
-end
-local function onAnchorChanged(part)
-    return part:GetPropertyChangedSignal("Anchored"):Connect(function()
-        if part.Anchored and part.Transparency == 1 then
-            if medusaCounterEnabled then useMedusaCounter() end
-        end
-    end)
-end
-setupMedusa=function(char)
-    for _,c in pairs(Conns.anchor) do pcall(function() c:Disconnect() end) end;Conns.anchor={}
-    if not char then return end
-    for _,part in ipairs(char:GetDescendants()) do if part:IsA("BasePart") then table.insert(Conns.anchor,onAnchorChanged(part)) end end
-    table.insert(Conns.anchor,char.DescendantAdded:Connect(function(part) if part:IsA("BasePart") then table.insert(Conns.anchor,onAnchorChanged(part)) end end))
-end
-stopMedusaCounter=function() for _,c in pairs(Conns.anchor) do pcall(function() c:Disconnect() end) end;Conns.anchor={} end
-BAT_COUNTER_SLAP_LIST={"Bat","Slap","Iron Slap","Gold Slap","Diamond Slap","Emerald Slap","Ruby Slap","Dark Matter Slap","Flame Slap","Nuclear Slap","Galaxy Slap","Glitched Slap"}
-local function findBatForCounter()
-    local c=LP.Character;if not c then return nil end;local bp=LP:FindFirstChildOfClass("Backpack")
-    for _,name in ipairs(BAT_COUNTER_SLAP_LIST) do local t=c:FindFirstChild(name) or (bp and bp:FindFirstChild(name));if t then return t end end
-    for _,ch in ipairs(c:GetChildren()) do if ch:IsA("Tool") and ch.Name:lower():find("bat") then return ch end end
-    if bp then for _,ch in ipairs(bp:GetChildren()) do if ch:IsA("Tool") and ch.Name:lower():find("bat") then return ch end end end
-    return nil
-end
-local function swingBatForCounter(bat,char)
-    local hum2=char:FindFirstChildOfClass("Humanoid")
-    if bat.Parent~=char then if hum2 then pcall(function() hum2:EquipTool(bat) end) end;task.wait(0.05) end
-    local remote=bat:FindFirstChildOfClass("RemoteEvent") or bat:FindFirstChildOfClass("RemoteFunction")
-    if remote and remote:IsA("RemoteEvent") then pcall(function() remote:FireServer() end);task.wait(0.15);pcall(function() remote:FireServer() end)
-    else pcall(function() bat:Activate() end);task.wait(0.15);pcall(function() bat:Activate() end) end
-end
-startBatCounter=function()
-    if Conns.batCounter then return end
-    Conns.batCounter=RunService.Heartbeat:Connect(function()
-        if not batCounterEnabled or batCounterDebounce then return end
-        local char=LP.Character;if not char then return end
-        local hum2=char:FindFirstChildOfClass("Humanoid");if not hum2 then return end
-        local st=hum2:GetState()
-        local isRag = (st==Enum.HumanoidStateType.Physics or st==Enum.HumanoidStateType.Ragdoll or hum2.PlatformStand==true)
-        if not isRag then return end
-        batCounterDebounce=true
-        task.spawn(function()
-            local mode = batCounterMode or "V1"
-            local bat = (findBatForCounter and findBatForCounter()) or findBat()
-            if mode == "V2" then
-                _G.AmbitiousBatCounterV2On = true
-                local root = char:FindFirstChild("HumanoidRootPart")
-                local target, targetPlr = getClosestTarget()
-                if root and target then
-                    pcall(function()
-                        if sethiddenproperty then sethiddenproperty(root, "PhysicsRepRootPart", target) end
-                        local look = CFrame.new(root.Position, target.Position)
-                        root.CFrame = look
-                    end)
-                end
-                if bat then
-                    if bat.Parent ~= char then
-                        pcall(function() hum2:EquipTool(bat) end)
-                        task.wait(0.05)
-                    end
-                    for _=1,4 do pcall(function() bat:Activate() end); task.wait(0.05) end
-                    local rem = bat:FindFirstChildWhichIsA("RemoteEvent")
-                    if rem then pcall(function() rem:FireServer() end) end
-                end
-                task.wait(0.7)
-                _G.AmbitiousBatCounterV2On = false
-                pcall(function()
-                    local r = char:FindFirstChild("HumanoidRootPart")
-                    if r and sethiddenproperty then sethiddenproperty(r, "PhysicsRepRootPart", nil) end
-                end)
-            else
-                if bat then
-                    if swingBatForCounter then swingBatForCounter(bat, char)
-                    else
-                        if bat.Parent ~= char then pcall(function() hum2:EquipTool(bat) end) end
-                        pcall(function() bat:Activate() end)
-                    end
-                end
-            end
-            task.wait(0.5)
-            batCounterDebounce=false
-        end)
-    end)
-end
-stopBatCounter=function()
-    if Conns.batCounter then Conns.batCounter:Disconnect();Conns.batCounter=nil end
-    batCounterDebounce=false
-    _G.AmbitiousBatCounterV2On = false
-end
-aimbotConn=nil
-aimbotV2Conn=nil
-
-local function findBat()
-    local char = LP.Character
-    if not char then return nil end
-    for _, tool in ipairs(char:GetChildren()) do
-        if tool:IsA("Tool") and (tool.Name:lower():find("bat") or tool.Name:lower():find("slap")) then return tool end
-    end
-    local bp = LP:FindFirstChild("Backpack")
-    if bp then
-        for _, tool in ipairs(bp:GetChildren()) do
-            if tool:IsA("Tool") and (tool.Name:lower():find("bat") or tool.Name:lower():find("slap")) then return tool end
-        end
-    end
-    return nil
-end
-
-local function getClosestTarget()
-    local root = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-    if not root then return nil, nil, math.huge end
-    local closest, closestPlr, minDist = nil, nil, math.huge
-    for _, plr in ipairs(Players:GetPlayers()) do
-        if plr ~= LP and plr.Character then
-            local tRoot = plr.Character:FindFirstChild("HumanoidRootPart")
-            local hum = plr.Character:FindFirstChildOfClass("Humanoid")
-            if tRoot and hum and hum.Health > 0 then
-                local dist = (tRoot.Position - root.Position).Magnitude
-                if dist < minDist then minDist = dist; closest = tRoot; closestPlr = plr end
-            end
-        end
-    end
-    return closest, closestPlr, minDist
-end
-
-local function swingCurrentBat(char)
-    if not autoSwingEnabled then return end
-    char = char or LP.Character
-    if not char then return end
-    local hum = char:FindFirstChildOfClass("Humanoid")
-    local bat = findBat and findBat() or nil
-    if not bat then
-        local pack = LP:FindFirstChild("Backpack")
-        if pack then
-            for _, t in ipairs(pack:GetChildren()) do
-                if t:IsA("Tool") and (string.find(string.lower(t.Name), "bat", 1, true) or string.find(string.lower(t.Name), "slap", 1, true)) then
-                    pcall(function()
-                        if hum then hum:EquipTool(t) else t.Parent = char end
-                    end)
-                    bat = t
-                    break
-                end
-            end
-        end
-    end
-    if bat and bat:IsA("Tool") then
-        pcall(function() bat:Activate() end)
-        pcall(function()
-            local ev = bat:FindFirstChildWhichIsA("RemoteEvent")
-            if ev then ev:FireServer() end
-        end)
-    end
-end
-
-task.spawn(function()
-    while task.wait(0.08) do
-        if not autoSwingEnabled then continue end
-        local char = LP.Character
-        local root = char and char:FindFirstChild("HumanoidRootPart")
-        if not root then continue end
-        local closest, _, dist = getClosestTarget()
-        if closest and dist and dist <= 8 then
-            swingCurrentBat(char)
-        end
-    end
 end)
-
+end
+local TAB_DISPLAY={Main="MAIN",Move="COMBAT",Config="SETTINGS",Custom="CUSTOMIZE"};local TAB_POS={Main=_U(0,16,0,45),Move=_U(0,16,0,82),Custom=_U(1,-113,0,45),Config=_U(1,-113,0,82)}
+for i,name in ipairs(TAB_NAMES)do
+local btn=_I(_TB,tabStack);btn.Size=_U(0,97,0,34);btn.Position=TAB_POS[name];btn[_BgC]=_C(0,0,0);btn[_BgT]=0;btn[_BSP]=0
+btn.Text=TAB_DISPLAY[name]or name;btn[_TC3]=name=="Main"and C.white or C.dim;btn[_TSC]=_C(0,0,0);btn[_TST]=0.42;btn.Font=_EGBK;btn[_TSz]=9;btn.LayoutOrder=i;btn[_ZI]=9;btn[_ABC]=false;_I(_UCR,btn)[_CRad]=_UD(0,7);local btnStroke=_I(_USK,btn);btnStroke.Color=name=="Main"and C.lpurple or C.stkBrd;btnStroke.Transparency=name=="Main"and 0.06 or 0.48;btnStroke.Thickness=name=="Main"and 1.5 or 1.15;tabBtns[name]=btn
+_tc(btn,function()switchTab(name)end)
+end
+activePage=pages["Main"];activePage.Visible=true;local rowCounts={Main=0,Move=0,Config=0,Custom=0};local function nextLO(pg)rowCounts[pg]=rowCounts[pg]+1;return rowCounts[pg]end;local function gap(pg,h2) local f=_I(_FR,pages[pg]);f.Size=_U(1,0,0,h2 or 5);f[_BgT]=1;f[_BSP]=0;f.LayoutOrder=nextLO(pg) end
+local function sect(pg,label)
+local f=_I(_FR,pages[pg]);f.Size=_U(1,0,0,23);f[_BgT]=1;f[_BSP]=0;f.LayoutOrder=nextLO(pg);local bar=_I(_FR,f);bar.Size=_U(0,3,1,0);bar[_BgC]=C.border;bar[_BSP]=0;_I(_UCR,bar)[_CRad]=_UD(1,0);local lbl=_I(_TL,f);lbl.Size=_U(1,-12,1,0);lbl.Position=_U(0,10,0,0);lbl[_BgT]=1;lbl.Text=label:upper();lbl[_TC3]=C.border;lbl.Font=_EGB;lbl[_TSz]=11;lbl[_TXAl]=_TXL
+return lbl
+end
+local function div(pg) local f=_I(_FR,pages[pg]);f.Size=_U(0.85,0,0,1);f.Position=_U(0.075,0,0,0);f[_BgT]=1;f[_BSP]=0;f.LayoutOrder=nextLO(pg) end
+local function mkRow(pg,h2)
+local f=_I(_FR,pages[pg]);f.Size=_U(1,0,0,h2 or 38);f[_BgC]=_C(35,3,8);f[_BgT]=1;f[_BSP]=0;f.LayoutOrder=nextLO(pg);_I(_UCR,f)[_CRad]=_UD(0,12);local rs=_I(_USK,f);rs.Color=C.border;rs.Transparency=0.32;rs.Thickness=1.15
+f.MouseEnter:Connect(function()tw(f,0.1,{BackgroundTransparency=1});tw(rs,0.1,{Color=C.border,Transparency=0.04,Thickness=1.45})end)
+f.MouseLeave:Connect(function()tw(f,0.1,{BackgroundTransparency=1});tw(rs,0.1,{Color=C.border,Transparency=0.32,Thickness=1.15})end)
+return f,rs
+end
+local function mkLbl(parent,txt,x,y,w,h2,size,color,font,align) local l=_I(_TL,parent);l.Size=_U(w or 0.55,0,0,h2 or 42);l.Position=_U(0,x or 10,0,y or 0);l[_BgT]=1;l.Text=txt;l[_TC3]=color or C.white;l[_TSC]=_C(0,0,0);l[_TST]=0.32;l.Font=font or _EGB;l[_TSz]=size or 11;l[_TXAl]=align or _TXL;return l end
+local function _mkt(pg,label,defKey,defOn,onToggle,onKeyChange)
+local row,rs=mkRow(pg,42);mkLbl(row,label,10,0,0,42,10,C.white,_EGB);local keyBtn=nil
+if defKey then
+keyBtn=_I(_TB,row);keyBtn.Size=_U(0,54,0,25);keyBtn.Position=_U(1,-130,0.5,-12.5);keyBtn[_BgC]=C.void;keyBtn[_BgT]=1;keyBtn[_BSP]=0;keyBtn.Text=defKey.Name;keyBtn[_TC3]=C.dim;keyBtn.Font=_EGB;keyBtn[_TSz]=9;keyBtn[_ZI]=5;_I(_UCR,keyBtn)[_CRad]=_UD(0,7);local ks=_I(_USK,keyBtn);ks.Color=C.border;ks.Thickness=1.25;local kl=false;local kCancel;local function kReset()tw(ks,0.1,{Color=C.border});keyBtn[_TC3]=C.dim end
+local function kStop(k) kl=false;if kCancel then local c=kCancel;kCancel=nil;c()end;kReset();if k then keyBtn.Text=k.Name;if onKeyChange then onKeyChange(k)end end end
+local function kStartListening()
+if kl then kStop(nil);return end;kl=true;keyBtn.Text="...";keyBtn[_TC3]=C.purple;tw(ks,0.1,{Color=C.purple});kCancel=_bbc(
+function(k)kCancel=nil;kStop(k)end,
+function()kCancel=nil;kl=false;kReset()end
+)
+end
+_tc(keyBtn,kStartListening)
+end
+local pill=_I(_FR,row);pill.Size=_U(0,47,0,23);pill.Position=_U(1,-67,0.5,-13);pill[_BgC]=C.void;pill[_BgT]=defOn and 0 or 1;pill[_BSP]=0;pill[_ZI]=5;_I(_UCR,pill)[_CRad]=_UD(1,0);local ps=_I(_USK,pill);ps.Color=C.border;ps.Transparency=defOn and 1 or 0.28;ps.Thickness=1.5;local knob=_I(_FR,pill);knob.Size=_U(0,18,0,18)
+knob.Position=defOn and _U(1,-23,0.5,-10)or _U(0,3,0.5,-9);knob[_BgC]=defOn and C.purple or C.dim;knob[_BSP]=0;knob[_ZI]=6;_I(_UCR,knob)[_CRad]=_UD(1,0);local isOn=defOn or false
+local function setV(on) isOn=on;tw(pill,0.16,{BackgroundColor3=C.void,BackgroundTransparency=on and 0 or 1});tw(ps,0.16,{Color=C.border,Transparency=on and 1 or 0.28});tw(knob,0.18,{Position=on and _U(1,-23,0.5,-10)or _U(0,3,0.5,-9),BackgroundColor3=on and C.purple or C.dim},_ESB) end;local clk=_I(_TB,row);clk.Size=_U(0,47,0,23);clk.Position=_U(1,-67,0.5,-13);clk[_BgT]=1;clk.Text="";clk[_ZI]=7
+_tc(clk,function()isOn=not isOn;setV(isOn);if onToggle then pcall(onToggle,isOn)end end)
+if keyBtn then keyBtn[_ZI]=6 end;pill[_ZI]=5;knob[_ZI]=6
+return setV,keyBtn,row
+end
+local function mkInput(pg,label,default,onChange)
+local row=mkRow(pg,42);mkLbl(row,label,10,0,0,42,10,C.white,_EGB);local box=_I("TextBox",row);box.Size=_U(0,88,0,32);box.Position=_U(1,-96,0.5,-16)
+box[_BgC]=C.void;box[_BgT]=1;box[_BSP]=0;box.Text=tostring(default);box[_TC3]=C.lpurple;box.Font=_EGB;box[_TSz]=12;box.ClearTextOnFocus=true;box.MultiLine=false;_I(_UCR,box)[_CRad]=_UD(0,8);local bs=_I(_USK,box);bs.Color=C.border;bs.Transparency=0.22;bs.Thickness=1.25;local currentVal=tostring(default)
+box.Focused:Connect(function()tw(bs,0.1,{Color=C.purple})end)
+box.FocusLost:Connect(function()
+tw(bs,0.1,{Color=C.border})
+if onChange then
+local n=tonumber(box.Text);if n then onChange(box.Text);currentVal=box.Text
+else box.Text=currentVal end
+end
+end)
+box.TouchTap:Connect(function()box:CaptureFocus()end)
+return box
+end
+local function mkStatus(pg,label,val)
+local row=mkRow(pg,42);mkLbl(row,label,10,0,0.5,42,10,C.white,_EGB);local v=_I(_TL,row);v.Size=_U(0.45,-8,1,0);v.Position=_U(0.52,0,0,0);v[_BgT]=1;v.Text=val;v[_TC3]=C.purple;v.Font=_EGBK;v[_TSz]=12;v[_TXAl]=_TXR
+return v
+end
+local function mkKeybind(pg,label,key,onChange)
+local row=mkRow(pg,42);mkLbl(row,label,10,0,0.55,42,10,C.white,_EGB);local btn=_I(_TB,row);btn.Size=_U(0,76,0,25);btn.Position=_U(1,-84,0.5,-12.5)
+btn[_BgC]=C.void;btn[_BgT]=1;btn[_BSP]=0;btn.Text=key.Name;btn[_TC3]=C.lpurple;btn.Font=_EGB;btn[_TSz]=10;_I(_UCR,btn)[_CRad]=_UD(0,8);local bs=_I(_USK,btn);bs.Color=C.border;bs.Transparency=0.18;bs.Thickness=1.25;local listening=false;local lCancel;local function lReset()tw(bs,0.1,{Color=C.border});btn[_TC3]=C.lpurple end
+local function stop(k) listening=false;if lCancel then local c=lCancel;lCancel=nil;c()end;lReset();if k then btn.Text=k.Name;if onChange then onChange(k)end end end
+local function startListening()
+if listening then stop(nil);return end;listening=true;btn.Text="...";btn[_TC3]=C.purple;tw(bs,0.1,{Color=C.purple});lCancel=_bbc(
+function(k)lCancel=nil;stop(k)end,
+function()lCancel=nil;listening=false;lReset()end
+)
+end
+_tc(btn,startListening)
+return btn
+end
+local function mkBtn(pg,label,onClick)
+local btn=_I(_TB,pages[pg]);btn:SetAttribute("CrimsonTransparentAction",true);btn.Size=_U(1,0,0,42);btn[_BSP]=0;btn.LayoutOrder=nextLO(pg);btn.Text=label;btn[_TC3]=C.lpurple;btn[_TSC]=_C(0,0,0);btn[_TST]=0.42;btn.Font=_EGBK;btn[_TSz]=12;btn[_BgC]=C.purple;btn[_BgT]=1;_I(_UCR,btn)[_CRad]=_UD(0,12);local bs=_I(_USK,btn);bs.Color=C.border;bs.Transparency=0.12;bs.Thickness=1.35
+_tc(btn,function()
+tw(bs,0.07,{Color=C.border,Transparency=0,Thickness=1.7});btn[_TC3]=C.white
+task.delay(0.18,function()tw(bs,0.14,{Color=C.border,Transparency=0.12,Thickness=1.35});btn[_TC3]=C.lpurple end)
+if onClick then pcall(onClick)end
+end)
+btn.MouseEnter:Connect(function()tw(bs,0.1,{Color=C.border,Transparency=0,Thickness=1.6});btn[_TC3]=C.white end)
+btn.MouseLeave:Connect(function()tw(bs,0.1,{Color=C.border,Transparency=0.12,Thickness=1.35});btn[_TC3]=C.lpurple end)
+return btn
+end
+_tw();sect("Main","Speed")
+normalBox=mkInput("Main","Normal Speed",_St.normalSpeed,function(v)local n=tonumber(v);if n and n>0 and n<=500 then _St.normalSpeed=n end end)
+carryBox=mkInput("Main","Carry Speed",_St.carrySpeed,function(v)local n=tonumber(v);if n and n>0 and n<=500 then _St.carrySpeed=n end end)
+speedKeyBtn=mkKeybind("Main","Speed Key",Keys.speed,function(k)Keys.speed=k end)
+modeValLbl=mkStatus("Main","Mode","Normal")
+gap("Main",3);div("Main");gap("Main",3);laggerSectLbl=sect("Main","Lagger Speed")
 do
-    task.spawn(function()
-        task.wait(1.5)
-        local sg = Instance.new("ScreenGui")
-        sg.Name = "K7VisionAimbotTarget"
-        sg.ResetOnSpawn = false
-        sg.DisplayOrder = 40
-        sg.IgnoreGuiInset = true
-        pcall(function()
-            if parentGui then parentGui(sg) else
-                local ok = pcall(function() sg.Parent = game:GetService("CoreGui") end)
-                if not ok then sg.Parent = LP:WaitForChild("PlayerGui") end
-            end
-        end)
-        local th = (type(getTheme) == "function" and getTheme()) or {}
-        local bg = th.BG or Color3.fromRGB(6, 9, 15)
-        local accent = th.ACCENT or Color3.fromRGB(0, 190, 255)
-        local accent2 = th.ACCENT2 or Color3.fromRGB(0, 140, 225)
-        local white = th.WHITE or Color3.fromRGB(228, 240, 255)
-        local f = Instance.new("Frame", sg)
-        f.Size = UDim2.new(0, 200, 0, 36)
-        f.Position = UDim2.new(0.5, -100, 0, 80)
-        f.BackgroundColor3 = bg
-        f.BackgroundTransparency = 0.12
-        f.BorderSizePixel = 0
-        f.Visible = false
-        Instance.new("UICorner", f).CornerRadius = UDim.new(0, 8)
-        local st = Instance.new("UIStroke", f)
-        st.Color = accent; st.Thickness = 1; st.Transparency = 0.2
-        local stGrad = Instance.new("UIGradient", st)
-        stGrad.Color = ColorSequence.new(accent, accent2)
-        stGrad.Rotation = 0
-        local lockTxt = Instance.new("TextLabel", f)
-        lockTxt.Size = UDim2.new(0, 60, 1, 0); lockTxt.Position = UDim2.new(0, 10, 0, 0)
-        lockTxt.BackgroundTransparency = 1; lockTxt.Text = "LOCKED"
-        lockTxt.TextColor3 = accent; lockTxt.Font = Enum.Font.GothamBlack
-        lockTxt.TextSize = 11; lockTxt.TextXAlignment = Enum.TextXAlignment.Left
-        local targetLabel = Instance.new("TextLabel", f)
-        targetLabel.Size = UDim2.new(1, -76, 1, 0); targetLabel.Position = UDim2.new(0, 70, 0, 0)
-        targetLabel.BackgroundTransparency = 1; targetLabel.Text = ""
-        targetLabel.TextColor3 = white; targetLabel.Font = Enum.Font.GothamBlack
-        targetLabel.TextSize = 12; targetLabel.TextXAlignment = Enum.TextXAlignment.Left
-        targetLabel.TextTruncate = Enum.TextTruncate.AtEnd
-        local labelGrad = Instance.new("UIGradient", targetLabel)
-        labelGrad.Color = ColorSequence.new(accent, accent2); labelGrad.Rotation = 0
-        local rot = 0
-        RunService.Heartbeat:Connect(function(dt)
-            rot = (rot + (dt or 0.016) * 35) % 360
-            stGrad.Rotation = rot
-            local th2 = (type(getTheme) == "function" and getTheme()) or th
-            local a = th2.ACCENT or accent
-            lockTxt.TextColor3 = a; st.Color = a
-            if autoBatEnabled and _aimbotTargetPlr and _aimbotTargetPlr.Parent then
-                local name = _aimbotTargetPlr.DisplayName or _aimbotTargetPlr.Name or "?"
-                if targetLabel.Text ~= name then targetLabel.Text = name end
-                if not f.Visible then f.Visible = true end
-            else
-                if f.Visible then f.Visible = false end
-            end
-        end)
-    end)
+setBurstPreset=function(mode) _St.burstPreset="lagger" end
+local function _updateLaggerBtns()
+if _sbr and _sbr.lagger then _sbr.lagger.setOn(_St.laggerMode==1)end;if _sbr and _sbr.laggerCarry then _sbr.laggerCarry.setOn(_St.laggerMode==2)end;if _sbr and _sbr.carrySpeed then _sbr.carrySpeed.setOn(_St.laggerMode==0 and _St.speedToggled)end
 end
-
-local BAT_TOOL_NAMES = {"Bat","Slap","Iron Slap","Gold Slap","Diamond Slap","Emerald Slap","Ruby Slap","Dark Matter Slap","Flame Slap","Nuclear Slap","Galaxy Slap","Glitched Slap"}
-function ensureBatEquipped()
-    local char = LP.Character
-    if not char then return nil end
-    local hum = char:FindFirstChildOfClass("Humanoid")
-    local function isBatTool(tool)
-        if not tool or not tool:IsA("Tool") then return false end
-        local n = tostring(tool.Name):lower()
-        if n:find("bat", 1, true) or n:find("slap", 1, true) or n:find("glove", 1, true) then return true end
-        for _, name in ipairs(BAT_TOOL_NAMES) do if tool.Name == name then return true end end
-        return false
-    end
-    for _, ch in ipairs(char:GetChildren()) do if isBatTool(ch) then return ch end end
-    local bp = LP:FindFirstChildOfClass("Backpack") or LP:FindFirstChild("Backpack")
-    if bp and hum then
-        for _, name in ipairs(BAT_TOOL_NAMES) do
-            local t = bp:FindFirstChild(name)
-            if t and t:IsA("Tool") then pcall(function() hum:EquipTool(t) end); return t end
-        end
-        for _, t in ipairs(bp:GetChildren()) do
-            if isBatTool(t) then pcall(function() hum:EquipTool(t) end); return t end
-        end
-    end
-    return nil
+_VH_speedToNormal=function()
+_St.speedToggled=false;_St._prevSpeed=false;_St._prevCarry=_St.carrySpeed;if _St.laggerMode~=0 then _St.laggerMode=0;_St.carrySpeed=_St._prevCarry or _St.carrySpeed end;if modeValLbl then modeValLbl.Text="Normal"end
+if _sbr then if _sbr.lagger then _sbr.lagger.setOn(false)end;if _sbr.laggerCarry then _sbr.laggerCarry.setOn(false)end;if _sbr.carrySpeed then _sbr.carrySpeed.setOn(false)end end
 end
-
-local function aimEquipBat()
-    local char = LP.Character
-    if not char then return end
-    local hum = char:FindFirstChildOfClass("Humanoid")
-    for _, t in ipairs(char:GetChildren()) do
-        if t:IsA("Tool") then
-            local n = string.lower(t.Name)
-            if string.find(n, "bat", 1, true) or string.find(n, "slap", 1, true) then
-                return t
-            end
-        end
-    end
-    local bat = (ensureBatEquipped and ensureBatEquipped()) or (findBat and findBat())
-    if bat and hum then
-        pcall(function() hum:EquipTool(bat) end)
-        if bat.Parent ~= char then
-            pcall(function() bat.Parent = char end)
-        end
-    end
-    return bat
+setLaggerMode=function(mode)
+if mode==_St.laggerMode then return end;local oldMode=_St.laggerMode
+if mode==0 then
+_St.carrySpeed=_St._prevCarry or 29;_St.speedToggled=_St._prevSpeed or false;if modeValLbl then modeValLbl.Text=_St.speedToggled and"Carry"or"Normal"end
+elseif mode==1 then
+if oldMode==0 then _St._prevCarry=_St.carrySpeed;_St._prevSpeed=_St.speedToggled end;_St.speedToggled=false;if modeValLbl then modeValLbl.Text="Lagger"end
+elseif mode==2 then if oldMode==0 then _St._prevCarry=_St.carrySpeed;_St._prevSpeed=_St.speedToggled end;_St.speedToggled=false;if modeValLbl then modeValLbl.Text="Lagger Carry"end end
+_St.laggerMode=mode;_updateLaggerBtns()
 end
-
-local AceAntiBypassAimbot = {conn = nil, swingCooldown = false, prevAutoRotate = nil}
-local AceNormalAimbot = {conn = nil, target = nil, swingCooldown = false, nextSwingAt = 0}
-
-batAimbotEnabled = false
-antiBatBypassLockEnabled = false
-antiDesyncAimbotEnabled = false
-
-AIMBOT_SPEED = 58
-LAGGER_AIMBOT_SPEED = 40
-local AceAntiBypassAimbotSpeed = 58
-local AceAntiBypassLaggerAimbotSpeed = 40
-ANTI_DESYNC_AIMBOT_SPEED = 58
-
-setBatAimbotVisual = setBatAimbotVisual
-setAntiBatBypassLockVisual = setAntiBatBypassLockVisual
-
-function GetCurrentSpeedMode()
-    if laggerCarryActive or laggerModeEnabled then return "Lagger"
-    elseif carrySpeedActive then return "Carry"
-    else return "Normal" end
-end
-function GetBatAimbotSpeed()
-    local mode = GetCurrentSpeedMode()
-    if mode == "Lagger" then return tonumber(LAGGER_AIMBOT_SPEED) or 40
-    else return tonumber(AIMBOT_SPEED) or 58 end
-end
-function GetAntiBypassAimbotSpeed()
-    local mode = GetCurrentSpeedMode()
-    if mode == "Lagger" then return tonumber(AceAntiBypassLaggerAimbotSpeed) or 40
-    else return tonumber(AceAntiBypassAimbotSpeed) or 58 end
-end
-function FindAimbotBat() return ensureBatEquipped() end
-
-function GetClosestAimbotTarget()
-    local root = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-    if not root then return nil end
-    local closest, minDist = nil, math.huge
-    for _, plr in ipairs(Players:GetPlayers()) do
-        if plr ~= LP and plr.Character then
-            local tRoot = plr.Character:FindFirstChild("HumanoidRootPart")
-            local hum = plr.Character:FindFirstChildOfClass("Humanoid")
-            if tRoot and hum and hum.Health > 0 then
-                local dist = (tRoot.Position - root.Position).Magnitude
-                if dist < minDist then minDist = dist; closest = tRoot end
-            end
-        end
-    end
-    return closest
-end
-
-function AntiBypassGetClosest()
-    local root = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-    if not root then return nil, math.huge end
-    local closest, minDist = nil, math.huge
-    for _, plr in ipairs(Players:GetPlayers()) do
-        if plr ~= LP and plr.Character then
-            local tRoot = plr.Character:FindFirstChild("HumanoidRootPart")
-            local hum = plr.Character:FindFirstChildOfClass("Humanoid")
-            if tRoot and hum and hum.Health > 0 then
-                local dist = (tRoot.Position - root.Position).Magnitude
-                if dist < minDist then minDist = dist; closest = tRoot end
-            end
-        end
-    end
-    return closest, minDist
-end
-function AntiBypassFindBat() return ensureBatEquipped() end
-function AntiBypassTrySwing()
-    if AceAntiBypassAimbot.swingCooldown then return end
-    AceAntiBypassAimbot.swingCooldown = true
-    pcall(function()
-        local char = LP.Character
-        if not char then return end
-        local bat = AntiBypassFindBat()
-        if bat then
-            if bat.Parent ~= char then
-                local hum = char:FindFirstChildOfClass("Humanoid")
-                if hum then pcall(function() hum:EquipTool(bat) end) end
-            end
-            pcall(function() bat:Activate() end)
-        end
-    end)
-    task.delay(0.03, function() AceAntiBypassAimbot.swingCooldown = false end)
-end
-
-local ZBat = {
-    on = false,
-    conn = nil,
-    equipped = false,
-    Speed = 58,
-    VertSpeed = 52,
-    Dist = 0,
-    Height = 1.5,
-    VertOffset = 0,
-    TurnSpeed = 285,
-    MaxTurnRate = 28,
-}
-
-local function _zbFindBat()
-    local char = LP.Character
-    if not char then return nil end
-    for _, tool in ipairs(char:GetChildren()) do
-        if tool:IsA("Tool") and (tool.Name:lower():find("bat") or tool.Name:lower():find("slap")) then return tool end
-    end
-    local bp = LP:FindFirstChildOfClass("Backpack") or LP:FindFirstChild("Backpack")
-    if bp then
-        for _, tool in ipairs(bp:GetChildren()) do
-            if tool:IsA("Tool") and (tool.Name:lower():find("bat") or tool.Name:lower():find("slap")) then return tool end
-        end
-    end
-    return nil
-end
-
-local function _zbGetTarget()
-    local root = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-    if not root then return nil end
-    local closest, minDist = nil, math.huge
-    for _, plr in ipairs(Players:GetPlayers()) do
-        if plr ~= LP and plr.Character then
-            local tRoot = plr.Character:FindFirstChild("HumanoidRootPart")
-            local hum = plr.Character:FindFirstChildOfClass("Humanoid")
-            if tRoot and hum and hum.Health > 0 then
-                local d = (tRoot.Position - root.Position).Magnitude
-                if d < minDist then minDist = d; closest = tRoot end
-            end
-        end
-    end
-    return closest
-end
-
-function StartBatAimbot()
-    -- Default bat aimbot: Yout Bat V2 (exact port of core chase/hit)
-    if antiBatBypassLockEnabled then StopAntiBatBypassLock() end
-    if ZBat.conn then pcall(function() ZBat.conn:Disconnect() end); ZBat.conn = nil end
-    if AceNormalAimbot.conn then AceNormalAimbot.conn:Disconnect(); AceNormalAimbot.conn = nil end
-    if AceNormalAimbot.safetyConn then pcall(function() AceNormalAimbot.safetyConn:Disconnect() end); AceNormalAimbot.safetyConn = nil end
-
-    batAimbotEnabled = true
-    autoBatEnabled = true
-    ZBat.on = true
-    ZBat.equipped = false
-    AceNormalAimbot.target = nil
-    AceNormalAimbot.swingCooldown = false
-    AceNormalAimbot.nextSwingAt = 0
-    AceNormalAimbot._intendedVel = Vector3.zero
-    AceNormalAimbot._generation = (AceNormalAimbot._generation or 0) + 1
-    local generation = AceNormalAimbot._generation
-
-    -- Yout Bat V2 constants
-    local BAT_V2_SPEED = 58
-    local BAT_V2_HIT_DIST = 10
-    local TURN_RATE = 40
-    local MAX_TURN = 28
-
-    pcall(function() if pauseAutoTP then pauseAutoTP() end end)
-
-    local function findBatTool(char)
-        if not char then return nil end
-        local t = char:FindFirstChildOfClass("Tool")
-        if t then
-            local n = string.lower(t.Name)
-            if string.find(n, "bat", 1, true) or string.find(n, "slap", 1, true) then return t end
-        end
-        if type(ensureBatEquipped) == "function" then
-            local b = ensureBatEquipped()
-            if b then return b end
-        end
-        if type(FindAimbotBat) == "function" then
-            local b = FindAimbotBat()
-            if b then return b end
-        end
-        local pack = LP:FindFirstChild("Backpack")
-        if pack then
-            for _, tool in ipairs(pack:GetChildren()) do
-                if tool:IsA("Tool") then
-                    local n = string.lower(tool.Name)
-                    if string.find(n, "bat", 1, true) or string.find(n, "slap", 1, true) then
-                        return tool
-                    end
-                end
-            end
-        end
-        return nil
-    end
-
-    local function ensureAngVel(root)
-        if AceNormalAimbot._ang and AceNormalAimbot._ang.Parent then return AceNormalAimbot._ang end
-        pcall(function()
-            if AceNormalAimbot._ang then AceNormalAimbot._ang:Destroy() end
-            if AceNormalAimbot._att then AceNormalAimbot._att:Destroy() end
-        end)
-        local att = root:FindFirstChild("VisibleYoutBatV2Att")
-        if not att then
-            att = Instance.new("Attachment")
-            att.Name = "VisibleYoutBatV2Att"
-            att.Parent = root
-        end
-        local av = Instance.new("AngularVelocity")
-        av.Name = "VisibleYoutBatV2AV"
-        av.Attachment0 = att
-        av.RelativeTo = Enum.ActuatorRelativeTo.World
-        av.MaxTorque = 1e6
-        av.AngularVelocity = Vector3.zero
-        av.Parent = root
-        AceNormalAimbot._att = att
-        AceNormalAimbot._ang = av
-        return av
-    end
-
-    local function getClosestRoot(myRoot)
-        local best, bestD = nil, math.huge
-        for _, plr in ipairs(Players:GetPlayers()) do
-            if plr ~= LP and plr.Character then
-                local tRoot = plr.Character:FindFirstChild("HumanoidRootPart")
-                local tHum = plr.Character:FindFirstChildOfClass("Humanoid")
-                if tRoot and tHum and tHum.Health > 0 then
-                    local d = (tRoot.Position - myRoot.Position).Magnitude
-                    if d < bestD then bestD, best = d, tRoot end
-                end
-            end
-        end
-        if type(GetClosestAimbotTarget) == "function" then
-            local t = GetClosestAimbotTarget()
-            if t then return t, (t.Position - myRoot.Position).Magnitude end
-        end
-        return best, bestD
-    end
-
-    AceNormalAimbot.conn = RunService.Heartbeat:Connect(function()
-        if not batAimbotEnabled or not ZBat.on or AceNormalAimbot._generation ~= generation then return end
-        local char = LP.Character
-        if not char then return end
-        local root = char:FindFirstChild("HumanoidRootPart")
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        if not root or not hum or hum.Health <= 0 then return end
-
-        local ang = ensureAngVel(root)
-
-        if not ZBat.equipped then
-            ZBat.equipped = true
-            local bat = findBatTool(char)
-            if bat and bat.Parent ~= char then
-                pcall(function() hum:EquipTool(bat) end)
-            end
-        end
-
-        local targetRoot, dist = getClosestRoot(root)
-        if not targetRoot then
-            AceNormalAimbot.target = nil
-            _aimbotTargetPlr = nil
-            hum.AutoRotate = true
-            if ang then ang.AngularVelocity = Vector3.zero end
-            pcall(function() if type(_vaDestroySphere) == "function" then _vaDestroySphere() end end)
-            return
-        end
-
-        for _, plr in ipairs(Players:GetPlayers()) do
-            if plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") == targetRoot then
-                _aimbotTargetPlr = plr
-                break
-            end
-        end
-        AceNormalAimbot.target = targetRoot
-
-        -- Yout lead point: look-vector offset based on target speed
-        local tVel = Vector3.zero
-        pcall(function() tVel = targetRoot.AssemblyLinearVelocity end)
-        local lead = (tVel.Magnitude < 0.1) and 1.5 or 5
-        local aimPos = targetRoot.Position + targetRoot.CFrame.LookVector * lead
-
-        -- Keep aim circle on lead point
-        if type(_vaEnsureSphere) == "function" then
-            local sph = _vaEnsureSphere()
-            if sph then sph.CFrame = CFrame.new(aimPos + Vector3.new(0, 2, 0)) end
-        end
-
-        local offset = aimPos - root.Position
-        local flat = Vector3.new(offset.X, 0, offset.Z)
-        hum.AutoRotate = false
-
-        if offset.Magnitude > 0.01 and flat.Magnitude > 0.01 then
-            local yawErr = (math.deg(math.atan2(-flat.X, -flat.Z)) - root.Orientation.Y + 180) % 360 - 180
-            local pitchErr = (math.deg(math.atan2(offset.Y, flat.Magnitude)) - root.Orientation.X + 180) % 360 - 180
-            local yaw = math.clamp(math.rad(yawErr) * TURN_RATE, -MAX_TURN, MAX_TURN)
-            local pitch = math.clamp(math.rad(pitchErr) * TURN_RATE, -MAX_TURN, MAX_TURN)
-            local ry = math.rad(root.Orientation.Y)
-            if ang then
-                ang.AngularVelocity = Vector3.new(0, yaw, 0) + Vector3.new(math.cos(ry), 0, -math.sin(ry)) * pitch
-            end
-        else
-            if ang then ang.AngularVelocity = Vector3.zero end
-        end
-
-        -- Yout velocity: unit * 58 + vertical assist
-        local intended
-        if flat.Magnitude > 0.1 then
-            intended = flat.Unit * BAT_V2_SPEED
-        else
-            intended = Vector3.zero
-        end
-        if math.abs(offset.Y) > 0.8 then
-            intended = intended + Vector3.new(0, math.sign(offset.Y) * BAT_V2_SPEED, 0)
-        else
-            intended = intended + Vector3.new(0, -2, 0)
-        end
-        AceNormalAimbot._intendedVel = intended
-        root.Velocity = intended
-        pcall(function() root.AssemblyLinearVelocity = intended end)
-
-        if flat.Magnitude > 0.5 then
-            pcall(function() hum:Move(flat.Unit, false) end)
-        end
-
-        -- Swing when close
-        local hitDist = (targetRoot.Position - root.Position).Magnitude
-        local now = tick()
-        if hitDist <= BAT_V2_HIT_DIST and now >= (AceNormalAimbot.nextSwingAt or 0) then
-            AceNormalAimbot.nextSwingAt = now + 0.04
-            local bat = findBatTool(char)
-            if bat then
-                if bat.Parent ~= char then pcall(function() hum:EquipTool(bat) end) end
-                pcall(function() bat:Activate() end)
-                pcall(function()
-                    if typeof(firetouchinterest) == "function" then
-                        local handle = bat:FindFirstChild("Handle")
-                        if handle then
-                            firetouchinterest(handle, targetRoot, 0)
-                            firetouchinterest(handle, targetRoot, 1)
-                        end
-                    end
-                end)
-            end
-        end
-    end)
-
-    -- Safety: clamp wild velocity (Yout)
-    AceNormalAimbot.safetyConn = RunService.RenderStepped:Connect(function()
-        if not batAimbotEnabled or AceNormalAimbot._generation ~= generation then return end
-        local root = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-        if not root then return end
-        local v = root.Velocity
-        if math.abs(v.X) > 350 or math.abs(v.Z) > 350 then
-            local iv = AceNormalAimbot._intendedVel or Vector3.zero
-            root.Velocity = iv
-            pcall(function() root.AssemblyLinearVelocity = iv end)
-        end
-    end)
-
-    ZBat.conn = AceNormalAimbot.conn
-
-    if setBatAimbotVisual then setBatAimbotVisual(true) end
-    if autoBatSetVisual then autoBatSetVisual(true) end
-    if mobBtnRefs and mobBtnRefs.autoBat then mobBtnRefs.autoBat(true) end
-end
-
-function StopBatAimbot()
-    ZBat.on = false
-    ZBat.equipped = false
-    AceNormalAimbot._generation = (AceNormalAimbot._generation or 0) + 1
-    if AceNormalAimbot.conn then
-        AceNormalAimbot.conn:Disconnect()
-        AceNormalAimbot.conn = nil
-    end
-    if AceNormalAimbot.safetyConn then
-        pcall(function() AceNormalAimbot.safetyConn:Disconnect() end)
-        AceNormalAimbot.safetyConn = nil
-    end
-    if ZBat.conn then
-        pcall(function() ZBat.conn:Disconnect() end)
-        ZBat.conn = nil
-    end
-    AceNormalAimbot.target = nil
-    AceNormalAimbot.swingCooldown = false
-    AceNormalAimbot.nextSwingAt = 0
-    AceNormalAimbot._intendedVel = Vector3.zero
-    pcall(function()
-        if AceNormalAimbot._ang then
-            AceNormalAimbot._ang.AngularVelocity = Vector3.zero
-            AceNormalAimbot._ang:Destroy()
-            AceNormalAimbot._ang = nil
-        end
-        if AceNormalAimbot._att then
-            AceNormalAimbot._att:Destroy()
-            AceNormalAimbot._att = nil
-        end
-    end)
-    pcall(function()
-        if type(_vaDestroySphere) == "function" then
-            _vaDestroySphere()
-        elseif VisibleAim and VisibleAim.sphere then
-            VisibleAim.sphere:Destroy()
-            VisibleAim.sphere = nil
-        end
-    end)
-
-    local c = LP.Character
-    local root = c and c:FindFirstChild("HumanoidRootPart")
-    if root then
-        pcall(function()
-            root.Velocity = root.Velocity * 0.3
-            root.AssemblyLinearVelocity = Vector3.zero
-            root.AssemblyAngularVelocity = Vector3.zero
-        end)
-    end
-    local hum2 = c and c:FindFirstChildOfClass("Humanoid")
-    if hum2 then
-        pcall(function()
-            hum2.AutoRotate = true
-            hum2.PlatformStand = false
-        end)
-    end
-
-    batAimbotEnabled = false
-    autoBatEnabled = false
-    _aimbotTargetPlr = nil
-    pcall(function() if resumeAutoTP then resumeAutoTP() end end)
-    if setBatAimbotVisual then setBatAimbotVisual(false) end
-    if autoBatSetVisual then autoBatSetVisual(false) end
-    if mobBtnRefs and mobBtnRefs.autoBat then mobBtnRefs.autoBat(false) end
-end
-
-
-local BypassAim = {
-    conn = nil,
-    hittingCooldown = false,
-    prevAutoRotate = nil,
-}
-
-local function _bypassSwing()
-    if BypassAim.hittingCooldown then return end
-    BypassAim.hittingCooldown = true
-    pcall(function()
-        local char = LP.Character
-        if not char then return end
-        local bat = ensureBatEquipped() or _zbFindBat()
-        if bat then
-            if bat.Parent ~= char then
-                local hum = char:FindFirstChildOfClass("Humanoid")
-                if hum then pcall(function() hum:EquipTool(bat) end) end
-            end
-            pcall(function() bat:Activate() end)
-            local ev = bat:FindFirstChildWhichIsA("RemoteEvent")
-            if ev then pcall(function() ev:FireServer() end) end
-        end
-    end)
-    task.delay(0.08, function()
-        BypassAim.hittingCooldown = false
-    end)
-end
-
-function StartAntiBatBypassLock()
-    if batAimbotEnabled then StopBatAimbot() end
-    if BypassAim.conn then BypassAim.conn:Disconnect(); BypassAim.conn = nil end
-
-    antiBatBypassLockEnabled = true
-    autoBatEnabled = true
-
-    local hum0 = LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
-    if hum0 then
-        BypassAim.prevAutoRotate = hum0.AutoRotate
-        hum0.AutoRotate = false
-    end
-    pcall(function() if pauseAutoTP then pauseAutoTP() end end)
-    pcall(ensureBatEquipped)
-
-    BypassAim.conn = RunService.RenderStepped:Connect(function()
-        if not antiBatBypassLockEnabled then return end
-        local char = LP.Character
-        if not char then return end
-        local hrp = char:FindFirstChild("HumanoidRootPart")
-        if not hrp then return end
-
-        local target, dist = AntiBypassGetClosest()
-        if not target then return end
-
-        local fp  = target.Position + target.CFrame.LookVector * 1.5
-        local dir = fp - hrp.Position
-        if dir.Magnitude < 0.01 then return end
-        dir = dir.Unit
-
-        local speed = GetAntiBypassAimbotSpeed()
-        hrp.Velocity = Vector3.new(dir.X * speed, dir.Y * speed, dir.Z * speed)
-
-        if dist <= 5 and autoSwingEnabled then
-            _bypassSwing()
-        end
-    end)
-
-    if setAntiBatBypassLockVisual then setAntiBatBypassLockVisual(true) end
-    if autoBatSetVisual then autoBatSetVisual(true) end
-    if mobBtnRefs and mobBtnRefs.autoBat then mobBtnRefs.autoBat(true) end
-end
-
-function StopAntiBatBypassLock()
-    antiBatBypassLockEnabled = false
-    autoBatEnabled = false
-    if BypassAim.conn then
-        BypassAim.conn:Disconnect()
-        BypassAim.conn = nil
-    end
-    BypassAim.hittingCooldown = false
-
-    local c = LP.Character
-    local root = c and c:FindFirstChild("HumanoidRootPart")
-    if root then
-        root.AssemblyLinearVelocity = Vector3.zero
-        root.AssemblyAngularVelocity = Vector3.zero
-    end
-    local hum = c and c:FindFirstChildOfClass("Humanoid")
-    if hum then
-        hum.AutoRotate = (BypassAim.prevAutoRotate == nil) and true or BypassAim.prevAutoRotate
-    end
-    BypassAim.prevAutoRotate = nil
-
-    pcall(function() if resumeAutoTP then resumeAutoTP() end end)
-    if setAntiBatBypassLockVisual then setAntiBatBypassLockVisual(false) end
-    if autoBatSetVisual then autoBatSetVisual(false) end
-    if mobBtnRefs and mobBtnRefs.autoBat then mobBtnRefs.autoBat(false) end
-end
-
-startBatAimbot = StartBatAimbot
-stopBatAimbot = function()
-    StopBatAimbot()
-    pcall(function() if StopAntiBatBypassLock then StopAntiBatBypassLock() end end)
-end
-
-queueAutoBatStart = function()
-    if antiKickEnabled and brainrotDetected then return end
-    -- Instant exclusive toggle (Ace-style, no waits)
-    if autoLeftEnabled then
-        autoLeftEnabled = false
-        if autoLeftSetVisual then pcall(autoLeftSetVisual, false) end
-        pcall(stopAutoLeft)
-    end
-    if autoRightEnabled then
-        autoRightEnabled = false
-        if autoRightSetVisual then pcall(autoRightSetVisual, false) end
-        pcall(stopAutoRight)
-    end
-    if antiBatBypassLockEnabled then pcall(StopAntiBatBypassLock) end
-    -- Start immediately; startBatAimbot clears prior state itself
-    pcall(startBatAimbot)
-end
-
-resetAutoBatMotion=function()
-    local char=LP.Character;local hrp=char and char:FindFirstChild("HumanoidRootPart");local hum=char and char:FindFirstChildOfClass("Humanoid")
-    if hrp then applyVel(hrp, hrp.AssemblyLinearVelocity*0.3);applyAngVel(hrp, Vector3.zero) end
-    if hum then hum.AutoRotate=true end
-    ZBat.on = false
-    ZBat.equipped = false
-    if ZBat.conn then ZBat.conn:Disconnect(); ZBat.conn = nil end
-end
-
-do
-    local CIRCLE = {
-        predictionSphere = nil,
-        targetPlayer = nil,
-        lastTargetPos = nil,
-        targetVelocity = Vector3.new(0,0,0),
-        smoothedVelocity = Vector3.new(0,0,0),
-        velocityHistory = {},
-        MAX_HISTORY = 8,
-        airborneTime = 0,
-        lastActivationTime = 0,
-        highYVelocityTime = 0,
-        pingHistory = {},
-        currentPing = 0.1,
-        accelerationHistory = {},
-        MAX_ACCEL_HISTORY = 4,
-        lastDirectionChangeTime = 0,
-        previousDirection = nil,
-        wasAirborne = false,
-        aerialVelocityHistory = {},
-        MAX_AERIAL_HISTORY = 6,
-        aerialSmoothVelocity = Vector3.new(0,0,0),
-        lastYVelocity = 0,
-        peakHeight = 0,
-        groundHeight = 0,
-        lastJumpTime = 0,
-        isMultiJumping = false,
-        verticalVelocityHistory = {},
-        MAX_VERTICAL_HISTORY = 5,
-        lastGroundedPosition = nil,
-        realPingMs = 0,
-    }
-
-    local CFG = {
-        FOLLOW_SPEED = AIMBOT_SPEED or 50,
-        ACTIVATE_DISTANCE = 7,
-        MIN_FOLLOW_DISTANCE = 3,
-        PREDICTION_TIME = 0.16,
-        PREDICT_AHEAD = 1.5,
-        JUMP_SPEED_BOOST = 1.5,
-        JUMP_THRESHOLD = 8,
-        MAX_SPEED = AIMBOT_SPEED or 50,
-        ACTIVATION_DELAY = 0.2,
-        AIRBORNE_THRESHOLD = 0.15,
-        FLOAT_Y_THRESHOLD = 3,
-        FALLING_THRESHOLD = -8,
-        RISING_THRESHOLD = 8,
-        VERTICAL_OFFSET_MULTIPLIER = 0.15,
-        JUMPBOOST_Y_THRESHOLD = 35,
-        EXTREME_JUMPBOOST_THRESHOLD = 50,
-        JUMPBOOST_SUSTAINED_TIME = 0.15,
-        MAX_VELOCITY_CHANGE = 150,
-        VELOCITY_SMOOTHING = 0.2,
-        MAX_HORIZONTAL_VELOCITY = 80,
-        ERRATIC_MOVEMENT_THRESHOLD = 3,
-        SERVER_TICKRATE = 1/60,
-        PING_SAMPLE_SIZE = 10,
-        MIN_PING_COMPENSATION = 0.03,
-        MAX_PING_COMPENSATION = 0.25,
-        ACCELERATION_PREDICTION_WEIGHT = 0.3,
-        DIRECTION_CHANGE_DETECTION_TIME = 0.12,
-        QUICK_DIRECTION_CHANGE_MULTIPLIER = 1.5,
-        GRAVITY = 196.2,
-        AIR_CONTROL_FACTOR = 0.8,
-        AERIAL_VELOCITY_DECAY = 0.95,
-        AERIAL_DIRECTION_CHANGE_WEIGHT = 0.6,
-        MIN_AIRBORNE_TIME = 0.08,
-        AERIAL_SMOOTHING = 0.15,
-        PEAK_JUMP_THRESHOLD = 3,
-        AERIAL_PREDICTION_BOOST = 1.2,
-        STRAFE_DETECTION_THRESHOLD = 0.7,
-        HIGH_JUMP_THRESHOLD = 20,
-        FALLING_SPEED_THRESHOLD = -15,
-        GRAVITY_PREDICTION_WEIGHT = 1.0,
-        MULTI_JUMP_DETECTION_WINDOW = 0.2,
-        UPWARD_VELOCITY_RESET_THRESHOLD = 10,
-        VERTICAL_POSITION_LEAD = 2.5,
-        FALLING_VERTICAL_LEAD = 3.5,
-        SPHERE_SMOOTH_SPEED = 15,
-    }
-
-    local C = CIRCLE
-
-    task.spawn(function()
-        while true do
-            pcall(function()
-                local ok, val = pcall(function() return LP.Ping end)
-                if ok and type(val) == "number" and val > 0 then
-                    C.realPingMs = val
-                    return
-                end
-                local ok2, val2 = pcall(function()
-                    return game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue()
-                end)
-                if ok2 and type(val2) == "number" then
-                    C.realPingMs = math.floor(val2)
-                end
-            end)
-            task.wait(0.5)
-        end
-    end)
-
-    local function updatePing()
-        local pingSeconds = C.realPingMs / 1000
-        table.insert(C.pingHistory, pingSeconds)
-        if #C.pingHistory > CFG.PING_SAMPLE_SIZE then
-            table.remove(C.pingHistory, 1)
-        end
-        local sum = 0
-        for _, p in ipairs(C.pingHistory) do sum = sum + p end
-        C.currentPing = math.clamp(sum / #C.pingHistory, CFG.MIN_PING_COMPENSATION, CFG.MAX_PING_COMPENSATION)
-    end
-    task.spawn(function()
-        while true do
-            task.wait(0.5)
-            pcall(updatePing)
-        end
-    end)
-
-    local function getNearestPlayer()
-        local char = LP.Character
-        if not char then return nil end
-        local root = char:FindFirstChild("HumanoidRootPart")
-        if not root then return nil end
-
-        local myPos = root.Position
-        local nearestDist = math.huge
-        local nearestPlayer = nil
-
-        for _, p in ipairs(Players:GetPlayers()) do
-            if p ~= LP and p.Character then
-                local otherRoot = p.Character:FindFirstChild("HumanoidRootPart")
-                if otherRoot then
-                    local dist = (myPos - otherRoot.Position).Magnitude
-                    if dist < nearestDist then
-                        nearestDist = dist
-                        nearestPlayer = p
-                    end
-                end
-            end
-        end
-        return nearestPlayer
-    end
-
-    local function getCircleCombatTool(char)
-        if not char then return nil end
-        for _, tool in ipairs(char:GetChildren()) do
-            if tool:IsA("Tool") then
-                local n = tool.Name:lower()
-                if n:find("bat") or n:find("slap") then
-                    return tool
-                end
-            end
-        end
-        local bp = LP:FindFirstChild("Backpack")
-        if bp then
-            for _, tool in ipairs(bp:GetChildren()) do
-                if tool:IsA("Tool") then
-                    local n = tool.Name:lower()
-                    if n:find("bat") or n:find("slap") then
-                        return tool
-                    end
-                end
-            end
-        end
-        return nil
-    end
-
-    local function getAverageVelocity()
-        if #C.velocityHistory == 0 then return Vector3.zero end
-        local sum = Vector3.zero
-        for _, vel in ipairs(C.velocityHistory) do sum = sum + vel end
-        return sum / #C.velocityHistory
-    end
-
-    local function getAverageAcceleration()
-        if #C.accelerationHistory == 0 then return Vector3.zero end
-        local sum = Vector3.zero
-        for _, a in ipairs(C.accelerationHistory) do sum = sum + a end
-        return sum / #C.accelerationHistory
-    end
-
-    local function getAverageAerialVelocity()
-        if #C.aerialVelocityHistory == 0 then return Vector3.zero end
-        local sum = Vector3.zero
-        for _, vel in ipairs(C.aerialVelocityHistory) do
-            sum = sum + Vector3.new(vel.X, 0, vel.Z)
-        end
-        return sum / #C.aerialVelocityHistory
-    end
-
-    local function getAverageVerticalVelocity()
-        if #C.verticalVelocityHistory == 0 then return 0 end
-        local sum = 0
-        for _, y in ipairs(C.verticalVelocityHistory) do sum = sum + y end
-        return sum / #C.verticalVelocityHistory
-    end
-
-    local function detectMultiJump(currentYVel)
-        local t = tick()
-        if C.lastYVelocity < -5 and currentYVel > CFG.UPWARD_VELOCITY_RESET_THRESHOLD then
-            if t - C.lastJumpTime < CFG.MULTI_JUMP_DETECTION_WINDOW then
-                return true
-            end
-            C.lastJumpTime = t
-            return true
-        end
-        return false
-    end
-
-    local function isFallingFromHeight(currentPos, yVel)
-        return (currentPos.Y - C.groundHeight > CFG.HIGH_JUMP_THRESHOLD) and yVel < CFG.FALLING_SPEED_THRESHOLD
-    end
-
-    local function isAerialStrafing()
-        if #C.aerialVelocityHistory < 3 then return false end
-        local dc = 0
-        for i = 2, #C.aerialVelocityHistory do
-            local v1 = Vector3.new(C.aerialVelocityHistory[i-1].X, 0, C.aerialVelocityHistory[i-1].Z)
-            local v2 = Vector3.new(C.aerialVelocityHistory[i].X, 0, C.aerialVelocityHistory[i].Z)
-            if v1.Magnitude > 3 and v2.Magnitude > 3 then
-                if v1.Unit:Dot(v2.Unit) < CFG.STRAFE_DETECTION_THRESHOLD then
-                    dc = dc + 1
-                end
-            end
-        end
-        return dc >= 2
-    end
-
-    local function detectDirectionChange(currentVel)
-        local horizontal = Vector3.new(currentVel.X, 0, currentVel.Z)
-        if horizontal.Magnitude < 5 then return false end
-        if C.previousDirection then
-            local dot = C.previousDirection:Dot(horizontal.Unit)
-            if dot < 0.5 then
-                local t = tick()
-                if t - C.lastDirectionChangeTime < CFG.DIRECTION_CHANGE_DETECTION_TIME then
-                    C.previousDirection = horizontal.Unit
-                    C.lastDirectionChangeTime = t
-                    return true
-                end
-                C.lastDirectionChangeTime = t
-            end
-        end
-        C.previousDirection = horizontal.Unit
-        return false
-    end
-
-    local function isErraticMovement()
-        if #C.velocityHistory < 3 then return false end
-        local changes = 0
-        for i = 2, #C.velocityHistory do
-            local v1 = Vector3.new(C.velocityHistory[i-1].X, 0, C.velocityHistory[i-1].Z)
-            local v2 = Vector3.new(C.velocityHistory[i].X, 0, C.velocityHistory[i].Z)
-            if v1.Magnitude > 5 and v2.Magnitude > 5 then
-                if v1.Unit:Dot(v2.Unit) < 0.3 then
-                    changes = changes + 1
-                end
-            end
-        end
-        return changes >= CFG.ERRATIC_MOVEMENT_THRESHOLD
-    end
-
-    local function isInfiniteJumping()
-        if #C.velocityHistory < 3 then return false end
-        local yc = 0
-        for i = 2, #C.velocityHistory do
-            if math.abs(C.velocityHistory[i].Y - C.velocityHistory[i-1].Y) > 15 then
-                yc = yc + 1
-            end
-        end
-        return yc >= 2
-    end
-
-    local function isJumpBoostCheat()
-        return math.abs(C.targetVelocity.Y) > CFG.JUMPBOOST_Y_THRESHOLD and C.highYVelocityTime > CFG.JUMPBOOST_SUSTAINED_TIME
-    end
-
-    local function isExtremeJumpBoost()
-        return math.abs(C.targetVelocity.Y) > CFG.EXTREME_JUMPBOOST_THRESHOLD
-    end
-
-    local function isFloating()
-        return C.airborneTime > CFG.AIRBORNE_THRESHOLD and math.abs(C.targetVelocity.Y) > CFG.FLOAT_Y_THRESHOLD
-    end
-
-    local function checkAirborne(targetRoot)
-        local params = RaycastParams.new()
-        params.FilterType = Enum.RaycastFilterType.Exclude
-        params.FilterDescendantsInstances = {C.targetPlayer.Character, LP.Character}
-        local rayResult = workspace:Raycast(targetRoot.Position, Vector3.new(0, -100, 0), params)
-        if rayResult then
-            C.groundHeight = rayResult.Position.Y
-            return false
-        end
-        return true
-    end
-
-    local function clampVelocityChange(newVel, oldVel, maxChange)
-        local delta = newVel - oldVel
-        if delta.Magnitude > maxChange then
-            return oldVel + (delta.Unit * maxChange)
-        end
-        return newVel
-    end
-
-    local function smoothVelocity(current, target, alpha)
-        return current:Lerp(target, alpha)
-    end
-
-    local function predictAerialPosition(currentPos, velocity, dt, isStrafing, isFastFalling, isMultiJump)
-        local horizVel = Vector3.new(velocity.X, 0, velocity.Z)
-        local vertVel = velocity.Y
-
-        if isStrafing then
-            local avgAerial = getAverageAerialVelocity()
-            horizVel = Vector3.new(avgAerial.X, 0, avgAerial.Z) * CFG.AIR_CONTROL_FACTOR
-        else
-            horizVel = horizVel * CFG.AIR_CONTROL_FACTOR
-        end
-        horizVel = horizVel * CFG.AERIAL_VELOCITY_DECAY
-
-        local gravityEffect = CFG.GRAVITY * CFG.GRAVITY_PREDICTION_WEIGHT
-        if isMultiJump then
-            gravityEffect = gravityEffect * 0.3
-            vertVel = vertVel * 0.9
-        end
-
-        local verticalDisplacement
-        if isFastFalling then
-            verticalDisplacement = (vertVel * dt) - (0.5 * gravityEffect * 1.2 * dt * dt) - (CFG.FALLING_VERTICAL_LEAD * dt)
-        else
-            verticalDisplacement = (vertVel * dt) - (0.5 * gravityEffect * dt * dt)
-        end
-
-        if vertVel > CFG.RISING_THRESHOLD and not isMultiJump then
-            verticalDisplacement = verticalDisplacement + (CFG.VERTICAL_POSITION_LEAD * dt)
-        end
-
-        return currentPos + horizVel * dt + Vector3.new(0, verticalDisplacement, 0)
-    end
-
-    local function predictServerPosition(currentPos, velocity, acceleration, ping, isQuickTurn, isAerial, isStrafing, isFastFalling, isMultiJump)
-        local serverDelay = ping + CFG.SERVER_TICKRATE
-        if isQuickTurn then
-            serverDelay = serverDelay * CFG.QUICK_DIRECTION_CHANGE_MULTIPLIER
-        end
-        if isAerial then
-            return predictAerialPosition(currentPos, velocity, serverDelay, isStrafing, isFastFalling, isMultiJump)
-        end
-        local predictedPos = currentPos + velocity * serverDelay
-        if acceleration.Magnitude > 1 then
-            predictedPos = predictedPos + (acceleration * CFG.ACCELERATION_PREDICTION_WEIGHT) * (serverDelay * serverDelay * 0.5)
-        end
-        return predictedPos
-    end
-
-    local function createPredictionSphere()
-        if C.predictionSphere then C.predictionSphere:Destroy() end
-        C.predictionSphere = Instance.new("Part")
-        C.predictionSphere.Name = "PredictionSphere"
-        C.predictionSphere.Shape = Enum.PartType.Ball
-        C.predictionSphere.Size = Vector3.new(2, 2, 2)
-        C.predictionSphere.Anchored = true
-        C.predictionSphere.CanCollide = false
-        C.predictionSphere.Material = Enum.Material.Neon
-        C.predictionSphere.Color = Color3.fromRGB(0, 190, 255)
-        C.predictionSphere.Transparency = 0.4
-
-        local light = Instance.new("PointLight")
-        light.Color = Color3.fromRGB(0, 190, 255)
-        light.Range = 8
-        light.Brightness = 2
-        light.Parent = C.predictionSphere
-
-        local outline = Instance.new("Highlight")
-        outline.FillTransparency = 1
-        outline.OutlineColor = Color3.fromRGB(120, 220, 255)
-        outline.OutlineTransparency = 0
-        outline.Parent = C.predictionSphere
-
-        C.predictionSphere.Parent = workspace
-        return C.predictionSphere
-    end
-
-    local function updatePredictionSphere(targetPosition, dt)
-        if not C.predictionSphere then return end
-        local alpha = math.min(1, dt * CFG.SPHERE_SMOOTH_SPEED)
-        C.predictionSphere.CFrame = C.predictionSphere.CFrame:Lerp(CFrame.new(targetPosition), alpha)
-    end
-
-    local function updateRotationAngular(lookDirection, rootPart)
-        if not rootPart or lookDirection.Magnitude < 0.01 then return end
-        local currentLook = rootPart.CFrame.LookVector
-        local targetDir = lookDirection.Unit
-        local axis = currentLook:Cross(targetDir)
-        local angle = math.asin(math.clamp(axis.Magnitude, -1, 1))
-        if axis.Magnitude > 0.01 then
-            rootPart.AssemblyAngularVelocity = axis.Unit * angle * 80
-        else
-            rootPart.AssemblyAngularVelocity = Vector3.zero
-        end
-    end
-
-    local function startFollowing(char)
-        local humanoid = char:FindFirstChildOfClass("Humanoid")
-        local rootPart = char:FindFirstChild("HumanoidRootPart")
-        if not humanoid or not rootPart then return end
-
-        humanoid.AutoRotate = false
-        if not C.predictionSphere then createPredictionSphere() end
-
-        if Conns.circle then Conns.circle:Disconnect() end
-
-        Conns.circle = RunService.RenderStepped:Connect(function(dt)
-            if not autoBatEnabled then
-                if Conns.circle then
-                    Conns.circle:Disconnect()
-                    Conns.circle = nil
-                end
-                return
-            end
-
-            C.targetPlayer = getNearestPlayer()
-            if not C.targetPlayer or not C.targetPlayer.Character then
-                if C.predictionSphere then C.predictionSphere.Transparency = 1 end
-                C.targetPlayer = nil
-                C.lastTargetPos = nil
-                C.targetVelocity = Vector3.zero
-                C.smoothedVelocity = Vector3.zero
-                C.velocityHistory = {}
-                C.accelerationHistory = {}
-                C.aerialVelocityHistory = {}
-                C.verticalVelocityHistory = {}
-                C.aerialSmoothVelocity = Vector3.zero
-                C.airborneTime = 0
-                C.highYVelocityTime = 0
-                C.previousDirection = nil
-                C.wasAirborne = false
-                C.lastYVelocity = 0
-                C.peakHeight = 0
-                C.isMultiJumping = false
-                pcall(function()
-                    local rp = rootPart
-                    if rp and rp.Parent then
-                        local v = rp.AssemblyLinearVelocity
-                        rp.AssemblyLinearVelocity = Vector3.new(v.X * 0.15, v.Y, v.Z * 0.15)
-                        rp.AssemblyAngularVelocity = Vector3.zero
-                    end
-                end)
-                return
-            end
-
-            local targetRoot = C.targetPlayer.Character:FindFirstChild("HumanoidRootPart")
-            if not targetRoot then
-                if C.predictionSphere then C.predictionSphere.Transparency = 1 end
-                return
-            end
-
-            if C.predictionSphere then C.predictionSphere.Transparency = 0.4 end
-
-            local tool = getCircleCombatTool(char)
-            if tool and tool.Parent ~= char then
-                pcall(function() humanoid:EquipTool(tool) end)
-            end
-
-            local targetPos = targetRoot.Position
-            local myPos = rootPart.Position
-
-            if C.lastTargetPos then
-                local deltaPos = targetPos - C.lastTargetPos
-                local rawVelocity = deltaPos / dt
-                rawVelocity = clampVelocityChange(rawVelocity, C.targetVelocity, CFG.MAX_VELOCITY_CHANGE)
-
-                local horizontalVel = Vector3.new(rawVelocity.X, 0, rawVelocity.Z)
-                if horizontalVel.Magnitude > CFG.MAX_HORIZONTAL_VELOCITY then
-                    horizontalVel = horizontalVel.Unit * CFG.MAX_HORIZONTAL_VELOCITY
-                    rawVelocity = Vector3.new(horizontalVel.X, rawVelocity.Y, horizontalVel.Z)
-                end
-
-                local currentAcceleration = (rawVelocity - C.targetVelocity) / dt
-                table.insert(C.accelerationHistory, currentAcceleration)
-                if #C.accelerationHistory > C.MAX_ACCEL_HISTORY then table.remove(C.accelerationHistory, 1) end
-
-                table.insert(C.verticalVelocityHistory, rawVelocity.Y)
-                if #C.verticalVelocityHistory > C.MAX_VERTICAL_HISTORY then table.remove(C.verticalVelocityHistory, 1) end
-
-                C.targetVelocity = rawVelocity
-                C.smoothedVelocity = smoothVelocity(C.smoothedVelocity, C.targetVelocity, CFG.VELOCITY_SMOOTHING)
-
-                table.insert(C.velocityHistory, C.targetVelocity)
-                if #C.velocityHistory > C.MAX_HISTORY then table.remove(C.velocityHistory, 1) end
-            end
-            C.lastTargetPos = targetPos
-
-            if math.abs(C.targetVelocity.Y) > CFG.JUMPBOOST_Y_THRESHOLD then
-                C.highYVelocityTime = C.highYVelocityTime + dt
-            else
-                C.highYVelocityTime = 0
-            end
-
-            local isAirborne = checkAirborne(targetRoot)
-            if isAirborne then
-                C.airborneTime = C.airborneTime + dt
-                if targetPos.Y > C.peakHeight then C.peakHeight = targetPos.Y end
-                if C.airborneTime >= CFG.MIN_AIRBORNE_TIME then
-                    table.insert(C.aerialVelocityHistory, C.targetVelocity)
-                    if #C.aerialVelocityHistory > C.MAX_AERIAL_HISTORY then table.remove(C.aerialVelocityHistory, 1) end
-                    C.aerialSmoothVelocity = smoothVelocity(C.aerialSmoothVelocity, C.targetVelocity, CFG.AERIAL_SMOOTHING)
-                end
-                C.wasAirborne = true
-            else
-                C.airborneTime = 0
-                C.wasAirborne = false
-                C.aerialVelocityHistory = {}
-                C.aerialSmoothVelocity = Vector3.zero
-                C.lastGroundedPosition = targetPos
-                C.peakHeight = 0
-            end
-
-            local isJumping = math.abs(C.targetVelocity.Y) > CFG.JUMP_THRESHOLD
-            local isInfJump = isInfiniteJumping()
-            local isFloater = isFloating()
-            local isJumpBoost = isJumpBoostCheat()
-            local isExtremeBoost = isExtremeJumpBoost()
-            local isErratic = isErraticMovement()
-            local avgVelocity = getAverageVelocity()
-            local avgAcceleration = getAverageAcceleration()
-            local isQuickTurn = detectDirectionChange(C.targetVelocity)
-            local isStrafing = isAerialStrafing()
-            local isTrulyAirborne = isAirborne and C.airborneTime >= CFG.MIN_AIRBORNE_TIME
-            local wasRising = C.lastYVelocity > CFG.RISING_THRESHOLD
-            C.isMultiJumping = detectMultiJump(C.targetVelocity.Y)
-            local isFastFalling = isFallingFromHeight(targetPos, C.targetVelocity.Y)
-            local avgYVel = getAverageVerticalVelocity()
-            C.lastYVelocity = C.targetVelocity.Y
-
-            local predictionVel = C.targetVelocity
-            local predictionAccel = avgAcceleration
-            local useCurrentPos = false
-
-            if isExtremeBoost then
-                useCurrentPos = true
-                predictionVel = Vector3.new(avgVelocity.X, 0, avgVelocity.Z)
-                predictionAccel = Vector3.zero
-            elseif isJumpBoost then
-                local avgH = Vector3.new(avgVelocity.X, 0, avgVelocity.Z)
-                predictionVel = Vector3.new(avgH.X, C.targetVelocity.Y * 0.15, avgH.Z)
-                predictionAccel = Vector3.new(avgAcceleration.X, 0, avgAcceleration.Z)
-            elseif isInfJump or isFloater then
-                local avgH = Vector3.new(avgVelocity.X, 0, avgVelocity.Z)
-                predictionVel = Vector3.new(avgH.X, C.targetVelocity.Y * 0.5, avgH.Z)
-                predictionAccel = Vector3.new(avgAcceleration.X * 0.5, 0, avgAcceleration.Z * 0.5)
-            elseif isTrulyAirborne and isStrafing then
-                local avgAerial = getAverageAerialVelocity()
-                predictionVel = Vector3.new(
-                    C.aerialSmoothVelocity.X * CFG.AERIAL_DIRECTION_CHANGE_WEIGHT + avgAerial.X * (1 - CFG.AERIAL_DIRECTION_CHANGE_WEIGHT),
-                    avgYVel,
-                    C.aerialSmoothVelocity.Z * CFG.AERIAL_DIRECTION_CHANGE_WEIGHT + avgAerial.Z * (1 - CFG.AERIAL_DIRECTION_CHANGE_WEIGHT)
-                )
-                predictionAccel = Vector3.new(avgAcceleration.X * 0.3, 0, avgAcceleration.Z * 0.3)
-            elseif isTrulyAirborne then
-                predictionVel = Vector3.new(C.aerialSmoothVelocity.X, avgYVel, C.aerialSmoothVelocity.Z)
-                predictionAccel = Vector3.zero
-            elseif isErratic then
-                predictionVel = Vector3.new(C.smoothedVelocity.X, C.targetVelocity.Y, C.smoothedVelocity.Z)
-                predictionAccel = Vector3.new(avgAcceleration.X * 0.7, 0, avgAcceleration.Z * 0.7)
-            end
-
-            local serverPredictedPos
-            if useCurrentPos then
-                serverPredictedPos = targetPos
-            else
-                serverPredictedPos = predictServerPosition(
-                    targetPos, predictionVel, predictionAccel, C.currentPing,
-                    isQuickTurn, isTrulyAirborne, isStrafing, isFastFalling, C.isMultiJumping
-                )
-            end
-
-            local predTime = CFG.PREDICTION_TIME * 1.1
-            if isErratic then
-                predTime = predTime * 0.6
-            elseif isQuickTurn then
-                predTime = predTime * 1.2
-            elseif isTrulyAirborne and isStrafing then
-                predTime = predTime * 0.7
-            elseif isTrulyAirborne and isFastFalling then
-                predTime = predTime * 1.3
-            elseif isTrulyAirborne then
-                predTime = predTime * 0.85
-            end
-
-            local predictedPos
-            if isTrulyAirborne then
-                predictedPos = predictAerialPosition(serverPredictedPos, predictionVel, predTime, isStrafing, isFastFalling, C.isMultiJumping)
-            else
-                predictedPos = serverPredictedPos + predictionVel * predTime
-            end
-
-            local verticalOffset = Vector3.zero
-            if not isTrulyAirborne and not isExtremeBoost and not isJumpBoost and not isInfJump then
-                if C.targetVelocity.Y < CFG.FALLING_THRESHOLD then
-                    verticalOffset = Vector3.new(0, C.targetVelocity.Y * CFG.VERTICAL_OFFSET_MULTIPLIER, 0)
-                elseif C.targetVelocity.Y > CFG.RISING_THRESHOLD then
-                    verticalOffset = Vector3.new(0, C.targetVelocity.Y * CFG.VERTICAL_OFFSET_MULTIPLIER, 0)
-                end
-            end
-            predictedPos = predictedPos + verticalOffset
-
-            local interceptOffset = Vector3.zero
-            local horizontalVel = Vector3.new(predictionVel.X, 0, predictionVel.Z)
-            if horizontalVel.Magnitude > 1 and not useCurrentPos then
-                interceptOffset = horizontalVel.Unit * CFG.PREDICT_AHEAD
-            end
-
-            local bodyLowOffset = Vector3.new(0, -2.5, 0)
-            local interceptPoint = predictedPos + interceptOffset + bodyLowOffset
-
-            updatePredictionSphere(interceptPoint, dt)
-
-            local toTarget = interceptPoint - myPos
-            if toTarget.Magnitude > 0.1 then
-                updateRotationAngular(toTarget, rootPart)
-            end
-
-            local actualDistance = (targetPos - myPos).Magnitude
-            if actualDistance <= CFG.ACTIVATE_DISTANCE then
-                local currentTime = tick()
-                if currentTime - C.lastActivationTime >= 0.3 then
-                    if useCurrentPos or (isErratic and not isTrulyAirborne) then
-                        interceptPoint = serverPredictedPos
-                    elseif isTrulyAirborne then
-                        interceptPoint = predictAerialPosition(serverPredictedPos, predictionVel, CFG.ACTIVATION_DELAY, isStrafing, isFastFalling, C.isMultiJumping)
-                    else
-                        interceptPoint = serverPredictedPos + predictionVel * CFG.ACTIVATION_DELAY
-                    end
-
-                    local tool = getCircleCombatTool(char)
-                    if tool then
-                        if tool.Parent ~= char then
-                            pcall(function() humanoid:EquipTool(tool) end)
-                        end
-                        pcall(function() tool:Activate() end)
-                        local ev = tool:FindFirstChildWhichIsA("RemoteEvent")
-                        if ev then
-                            pcall(function() ev:FireServer() end)
-                        end
-                    end
-                    C.lastActivationTime = currentTime
-                end
-            end
-
-            local direction = interceptPoint - myPos
-            if direction.Magnitude > CFG.MIN_FOLLOW_DISTANCE then
-                local dirUnit = direction.Unit
-                local baseSpd = tonumber(AIMBOT_SPEED) or CFG.FOLLOW_SPEED or 50
-                local currentSpeed = baseSpd
-                if isJumping then currentSpeed = currentSpeed * CFG.JUMP_SPEED_BOOST end
-                if isExtremeBoost then
-                    currentSpeed = currentSpeed * 1.3
-                elseif isJumpBoost or isInfJump or isFloater then
-                    currentSpeed = currentSpeed * 1.15
-                end
-                if isErratic then
-                    currentSpeed = currentSpeed * 0.9
-                elseif isQuickTurn then
-                    currentSpeed = currentSpeed * 1.1
-                elseif isTrulyAirborne and isStrafing then
-                    currentSpeed = currentSpeed * 0.95
-                elseif isTrulyAirborne and isFastFalling then
-                    currentSpeed = currentSpeed * 1.15
-                elseif isTrulyAirborne then
-                    currentSpeed = currentSpeed * 1.05
-                end
-                currentSpeed = math.min(currentSpeed, baseSpd)
-                rootPart.AssemblyLinearVelocity = dirUnit * currentSpeed
-            else
-                rootPart.AssemblyLinearVelocity = Vector3.new(0, rootPart.AssemblyLinearVelocity.Y * 0.5, 0)
-            end
-        end)
-    end
-
-    local function recoverCharacterFromAimbot()
-        local char = LP.Character
-        if not char then return end
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        local root = char:FindFirstChild("HumanoidRootPart")
-        if root then
-            pcall(function()
-                local y = root.AssemblyLinearVelocity.Y
-                if y > 40 then y = 20 elseif y < -80 then y = -40 end
-                root.AssemblyLinearVelocity = Vector3.new(0, y * 0.35, 0)
-                root.AssemblyAngularVelocity = Vector3.zero
-            end)
-        end
-        if hum then
-            pcall(function()
-                hum.AutoRotate = true
-                hum.PlatformStand = false
-                local st = hum:GetState()
-                if st == Enum.HumanoidStateType.Physics
-                    or st == Enum.HumanoidStateType.Ragdoll
-                    or st == Enum.HumanoidStateType.FallingDown
-                    or st == Enum.HumanoidStateType.Flying then
-                    hum:ChangeState(Enum.HumanoidStateType.GettingUp)
-                    task.defer(function()
-                        if hum and hum.Parent then
-                            pcall(function() hum:ChangeState(Enum.HumanoidStateType.Running) end)
-                        end
-                    end)
-                end
-            end)
-        end
-    end
-
-    local function stopCircle()
-        if Conns.circle then
-            Conns.circle:Disconnect()
-            Conns.circle = nil
-        end
-        if C.predictionSphere then
-            pcall(function() C.predictionSphere:Destroy() end)
-            C.predictionSphere = nil
-        end
-        recoverCharacterFromAimbot()
-        task.defer(function()
-            task.wait()
-            recoverCharacterFromAimbot()
-        end)
-        C.targetPlayer = nil
-        C.lastTargetPos = nil
-        C.targetVelocity = Vector3.zero
-        C.smoothedVelocity = Vector3.zero
-        C.velocityHistory = {}
-        C.accelerationHistory = {}
-        C.aerialVelocityHistory = {}
-        C.verticalVelocityHistory = {}
-        C.aerialSmoothVelocity = Vector3.zero
-        C.airborneTime = 0
-        C.highYVelocityTime = 0
-        C.previousDirection = nil
-        C.wasAirborne = false
-        C.lastYVelocity = 0
-        C.peakHeight = 0
-        C.groundHeight = 0
-        C.isMultiJumping = false
-        C.lastActivationTime = 0
-    end
-
-    startBatAimbotV2 = function()
-        stopBatAimbotV2()
-        if autoLeftEnabled then
-            autoLeftEnabled = false
-            if autoLeftSetVisual then autoLeftSetVisual(false) end
-            if stopAutoLeft then stopAutoLeft() end
-            if mobBtnRefs and mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(false) end
-        end
-        if autoRightEnabled then
-            autoRightEnabled = false
-            if autoRightSetVisual then autoRightSetVisual(false) end
-            if stopAutoRight then stopAutoRight() end
-            if mobBtnRefs and mobBtnRefs.autoRight then mobBtnRefs.autoRight(false) end
-        end
-        autoBatEnabled = true
-        local char = LP.Character
-        if char then startFollowing(char) end
-    end
-
-    stopBatAimbotV2 = function()
-        stopCircle()
-        task.spawn(function()
-            for _ = 1, 3 do
-                task.wait(0.05)
-                recoverCharacterFromAimbot()
-            end
-        end)
-    end
-
-    LP.CharacterAdded:Connect(function(char)
-        if autoBatEnabled and aimbotMode ~= "Default" and aimbotMode ~= "Bypass" and aimbotMode ~= "Bypass V2" then
-            task.wait(0.5)
-            startFollowing(char)
-        end
-    end)
-end
-
-local VisibleAim = {
-    on = false,
-    conn = nil,
-    safety = nil,
-    sphere = nil,
-    ang = nil,
-    intended = Vector3.zero,
-}
-
-local function _vaNet(root)
-    if not root then return end
-    pcall(function()
-        if root.SetNetworkOwner then
-            root:SetNetworkOwner(LP)
-        end
-    end)
-    if type(sethiddenproperty) == "function" then
-        pcall(sethiddenproperty, root, "NetworkIsSleeping", false)
-    end
-end
-
-local function _vaAng(root)
-    if VisibleAim.ang and VisibleAim.ang.Parent then return VisibleAim.ang end
-    pcall(function()
-        if VisibleAim.ang then VisibleAim.ang:Destroy() end
-    end)
-    local att = root:FindFirstChild("VisibleAimAtt")
-    if not att then
-        att = Instance.new("Attachment")
-        att.Name = "VisibleAimAtt"
-        att.Parent = root
-    end
-    local av = Instance.new("AngularVelocity")
-    av.Name = "VisibleAimAV"
-    av.Attachment0 = att
-    av.RelativeTo = Enum.ActuatorRelativeTo.World
-    av.MaxTorque = 1e6
-    av.AngularVelocity = Vector3.zero
-    av.Parent = root
-    VisibleAim.ang = av
-    return av
-end
-
-local function _vaDestroySphere()
-    if VisibleAim.sphere then
-        pcall(function() VisibleAim.sphere:Destroy() end)
-        VisibleAim.sphere = nil
-    end
-end
-
-local function _vaEnsureSphere()
-    if VisibleAim.sphere and VisibleAim.sphere.Parent then return VisibleAim.sphere end
-    _vaDestroySphere()
-    local p = Instance.new("Part")
-    p.Name = "VisibleAimCircle"
-    p.Shape = Enum.PartType.Ball
-    p.Size = Vector3.new(2.2, 2.2, 2.2)
-    p.Color = Color3.fromRGB(80, 180, 255)
-    p.Material = Enum.Material.Neon
-    p.Transparency = 0.25
-    p.Anchored = true
-    p.CanCollide = false
-    p.CanQuery = false
-    p.CanTouch = false
-    p.CastShadow = false
-    p.Parent = workspace
-    VisibleAim.sphere = p
-    return p
-end
-
-local function _vaClosest()
-    local me = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-    if not me then return nil, nil end
-    local best, bestPlr, bestD = nil, nil, 1e9
-    for _, plr in ipairs(Players:GetPlayers()) do
-        if plr ~= LP and plr.Character then
-            local hum = plr.Character:FindFirstChildOfClass("Humanoid")
-            local root = plr.Character:FindFirstChild("HumanoidRootPart")
-            if hum and root and hum.Health > 0 then
-                local d = (root.Position - me.Position).Magnitude
-                if d < bestD then
-                    bestD, best, bestPlr = d, root, plr
-                end
-            end
-        end
-    end
-    return best, bestPlr
-end
-
-startBatAimbot = function()
-    pcall(function() if stopBatAimbotV2 then stopBatAimbotV2() end end)
-    pcall(function() if StopBatAimbot then StopBatAimbot() end end)
-    pcall(function() if StopAntiBatBypassLock then StopAntiBatBypassLock() end end)
-    if VisibleAim.conn then pcall(function() VisibleAim.conn:Disconnect() end) VisibleAim.conn = nil end
-    if VisibleAim.safety then pcall(function() VisibleAim.safety:Disconnect() end) VisibleAim.safety = nil end
-
-    VisibleAim.on = true
-    autoBatEnabled = true
-    batAimbotEnabled = true
-    VisibleAim.intended = Vector3.zero
-    VisibleAim._nextSwingAt = 0
-    VisibleAim._bb = {
-        lastTargetPos = nil,
-        targetVelocity = Vector3.zero,
-        lastActivationTime = 0,
-    }
-    VisibleAim._predData = VisibleAim._predData or {}
-    pcall(function() if stopCircle then stopCircle() end end)
-    pcall(_vaDestroySphere)
-    pcall(aimEquipBat)
-
-    local isBypass = (aimbotMode == "Bypass")
-    local isBypassV2 = (aimbotMode == "Bypass V2")
-    local baseSpeed = tonumber(AIMBOT_SPEED) or 58
-
-    -- Batman predicted aimbot config (DEFAULT)
-    local ZCFG = {
-        FOLLOW_SPEED = baseSpeed,
-        ACTIVATE_DISTANCE = 13,
-        MIN_FOLLOW_DISTANCE = 1,
-        PREDICTION_TIME = 0.22,
-        PREDICT_AHEAD = 3,
-        MAX_VELOCITY_CHANGE = 150,
-        SERVER_TICKRATE = 1/60,
-        MIN_PING = 0.03,
-        MAX_PING = 0.25,
-        GRAVITY = 196.2,
-    }
-
-    VisibleAim.conn = RunService.RenderStepped:Connect(function(dt)
-        if not VisibleAim.on or not autoBatEnabled then return end
-        local char = LP.Character
-        local root = char and char:FindFirstChild("HumanoidRootPart")
-        local hum = char and char:FindFirstChildOfClass("Humanoid")
-        if not root or not hum or hum.Health <= 0 then return end
-        if not char:FindFirstChildOfClass("Tool") then pcall(aimEquipBat) end
-        hum.AutoRotate = false
-
-        local target = _vaClosest()
-        if not target then
-            hum.AutoRotate = true
-            root.AssemblyAngularVelocity = Vector3.zero
-            VisibleAim._bb.lastTargetPos = nil
-            return
-        end
-
-        local me, them = root.Position, target.Position
-        local spd = tonumber(AIMBOT_SPEED) or baseSpeed
-        ZCFG.FOLLOW_SPEED = spd
-
-        if isBypassV2 then
-            -- ===== Bypass V2: Ambitious Bat Aimbot V1 + BYPASS chase =====
-            local myPos = me
-            local targetPos = them
-            local direction = targetPos - myPos
-            local flatDir = Vector3.new(direction.X, 0, direction.Z)
-            if flatDir.Magnitude > 0 then flatDir = flatDir.Unit else flatDir = Vector3.zero end
-
-            local chaseSpeed = spd
-            -- BYPASS mode height (same as Ambitious V1 BYPASS chase)
-            local desiredHeight = targetPos.Y + 3.7
-            local yVel = (desiredHeight - myPos.Y) * 19.5
-            if hum.FloorMaterial ~= Enum.Material.Air then
-                yVel = math.max(yVel, 13)
-            end
-            yVel = math.clamp(yVel, -70, 110)
-
-            local desiredVel = Vector3.new(flatDir.X * chaseSpeed, yVel, flatDir.Z * chaseSpeed)
-            -- BYPASS-style smooth chase
-            root.AssemblyLinearVelocity = root.AssemblyLinearVelocity:Lerp(desiredVel, 0.8)
-            VisibleAim.intended = desiredVel
-
-            local toTarget = targetPos - myPos
-            if toTarget.Magnitude > 0.1 then
-                local goalCF = CFrame.lookAt(myPos, targetPos)
-                local diffCF = root.CFrame:Inverse() * goalCF
-                local rx, ry, rz = diffCF:ToEulerAnglesXYZ()
-                root.AssemblyAngularVelocity = root.CFrame:VectorToWorldSpace(Vector3.new(
-                    math.clamp(rx, -2.5, 2.5) * 42,
-                    math.clamp(ry, -2.5, 2.5) * 42,
-                    math.clamp(rz, -2.5, 2.5) * 42
-                ))
-            end
-
-            -- Swing when close (Ambitious-style)
-            local dist = (root.Position - them).Magnitude
-            if dist <= 8 and autoSwingEnabled ~= false then
-                local now = os.clock()
-                if now >= (VisibleAim._nextSwingAt or 0) then
-                    VisibleAim._nextSwingAt = now + 0.08
-                    pcall(function()
-                        if swingCurrentBat then swingCurrentBat(char)
-                        else
-                            local bat = char:FindFirstChildOfClass("Tool")
-                            if bat then bat:Activate() end
-                        end
-                    end)
-                end
-            end
-        elseif not isBypass then
-            -- DEFAULT: Batman Hub full predicted bat aimbot
-            local Z = VisibleAim._bb
-            Z.velocityHistory = Z.velocityHistory or {}
-            Z.accelerationHistory = Z.accelerationHistory or {}
-            local safeDt = math.max(dt or 1/60, 1/240)
-            local targetPos = them
-            local rawVelocity = Vector3.zero
-            if Z.lastTargetPos then
-                rawVelocity = (targetPos - Z.lastTargetPos) / safeDt
-                local velocityDelta = rawVelocity - (Z.targetVelocity or Vector3.zero)
-                if velocityDelta.Magnitude > 150 then
-                    rawVelocity = (Z.targetVelocity or Vector3.zero) + velocityDelta.Unit * 150
-                end
-            end
-            Z.lastTargetPos = targetPos
-            -- smooth velocity
-            local prev = Z.targetVelocity or Vector3.zero
-            Z.targetVelocity = prev:Lerp(rawVelocity, 0.2)
-            table.insert(Z.velocityHistory, Z.targetVelocity)
-            if #Z.velocityHistory > 5 then table.remove(Z.velocityHistory, 1) end
-            if Z.lastSmoothed then
-                local accel = (Z.targetVelocity - Z.lastSmoothed) / safeDt
-                table.insert(Z.accelerationHistory, accel)
-                if #Z.accelerationHistory > 4 then table.remove(Z.accelerationHistory, 1) end
-            end
-            Z.lastSmoothed = Z.targetVelocity
-
-            local avgAccel = Vector3.zero
-            if #Z.accelerationHistory > 0 then
-                for _, a in ipairs(Z.accelerationHistory) do avgAccel = avgAccel + a end
-                avgAccel = avgAccel / #Z.accelerationHistory
-            end
-
-            local ping = math.clamp(0.08, 0.03, 0.25)
-            local serverDelay = ping + (1/60)
-            local predictionVelocity = Z.targetVelocity
-            local predicted = targetPos + predictionVelocity * serverDelay
-            predicted = predicted + avgAccel * 0.3 * (serverDelay * serverDelay * 0.5)
-            local predictionTime = 0.22 * 1.1
-            local th = target.Parent and target.Parent:FindFirstChildOfClass("Humanoid")
-            local airborne = th and th.FloorMaterial == Enum.Material.Air
-            if airborne then
-                predicted = predicted + predictionVelocity * predictionTime
-                predicted = predicted + Vector3.new(0, -0.5 * 196.2 * predictionTime * predictionTime, 0)
-            else
-                predicted = predicted + predictionVelocity * predictionTime
-            end
-            local flatPrediction = Vector3.new(predictionVelocity.X, 0, predictionVelocity.Z)
-            if flatPrediction.Magnitude > 1 then
-                predicted = predicted + flatPrediction.Unit * 3
-            end
-
-            local toTarget = predicted - me
-            if toTarget.Magnitude > 0.01 then
-                local axis = root.CFrame.LookVector:Cross(toTarget.Unit)
-                local angle = math.asin(math.clamp(axis.Magnitude, -1, 1))
-                if axis.Magnitude > 0.01 then
-                    root.AssemblyAngularVelocity = axis.Unit * angle * 80
-                else
-                    root.AssemblyAngularVelocity = Vector3.zero
-                end
-            end
-
-            if (them - me).Magnitude <= 13 and tick() - (Z.lastActivationTime or 0) >= 0.3 then
-                Z.lastActivationTime = tick()
-                pcall(function()
-                    local bat = char:FindFirstChildOfClass("Tool")
-                    if bat then bat:Activate()
-                    elseif swingCurrentBat then swingCurrentBat(char) end
-                end)
-            end
-
-            if toTarget.Magnitude > 1 then
-                local speed = math.clamp(spd, 1, 120)
-                local desired = toTarget.Unit * speed
-                root.AssemblyLinearVelocity = desired
-                VisibleAim.intended = desired
-            else
-                local y = root.AssemblyLinearVelocity.Y * 0.5
-                root.AssemblyLinearVelocity = Vector3.new(0, y, 0)
-                VisibleAim.intended = Vector3.new(0, y, 0)
-            end
-        else
-            -- BYPASS: Vision Hub AntiBatBypass
-            local function visionPredictVel(rootPart)
-                if not rootPart then return Vector3.zero end
-                local now = tick()
-                local data = VisibleAim._predData[rootPart]
-                if not data then
-                    VisibleAim._predData[rootPart] = { pos = rootPart.Position, time = now, vel = Vector3.zero }
-                    return Vector3.zero
-                end
-                local ddt = math.clamp(now - data.time, 1/120, 0.25)
-                local raw = (rootPart.Position - data.pos) / ddt
-                if raw.Magnitude > 80 then raw = raw.Unit * 80 end
-                data.vel = data.vel:Lerp(raw, 0.25)
-                data.pos = rootPart.Position
-                data.time = now
-                return data.vel
-            end
-            local V_VERT, V_DIST, V_HEIGHT, V_OFF, V_TURN, V_MAX = 52, -2.8, 4.75, 1, 285, 28
-            local tVel = visionPredictVel(target)
-            local aimPos = them + tVel * math.clamp(tVel.Magnitude / 130, 0.05, 0.12) + Vector3.new(0, V_OFF, 0)
-            local toAim = aimPos - me
-            local flat = Vector3.new(toAim.X, 0, toAim.Z)
-            if toAim.Magnitude > 0.01 and flat.Magnitude > 0.01 then
-                local yawErr = (math.deg(math.atan2(-flat.X, -flat.Z)) - root.Orientation.Y + 180) % 360 - 180
-                local pitchErr = (math.deg(math.atan2(toAim.Y, flat.Magnitude)) - root.Orientation.X + 180) % 360 - 180
-                local yawRate = math.clamp(math.rad(yawErr) * V_TURN, -V_MAX, V_MAX)
-                local pitchRate = math.clamp(math.rad(pitchErr) * V_TURN, -V_MAX, V_MAX)
-                local yawRad = math.rad(root.Orientation.Y)
-                local forward = Vector3.new(math.cos(yawRad), 0, -math.sin(yawRad))
-                root.AssemblyAngularVelocity = Vector3.new(0, yawRate, 0) + forward * pitchRate
-            else
-                root.AssemblyAngularVelocity = Vector3.zero
-            end
-            local unit = toAim.Magnitude > 0.01 and toAim.Unit or Vector3.zero
-            local offsetTarget = aimPos - unit * V_DIST + Vector3.new(0, V_HEIGHT, 0) - me
-            local horiz = Vector3.new(offsetTarget.X, 0, offsetTarget.Z)
-            local move = horiz.Magnitude > 0.1 and horiz.Unit * spd or Vector3.zero
-            local vert = math.abs(offsetTarget.Y) > 0.1 and Vector3.new(0, math.sign(offsetTarget.Y) * V_VERT, 0) or Vector3.new(0, -2, 0)
-            local desired = move + vert
-            root.AssemblyLinearVelocity = desired
-            VisibleAim.intended = desired
-            if horiz.Magnitude > 0.5 then pcall(function() hum:Move(horiz.Unit, false) end) end
-            if (root.Position - them).Magnitude <= 8 then
-                local now = os.clock()
-                if now >= (VisibleAim._nextSwingAt or 0) then
-                    VisibleAim._nextSwingAt = now + 0.08
-                    pcall(function()
-                        if swingCurrentBat then swingCurrentBat(char)
-                        else local bat = char:FindFirstChildOfClass("Tool"); if bat then bat:Activate() end end
-                    end)
-                end
-            end
-        end
-
-        do
-            local v = root.AssemblyLinearVelocity
-            if math.abs(v.X) > 350 or math.abs(v.Z) > 350 then
-                root.AssemblyLinearVelocity = VisibleAim.intended or Vector3.zero
-            end
-        end
-    end)
-
-    if setAimbotVisual then pcall(setAimbotVisual, true) end
-    if setBatAimbotVisual then pcall(setBatAimbotVisual, true) end
-    if autoBatSetVisual then pcall(autoBatSetVisual, true) end
-    if mobBtnRefs and mobBtnRefs.autoBat then pcall(mobBtnRefs.autoBat, true) end
-end
-stopBatAimbot = function()
-    VisibleAim.on = false
-    autoBatEnabled = false
-    batAimbotEnabled = false
-    if VisibleAim.conn then pcall(function() VisibleAim.conn:Disconnect() end) VisibleAim.conn = nil end
-    if VisibleAim.safety then pcall(function() VisibleAim.safety:Disconnect() end) VisibleAim.safety = nil end
-    pcall(function() if stopCircle then stopCircle() end end)
-    _vaDestroySphere()
-    if VisibleAim.ang then
-        pcall(function() VisibleAim.ang.AngularVelocity = Vector3.zero end)
-        pcall(function() VisibleAim.ang:Destroy() end)
-        VisibleAim.ang = nil
-    end
-    pcall(function() if stopBatAimbotV2 then stopBatAimbotV2() end end)
-    pcall(function() if StopBatAimbot then StopBatAimbot() end end)
-    pcall(function() if StopAntiBatBypassLock then StopAntiBatBypassLock() end end)
-    local c = LP.Character
-    local hum = c and c:FindFirstChildOfClass("Humanoid")
-    local root = c and c:FindFirstChild("HumanoidRootPart")
-    if hum then pcall(function() hum.AutoRotate = true; hum.PlatformStand = false end) end
-    if root then
-        pcall(function()
-            root.AssemblyAngularVelocity = Vector3.zero
-            root.AssemblyLinearVelocity = root.AssemblyLinearVelocity * 0.3
-        end)
-    end
-    if setAimbotVisual then pcall(setAimbotVisual, false) end
-    if setBatAimbotVisual then pcall(setBatAimbotVisual, false) end
-    if autoBatSetVisual then pcall(autoBatSetVisual, false) end
-    if mobBtnRefs and mobBtnRefs.autoBat then pcall(mobBtnRefs.autoBat, false) end
-end
-
-saveConfig=function()
-    local ok, err = pcall(function()
-        local function ks(e)
-            if type(e)~="table" then return {kb=nil,gp=nil} end
-            local ok, res = pcall(function()
-                if e.kb then return {kb=e.kb.Name,gp=e.gp and e.gp.Name}
-                elseif e.gp then return {gp=e.gp.Name}
-                else return {kb=nil,gp=nil} end
-            end)
-            if ok and type(res)=="table" then return res end
-            return {kb=nil,gp=nil}
-        end
-        local btnPos = {}
-        pcall(function() btnPos = loadBtnPositions() or {} end)
-        local cfg = {
-            normalSpeed=NS, carrySpeed=CS,
-            dropBrainrotKey=ks(KB.DropBrainrot), autoLeftKey=ks(KB.AutoLeft), autoRightKey=ks(KB.AutoRight),
-            autoBatKey=ks(KB.AutoBat), tpBatKey=ks(KB.TPBat), laggerToggleKey=ks(KB.LaggerToggle),
-            laggerCarryKey=ks(KB.LaggerCarry), tpFloorKey=ks(KB.TPFloor), 
-            guiHideKey=ks(KB.GuiHide), speedToggleKey=ks(KB.SpeedToggle), antiDesyncKey=ks(KB.AntiDesync),
-            instantResetKey=ks(KB.InstantReset),
-            grabRadius=Steal.StealRadius, stealDuration=Steal.StealDuration, stealMode=Steal.StealMode or "normal",
-            autoGrabSetDelayRadius=autoGrabSetDelayRadius, autoGrabStopTime=autoGrabStopTime,
-            autoGrabStopEnabled=autoGrabStopEnabled==true,
-            antiRagdoll=antiRagdollEnabled==true,
-            antiRagdollMode=antiRagdollMode or "V1",
-            tpBatVersion=tpBatVersion or (_G._VisibleTPBat and _G._VisibleTPBat.version) or "V1",
-            aimbotMode=aimbotMode or "Default",
-            tpBatCameraLock=(_G._AmbitiousGetTPBatCameraLock and _G._AmbitiousGetTPBatCameraLock()) or (_G._VisibleTPBat and _G._VisibleTPBat.cameraLock) or false,
-            antiFling=true,
-            playerEsp=playerEspEnabled==true,
-            autoStealEnabled=Steal.AutoStealEnabled==true,
-            infiniteJump=InfJump.enabled==true, infJumpMode=InfJump.mode,
-            medusaCounter=medusaCounterEnabled==true, batCounter=batCounterEnabled==true,
-            carrySpeedActive=carrySpeedActive==true, laggerModeEnabled=laggerModeEnabled==true,
-            laggerCarryActive=laggerCarryActive==true,
-            laggerSpeed=LAGGER_SPEED, laggerCarrySpeed=LAGGER_CARRY_SPEED,
-            autoBat=autoBatEnabled==true, aimbotSpeed=AIMBOT_SPEED,
-            animPack=animPack,
-            stealBarPos=stealBarPos,
-            animPackEnabled=animPackEnabled==true,
-            headlessEnabled=headlessEnabled==true,
-            korbloxEnabled=korbloxEnabled==true,
-            visibleAvatarEnabled=_G._VisibleAvatarPortEnabled or {},
-            visibleAvatarSelected=_G._VisibleAvatarPortSelectedByCategory or {},
-            autoSwing=autoSwingEnabled==true, unwalkEnabled=unwalkEnabled==true,
-            antiLag=antiLagEnabled==true, antiDie=antiDieEnabled==true, antiBat=_G.AmbitiousAntiBatEnabled==true, antiBatV2SpeenEnabled=antiBatV2SpeenEnabled==true, antiBatV2SpeenSpeed=tonumber(antiBatV2SpeenSpeed) or 80, antiBatMode=antiBatMode or "V1", kawatanSkin=kawatanSkinEnabled==true, kawatanSkinColor=kawatanSkinColor or "PURPLE", kawatanBodyType=kawatanBodyType or "OFF", bodyLock=bodyLockEnabled==true, medusaStealDelay=medusaStealDelayEnabled~=false, e01Warning=e01WarningEnabled~=false, xraySuite=xraySuiteEnabled==true, batCounterMode=batCounterMode or "V1", stealStopPercent=SemiSteal.CONFIG.STOP_PERCENT, stealDelayRadius=SemiSteal.CONFIG.DELAY_RADIUS, autoTPEnabled=autoTPEnabled==true, autoTPHeight=autoTPHeight, mirrorTPDown=mirrorTPDownEnabled==true,
-            guiTransparencyEnabled=guiTransparencyEnabled==true,
-            mobileButtonsEnabled=mobileButtonsEnabled==true, mobileButtonsLocked=mobileButtonsLocked==true,
-            uiLocked=uiLocked==true,
-            mobileButtonsSize=mobileButtonsSize, stealBarScale=stealBarScale, circleButtonsEnabled=circleButtonsEnabled==true,
-            antiKick=antiKickEnabled==true, safeMode=safeModeEnabled==true, fovValue=fovValue, perButtonDrag=true,
-            skyTheme=currentSkyTheme, guiTheme=currentGuiTheme,
-            autoMoveSwing=autoMoveSwingEnabled==true, autoMoveSwingInterval=autoMoveSwingInterval,
-            ragdollGui=true, noCamCollision=noCamCollisionEnabled==true, introEnabled=introEnabled==true,
-            selectedIntroMusic=selectedIntroMusic, btnPositions=btnPos,
-            keepMusicEnabled=keepMusicEnabled==true,
-            keepMusicIndex=keepMusicIndex or 1,
-            autoSwitchSpeedEnabled = autoSwitchSpeedEnabled == true,
-            tabLayoutMode = tabLayoutMode or "Top",
-            speedCycleMode = speedCycleMode or "V1",
-            uiScale = tonumber(uiScale) or 1,
-            selectedBgId = (function()
-                local id = nil
-                pcall(function()
-                    if getgenv and type(getgenv()._K7SelectedBgId) == "string" then id = getgenv()._K7SelectedBgId end
-                end)
-                if (not id or id == "" or id == "0") and type(_G._K7SelectedBgId) == "string" then id = _G._K7SelectedBgId end
-                if not id or id == "" or id == "0" then id = "129700697019613" end
-                return id
-            end)(),
-            bgOpacity = (function()
-                local op = nil
-                pcall(function()
-                    if getgenv and type(getgenv()._K7BgOpacity) == "number" then op = getgenv()._K7BgOpacity end
-                end)
-                if type(op) ~= "number" and type(_G._K7BgOpacity) == "number" then op = _G._K7BgOpacity end
-                if type(op) ~= "number" then op = 0.95 end
-                return op
-            end)(),
-        }
-        local encoded = HS:JSONEncode(cfg)
-        local wrote = false
-        pcall(function() writefile("k7duels.json", encoded); wrote = true end)
-        pcall(function() writefile("K7DuelsConfig.json", encoded) end)
-        pcall(function()
-            if getgenv then
-                getgenv()._K7DuelsCfg = cfg
-                getgenv()._K7IntroEnabled = cfg.introEnabled
-            end
-        end)
-    end)
-end
-task.spawn(function() while task.wait(5) do saveConfig() end end)
-
-local function resetAllSettings()
-    NS=60;CS=30;LAGGER_SPEED=15;LAGGER_CARRY_SPEED=24.5;carrySpeedActive=false;laggerModeEnabled=false;laggerCarryActive=false
-    speedCycleMode="V1"
-    antiRagdollEnabled=false
-    antiRagdollMode="V1"
-    InfJump.enabled=false;InfJump.mode="manual";InfJump:setMode("manual")
-    medusaCounterEnabled=false;batCounterEnabled=false;unwalkEnabled=false
-    autoLeftEnabled=false;autoRightEnabled=false;autoBatEnabled=false;autoSwingEnabled=true;autoMoveSwingEnabled=false
-    autoTPEnabled=false;autoTPHeight=30;mirrorTPDownEnabled=false;antiLagEnabled=false;optimizerEnabled=false;optimizerMode="Ultra"
-    Steal.AutoStealEnabled=false;Steal.StealRadius=70;Steal.StealDuration=1.3;Steal.StealRange=10
-    autoGrabSetDelayRadius = 0;autoGrabStopTime = 1.1;autoGrabStopEnabled=false
-    guiTransparencyEnabled=false;mobileButtonsEnabled=true;mobileButtonsSize=80;stealBarScale=1
-    circleButtonsEnabled=false;antiKickEnabled=false;uiLocked=false;uiScale=0.80;fovValue=70;fovIndex=1
-    stealBarPos=nil
-    KB.DropBrainrot={kb=nil,gp=nil};KB.AutoLeft={kb=nil,gp=nil};KB.AutoRight={kb=nil,gp=nil}
-    KB.AutoBat={kb=nil,gp=nil};KB.TPBat={kb=nil,gp=nil};KB.TPFloor={kb=nil,gp=nil}
-    KB.GuiHide={kb=nil,gp=nil};KB.SpeedToggle={kb=nil,gp=nil};KB.LaggerToggle={kb=nil,gp=nil}
-    KB.LaggerCarry={kb=nil,gp=nil};KB.AntiDesync={kb=nil,gp=nil};KB.LaggerPanel={kb=nil,gp=nil}
-    if refreshSpeedModeLabel then refreshSpeedModeLabel() end
-    if mobBtnRefs.carrySpeed then mobBtnRefs.carrySpeed(carrySpeedActive) end
-    if mobBtnRefs.lagger then mobBtnRefs.lagger(laggerModeEnabled) end
-    if mobBtnRefs.laggerCarry then mobBtnRefs.laggerCarry(laggerCarryActive) end
-    if mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(false) end
-    if mobBtnRefs.autoRight then mobBtnRefs.autoRight(false) end
-    if mobBtnRefs.autoBat then mobBtnRefs.autoBat(false) end
-    stopBatAimbot();stopAutoSteal();stopAutoLeft();stopAutoRight();stopAntiRagdoll();stopAutoTP();stopHoldInfJump()
-    if antiLagEnabled then disableAntiLag() end
-    if optimizerEnabled then disableOptimizer() end;saveConfig()
-end
-
-setInstaGrab,setInfJumpVisual,setAntiRagVisual,setMedusaVisual,setUnwalkVisual,setAntiLagVisual,setAutoSwingVisual=nil,nil,nil,nil,nil,nil,nil
-setTranspVisual,setLockVisual,setMobLockVisual,setMobVisual,setCircleBtnsVisual=nil,nil,nil,nil,nil
-normalBox,carryBox,laggerBox,laggerCarryBox,radInput,autoTPHeightBox,durationBox=nil,nil,nil,nil,nil,nil,nil
-delayRadBox=nil;stopTimeBox=nil
-mainFrame=nil
-mainGuiRef=nil
-_persistentConns={}
-local function trackConn(conn) table.insert(_persistentConns,conn);return conn end
-local function clearPersistentConns() for _,c in ipairs(_persistentConns) do pcall(function() c:Disconnect() end) end;_persistentConns={} end
-
-refreshSpeedModeLabel=function()
-    if modeValLbl then
-        if laggerCarryActive or (laggerModeEnabled and carrySpeedActive) then modeValLbl.Text="Lagger Carry"
-        elseif laggerModeEnabled then modeValLbl.Text="Lagger"
-        elseif carrySpeedActive then modeValLbl.Text="Carry"
-        else modeValLbl.Text="Normal" end
-    end
-    if laggerModePillRef and laggerModePillRef.pill and laggerModePillRef.dot then
-        local pill=laggerModePillRef.pill;local dot=laggerModePillRef.dot;local on=laggerModeEnabled
-        local th=(type(getTheme)=="function" and getTheme()) or {}
-        local PINK2=th.ACCENT or Color3.fromRGB(0,190,255);local OFF=th.OFF or Color3.fromRGB(14,20,34);local GRAY=th.GRAY or Color3.fromRGB(120,155,205);local W=th.WHITE or Color3.fromRGB(228,240,255)
-        TweenService:Create(pill,TweenInfo.new(0.16,Enum.EasingStyle.Quad),{BackgroundColor3=on and W or OFF}):Play()
-        TweenService:Create(dot,TweenInfo.new(0.16,Enum.EasingStyle.Back),{Position=on and UDim2.new(1,-17,0.5,-7) or UDim2.new(0,3,0.5,-7),BackgroundColor3=on and PINK2 or GRAY}):Play()
-    end
-    if carryModePillRef and carryModePillRef.pill and carryModePillRef.dot then
-        local pill=carryModePillRef.pill;local dot=carryModePillRef.dot;local on=carrySpeedActive
-        local th=(type(getTheme)=="function" and getTheme()) or {}
-        local PINK2=th.ACCENT or Color3.fromRGB(0,190,255);local OFF=th.OFF or Color3.fromRGB(14,20,34);local GRAY=th.GRAY or Color3.fromRGB(120,155,205);local W=th.WHITE or Color3.fromRGB(228,240,255)
-        TweenService:Create(pill,TweenInfo.new(0.16,Enum.EasingStyle.Quad),{BackgroundColor3=on and W or OFF}):Play()
-        TweenService:Create(dot,TweenInfo.new(0.16,Enum.EasingStyle.Back),{Position=on and UDim2.new(1,-17,0.5,-7) or UDim2.new(0,3,0.5,-7),BackgroundColor3=on and PINK2 or GRAY}):Play()
-    end
-end
-toggleCarryMode=function()
-    if speedCycleMode == "V2" then
-        laggerModeEnabled = false
-        laggerCarryActive = false
-        carrySpeedActive = not carrySpeedActive
-    else
-        carrySpeedActive = not carrySpeedActive
-        if carrySpeedActive then laggerCarryActive = false end
-    end
-    refreshSpeedModeLabel()
-    if mobBtnRefs and mobBtnRefs.carrySpeed then mobBtnRefs.carrySpeed(carrySpeedActive) end
-    if mobBtnRefs and mobBtnRefs.lagger then mobBtnRefs.lagger(laggerModeEnabled) end
-    if mobBtnRefs and mobBtnRefs.laggerCarry then mobBtnRefs.laggerCarry(laggerCarryActive or (laggerModeEnabled and carrySpeedActive)) end
-    pcall(saveConfig)
 end
 toggleLaggerMode=function()
-    if speedCycleMode == "V2" then
-        if not laggerModeEnabled and not laggerCarryActive then
-            laggerModeEnabled = true
-            carrySpeedActive = false
-            laggerCarryActive = false
-        else
-            laggerModeEnabled = true
-            laggerCarryActive = false
-            carrySpeedActive = not carrySpeedActive
-        end
-    else
-        laggerModeEnabled = not laggerModeEnabled
-        if laggerModeEnabled then laggerCarryActive = false end
-    end
-    refreshSpeedModeLabel()
-    if mobBtnRefs and mobBtnRefs.carrySpeed then mobBtnRefs.carrySpeed(carrySpeedActive) end
-    if mobBtnRefs and mobBtnRefs.lagger then mobBtnRefs.lagger(laggerModeEnabled) end
-    if mobBtnRefs and mobBtnRefs.laggerCarry then mobBtnRefs.laggerCarry(laggerCarryActive or (laggerModeEnabled and carrySpeedActive)) end
-    pcall(saveConfig)
+if _St.laggerMode==0 then
+if _St.speedToggled then setLaggerMode(2)else setLaggerMode(1)end
+else
+setLaggerMode(0)
 end
-toggleLaggerCarryMode=function()
-    if speedCycleMode == "V2" then
-        if (laggerModeEnabled and carrySpeedActive) or laggerCarryActive then
-            laggerModeEnabled = false
-            carrySpeedActive = false
-            laggerCarryActive = false
-        else
-            laggerModeEnabled = true
-            carrySpeedActive = true
-            laggerCarryActive = false
-        end
-    else
-        laggerCarryActive = not laggerCarryActive
-        if laggerCarryActive then carrySpeedActive = false; laggerModeEnabled = false end
-    end
-    refreshSpeedModeLabel()
-    if mobBtnRefs and mobBtnRefs.carrySpeed then mobBtnRefs.carrySpeed(carrySpeedActive) end
-    if mobBtnRefs and mobBtnRefs.lagger then mobBtnRefs.lagger(laggerModeEnabled) end
-    if mobBtnRefs and mobBtnRefs.laggerCarry then mobBtnRefs.laggerCarry(laggerCarryActive or (laggerModeEnabled and carrySpeedActive)) end
-    pcall(saveConfig)
+end
+burstNormalBox=mkInput("Main","Lagger Normal",_St.burstNormalSpeed,function(v)local n=tonumber(v);if n and n>0 and n<=500 then _St.burstNormalSpeed=n end end)
+burstCarryBox=mkInput("Main","Lagger Carry",_St.burstCarrySpeed,function(v)local n=tonumber(v);if n and n>0 and n<=500 then _St.burstCarrySpeed=n end end)
+_lkb=mkKeybind("Main","Lagger Key",Keys.lagger,function(k)
+Keys.lagger=k;Keys.burst=k
+end)
+_lkr=_lkb.Parent;_bkb=_lkb;_bkr=_lkr
+gap("Main",3);div("Main");gap("Main",3);sect("Main","Speed Change Method")
+do
+local scmRow=mkRow("Main",42);mkLbl(scmRow,"Speed Change Method",10,0,0,42,8,C.white,_EGB);local scmV1Btn=_I(_TB,scmRow);scmV1Btn.Size=_U(0,52,0,28);scmV1Btn.Position=_U(1,-132,0.5,-14);scmV1Btn[_BSP]=0;scmV1Btn.Text="V1";scmV1Btn.Font=_EGB;scmV1Btn[_TSz]=11;scmV1Btn[_ABC]=false;scmV1Btn[_ZI]=5;_I(_UCR,scmV1Btn)[_CRad]=_UD(0,9);local scmV1S=_I(_USK,scmV1Btn);scmV1S.Thickness=1.5
+local scmV2Btn=_I(_TB,scmRow);scmV2Btn.Size=_U(0,52,0,28);scmV2Btn.Position=_U(1,-72,0.5,-14);scmV2Btn[_BSP]=0;scmV2Btn.Text="V2";scmV2Btn.Font=_EGB;scmV2Btn[_TSz]=11;scmV2Btn[_ABC]=false;scmV2Btn[_ZI]=5;_I(_UCR,scmV2Btn)[_CRad]=_UD(0,9);local scmV2S=_I(_USK,scmV2Btn);scmV2S.Thickness=1.5
+local function _rscm()
+local isV1=(_St.speedChangeMethod=="v1");tw(scmV1Btn,0.15,{BackgroundColor3=isV1 and C.purple or C.void});scmV1Btn[_TC3]=isV1 and C.white or C.dim;tw(scmV1S,0.15,{Color=isV1 and C.purple or C.border})
+tw(scmV2Btn,0.15,{BackgroundColor3=(not isV1)and C.purple or C.void});scmV2Btn[_TC3]=(not isV1)and C.white or C.dim;tw(scmV2S,0.15,{Color=(not isV1)and C.purple or C.border});if _lkr then _lkr.Visible=true end
+end
+setSpeedChangeMethod=function(ver)
+if ver=="v2"and burstActive then
+_St.normalSpeed=savedNormalSpeed or _St.normalSpeed;_St.carrySpeed=savedCarrySpeed or _St.carrySpeed;if normalBox then normalBox.Text=tostring(_St.normalSpeed)end;if carryBox then carryBox.Text=tostring(_St.carrySpeed)end;burstActive=false;_G._VH_burstActive=false
+elseif ver=="v1"and _St.laggerMode~=0 then setLaggerMode(0) end
+_St.speedChangeMethod=ver;_rscm()
+end
+_tc(scmV1Btn,function()setSpeedChangeMethod("v1")end)
+_tc(scmV2Btn,function()setSpeedChangeMethod("v2")end)
+_rscm()
+end
+gap("Main",3);div("Main");gap("Main",3);sect("Main","Combat")
+do
+local vRow=mkRow("Main",42);mkLbl(vRow,"Aimbot Version",10,0,0,42,10,C.white,_EGB);local v1Btn=_I(_TB,vRow);v1Btn.Size=_U(0,46,0,28);v1Btn.Position=_U(1,-176,0.5,-14);v1Btn[_BSP]=0;v1Btn.Text="V1";v1Btn.Font=_EGB;v1Btn[_TSz]=11;v1Btn[_ABC]=false;v1Btn[_ZI]=5;_I(_UCR,v1Btn)[_CRad]=_UD(0,9);local v1S=_I(_USK,v1Btn);v1S.Thickness=1.5
+local v2Btn=_I(_TB,vRow);v2Btn.Size=_U(0,46,0,28);v2Btn.Position=_U(1,-126,0.5,-14);v2Btn[_BSP]=0;v2Btn.Text="V2";v2Btn.Font=_EGB;v2Btn[_TSz]=11;v2Btn[_ABC]=false;v2Btn[_ZI]=5;_I(_UCR,v2Btn)[_CRad]=_UD(0,9);local v2S=_I(_USK,v2Btn);v2S.Thickness=1.5
+local v3Btn=_I(_TB,vRow);v3Btn.Size=_U(0,46,0,28);v3Btn.Position=_U(1,-76,0.5,-14);v3Btn[_BSP]=0;v3Btn.Text="V3";v3Btn.Font=_EGB;v3Btn[_TSz]=11;v3Btn[_ABC]=false;v3Btn[_ZI]=5;_I(_UCR,v3Btn)[_CRad]=_UD(0,9);local v3S=_I(_USK,v3Btn);v3S.Thickness=1.5
+local function refreshVersionUI()
+local ver=_St.autoBatVersion;for _,e in ipairs({{v1Btn,v1S,"v1"},{v2Btn,v2S,"v2"},{v3Btn,v3S,"v3"}})do local on=(ver==e[3]);tw(e[1],0.15,{BackgroundColor3=on and C.purple or C.void});e[1][_TC3]=on and C.white or C.dim;tw(e[2],0.15,{Color=on and C.purple or C.border})end
+end
+setAimbotVersion=function(ver) if _St.autoBatToggled then stopBatAimbot()end;_St.autoBatVersion=ver;refreshVersionUI();if _St.autoBatToggled then startBatAimbot()end end;refreshVersionUI()
+_tc(v1Btn,function()setAimbotVersion("v1")end)
+_tc(v2Btn,function()setAimbotVersion("v2")end)
+_tc(v3Btn,function()setAimbotVersion("v3")end)
 end
 
-LP.CharacterAdded:Connect(function(char)
-    task.defer(function()
-        local hum = char:FindFirstChildOfClass("Humanoid") or char:WaitForChild("Humanoid", 5)
-        if not hum then return end
-        pcall(function()
-            hum.BreakJointsOnDeath = true
-            hum.RequiresNeck = true
-            hum:SetStateEnabled(Enum.HumanoidStateType.Dead, true)
-            hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, true)
-            hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, true)
-            hum:SetStateEnabled(Enum.HumanoidStateType.Physics, true)
-            local root = char:FindFirstChild("HumanoidRootPart")
-            if root and sethiddenproperty then
-                pcall(function() sethiddenproperty(root, "NetworkIsSleeping", false) end)
-            end
-        end)
-    end)
+setAutoSwingVisual=_mkt("Main","Auto Swing",nil,_St.autoSwingEnabled,function(on)
+_St.autoSwingEnabled=on
 end)
 
-antiRagdollMode = (antiRagdollMode == "V2") and "V2" or "V1"
-
-do
-    local _arv = {
-        Enabled = false,
-        Connection = nil,
-        CharConn = nil,
-        NoSplatterCooldown = 0,
-    }
-
-    local function getChar()
-        return LP.Character
-    end
-
-    local function getHumanoid(char)
-        char = char or getChar()
-        if not char then return nil end
-        return char:FindFirstChildOfClass("Humanoid")
-    end
-
-    local function getRoot(char)
-        char = char or getChar()
-        if not char then return nil end
-        return char:FindFirstChild("HumanoidRootPart")
-    end
-
-    local function isRagdollStateAR(hum)
-        if not hum then return false end
-        local st = hum:GetState()
-        return hum.PlatformStand
-            or st == Enum.HumanoidStateType.Physics
-            or st == Enum.HumanoidStateType.Ragdoll
-            or st == Enum.HumanoidStateType.FallingDown
-    end
-
-    local function forceNoSplatterReset()
-        local char = getChar()
-        if not char then return end
-        local hum  = char:FindFirstChildOfClass("Humanoid")
-        local root = char:FindFirstChild("HumanoidRootPart")
-        if not hum or not root or hum.Health <= 0 then return end
-
-        pcall(function()
-            hum:ChangeState(Enum.HumanoidStateType.GettingUp)
-
-            root.Velocity = Vector3.zero
-            root.RotVelocity = Vector3.zero
-            root.AssemblyLinearVelocity = Vector3.zero
-            root.AssemblyAngularVelocity = Vector3.zero
-
-            for _, obj in ipairs(char:GetDescendants()) do
-                if obj:IsA("Motor6D") then obj.Enabled = true end
-                if obj:IsA("Constraint") then obj.Enabled = true end
-            end
-
-            if workspace.CurrentCamera then
-                workspace.CurrentCamera.CameraSubject = hum
-            end
-
-            local PM = LP:FindFirstChild("PlayerScripts")
-                and LP.PlayerScripts:FindFirstChild("PlayerModule")
-            if PM then
-                local cm = PM:FindFirstChild("ControlModule")
-                if cm then
-                    local ok, CM = pcall(require, cm)
-                    if ok and CM and CM.Enable then
-                        pcall(function() CM:Enable() end)
-                    end
-                end
-            end
-
-            hum.AutoRotate = true
-            hum.PlatformStand = false
-            hum.Sit = false
-        end)
-    end
-
-    local function applySplatterReset(char, hum, root)
-        if not char or not hum or not root then return end
-        pcall(function()
-            LP:SetAttribute("RagdollEndTime", workspace:GetServerTimeNow())
-        end)
-
-        for _, d in ipairs(char:GetDescendants()) do
-            if d:IsA("BallSocketConstraint") then
-                d:Destroy()
-            elseif d:IsA("Attachment") and d.Name:find("RagdollAttachment") then
-                d:Destroy()
-            end
-        end
-
-        for _, obj in ipairs(char:GetDescendants()) do
-            if obj:IsA("Motor6D") and not obj.Enabled then
-                obj.Enabled = true
-            end
-        end
-
-        if hum.Health > 0 then
-            pcall(function() hum:ChangeState(Enum.HumanoidStateType.Running) end)
-        end
-
-        if workspace.CurrentCamera then
-            workspace.CurrentCamera.CameraSubject = hum
-        end
-
-        root.Anchored = false
-        root.AssemblyLinearVelocity = Vector3.zero
-        root.AssemblyAngularVelocity = Vector3.zero
-    end
-
-    local function antiRagdollTick()
-        if not _arv.Enabled or not antiRagdollEnabled then return end
-
-        local char = getChar()
-        if not char then return end
-        local hum  = char:FindFirstChildOfClass("Humanoid")
-        if not hum or hum.Health <= 0 then return end
-
-        local root = char:FindFirstChild("HumanoidRootPart")
-        local ragdolled = isRagdollStateAR(hum)
-
-        if antiRagdollMode == "V2" then
-            if ragdolled then
-                local now = tick()
-                if now - (_arv.NoSplatterCooldown or 0) > 0.15 then
-                    _arv.NoSplatterCooldown = now
-                    forceNoSplatterReset()
-                end
-            end
-            return
-        end
-
-        if not root then return end
-
-        local endTime = LP:GetAttribute("RagdollEndTime")
-        if endTime and (endTime - workspace:GetServerTimeNow()) > 0 then
-            ragdolled = true
-        end
-
-        if ragdolled then
-            applySplatterReset(char, hum, root)
-        end
-    end
-
-    local function hookCharacter()
-        if not antiRagdollEnabled then return end
-        if _arv.Connection then
-            _arv.Connection:Disconnect()
-            _arv.Connection = nil
-        end
-        _arv.Connection = RunService.Heartbeat:Connect(antiRagdollTick)
-    end
-
-    startAntiRagdoll = function()
-        if _arv.Connection and _arv.Enabled then return end
-        _arv.Enabled = true
-        antiRagdollEnabled = true
-        _arv.NoSplatterCooldown = 0
-
-        if _arv.Connection then
-            _arv.Connection:Disconnect()
-            _arv.Connection = nil
-        end
-        _arv.Connection = RunService.Heartbeat:Connect(antiRagdollTick)
-
-        if _arv.CharConn then
-            pcall(function() _arv.CharConn:Disconnect() end)
-            _arv.CharConn = nil
-        end
-        _arv.CharConn = LP.CharacterAdded:Connect(function()
-            task.wait(0.5)
-            if antiRagdollEnabled then
-                hookCharacter()
-            end
-        end)
-    end
-
-    stopAntiRagdoll = function()
-        _arv.Enabled = false
-        antiRagdollEnabled = false
-        if _arv.Connection then
-            _arv.Connection:Disconnect()
-            _arv.Connection = nil
-        end
-        if _arv.CharConn then
-            _arv.CharConn:Disconnect()
-            _arv.CharConn = nil
-        end
-    end
-end
-
-startUnwalk=function()
-    local c=LP.Character;if not c then return end;local hum=c:FindFirstChildOfClass("Humanoid")
-    if hum then for _,t in ipairs(hum:GetPlayingAnimationTracks()) do t:Stop() end end
-    local anim=c:FindFirstChild("Animate");if anim then unwalkSavedAnimate=anim:Clone();anim:Destroy() end
-end
-stopUnwalk=function() local c=LP.Character;if c and unwalkSavedAnimate then unwalkSavedAnimate:Clone().Parent=c;unwalkSavedAnimate=nil end end
-
-local ANTI_FLING_MAX_LIN = 160
-local ANTI_FLING_MAX_ANG = 45
-local _antiFlingConn = nil
-
-local function _antiFlingApply(root, char, maxLin, maxAng)
-    if not root or not root.Parent then return end
-    pcall(function()
-        local v = root.AssemblyLinearVelocity
-        local horiz = Vector3.new(v.X, 0, v.Z)
-        local hMag = horiz.Magnitude
-        if hMag > maxLin then
-            local scale = maxLin / hMag
-            root.AssemblyLinearVelocity = Vector3.new(v.X * scale, v.Y, v.Z * scale)
-        elseif v.Magnitude > maxLin * 1.35 then
-            root.AssemblyLinearVelocity = v.Unit * maxLin
-        end
-        -- Speen Body needs high Y angular — do not zero it
-        if not antiBatV2SpeenEnabled then
-            local av = root.AssemblyAngularVelocity
-            if av.Magnitude > maxAng then root.AssemblyAngularVelocity = Vector3.zero end
-        end
-        if char then
-            for _, p in ipairs(char:GetChildren()) do
-                if p:IsA("BasePart") and p ~= root then
-                    local pv = p.AssemblyLinearVelocity
-                    local ph = Vector3.new(pv.X, 0, pv.Z)
-                    if ph.Magnitude > maxLin * 1.2 then
-                        local scale = (maxLin * 1.05) / ph.Magnitude
-                        p.AssemblyLinearVelocity = Vector3.new(pv.X * scale, pv.Y, pv.Z * scale)
-                    end
-                    if not antiBatV2SpeenEnabled and p.AssemblyAngularVelocity.Magnitude > maxAng then
-                        p.AssemblyAngularVelocity = Vector3.zero
-                    end
-                end
-            end
-        end
-    end)
-end
-
-local function startAntiFling()
-    if _antiFlingConn then return end
-    _antiFlingConn = RunService.Heartbeat:Connect(function()
-        local char = LP.Character
-        if not char then return end
-        local root = char:FindFirstChild("HumanoidRootPart")
-        if not root then return end
-        local aimOn = autoBatEnabled
-        local maxLin = aimOn and ANTI_FLING_AIMBOT_LIN or ANTI_FLING_MAX_LIN
-        local maxAng = aimOn and ANTI_FLING_AIMBOT_ANG or ANTI_FLING_MAX_ANG
-        _antiFlingApply(root, char, maxLin, maxAng)
-    end)
-end
-
-task.spawn(function() task.wait(0.35); startAntiFling() end)
-LP.CharacterAdded:Connect(function() task.defer(startAntiFling) end)
-
-local _noPlayerColConn = nil
-local _noPlayerColHB = nil
-local function applyNoPlayerCollision()
-    pcall(function()
-        local function stripOther(char)
-            if not char then return end
-            for _, part in ipairs(char:GetDescendants()) do
-                if part:IsA("BasePart") then pcall(function() part.CanCollide = false end) end
-            end
-        end
-        for _, plr in ipairs(Players:GetPlayers()) do
-            if plr ~= LP and plr.Character then stripOther(plr.Character) end
-        end
-        if not _noPlayerColConn then
-            _noPlayerColConn = Players.PlayerAdded:Connect(function(plr)
-                plr.CharacterAdded:Connect(function(char) task.wait(0.15); stripOther(char) end)
-                if plr.Character then stripOther(plr.Character) end
-            end)
-        end
-        if not _noPlayerColHB then
-            _noPlayerColHB = RunService.Heartbeat:Connect(function()
-                for _, plr in ipairs(Players:GetPlayers()) do
-                    if plr ~= LP and plr.Character then
-                        for _, part in ipairs(plr.Character:GetChildren()) do
-                            if part:IsA("BasePart") and part.CanCollide then part.CanCollide = false end
-                        end
-                    end
-                end
-            end)
-        end
-    end)
-end
-task.spawn(function() task.wait(1); applyNoPlayerCollision() end)
-
--- ============================================================
--- K7 USER FINGERPRINT
--- ============================================================
-do
-local K7_MARKER = "K7DuelsMarker"
-local _k7Users = {}
-local K7_ZOOM_MAX = 127.89134
-local K7_ZOOM_MIN = 0.41278
-local K7_NAME_DIST = 101.337
-
-local function markK7UserId(uid)
-    if type(uid) == "number" and uid ~= LP.UserId then _k7Users[uid] = true end
-end
-
-local function applyK7Fingerprint()
-    pcall(function()
-        LP.CameraMaxZoomDistance = K7_ZOOM_MAX
-        LP.CameraMinZoomDistance = K7_ZOOM_MIN
-        LP.NameDisplayDistance = K7_NAME_DIST
-    end)
-    pcall(function()
-        if getgenv then
-            getgenv()._K7DuelsFP = "v2"
-            getgenv()._K7DuelsRunning = true
-        end
-    end)
-end
-
-local function placeK7Marker(char)
-    applyK7Fingerprint()
-end
-
-LP.CharacterAdded:Connect(function(char) task.wait(0.3); placeK7Marker(char) end)
-
-local function _matchesK7FP(plr)
-    if not plr then return false end
-    local char = plr.Character
-    if char then
-        local marker = char:FindFirstChild(K7_MARKER, true)
-        if marker then return true end
-        local tag = char:FindFirstChild("K7DuelsTag", true)
-        if tag then return true end
-        local cAttrOk, cAttr = pcall(function() return char:GetAttribute("K7Duels") end)
-        if cAttrOk and cAttr == true then return true end
-    end
-    local hits = 0
-    local ok1, zmax = pcall(function() return plr.CameraMaxZoomDistance end)
-    if ok1 and typeof(zmax) == "number" and math.abs(zmax - K7_ZOOM_MAX) < 0.002 then hits = hits + 1 end
-    local ok2, zmin = pcall(function() return plr.CameraMinZoomDistance end)
-    if ok2 and typeof(zmin) == "number" and math.abs(zmin - K7_ZOOM_MIN) < 0.002 then hits = hits + 1 end
-    local ok3, nd = pcall(function() return plr.NameDisplayDistance end)
-    if ok3 and typeof(nd) == "number" and math.abs(nd - K7_NAME_DIST) < 0.05 then hits = hits + 1 end
-    if hits >= 2 then return true end
-    if hits >= 1 and ok1 and typeof(zmax) == "number" and math.abs(zmax - K7_ZOOM_MAX) < 0.0005 then return true end
-    local attrOk, attr = pcall(function() return plr:GetAttribute("K7Duels") end)
-    if attrOk and attr == true then return true end
-    local fpOk, fp = pcall(function() return plr:GetAttribute("K7FP") end)
-    if fpOk and fp == "v2" then return true end
-    return false
-end
-
-local function isK7User(plr)
-    if not plr or plr == LP then return false end
-    if _k7Users[plr.UserId] then return true end
-    if _matchesK7FP(plr) then markK7UserId(plr.UserId); return true end
-    return false
-end
-
-local _k7TagFolder = nil
-local function ensureK7TagFolder()
-    if _k7TagFolder and _k7TagFolder.Parent then return _k7TagFolder end
-    local f = Instance.new("Folder")
-    f.Name = "K7UserTags"
-    local parented = false
-    pcall(function() if parentGui then parentGui(f); parented = f.Parent ~= nil end end)
-    if not parented then pcall(function() f.Parent = game:GetService("CoreGui") end) end
-    if not f.Parent then pcall(function() f.Parent = LP:WaitForChild("PlayerGui") end) end
-    _k7TagFolder = f
-    return f
-end
-local _k7Billboards = {}
-local function updateK7Tags()
-    local folder = ensureK7TagFolder()
-    local seen = {}
-    for _, plr in ipairs(Players:GetPlayers()) do
-        if plr ~= LP and isK7User(plr) then
-            seen[plr] = true
-            local char = plr.Character
-            local head = char and (char:FindFirstChild("Head") or char:FindFirstChild("HumanoidRootPart"))
-            if head then
-                local o = _k7Billboards[plr]
-                if not o or not o.Parent then
-                    pcall(function() if o then o:Destroy() end end)
-                    local bb = Instance.new("BillboardGui")
-                    bb.Name = "UsingK7_" .. tostring(plr.UserId)
-                    bb.Size = UDim2.new(0, 220, 0, 36)
-                    bb.StudsOffset = Vector3.new(0, 3.2, 0)
-                    bb.AlwaysOnTop = true
-                    bb.MaxDistance = 600
-                    bb.Adornee = head
-                    bb.Parent = folder
-                    local lbl = Instance.new("TextLabel", bb)
-                    lbl.Size = UDim2.new(1, 0, 1, 0)
-                    lbl.BackgroundTransparency = 1
-                    lbl.Text = "USING VISIBLE"
-                    lbl.TextColor3 = Color3.fromRGB(0, 190, 255)
-                    lbl.Font = Enum.Font.GothamBlack
-                    lbl.TextSize = 18
-                    lbl.TextStrokeTransparency = 0.15
-                    lbl.TextStrokeColor3 = Color3.new(0, 0, 0)
-                    _k7Billboards[plr] = bb
-                else
-                    o.Adornee = head
-                    o.Enabled = true
-                end
-            end
-        end
-    end
-    for plr, bb in pairs(_k7Billboards) do
-        if not seen[plr] then pcall(function() bb:Destroy() end); _k7Billboards[plr] = nil end
-    end
-end
-task.spawn(function() while true do task.wait(0.75); pcall(updateK7Tags) end end)
-
-task.spawn(function()
-    applyK7Fingerprint()
-    local acc = 0
-    while true do
-        RunService.Heartbeat:Wait()
-        pcall(applyK7Fingerprint)
-        acc = acc + 1
-        if acc >= 30 then
-            acc = 0
-            for _, plr in ipairs(Players:GetPlayers()) do
-                if plr ~= LP then
-                    pcall(function() if _matchesK7FP(plr) then markK7UserId(plr.UserId) end end)
-                end
-            end
-        end
-    end
+setMirrorTPDown,_=_mkt("Main","Mirror TP Down",nil,_St.mirrorTPDownEnabled,function(on)
+_St.mirrorTPDownEnabled=on
 end)
-end -- K7 USER FINGERPRINT
 
--- ============================================================
--- PLAYER ESP
--- ============================================================
+setAutoBat,autoBatKeyBtn=_mkt("Main","Auto Bat",Keys.autoBat,false,function(on)_St.autoBatToggled=on;if on then _VH_forceDesyncOff();startBatAimbot()else stopBatAimbot()end;if _sbr and _sbr.aimbot then _sbr.aimbot.setOn(on)end end,function(k)Keys.autoBat=k end)
+autoBatSpeedBox=mkInput("Main","Aimbot Speed",_St.autoBatSpeed,function(v)local n=tonumber(v);if n and n>0 and n<=500 then _St.autoBatSpeed=n end end)
+_St.disablePredictionAt180=true
+setBatCounterVisual=_mkt("Main","Bat Counter",nil,false,function(on)_St.batCounterEnabled=on;if on then startBatCounter()else stopBatCounter()end end)
+gap("Main",3);div("Main");gap("Main",3);sect("Main","Mechanics")
 do
-    local PlayerESP = {
-        enabled        = false,
-        tracersEnabled = false,
-        markerEnabled  = false,
-        conns          = {},
-        playerData     = {},
-        tracerGui      = nil,
-        tracerFrame    = nil,
-        tracerState    = { scanElapsed = math.huge, targetRoot = nil },
-        lastMarker     = nil,
-        markerLocked   = false,
-        markerTarget   = nil,
-        markerSamples  = {},
-    }
-
-    local LP_MIN_X, LP_MAX_X = -536.2, -422
-    local LP_MIN_Y, LP_MAX_Y = -10, 75
-    local LP_MIN_Z, LP_MAX_Z = -71.8, 192.9
-    local LP_GROUND_Y   = -7
-    local LP_LOOKBACK   = 0.2
-
-    local function _espAccent()
-        local th = (type(getTheme) == "function" and getTheme()) or nil
-        return (th and th.ACCENT) or Color3.fromRGB(0, 190, 255)
-    end
-    local function isInsideAllowedArea(pos)
-        if not pos then return false end
-        return pos.X >= LP_MIN_X and pos.X <= LP_MAX_X
-            and pos.Y >= LP_MIN_Y and pos.Y <= LP_MAX_Y
-            and pos.Z >= LP_MIN_Z and pos.Z <= LP_MAX_Z
-    end
-    local function finiteVector(v)
-        return v ~= nil
-            and v.X == v.X and v.Y == v.Y and v.Z == v.Z
-            and math.abs(v.X) < 10000000
-            and math.abs(v.Y) < 10000000
-            and math.abs(v.Z) < 10000000
-    end
-
-    local espLoopConn = nil
-    local espJoinConn = nil
-    local espLeaveConn = nil
-
-    local function _espParentGui()
-        local parentGui
-        local ok, robGui = pcall(function() return game:GetService("CoreGui"):FindFirstChild("RobloxGui") end)
-        if ok and robGui then
-            parentGui = robGui
-        else
-            parentGui = LP:FindFirstChildOfClass("PlayerGui")
-        end
-        if not parentGui then
-            parentGui = game:GetService("CoreGui")
-        end
-        return parentGui
-    end
-
-    local function cleanupESPPlayer(plr)
-        local d = PlayerESP.playerData[plr]
-        if not d then return end
-        pcall(function() if d.highlight then d.highlight:Destroy() end end)
-        pcall(function() if d.nameTag then d.nameTag:Destroy() end end)
-        if d.conns then for _, c in ipairs(d.conns) do pcall(function() c:Disconnect() end) end end
-        PlayerESP.playerData[plr] = nil
-    end
-
-    local function createESPForPlayer(plr)
-        if plr == LP then return end
-        if PlayerESP.playerData[plr] then
-            local d = PlayerESP.playerData[plr]
-            if d.highlight then pcall(function() d.highlight.Enabled = PlayerESP.enabled end) end
-            if d.nameTag then pcall(function() d.nameTag.Enabled = PlayerESP.enabled end) end
-            return
-        end
-        cleanupESPPlayer(plr)
-
-        local parentGui = _espParentGui()
-        local accent = _espAccent()
-
-        local highlight = Instance.new("Highlight")
-        highlight.Name = "ESP_Highlight"
-        highlight.FillColor = accent
-        highlight.OutlineColor = Color3.fromRGB(0, 0, 0)
-        highlight.FillTransparency = 0.12
-        highlight.OutlineTransparency = 0.18
-        highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-        highlight.Enabled = PlayerESP.enabled
-        pcall(function() highlight.Parent = parentGui end)
-
-        local nameBillboard = Instance.new("BillboardGui")
-        nameBillboard.Name = "ESP_Name"
-        nameBillboard.Size = UDim2.new(0, 170, 0, 28)
-        nameBillboard.StudsOffset = Vector3.new(0, 1.3, 0)
-        nameBillboard.AlwaysOnTop = true
-        nameBillboard.Enabled = PlayerESP.enabled
-        nameBillboard.Parent = parentGui
-
-        local nameLabel = Instance.new("TextLabel")
-        nameLabel.Size = UDim2.new(0, 170, 0, 28)
-        nameLabel.AnchorPoint = Vector2.new(0.5, 0)
-        nameLabel.Position = UDim2.new(0.5, 0, 0, 2)
-        nameLabel.BackgroundTransparency = 1
-        nameLabel.Text = plr.Name or plr.DisplayName or ""
-        nameLabel.TextColor3 = accent
-        nameLabel.TextSize = 15
-        nameLabel.Font = Enum.Font.GothamBold
-        nameLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-        nameLabel.TextStrokeTransparency = 0
-        nameLabel.TextXAlignment = Enum.TextXAlignment.Center
-        nameLabel.TextYAlignment = Enum.TextYAlignment.Center
-        nameLabel.ZIndex = 5
-        nameLabel.Parent = nameBillboard
-
-        local nameOutline = Instance.new("UIStroke")
-        nameOutline.Color = Color3.fromRGB(0, 0, 0)
-        nameOutline.Thickness = 2.2
-        nameOutline.Transparency = 0.12
-        nameOutline.Parent = nameLabel
-
-        PlayerESP.playerData[plr] = {
-            highlight = highlight,
-            nameTag = nameBillboard,
-            nameLabel = nameLabel,
-            nameOutline = nameOutline,
-        }
-    end
-
-    local function updateESPPlayer(plr)
-        local d = PlayerESP.playerData[plr]
-        if not d then return end
-
-        if not PlayerESP.enabled then
-            if d.highlight then d.highlight.Enabled = false end
-            if d.nameTag then pcall(function() d.nameTag.Enabled = false end) end
-            return
-        end
-
-        local char = plr.Character
-        local hum = char and char:FindFirstChildOfClass("Humanoid")
-        local trackPart = char and (
-            char:FindFirstChild("HumanoidRootPart")
-            or char.PrimaryPart
-            or char:FindFirstChild("UpperTorso")
-            or char:FindFirstChild("Torso")
-            or char:FindFirstChild("Head")
-        )
-
-        if (not d.highlight) or (not d.highlight.Parent) then
-            PlayerESP.playerData[plr] = nil
-            createESPForPlayer(plr)
-            d = PlayerESP.playerData[plr]
-            if not d then return end
-        end
-        if char and trackPart then
-            local accent = _espAccent()
-            if d.highlight then
-                pcall(function()
-                    d.highlight.Adornee = char
-                    d.highlight.Enabled = true
-                    d.highlight.FillColor = accent
-                    d.highlight.OutlineColor = Color3.fromRGB(0, 0, 0)
-                end)
-            end
-            if d.nameTag and d.nameLabel then
-                pcall(function()
-                    d.nameTag.Adornee = trackPart
-                    d.nameTag.Enabled = true
-                    d.nameLabel.Text = plr.Name or plr.DisplayName or ""
-                    d.nameLabel.TextColor3 = accent
-                    d.nameLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-                    if d.nameOutline then
-                        d.nameOutline.Color = Color3.fromRGB(0, 0, 0)
-                    end
-                end)
-            end
-        end
-    end
-
-    local function enableESP()
-        if PlayerESP.enabled then return end
-        PlayerESP.enabled = true
-        playerEspEnabled = true
-
-        for _, plr in ipairs(Players:GetPlayers()) do
-            if plr ~= LP then task.spawn(function() createESPForPlayer(plr) end) end
-        end
-
-        local acc = 0
-        if espLoopConn then pcall(function() espLoopConn:Disconnect() end) end
-        espLoopConn = RunService.Heartbeat:Connect(function(dt)
-            if not PlayerESP.enabled then return end
-            acc = acc + (dt or 0)
-            if acc < 0.12 then return end
-            acc = 0
-            for _, plr in ipairs(Players:GetPlayers()) do
-                if plr ~= LP then
-                    if not PlayerESP.playerData[plr] then
-                        pcall(function() createESPForPlayer(plr) end)
-                    end
-                    pcall(function() updateESPPlayer(plr) end)
-                end
-            end
-        end)
-
-        if espJoinConn then pcall(function() espJoinConn:Disconnect() end) end
-        espJoinConn = Players.PlayerAdded:Connect(function(plr)
-            if not PlayerESP.enabled or plr == LP then return end
-            task.defer(function()
-                if not PlayerESP.enabled then return end
-                createESPForPlayer(plr)
-                plr.CharacterAdded:Connect(function(char)
-                    if not PlayerESP.enabled then return end
-                    task.wait(0.15)
-                    createESPForPlayer(plr)
-                    updateESPPlayer(plr)
-                end)
-            end)
-        end)
-        for _, plr in ipairs(Players:GetPlayers()) do
-            if plr ~= LP then
-                pcall(function()
-                    plr.CharacterAdded:Connect(function()
-                        if not PlayerESP.enabled then return end
-                        task.wait(0.15)
-                        createESPForPlayer(plr)
-                        updateESPPlayer(plr)
-                    end)
-                end)
-            end
-        end
-
-        if espLeaveConn then pcall(function() espLeaveConn:Disconnect() end) end
-        espLeaveConn = Players.PlayerRemoving:Connect(function(plr)
-            cleanupESPPlayer(plr)
-        end)
-    end
-
-    local function disableESP()
-        PlayerESP.enabled = false
-        playerEspEnabled = false
-        if espLoopConn then pcall(function() espLoopConn:Disconnect() end); espLoopConn = nil end
-        if espJoinConn then pcall(function() espJoinConn:Disconnect() end); espJoinConn = nil end
-        if espLeaveConn then pcall(function() espLeaveConn:Disconnect() end); espLeaveConn = nil end
-        for plr in pairs(PlayerESP.playerData) do
-            if typeof(plr) == "Instance" and plr:IsA("Player") then
-                cleanupESPPlayer(plr)
-            end
-        end
-        PlayerESP.playerData = {}
-    end
-
-    function startPlayerEsp() enableESP() end
-    function stopPlayerEsp()  disableESP() end
-
-    do -- TRACER SECTION
-    local function ensureTracerGui()
-        if PlayerESP.tracerGui and PlayerESP.tracerGui.Parent then return end
-        local old = _G.__K7PlayerTracerLine
-        if old then pcall(function() old:Remove() end) end
-
-        local tracerGui = Instance.new("ScreenGui")
-        tracerGui.Name = "K7PlayerTracerOverlay"
-        tracerGui.IgnoreGuiInset = true
-        tracerGui.ResetOnSpawn = false
-        tracerGui.DisplayOrder = 1000
-        tracerGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-        tracerGui.Parent = LP:WaitForChild("PlayerGui")
-
-        local playerTracer = Instance.new("Frame")
-        playerTracer.Name = "ESPLine"
-        playerTracer.AnchorPoint = Vector2.new(0.5, 0.5)
-        playerTracer.BorderSizePixel = 0
-        playerTracer.Active = false
-        playerTracer.Visible = false
-        playerTracer.ZIndex = 1
-        playerTracer.BackgroundColor3 = _espAccent()
-        playerTracer.Parent = tracerGui
-
-        local outline = Instance.new("UIStroke", playerTracer)
-        outline.Color = Color3.fromRGB(255, 255, 255)
-        outline.Thickness = 0.7
-        outline.Transparency = 0.45
-
-        PlayerESP.tracerGui = tracerGui
-        PlayerESP.tracerFrame = playerTracer
-        _G.__K7PlayerTracerLine = { Remove = function() tracerGui:Destroy() end }
-    end
-
-    local function enableTracers()
-        if PlayerESP.tracersEnabled then return end
-        PlayerESP.tracersEnabled = true
-        playerTracersEnabled = true
-        ensureTracerGui()
-        PlayerESP.tracerState = { scanElapsed = math.huge, targetRoot = nil }
-
-        table.insert(PlayerESP.conns, RunService.RenderStepped:Connect(function(dt)
-            local tracerFrame = PlayerESP.tracerFrame
-            if not PlayerESP.tracersEnabled then
-                if tracerFrame and tracerFrame.Visible then tracerFrame.Visible = false end
-                PlayerESP.tracerState.targetRoot = nil
-                PlayerESP.tracerState.scanElapsed = math.huge
-                return
-            end
-            if not tracerFrame or not tracerFrame.Parent then return end
-
-            local ok = pcall(function()
-                local activeCamera = workspace.CurrentCamera
-                local myCharacter = LP.Character
-                local myRoot = myCharacter and (
-                    myCharacter:FindFirstChild("LowerTorso")
-                    or myCharacter:FindFirstChild("HumanoidRootPart")
-                    or myCharacter:FindFirstChild("Torso"))
-                if not activeCamera or not myRoot then
-                    tracerFrame.Visible = false
-                    return
-                end
-
-                local myPosition = myRoot.Position
-                PlayerESP.tracerState.scanElapsed = PlayerESP.tracerState.scanElapsed + (dt or 0)
-
-                local cachedRoot = PlayerESP.tracerState.targetRoot
-                local cachedCharacter = cachedRoot and cachedRoot.Parent
-                local cachedHumanoid = cachedCharacter and cachedCharacter:FindFirstChildOfClass("Humanoid")
-                local cachedValid = cachedRoot and cachedRoot.Parent and (not cachedHumanoid or cachedHumanoid.Health > 0)
-
-                if PlayerESP.tracerState.scanElapsed >= 0.12 or not cachedValid then
-                    PlayerESP.tracerState.scanElapsed = 0
-                    local closestRoot, closestDistanceSq = nil, math.huge
-                    for _, otherPlayer in ipairs(Players:GetPlayers()) do
-                        if otherPlayer ~= LP then
-                            local character = otherPlayer.Character
-                            local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-                            local root = character and (
-                                character:FindFirstChild("HumanoidRootPart")
-                                or character:FindFirstChild("LowerTorso")
-                                or character:FindFirstChild("Torso"))
-                            if root and root:IsA("BasePart") and (not humanoid or humanoid.Health > 0) then
-                                local delta = root.Position - myPosition
-                                local distanceSq = delta:Dot(delta)
-                                if distanceSq < closestDistanceSq then
-                                    closestRoot, closestDistanceSq = root, distanceSq
-                                end
-                            end
-                        end
-                    end
-                    PlayerESP.tracerState.targetRoot = closestRoot
-                end
-
-                local closestRoot = PlayerESP.tracerState.targetRoot
-                if not closestRoot or not closestRoot.Parent then
-                    tracerFrame.Visible = false
-                    return
-                end
-                local closestPosition = closestRoot.Position
-
-                local from = activeCamera:WorldToViewportPoint(myPosition - Vector3.new(0, myRoot.Size.Y * 0.35, 0))
-                local to, targetOnScreen = activeCamera:WorldToViewportPoint(closestPosition)
-                local viewport = activeCamera.ViewportSize
-                local fromPoint = Vector2.new(from.X, from.Y)
-                local targetPoint = Vector2.new(to.X, to.Y)
-
-                if not targetOnScreen or to.Z <= 0 then
-                    local center = viewport * 0.5
-                    local direction = targetPoint - center
-                    if to.Z <= 0 then direction = -direction end
-                    if direction.Magnitude < 0.001 then direction = Vector2.new(0, -1) end
-                    local limit = Vector2.new(math.max(8, center.X - 8), math.max(8, center.Y - 8))
-                    local scaleX = limit.X / math.max(math.abs(direction.X), 0.001)
-                    local scaleY = limit.Y / math.max(math.abs(direction.Y), 0.001)
-                    targetPoint = center + direction * math.min(scaleX, scaleY)
-                end
-
-                if from.Z <= 0 or fromPoint.X < 0 or fromPoint.X > viewport.X
-                    or fromPoint.Y < 0 or fromPoint.Y > viewport.Y then
-                    fromPoint = Vector2.new(viewport.X * 0.5, viewport.Y - 8)
-                end
-
-                local delta = targetPoint - fromPoint
-                local midpoint = (fromPoint + targetPoint) * 0.5
-                tracerFrame.Position = UDim2.fromOffset(midpoint.X, midpoint.Y)
-                tracerFrame.Size = UDim2.fromOffset(math.max(delta.Magnitude, 1), 2)
-                tracerFrame.Rotation = math.deg(math.atan2(delta.Y, delta.X))
-                tracerFrame.BackgroundColor3 = _espAccent()
-                tracerFrame.Visible = true
-            end)
-            if not ok then pcall(function() tracerFrame.Visible = false end) end
-        end))
-    end
-
-    local function disableTracers()
-        PlayerESP.tracersEnabled = false
-        playerTracersEnabled = false
-        if PlayerESP.tracerFrame then PlayerESP.tracerFrame.Visible = false end
-        if PlayerESP.tracerGui then pcall(function() PlayerESP.tracerGui:Destroy() end) end
-        PlayerESP.tracerGui = nil
-        PlayerESP.tracerFrame = nil
-        _G.__K7PlayerTracerLine = nil
-    end
-
-    function startPlayerTracers() enableTracers() end
-    function stopPlayerTracers()  disableTracers() end
-    end -- TRACER SECTION
-
-    do -- MARKER SECTION
-    local function clearLastPositionMarker()
-        PlayerESP.markerLocked = false
-        if PlayerESP.lastMarker then
-            pcall(function()
-                PlayerESP.lastMarker.Transparency = 1
-                local s = PlayerESP.lastMarker:FindFirstChild("AlwaysOnTopSphere")
-                if s then s.Visible = false end
-                local h = PlayerESP.lastMarker:FindFirstChild("LastPositionHighlight")
-                if h then h.Enabled = false end
-                local b = PlayerESP.lastMarker:FindFirstChild("LastPositionLabel")
-                if b then b.Enabled = false end
-            end)
-        end
-    end
-
-    local function createMarkerPart()
-        local marker = Instance.new("Part")
-        marker.Name = "K7LastPositionMarker"
-        marker.Shape = Enum.PartType.Ball
-        marker.Size = Vector3.new(3, 3, 3)
-        marker.Color = Color3.fromRGB(0, 190, 255)
-        marker.Material = Enum.Material.Neon
-        marker.Anchored = true
-        marker.CanCollide = false
-        marker.CanTouch = false
-        marker.CanQuery = false
-        marker.CastShadow = false
-        marker.Parent = workspace
-
-        local sphere = Instance.new("SphereHandleAdornment")
-        sphere.Name = "AlwaysOnTopSphere"
-        sphere.Adornee = marker
-        sphere.Radius = 1.55
-        sphere.Color3 = Color3.fromRGB(0, 190, 255)
-        sphere.Transparency = 0.05
-        sphere.AlwaysOnTop = true
-        sphere.Visible = true
-        sphere.ZIndex = 10
-        sphere.Parent = marker
-
-        local hl = Instance.new("Highlight")
-        hl.Name = "LastPositionHighlight"
-        hl.Adornee = marker
-        hl.FillColor = Color3.fromRGB(0, 190, 255)
-        hl.FillTransparency = 0.15
-        hl.OutlineColor = Color3.fromRGB(120, 220, 255)
-        hl.OutlineTransparency = 0
-        hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-        hl.Enabled = true
-        hl.Parent = marker
-
-        local bb = Instance.new("BillboardGui")
-        bb.Name = "LastPositionLabel"
-        bb.Size = UDim2.new(0, 110, 0, 20)
-        bb.StudsOffset = Vector3.new(0, 2.1, 0)
-        bb.AlwaysOnTop = true
-        bb.Adornee = marker
-        bb.Parent = marker
-
-        local lbl = Instance.new("TextLabel")
-        lbl.Name = "Text"
-        lbl.Size = UDim2.fromScale(1, 1)
-        lbl.BackgroundTransparency = 1
-        lbl.Text = "ultima posicion"
-        lbl.TextColor3 = Color3.fromRGB(220, 240, 255)
-        lbl.TextStrokeColor3 = Color3.fromRGB(0, 35, 90)
-        lbl.TextStrokeTransparency = 0.25
-        lbl.TextSize = 11
-        lbl.Font = Enum.Font.GothamMedium
-        lbl.Parent = bb
-
-        return marker
-    end
-
-    local function updateLastPositionMarker(targetCFrame)
-        if PlayerESP.markerLocked then return end
-        local tracked = PlayerESP.markerTarget
-        local character = tracked and tracked.Parent == Players and tracked.Character
-        local targetRoot = character and character:FindFirstChild("HumanoidRootPart")
-        local humanoid = character and character:FindFirstChildOfClass("Humanoid")
-        if not targetRoot or not humanoid or humanoid.Health <= 0
-            or not finiteVector(targetRoot.Position) then return end
-        if isInsideAllowedArea(targetRoot.Position) then return end
-        if not targetCFrame or not isInsideAllowedArea(targetCFrame.Position) then return end
-
-        local groundCFrame = CFrame.new(
-            targetCFrame.Position.X,
-            LP_GROUND_Y,
-            targetCFrame.Position.Z
-        ) * targetCFrame.Rotation
-
-        local marker = PlayerESP.lastMarker
-        if not marker or not marker.Parent then
-            marker = createMarkerPart()
-            PlayerESP.lastMarker = marker
-        end
-        marker.Transparency = 0
-        local s = marker:FindFirstChild("AlwaysOnTopSphere");    if s then s.Visible = true end
-        local h = marker:FindFirstChild("LastPositionHighlight"); if h then h.Enabled = true end
-        local b = marker:FindFirstChild("LastPositionLabel");     if b then b.Enabled = true end
-        marker.CFrame = groundCFrame
-        PlayerESP.markerLocked = true
-    end
-
-    local function snapshotBeforeExit(sample, now)
-        if not sample or not sample.history or #sample.history == 0 then return nil end
-        local cutoff = now - LP_LOOKBACK
-        local selected = nil
-        for _, entry in ipairs(sample.history) do
-            if entry.time <= cutoff then selected = entry else break end
-        end
-        return selected or sample.history[1]
-    end
-
-    local function monitorLastPosition()
-        if not PlayerESP.markerEnabled then return end
-        local myChar = LP.Character
-        local myRoot = myChar and myChar:FindFirstChild("HumanoidRootPart")
-        if not myRoot then return end
-
-        local tracked = PlayerESP.markerTarget
-        if tracked and tracked.Parent == Players then
-            local targetRoot = tracked.Character and tracked.Character:FindFirstChild("HumanoidRootPart")
-            local targetHumanoid = tracked.Character and tracked.Character:FindFirstChildOfClass("Humanoid")
-            local sample = PlayerESP.markerSamples[tracked] or {}
-            PlayerESP.markerSamples[tracked] = sample
-
-            if targetRoot and targetHumanoid and targetHumanoid.Health > 0 and finiteVector(targetRoot.Position) then
-                if isInsideAllowedArea(targetRoot.Position) then
-                    local now = tick()
-                    if PlayerESP.markerLocked then sample.history = {} end
-                    sample.history = sample.history or {}
-                    table.insert(sample.history, {
-                        time = now,
-                        safePosition = targetRoot.Position,
-                        safeCFrame = targetRoot.CFrame,
-                    })
-                    while sample.history[1] and now - sample.history[1].time > (LP_LOOKBACK + 0.25) do
-                        table.remove(sample.history, 1)
-                    end
-                    sample.safePosition = targetRoot.Position
-                    sample.safeCFrame = targetRoot.CFrame
-                    clearLastPositionMarker()
-                else
-                    local snapshot = snapshotBeforeExit(sample, tick())
-                    updateLastPositionMarker((snapshot and snapshot.safeCFrame) or sample.safeCFrame)
-                end
-            end
-
-            if (targetHumanoid and targetHumanoid.Health <= 0)
-                or (not targetRoot and not sample.safeCFrame) then
-                PlayerESP.markerTarget = nil
-                clearLastPositionMarker()
-            else
-                return
-            end
-        end
-
-        local closest, closestDistanceSq = nil, math.huge
-        for _, player in ipairs(Players:GetPlayers()) do
-            if player ~= LP and player.Character then
-                local root = player.Character:FindFirstChild("HumanoidRootPart")
-                local hum = player.Character:FindFirstChildOfClass("Humanoid")
-                if root and hum and hum.Health > 0 and finiteVector(root.Position) then
-                    local delta = root.Position - myRoot.Position
-                    local distanceSq = delta:Dot(delta)
-                    if distanceSq < closestDistanceSq then
-                        closest = player
-                        closestDistanceSq = distanceSq
-                    end
-                end
-            end
-        end
-
-        if closest then
-            PlayerESP.markerTarget = closest
-            local targetRoot = closest.Character:FindFirstChild("HumanoidRootPart")
-            local sample = PlayerESP.markerSamples[closest] or {}
-            PlayerESP.markerSamples[closest] = sample
-            sample.safePosition = targetRoot.Position
-            sample.safeCFrame = targetRoot.CFrame
-            sample.history = {
-                { time = tick(), safePosition = targetRoot.Position, safeCFrame = targetRoot.CFrame }
-            }
-        end
-    end
-
-    local function enableLastPositionMarker()
-        if PlayerESP.markerEnabled then return end
-        PlayerESP.markerEnabled = true
-        PlayerESP.markerSamples = {}
-        PlayerESP.markerTarget  = nil
-        PlayerESP.markerLocked  = false
-
-        local acc = 0
-        local interval = 1 / 60
-        table.insert(PlayerESP.conns, RunService.Heartbeat:Connect(function(dt)
-            acc = acc + (dt or 0)
-            if acc < interval then return end
-            acc = acc % interval
-            pcall(monitorLastPosition)
-        end))
-    end
-
-    local function disableLastPositionMarker()
-        PlayerESP.markerEnabled = false
-        PlayerESP.markerSamples = {}
-        PlayerESP.markerTarget  = nil
-        clearLastPositionMarker()
-        if PlayerESP.lastMarker then
-            pcall(function() PlayerESP.lastMarker:Destroy() end)
-            PlayerESP.lastMarker = nil
-        end
-    end
-
-    _G.K7PlayerESP = PlayerESP
-    _G.__K7TPBatIsInsideMap = isInsideAllowedArea
-
-    _G.__K7TPBatGetMarkerCFrame = function()
-        local marker = PlayerESP.lastMarker
-        if PlayerESP.markerLocked and marker and marker.Parent and marker.Transparency < 1 then
-            local tracked = PlayerESP.markerTarget
-            local trackedRoot = tracked and tracked.Character and tracked.Character:FindFirstChild("HumanoidRootPart")
-            if trackedRoot and isInsideAllowedArea(trackedRoot.Position) then
-                clearLastPositionMarker()
-                return nil
-            end
-            local myRoot = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-            if not myRoot then return marker.CFrame end
-            local markerPosition = marker.Position
-            local away = Vector3.new(
-                myRoot.Position.X - markerPosition.X,
-                0,
-                myRoot.Position.Z - markerPosition.Z
-            )
-            if away.Magnitude <= 0.05 then
-                local look = marker.CFrame.LookVector
-                away = Vector3.new(-look.X, 0, -look.Z)
-            end
-            if away.Magnitude <= 0.05 then away = Vector3.new(0, 0, 1) end
-            local teleportPosition = markerPosition + away.Unit * 3
-            local flat = Vector3.new(markerPosition.X - teleportPosition.X, 0, markerPosition.Z - teleportPosition.Z)
-            if flat.Magnitude > 0.05 then
-                return CFrame.lookAt(teleportPosition, teleportPosition + flat.Unit)
-            end
-            return CFrame.new(teleportPosition)
-        end
-        return nil
-    end
-
-    _G.__K7TPBatTrackTarget = function(player)
-        if PlayerESP.markerLocked then return PlayerESP.markerTarget end
-        local current = PlayerESP.markerTarget
-        local currentCharacter = current and current.Parent == Players and current.Character
-        local currentHumanoid = currentCharacter and currentCharacter:FindFirstChildOfClass("Humanoid")
-        local currentRoot = currentCharacter and currentCharacter:FindFirstChild("HumanoidRootPart")
-        local currentSample = current and PlayerESP.markerSamples[current]
-        if current and current.Parent == Players then
-            if currentHumanoid and currentHumanoid.Health > 0
-                and ((currentRoot and isInsideAllowedArea(currentRoot.Position))
-                or (currentSample and currentSample.safeCFrame)) then return current end
-            if not currentHumanoid and currentSample and currentSample.safeCFrame then return current end
-        end
-        if player and player ~= LP and player.Parent == Players then
-            PlayerESP.markerTarget = player
-            return player
-        end
-        return PlayerESP.markerTarget
-    end
-
-    _G.__K7TPBatForceMarker = function(player, fallbackCFrame)
-        if player and player.Parent == Players then
-            PlayerESP.markerTarget = player
-        end
-        local sample = player and PlayerESP.markerSamples[player]
-        local snapshot = sample and snapshotBeforeExit(sample, tick())
-        local remembered = snapshot and snapshot.safeCFrame or (sample and sample.safeCFrame)
-        if not remembered and fallbackCFrame and isInsideAllowedArea(fallbackCFrame.Position) then
-            remembered = fallbackCFrame
-        end
-        if remembered then updateLastPositionMarker(remembered) end
-        return _G.__K7TPBatGetMarkerCFrame()
-    end
-
-    _G.__K7TPBatClearTracking = function()
-        PlayerESP.markerLocked = false
-        clearLastPositionMarker()
-    end
-
-    task.spawn(function()
-        task.wait(0.5)
-        enableLastPositionMarker()
-    end)
-
-    function _G.K7ToggleLastPositionMarker(on)
-        if on then enableLastPositionMarker() else disableLastPositionMarker() end
-    end
-    end -- MARKER SECTION
+local jumpModeRow=mkRow("Main",42);mkLbl(jumpModeRow,"Inf Jump",10,0,0,42,10,C.white,_EGB);local holdBtn=_I(_TB,jumpModeRow);holdBtn.Size=_U(0,72,0,28);holdBtn.Position=_U(1,-156,0.5,-14);holdBtn[_BgC]=C.purple;holdBtn[_BgT]=0;holdBtn[_BSP]=0;holdBtn.Text="HOLD";holdBtn[_TC3]=C.white;holdBtn.Font=_EGB;holdBtn[_TSz]=10;holdBtn[_ABC]=false;holdBtn[_ZI]=5;_I(_UCR,holdBtn)[_CRad]=_UD(0,9);local holdStroke=_I(_USK,holdBtn);holdStroke.Color=C.border;holdStroke.Thickness=1.5
+local clickBtn=_I(_TB,jumpModeRow);clickBtn.Size=_U(0,72,0,28);clickBtn.Position=_U(1,-80,0.5,-14);clickBtn[_BgC]=C.void;clickBtn[_BgT]=0;clickBtn[_BSP]=0;clickBtn.Text="CLICK";clickBtn[_TC3]=C.dim;clickBtn.Font=_EGB;clickBtn[_TSz]=10;clickBtn[_ABC]=false;clickBtn[_ZI]=5;_I(_UCR,clickBtn)[_CRad]=_UD(0,9);local clickStroke=_I(_USK,clickBtn);clickStroke.Color=C.border;clickStroke.Thickness=1.5
+setInfJumpMode=function(mode)
+mode=mode=="click"and"click"or"hold";local holdMode=mode=="hold";_St.infJumpMode=mode;_St.holdInfJumpEnabled=holdMode;_St.infJumpEnabled=not holdMode
+if holdMode then if startHoldInfJump then startHoldInfJump()end else if stopHoldInfJump then stopHoldInfJump()end end
+tw(holdBtn,0.15,{BackgroundColor3=holdMode and C.purple or C.void});holdBtn[_TC3]=holdMode and C.white or C.dim;tw(clickBtn,0.15,{BackgroundColor3=(not holdMode)and C.purple or C.void});clickBtn[_TC3]=(not holdMode)and C.white or C.dim
+end
+setInfJump=function(on)if on then setInfJumpMode("click")end end;setHoldInfJump=function(on)if on then setInfJumpMode("hold")end end
+_tc(holdBtn,function()setInfJumpMode("hold")end);_tc(clickBtn,function()setInfJumpMode("click")end);_St.infJumpMode="hold";_St.holdInfJumpEnabled=true;_St.infJumpEnabled=false
+end
+setAntiRag=function(on) _St.antiRagdollEnabled=on;if on then startAntiRagdoll()else stopAntiRagdoll()end end
+antiRagToggleSet,_=_mkt("Main","Anti Ragdoll",nil,false,function(on)setAntiRag(on)end)
+setFps=_mkt("Main","FPS Boost",nil,false,function(on)_St.fpsBoostEnabled=on;if on then pcall(applyFPSBoost)else pcall(disableFPSBoost)end end)
+setAntiLagVisual=_mkt("Main","Anti Lag",nil,false,function(on)if on then enableAntiLag()else disableAntiLag()end end)
+setMedusaCounter=_mkt("Main","Medusa Counter",nil,false,function(on)_St.medusaCounterEnabled=on;if on then setupMedusaCounter(LP.Character)else stopMedusaCounter()end end)
+setResetBeforeMed=_mkt("Main","Reset Before Med",nil,false,function(on)
+_St.resetBeforeMedEnabled=on
+if on then
+setupMedusaCounter(LP.Character)
+else
+if not _St.medusaCounterEnabled then stopMedusaCounter()end
+end
+end)
+setInstantResetOnDeath=_mkt("Main","Instant Reset on Death",nil,false,function(on)
+_St.instantResetOnDeathEnabled=on
+end)
+setUnwalkToggle=_mkt("Main","Unwalk",nil,false,function(on)if on then startUnwalk()else stopUnwalk()end end)
+setBodyLockToggle=_mkt("Main","Body Lock",nil,false,function(on)if on then startBodyLock()else stopBodyLock()end end)
+do
+local headerRow=mkRow("Main",42);mkLbl(headerRow,"Animations",10,0,0.6,42,10,C.white,_EGB);local valLbl=_I(_TL,headerRow);valLbl.Size=_U(0,100,1,0);valLbl.Position=_U(1,-158,0,0);valLbl[_BgT]=1;valLbl.Text=_St.selectedAnim;valLbl[_TC3]=C.purple;valLbl.Font=_EGB;valLbl[_TSz]=11;valLbl[_TXAl]=_TXR;valLbl[_ZI]=5;local arrow=_I(_TB,headerRow)
+arrow.Size=_U(0,40,0,40);arrow.Position=_U(1,-48,0.5,-20);arrow[_BgC]=C.void;arrow[_BSP]=0;arrow.Text=_ARROW_CLOSED;arrow[_TC3]=C.lpurple;arrow.Font=_EGBK;arrow[_TSz]=18;arrow[_ABC]=false;arrow[_ZI]=5;_I(_UCR,arrow)[_CRad]=_UD(0,10);local arrowStk=_I(_USK,arrow);arrowStk.Color=C.border;arrowStk.Thickness=1.5;local optionRows={};local expanded=false
+local function refreshHighlight() for name,r in pairs(optionRows)do local sel=(name==_St.selectedAnim);r.frame[_BgC]=sel and C.stkAct or C.void;local st=r.frame:FindFirstChildOfClass(_USK);if st then st.Color=sel and C.purple or C.border end end end
+for _,name in ipairs(ANIM_ORDER)do
+local optBtn=_I(_TB,pages["Main"]);optBtn.Size=_U(1,-14,0,32);optBtn.Position=_U(0,7,0,0);optBtn[_BgC]=C.void;optBtn[_BSP]=0;optBtn.Text=name;optBtn[_TC3]=C.white;optBtn.Font=_EGB
+optBtn[_TSz]=10;optBtn[_ABC]=false;optBtn.LayoutOrder=nextLO("Main");optBtn.Visible=false;optBtn[_ZI]=8;_I(_UCR,optBtn)[_CRad]=_UD(0,9);local ostk=_I(_USK,optBtn);ostk.Color=C.border;ostk.Thickness=1.5;optionRows[name]={frame=optBtn}
+_tc(optBtn,function()
+setSelectedAnim(name);valLbl.Text=name;refreshHighlight();_scfg()
+end)
+end
+setAnimDropdown=function(name) valLbl.Text=name;refreshHighlight() end;local function toggleExpand() expanded=not expanded;arrow.Text=expanded and _ARROW_OPEN or _ARROW_CLOSED;for _,r in pairs(optionRows)do r.frame.Visible=expanded end end;local clk=_I(_TB,headerRow);clk.Size=_U(1,0,1,0);clk[_BgT]=1;clk.Text="";clk[_ZI]=6;_tc(clk,toggleExpand);refreshHighlight()
+end
+_tw();sect("Move","Combat")
+setInstaGrab=_mkt("Move","Insta Grab",nil,false,function(on)
+if on then
+Steal.AutoStealEnabled=true
+pcall(function()if type(startAutoSteal)=="function"then startAutoSteal()end end)
+else
+Steal.AutoStealEnabled=false
+pcall(function()if type(stopAutoSteal)=="function"then stopAutoSteal()end end)
+end
+end)
+gap("Move",3);div("Move");gap("Move",3);sect("Move","Teleport")
+tpDownKeyBtn=mkKeybind("Move","TP Down",Keys.tpDown,function(k)Keys.tpDown=k end)
+setAutoTpDown=_mkt("Move","Auto TP Down",nil,false,function(on)_St.autoTpDownEnabled=on;if on then startAutoTpDown()else stopAutoTpDown()end end)
+autoTpHeightBox=mkInput("Move","TP Down Height",_St.tpDownHeight,function(v)local n=tonumber(v);if n and n>=5 and n<=200 then _St.tpDownHeight=n end end)
+dropBrainrotKeyBtn=mkKeybind("Move","Drop Brainrot",Keys.dropBrainrot,function(k)Keys.dropBrainrot=k end)
+do
+local row=mkRow("Move",42);mkLbl(row,"Drop Type",10,0,0,42,10,C.white,_EGB);local standBtn=_I(_TB,row);standBtn.Size=_U(0,72,0,28);standBtn.Position=_U(1,-156,0.5,-14);standBtn[_BSP]=0;standBtn.Text="Stand Drop";standBtn.Font=_EGB;standBtn[_TSz]=10;standBtn[_ABC]=false;standBtn[_ZI]=5;local sc=_I(_UCR,standBtn);sc[_CRad]=_UD(0,9);local ss=_I(_USK,standBtn);ss.Thickness=1.5
+local jumpBtn=_I(_TB,row);jumpBtn.Size=_U(0,72,0,28);jumpBtn.Position=_U(1,-80,0.5,-14);jumpBtn[_BSP]=0;jumpBtn.Text="Jump Drop";jumpBtn.Font=_EGB;jumpBtn[_TSz]=10;jumpBtn[_ABC]=false;jumpBtn[_ZI]=5;local jc=_I(_UCR,jumpBtn);jc[_CRad]=_UD(0,9);local js=_I(_USK,jumpBtn);js.Thickness=1.5
+setDropType=function(t)
+_St.dropType=t;local standOn=(t=="Stand Drop");tw(standBtn,0.15,{BackgroundColor3=standOn and C.purple or C.void});standBtn[_TC3]=standOn and C.white or C.dim;tw(ss,0.15,{Color=standOn and C.purple or C.border});tw(jumpBtn,0.15,{BackgroundColor3=(not standOn)and C.purple or C.void});jumpBtn[_TC3]=(not standOn)and C.white or C.dim;tw(js,0.15,{Color=(not standOn)and C.purple or C.border})
+end
+_tc(standBtn,function()setDropType("Stand Drop")end)
+_tc(jumpBtn,function()setDropType("Jump Drop")end)
+end
+gap("Move",3);div("Move");gap("Move",3);sect("Move","Auto L / R")
+setAutoLeft,autoLeftKeyBtn=_mkt("Move","Auto L",Keys.autoLeft,false,
+function(on)
+_St.autoLeftEnabled=on
+if on then
+_VH_forceAimbotOff();_VH_forceDesyncOff();_St.autoRightEnabled=false;stopAutoRight();if _sbr and _sbr.autoRight then _sbr.autoRight.setOn(false)end;if setAutoRight then setAutoRight(false)end;startAutoLeft()
+else
+stopAutoLeft()
+end
+if _sbr and _sbr.autoLeft then _sbr.autoLeft.setOn(on)end
+end,
+function(k)Keys.autoLeft=k end)
+setAutoRight,autoRightKeyBtn=_mkt("Move","Auto R",Keys.autoRight,false,
+function(on)
+_St.autoRightEnabled=on
+if on then
+_VH_forceAimbotOff();_VH_forceDesyncOff();_St.autoLeftEnabled=false;stopAutoLeft();if _sbr and _sbr.autoLeft then _sbr.autoLeft.setOn(false)end;if setAutoLeft then setAutoLeft(false)end;startAutoRight()
+else
+stopAutoRight()
+end
+if _sbr and _sbr.autoRight then _sbr.autoRight.setOn(on)end
+end,
+function(k)Keys.autoRight=k end)
+do
+local row=mkRow("Move",42);mkLbl(row,"Auto Play Mode",10,0,0,42,10,C.white,_EGB);local normalBtn=_I(_TB,row);normalBtn.Size=_U(0,72,0,28);normalBtn.Position=_U(1,-156,0.5,-14);normalBtn[_BSP]=0;normalBtn.Text="Normal";normalBtn.Font=_EGB;normalBtn[_TSz]=10;normalBtn[_ABC]=false;normalBtn[_ZI]=5;_I(_UCR,normalBtn)[_CRad]=_UD(0,9);local ns=_I(_USK,normalBtn);ns.Thickness=1.5;local fullBtn=_I(_TB,row)
+fullBtn.Size=_U(0,72,0,28);fullBtn.Position=_U(1,-80,0.5,-14);fullBtn[_BSP]=0;fullBtn.Text="Full Auto";fullBtn.Font=_EGB;fullBtn[_TSz]=10;fullBtn[_ABC]=false;fullBtn[_ZI]=5;_I(_UCR,fullBtn)[_CRad]=_UD(0,9);local fs=_I(_USK,fullBtn);fs.Thickness=1.5
+setAutoPlayModeUI=function(mode)
+_St.autoPlayMode=mode;local normalOn=(mode=="normal");tw(normalBtn,0.15,{BackgroundColor3=normalOn and C.purple or C.void});normalBtn[_TC3]=normalOn and C.white or C.dim
+tw(ns,0.15,{Color=normalOn and C.purple or C.border});tw(fullBtn,0.15,{BackgroundColor3=(not normalOn)and C.purple or C.void});fullBtn[_TC3]=(not normalOn)and C.white or C.dim;tw(fs,0.15,{Color=(not normalOn)and C.purple or C.border});if _St.autoLeftEnabled then stopAutoLeft();startAutoLeft() end;if _St.autoRightEnabled then stopAutoRight();startAutoRight() end
+end
+_tc(normalBtn,function()setAutoPlayModeUI("normal")end)
+_tc(fullBtn,function()setAutoPlayModeUI("full")end) setAutoPlayModeUI(_St.autoPlayMode) end;gap("Move",3);div("Move");gap("Move",3)
+sect("Move","Reset")
+_tw();gap("Move",6);sect("Config","Interface")
+guiHideKeyBtn=mkKeybind("Config","Hide GUI",Keys.guiHide,function(k)Keys.guiHide=k end)
+local setSideToggle;local _setIntroToggle;_St.introEnabled=false
+gap("Config",4);div("Config");gap("Config",4);sect("Config","Steal Mode")
+do
+local swRow=mkRow("Config",42);mkLbl(swRow,"Steal Mode",10,0,0.38,42,10,C.white,_EGB);local normBtn=_I(_TB,swRow);normBtn.Size=_U(0,50,0,28);normBtn.Position=_U(1,-230,0.5,-14);normBtn[_BSP]=0;normBtn.Text="Normal";normBtn.Font=_EGB;normBtn[_TSz]=8;normBtn[_ABC]=false;normBtn[_ZI]=5;_I(_UCR,normBtn)[_CRad]=_UD(0,9);local normS=_I(_USK,normBtn);normS.Thickness=1.5
+local semiBtn=_I(_TB,swRow);semiBtn.Size=_U(0,44,0,28);semiBtn.Position=_U(1,-176,0.5,-14);semiBtn[_BSP]=0;semiBtn.Text="Semi";semiBtn.Font=_EGB;semiBtn[_TSz]=8;semiBtn[_ABC]=false;semiBtn[_ZI]=5;_I(_UCR,semiBtn)[_CRad]=_UD(0,9);local semiS=_I(_USK,semiBtn);semiS.Thickness=1.5
+local normalV2Btn=_I(_TB,swRow);normalV2Btn.Size=_U(0,54,0,28);normalV2Btn.Position=_U(1,-128,0.5,-14);normalV2Btn[_BSP]=0;normalV2Btn.Text="Norm V2";normalV2Btn.Font=_EGB;normalV2Btn[_TSz]=8;normalV2Btn[_ABC]=false;normalV2Btn[_ZI]=5;_I(_UCR,normalV2Btn)[_CRad]=_UD(0,9);local normalV2S=_I(_USK,normalV2Btn);normalV2S.Thickness=1.5
+local unpBtn=_I(_TB,swRow);unpBtn.Size=_U(0,54,0,28);unpBtn.Position=_U(1,-70,0.5,-14);unpBtn[_BSP]=0;unpBtn.Text="Unpatched";unpBtn.Font=_EGB;unpBtn[_TSz]=7;unpBtn[_ABC]=false;unpBtn[_ZI]=5;_I(_UCR,unpBtn)[_CRad]=_UD(0,9);local unpS=_I(_USK,unpBtn);unpS.Thickness=1.5;_St.semiVersion="v2";setSemiVersion=function(_)_St.semiVersion="v2"end;local radRow2=mkRow("Config",44);mkLbl(radRow2,"Radius",10,0,0,44,10,C.dim,_EGB);local radBtn=_I(_TB,radRow2);radBtn.Size=_U(0,100,0,30);radBtn.Position=_U(1,-108,0.5,-15)
+radBtn[_BgC]=C.void;radBtn[_BSP]=0;radBtn.Text=tostring(Steal.StealRadius);radBtn[_TC3]=_C(255,100,100);radBtn.Font=_EGB;radBtn[_TSz]=13;_I(_UCR,radBtn)[_CRad]=_UD(0,10);_I(_USK,radBtn).Color=C.purple;stealRadBtn=radBtn;local typingRad=false
+local function openRad()
+if typingRad then return end;typingRad=true;local tb=_I("TextBox",radRow2);tb.Size=radBtn.Size;tb.Position=radBtn.Position;tb[_BgC]=C.void;tb[_BSP]=0;tb.Text=radBtn.Text;tb[_TC3]=C.purple;tb.Font=_EGBK;tb[_TSz]=13;tb.ClearTextOnFocus=false;_I(_UCR,tb)[_CRad]=_UD(0,10);_I(_USK,tb).Color=C.purple;tb:CaptureFocus()
+tb.FocusLost:Connect(function()
+local n=tonumber(tb.Text)
+if n and n>=5 and n<=300 then
+Steal.StealRadius=_mf(n);if _St.stealMode=="normal"or _St.stealMode=="normalv2"then Steal.NormalRadius=Steal.StealRadius
+else Steal.SemiRadius=Steal.StealRadius end
+radBtn.Text=tostring(Steal.StealRadius);Steal.cachedPrompts={};Steal.promptCacheTime=0;if _St.stealMode=="semi"then _G.AceStealRadii=_G.AceStealRadii or{Normal=62,Semi=9};_G.AceStealRadii.Semi=9;if _G.AceSemiAutoStealSetRadius then _G.AceSemiAutoStealSetRadius(9)end end
+end
+tb:Destroy();typingRad=false
+end)
+end
+_tc(radBtn,openRad);local durRow2=mkRow("Config",44);mkLbl(durRow2,"Duration (s)",10,0,0,44,10,C.dim,_EGB);local durBtn=_I(_TB,durRow2)
+durBtn.Size=_U(0,100,0,30);durBtn.Position=_U(1,-108,0.5,-15);durBtn[_BgC]=C.void;durBtn[_BSP]=0;durBtn.Text=tostring(Steal.StealDuration);durBtn[_TC3]=_C(255,100,100);durBtn.Font=_EGB;durBtn[_TSz]=13;_I(_UCR,durBtn)[_CRad]=_UD(0,10);_I(_USK,durBtn).Color=C.purple;stealDurBtn=durBtn;local typingDur=false
+local function openDur()
+if typingDur then return end;typingDur=true;local tb=_I("TextBox",durRow2);tb.Size=durBtn.Size;tb.Position=durBtn.Position;tb[_BgC]=C.void;tb[_BSP]=0;tb.Text=durBtn.Text;tb[_TC3]=C.purple;tb.Font=_EGBK;tb[_TSz]=13;tb.ClearTextOnFocus=false;_I(_UCR,tb)[_CRad]=_UD(0,10);_I(_USK,tb).Color=C.purple;tb:CaptureFocus()
+tb.FocusLost:Connect(function()
+local n=tonumber(tb.Text)
+if n and n>=0.01 and n<=5 then
+Steal.StealDuration=n;if _St.stealMode=="normal"or _St.stealMode=="normalv2"then Steal.NormalDuration=Steal.StealDuration
+else Steal.SemiDuration=Steal.StealDuration end
+durBtn.Text=tostring(Steal.StealDuration)
+end
+tb:Destroy();typingDur=false
+end)
+end
+_tc(durBtn,openDur);refreshStealUI=function() if radBtn then radBtn.Text=tostring(Steal.StealRadius)end;if durBtn then durBtn.Text=tostring(Steal.StealDuration)end end
+setStealModeUI=function(m,skipSaveCurrent)
+if not skipSaveCurrent then
+if _St.stealMode=="normal"or _St.stealMode=="normalv2"then
+Steal.NormalRadius=Steal.StealRadius;Steal.NormalDuration=Steal.StealDuration
+else
+Steal.SemiRadius=Steal.StealRadius;Steal.SemiDuration=Steal.StealDuration
+end
+end
+_St.stealMode=m
+if m=="normal"or m=="normalv2"then
+Steal.StealRadius=Steal.NormalRadius;Steal.StealDuration=Steal.NormalDuration
+else
+Steal.StealRadius=Steal.SemiRadius;Steal.StealDuration=Steal.SemiDuration
+end
+radBtn.Text=tostring(Steal.StealRadius);durBtn.Text=tostring(Steal.StealDuration)
+local normOn=(m=="normal");local semiOn=(m=="semi");local normalV2On=(m=="normalv2");local unpOn=(m=="unpatched")
+tw(normBtn,0.15,{BackgroundColor3=normOn and C.purple or C.void})
+normBtn[_TC3]=normOn and C.white or C.dim;tw(normS,0.15,{Color=normOn and C.purple or C.border})
+tw(semiBtn,0.15,{BackgroundColor3=semiOn and C.purple or C.void});semiBtn[_TC3]=semiOn and C.white or C.dim;tw(semiS,0.15,{Color=semiOn and C.purple or C.border})
+tw(normalV2Btn,0.15,{BackgroundColor3=normalV2On and C.purple or C.void});normalV2Btn[_TC3]=normalV2On and C.white or C.dim;tw(normalV2S,0.15,{Color=normalV2On and C.purple or C.border})
+tw(unpBtn,0.15,{BackgroundColor3=unpOn and C.purple or C.void});unpBtn[_TC3]=unpOn and C.white or C.dim;tw(unpS,0.15,{Color=unpOn and C.purple or C.border})
+if Steal.AutoStealEnabled then stopAutoSteal();startAutoSteal()end
+end
+setStealModeUI(_St.stealMode,true)
+_tc(normBtn,function()setStealModeUI("normal")end)
+_tc(semiBtn,function()setStealModeUI("semi")end)
+_tc(normalV2Btn,function()setStealModeUI("normalv2")end)
+_tc(unpBtn,function()setStealModeUI("unpatched")end)
+end
+gap("Config",4);div("Config");gap("Config",4);sect("Config","FOV")
+do
+local modeRow=mkRow("Config",42);mkLbl(modeRow,"FOV",10,0,0,42,10,C.white,_EGB)
+local normalModeBtn=_I(_TB,modeRow);normalModeBtn.Size=_U(0,62,0,28);normalModeBtn.Position=_U(1,-138,0.5,-14);normalModeBtn[_BSP]=0;normalModeBtn.Text="Normal";normalModeBtn.Font=_EGB;normalModeBtn[_TSz]=10;normalModeBtn[_ABC]=false;normalModeBtn[_ZI]=5;_I(_UCR,normalModeBtn)[_CRad]=_UD(0,9);local normalModeStroke=_I(_USK,normalModeBtn);normalModeStroke.Thickness=1.5
+local stretchModeBtn=_I(_TB,modeRow);stretchModeBtn.Size=_U(0,62,0,28);stretchModeBtn.Position=_U(1,-70,0.5,-14);stretchModeBtn[_BSP]=0;stretchModeBtn.Text="Stretch";stretchModeBtn.Font=_EGB;stretchModeBtn[_TSz]=10;stretchModeBtn[_ABC]=false;stretchModeBtn[_ZI]=5;_I(_UCR,stretchModeBtn)[_CRad]=_UD(0,9);local stretchModeStroke=_I(_USK,stretchModeBtn);stretchModeStroke.Thickness=1.5
+
+local STRETCH_CHOICES={"Normal",90,120};local stretchBtns={};local stretchStrokes={};local stretchRow=mkRow("Config",42);mkLbl(stretchRow,"Stretch FOV",10,0,0,42,10,C.white,_EGB);local STRETCH_W=40;local STRETCH_GAP=6
+for i,choice in ipairs(STRETCH_CHOICES)do
+local b=_I(_TB,stretchRow);b.Size=_U(0,STRETCH_W,0,28);local fromRight=(#STRETCH_CHOICES-i)*(STRETCH_W+STRETCH_GAP);b.Position=_U(1,-8-STRETCH_W-fromRight,0.5,-14);b[_BSP]=0;b.Text=(choice=="Normal")and"Norm"or tostring(choice);b.Font=_EGB;b[_TSz]=10;b[_ABC]=false;b[_ZI]=5;_I(_UCR,b)[_CRad]=_UD(0,9);local s=_I(_USK,b);s.Thickness=1.5;stretchBtns[i]=b;stretchStrokes[i]=s;_tc(b,function()setStretchFOV(choice)end)
+end
+setStretchFOVVisual=function(activeChoice)
+for i,choice in ipairs(STRETCH_CHOICES)do local norm=choice=="Normal";local matches=norm and(activeChoice=="Normal"or activeChoice==NORMAL_STRETCH_FOV)or tonumber(activeChoice)==choice;tw(stretchBtns[i],0.15,{BackgroundColor3=matches and C.purple or C.void});stretchBtns[i][_TC3]=matches and C.white or C.dim;tw(stretchStrokes[i],0.15,{Color=matches and C.purple or C.border})end
 end
 
--- ============================================================
--- STEAL SYSTEM
--- ============================================================
-KB={DropBrainrot={kb=nil,gp=nil},AutoLeft={kb=nil,gp=nil},AutoRight={kb=nil,gp=nil},AutoBat={kb=nil,gp=nil},TPBat={kb=nil,gp=nil},TPFloor={kb=nil,gp=nil},GuiHide={kb=nil,gp=nil},SpeedToggle={kb=nil,gp=nil},LaggerToggle={kb=nil,gp=nil},LaggerCarry={kb=nil,gp=nil},AntiDesync={kb=nil,gp=nil},LaggerPanel={kb=nil,gp=nil},InstantReset={kb=Enum.KeyCode.T,gp=nil}}
+local NORMAL_CHOICES={70,90,110,120};local normalBtns={};local normalStrokes={};local normalRow=mkRow("Config",42);mkLbl(normalRow,"Normal FOV",10,0,0,42,10,C.white,_EGB);local NORMAL_W=34;local NORMAL_GAP=3
+for i,choice in ipairs(NORMAL_CHOICES)do
+local b=_I(_TB,normalRow);b.Size=_U(0,NORMAL_W,0,28);local fromRight=(#NORMAL_CHOICES-i)*(NORMAL_W+NORMAL_GAP);b.Position=_U(1,-8-NORMAL_W-fromRight,0.5,-14);b[_BSP]=0;b.Text=tostring(choice);b.Font=_EGB;b[_TSz]=9;b[_ABC]=false;b[_ZI]=5;_I(_UCR,b)[_CRad]=_UD(0,9);local s=_I(_USK,b);s.Thickness=1.5;normalBtns[i]=b;normalStrokes[i]=s
+_tc(b,function()_St.lockedFOV=choice;if not _St.stretchedResEnabled then pcall(function()workspace.CurrentCamera.FieldOfView=choice end)end;if fovBox then fovBox.Text=tostring(choice)end;if setNormalFOVVisual then setNormalFOVVisual(choice)end end)
+end
+setNormalFOVVisual=function(activeChoice)
+for i,choice in ipairs(NORMAL_CHOICES)do local matches=tonumber(activeChoice)==choice;tw(normalBtns[i],0.15,{BackgroundColor3=matches and C.purple or C.void});normalBtns[i][_TC3]=matches and C.white or C.dim;tw(normalStrokes[i],0.15,{Color=matches and C.purple or C.border})end
+end
 
-local _IR = {
-    Cooldown=false, Thread=nil, Character=nil, Stop=false,
-    CameraLocked=false, LockedCameraCFrame=nil, SavedAntiDie=false,
-    TICK=0.05, MAX_ATTEMPTS=40
+setFOVControlModeUI=function(mode)
+if mode~="stretch"then mode="normal"end;_St.fovControlMode=mode;local normalOn=mode=="normal";normalRow.Visible=normalOn;stretchRow.Visible=not normalOn
+tw(normalModeBtn,0.15,{BackgroundColor3=normalOn and C.purple or C.void});normalModeBtn[_TC3]=normalOn and C.white or C.dim;tw(normalModeStroke,0.15,{Color=normalOn and C.purple or C.border})
+tw(stretchModeBtn,0.15,{BackgroundColor3=(not normalOn)and C.purple or C.void});stretchModeBtn[_TC3]=(not normalOn)and C.white or C.dim;tw(stretchModeStroke,0.15,{Color=(not normalOn)and C.purple or C.border})
+if normalOn then if disableStretchRez then disableStretchRez()end elseif enableStretchRez then enableStretchRez()end
+end
+_tc(normalModeBtn,function()setFOVControlModeUI("normal")end);_tc(stretchModeBtn,function()setFOVControlModeUI("stretch")end)
+setStretchFOVVisual(_St.stretchFOV);setNormalFOVVisual(_St.lockedFOV);setFOVControlModeUI(_St.fovControlMode)
+end
+gap("Config",4);div("Config");gap("Config",4);local C_ORIG={purple=C.purple,dpurple=C.dpurple,lpurple=C.lpurple,on=C.on,stkBg=C.stkBg,stkBrd=C.stkBrd,stkAct=C.stkAct};local C_GRAY={purple=_C(155,155,155),dpurple=_C(100,100,100),lpurple=_C(195,195,195),on=_C(155,155,155),stkBg=_C(20,20,20),stkBrd=_C(60,60,60),stkAct=_C(120,120,120)}
+local C_YELLOW={purple=_C(235,185,20),dpurple=_C(180,140,10),lpurple=_C(255,220,70),on=_C(235,185,20),stkBg=_C(18,15,4),stkBrd=_C(80,65,15),stkAct=_C(140,110,20)};local C_GREEN={purple=_C(50,195,80),dpurple=_C(30,145,55),lpurple=_C(100,230,125),on=_C(50,195,80),stkBg=_C(5,18,8),stkBrd=_C(20,70,30),stkAct=_C(30,120,50)}
+local C_BLUE={purple=_C(235,35,55),dpurple=_C(145,5,20),lpurple=_C(255,100,115),on=_C(235,35,55),stkBg=_C(18,2,5),stkBrd=_C(110,10,25),stkAct=_C(185,20,40)};local C_BLACK={purple=_C(23,23,23),dpurple=_C(7,7,7),lpurple=_C(59,59,59),on=_C(23,23,23),stkBg=_C(5,5,5),stkBrd=_C(25,25,25),stkAct=_C(49,49,49)}
+local C_PURPLE={purple=_C(165,75,235),dpurple=_C(110,40,180),lpurple=_C(210,140,255),on=_C(165,75,235),stkBg=_C(14,6,22),stkBrd=_C(65,28,95),stkAct=_C(120,50,175)};local C_BROWN={purple=_C(155,98,55),dpurple=_C(105,62,30),lpurple=_C(205,150,95),on=_C(155,98,55),stkBg=_C(18,10,5),stkBrd=_C(70,42,22),stkAct=_C(120,72,35)}
+local C_PINK={purple=_C(235,85,165),dpurple=_C(180,45,120),lpurple=_C(255,145,205),on=_C(235,85,165),stkBg=_C(22,5,13),stkBrd=_C(90,25,60),stkAct=_C(165,45,105)};local setMonoTheme
+do
+local BG_CHOICES={
+{id="original",img="rbxassetid://92955877858671"},
 }
-
-local function stopInstantReset()
-    _IR.Stop = true
-    if _IR.Thread then
-        pcall(function() task.cancel(_IR.Thread) end)
-        _IR.Thread = nil
-    end
-    _IR.Cooldown = false
-    _IR.Character = nil
-    _IR.CameraLocked = false
-    _IR.LockedCameraCFrame = nil
-    pcall(function()
-        local cam = workspace.CurrentCamera
-        if cam then
-            cam.CameraType = Enum.CameraType.Custom
-            local hum = LP.Character and LP.Character:FindFirstChildOfClass("Humanoid")
-            if hum then cam.CameraSubject = hum end
-        end
-    end)
-
-    local character = LP.Character
-    if character then
-        local humanoid = character:FindFirstChildOfClass("Humanoid")
-        if humanoid then
-            pcall(function()
-                humanoid.HipHeight = 2
-                local rootPart = character:FindFirstChild("HumanoidRootPart")
-                if rootPart then
-                    rootPart.CanCollide = true
-                end
-                for _, part in ipairs(character:GetChildren()) do
-                    if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
-                        part.CanCollide = true
-                    end
-                end
-            end)
-        end
-    end
-
-    if _IR.SavedAntiDie and AntiDie and type(AntiDie.toggle) == "function" then
-        task.delay(0.35, function()
-            pcall(function() AntiDie:toggle(true) end)
-            antiDieEnabled = true
-            if setAntiDieVisual then pcall(setAntiDieVisual, true) end
-            _IR.SavedAntiDie = false
-        end)
-    end
+local bgThumbBtns={};local bgThumbStrokes={};local bgThumbStars={};local COL_COUNT=3;local THUMB_W,THUMB_H,THUMB_GAP=67,51,9;local ROW_COUNT=_mf((#BG_CHOICES+COL_COUNT-1)/COL_COUNT);local BG_CONTENT_H=ROW_COUNT*THUMB_H+(ROW_COUNT-1)*THUMB_GAP+10;local BG_POP_W,BG_POP_H=246,299;local bgPickerFrame=_I(_FR,gui)
+bgPickerFrame.Name="VH_BgPicker";bgPickerFrame.AnchorPoint=Vector2.new(0.5,0.5);bgPickerFrame.Size=_U(0,BG_POP_W,0,BG_POP_H);bgPickerFrame.Position=_U(0.5,0,0.5,0);bgPickerFrame[_BgC]=_C(12,12,16);bgPickerFrame[_BgT]=0.04;bgPickerFrame[_BSP]=0;bgPickerFrame[_ZI]=50
+bgPickerFrame.Visible=false;bgPickerFrame.Active=true;_I(_UCR,bgPickerFrame)[_CRad]=_UD(0,18);local _bpStroke=_I(_USK,bgPickerFrame);_bpStroke.Thickness=1.5;_bpStroke.Transparency=0.3;local _bpTitle=_I(_TL,bgPickerFrame);_bpTitle.Size=_U(1,-92,0,32);_bpTitle.Position=_U(0,16,0,6);_bpTitle[_BgT]=1;_bpTitle.Text="Change Background"
+_bpTitle[_TC3]=C.white;_bpTitle.Font=_EGB;_bpTitle[_TSz]=15;_bpTitle[_TXAl]=_TXL;_bpTitle[_ZI]=51;local _bpLine=_I(_FR,bgPickerFrame);_bpLine.Size=_U(0,51,0,2);_bpLine.Position=_U(0,16,0,35)
+_bpLine[_BSP]=0;_bpLine[_ZI]=51;_I(_UCR,_bpLine)[_CRad]=_UD(1,0);local _bpClose=_I(_TB,bgPickerFrame);_bpClose.Size=_U(0,67,0,28);_bpClose.Position=_U(1,-76,0,8);_bpClose[_BgC]=_C(22,6,6);_bpClose[_BSP]=0;_bpClose.Text="Close";_bpClose[_TC3]=C.white;_bpClose.Font=_EGB;_bpClose[_TSz]=13;_bpClose[_ABC]=false;_bpClose[_ZI]=51
+_I(_UCR,_bpClose)[_CRad]=_UD(0,9);local _bpCloseStk=_I(_USK,_bpClose);_bpCloseStk.Thickness=1.5;local bgScroll=_I(_SCF,bgPickerFrame);bgScroll.Size=_U(1,-16,1,-52);bgScroll.Position=_U(0,7,0,44);bgScroll[_BgT]=1;bgScroll[_BSP]=0;bgScroll.Active=true;bgScroll.ScrollingEnabled=true;bgScroll.ScrollingDirection=Enum.ScrollingDirection.Y;bgScroll.ElasticBehavior=Enum.ElasticBehavior.Always;bgScroll.CanvasSize=_U(0,0,0,BG_CONTENT_H);bgScroll.ScrollBarThickness=8;bgScroll.ScrollBarImageColor3=C.purple;bgScroll.ScrollBarImageTransparency=0.05;bgScroll.VerticalScrollBarInset=Enum.ScrollBarInset.ScrollBar;bgScroll[_ZI]=51;local BG_GRID_W=COL_COUNT*THUMB_W+(COL_COUNT-1)*THUMB_GAP
+local function refreshBgFavoriteLayout(resetScroll)
+local ordered={};for i,opt in ipairs(BG_CHOICES)do if _St.bgFavorites[opt.id]then _ti(ordered,i)end end;for i,opt in ipairs(BG_CHOICES)do if not _St.bgFavorites[opt.id]then _ti(ordered,i)end end
+for displayIndex,sourceIndex in ipairs(ordered)do local col=(displayIndex-1)%COL_COUNT;local row2=_mf((displayIndex-1)/COL_COUNT);local btn=bgThumbBtns[sourceIndex];if btn then btn.Position=_U(0.5,-BG_GRID_W/2+col*(THUMB_W+THUMB_GAP),0,row2*(THUMB_H+THUMB_GAP))end;local star=bgThumbStars[sourceIndex];if star then star[_TC3]=_St.bgFavorites[BG_CHOICES[sourceIndex].id]and _C(255,215,45)or _C(235,235,235)end end
+if resetScroll then bgScroll.CanvasPosition=Vector2.new(0,0)end
 end
-
-local function InstantReset()
-    if _IR.Cooldown then return end
-    _IR.Cooldown = true
-    _IR.Stop = false
-
-    local character = LP.Character
-    if not character then
-        _IR.Cooldown = false
-        return
-    end
-    local humanoid = character:FindFirstChildOfClass("Humanoid")
-    if not humanoid then
-        _IR.Cooldown = false
-        return
-    end
-
-    _IR.SavedAntiDie = antiDieEnabled == true
-    if antiDieEnabled and AntiDie and type(AntiDie.toggle) == "function" then
-        pcall(function() AntiDie:toggle(false) end)
-        antiDieEnabled = false
-    end
-
-    local camera = workspace.CurrentCamera
-    if camera then
-        _IR.LockedCameraCFrame = camera.CFrame
-        _IR.CameraLocked = true
-        pcall(function() camera.CFrame = _IR.LockedCameraCFrame end)
-    end
-
-    _IR.Character = character
-    local isRespawning = false
-    local resetSuccessful = false
-    local camConn
-    if camera then
-        pcall(function()
-            camera.CameraType = Enum.CameraType.Scriptable
-            camera.CFrame = _IR.LockedCameraCFrame
-        end)
-        camConn = RunService.RenderStepped:Connect(function()
-            local cam = workspace.CurrentCamera
-            if cam and _IR.LockedCameraCFrame then
-                cam.CameraType = Enum.CameraType.Scriptable
-                cam.CFrame = _IR.LockedCameraCFrame
-            end
-        end)
-    end
-
-    _IR.Thread = task.spawn(function()
-        local attempts = 0
-        local fling = Vector3.new(0, 1000000, 0)
-        pcall(function()
-            humanoid:SetStateEnabled(Enum.HumanoidStateType.Dead, true)
-            humanoid.BreakJointsOnDeath = true
-            humanoid.PlatformStand = true
-            humanoid:ChangeState(Enum.HumanoidStateType.Freefall)
-        end)
-
-        while character and character.Parent and humanoid and humanoid.Health > 0
-            and not isRespawning and not _IR.Stop do
-            if LP.Character ~= character then
-                isRespawning = true
-                break
-            end
-
-            pcall(function()
-                local rootPart = character:FindFirstChild("HumanoidRootPart")
-                if rootPart then
-                    rootPart.AssemblyAngularVelocity = Vector3.zero
-                    rootPart.AssemblyLinearVelocity = fling
-                    rootPart.CanCollide = false
-                end
-                humanoid.PlatformStand = true
-            end)
-
-            if not character or not character.Parent or not humanoid
-                or humanoid.Health <= 0 or LP.Character ~= character then
-                resetSuccessful = true
-                break
-            end
-
-            attempts = attempts + 1
-            if attempts >= _IR.MAX_ATTEMPTS then
-                break
-            end
-            task.wait(_IR.TICK)
-        end
-
-        if not resetSuccessful then
-            if character and character.Parent and humanoid and humanoid.Health > 0 and not isRespawning then
-                pcall(function()
-                    humanoid.Health = 0
-                end)
-                task.wait(0.1)
-                if not character.Parent or humanoid.Health <= 0 then
-                    resetSuccessful = true
-                end
-            end
-        end
-
-        if not resetSuccessful and character and character.Parent and humanoid then
-            pcall(function()
-                humanoid.HipHeight = originalHipHeight
-                local rootPart = character:FindFirstChild("HumanoidRootPart")
-                if rootPart then
-                    rootPart.CanCollide = true
-                end
-                for _, part in ipairs(character:GetChildren()) do
-                    if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then
-                        part.CanCollide = true
-                    end
-                end
-            end)
-        end
-
-        _IR.CameraLocked = false
-        _IR.Cooldown = false
-        _IR.Thread = nil
-        _IR.Character = nil
-        _IR.Stop = false
-
-        if _IR.SavedAntiDie and AntiDie and type(AntiDie.toggle) == "function" then
-            task.delay(0.35, function()
-                pcall(function() AntiDie:toggle(true) end)
-                antiDieEnabled = true
-                if setAntiDieVisual then pcall(setAntiDieVisual, true) end
-                _IR.SavedAntiDie = false
-            end)
-        end
-    end)
+_G._VH_refreshBgFavorites=refreshBgFavoriteLayout
+for i,opt in ipairs(BG_CHOICES)do
+local btn=_I(_IB,bgScroll);btn.Size=_U(0,THUMB_W,0,THUMB_H);btn.Image=opt.img;btn.ScaleType=Enum.ScaleType.Crop;btn[_BgC]=_C(0,0,0);btn[_BSP]=0;btn[_ABC]=false;btn[_ZI]=52;_I(_UCR,btn)[_CRad]=_UD(0,8);local s=_I(_USK,btn);s.Thickness=2;s.Color=C.border;bgThumbBtns[i]=btn;bgThumbStrokes[i]=s
+local star=_I(_TB,btn);star.Name="FavoriteStar";star.AnchorPoint=Vector2.new(1,1);star.Size=_U(0,28,0,28);star.Position=_U(1,-3,1,-3);star[_BgC]=_C(0,0,0);star[_BgT]=0.22;star[_BSP]=0;star.Text="★";star[_TC3]=_C(235,235,235);star.Font=_EGBK;star[_TSz]=21;star[_ABC]=false;star[_ZI]=54;_I(_UCR,star)[_CRad]=_UD(1,0);local starStroke=_I(_USK,star);starStroke.Color=_C(0,0,0);starStroke.Thickness=1.5;starStroke.Transparency=0.15;bgThumbStars[i]=star
+star.Activated:Connect(function()if _St.bgFavorites[opt.id]then _St.bgFavorites[opt.id]=nil else _St.bgFavorites[opt.id]=true end;refreshBgFavoriteLayout(true);if _scfg then _scfg(true)end end)
+btn.Activated:Connect(function()
+_St.activeBgImg=opt.id;if setBgImgVisual then setBgImgVisual(opt.id)end;_scfg()
+end)
 end
-
-LP.CharacterAdded:Connect(function()
-    stopInstantReset()
+refreshBgFavoriteLayout(false)
+local _bpAnimating=false
+local function openBgPicker()
+if _bpAnimating then return end;_bpAnimating=true;bgPickerFrame.Size=_U(0,BG_POP_W*0.82,0,BG_POP_H*0.82);bgPickerFrame[_BgT]=1;bgPickerFrame.Visible=true;_TS:Create(bgPickerFrame,_TI(0.26,_ESB,_EDO),{Size=_U(0,BG_POP_W,0,BG_POP_H)}):Play();_TS:Create(bgPickerFrame,_TI(0.18),{BackgroundTransparency=0.04}):Play()
+task.delay(0.28,function()_bpAnimating=false end)
+end
+local function closeBgPicker()
+if _bpAnimating then return end;_bpAnimating=true;_TS:Create(bgPickerFrame,_TI(0.16),{Size=_U(0,BG_POP_W*0.82,0,BG_POP_H*0.82),BackgroundTransparency=1}):Play()
+task.delay(0.16,function()
+bgPickerFrame.Visible=false;bgPickerFrame.Size=_U(0,BG_POP_W,0,BG_POP_H);bgPickerFrame[_BgT]=0.04;_bpAnimating=false
 end)
-
-task.spawn(function()
-    while true do
-        task.wait(0.016)
-        if _IR.CameraLocked and _IR.LockedCameraCFrame then
-            local cam = workspace.CurrentCamera
-            if cam then
-                pcall(function() cam.CFrame = _IR.LockedCameraCFrame end)
-            end
-        end
-    end
-end)
-
-_G.CureInstantReset = InstantReset
-
--- ============================================================
--- ANTI-SAMMY AUTO STEAL (integrated)
--- ============================================================
+end
+_tc(_bpClose,closeBgPicker);_G._VH_openBgPicker=openBgPicker;local function _bpSetThemeColor(col) _bpStroke.Color=col;_bpLine[_BgC]=col;_bpCloseStk.Color=col;bgScroll.ScrollBarImageColor3=col end;_G._VH_bgPickerSetTheme=_bpSetThemeColor;_bpSetThemeColor(C.purple);local _curP={
+purple=C_ORIG.purple,
+dpurple=C_ORIG.dpurple,
+lpurple=C_ORIG.lpurple,
+on=C_ORIG.on,
+stkBg=C_ORIG.stkBg,
+stkBrd=C_ORIG.stkBrd,
+stkAct=C_ORIG.stkAct,
+}
+local function _refreshTabs()
+if not tabBtns then return end;for n,btn in pairs(tabBtns)do local isActive=pages and(pages[n]==activePage);btn[_BgC]=C.void;btn[_BgT]=0;btn[_TC3]=isActive and C.white or C.dim;local st=btn:FindFirstChildOfClass(_USK);if st then st.Color=C.border;st.Transparency=isActive and 0.06 or 0.48;st.Thickness=isActive and 1.5 or 1.15 end end
+end
+local _appliedMonoTheme="original";local _themeBindings=setmetatable({},{__mode="k"})
+setMonoTheme=function(themeId)
+if themeId==true then themeId="vampire"
+elseif themeId==false then themeId="original"end
+if themeId==_appliedMonoTheme then return end
+local isGreen=(themeId=="forest"or themeId=="jungle"or themeId=="16948826915"or themeId=="102609114992392");local isBlue=(themeId=="ocean"or themeId=="79809183056960");local isBlack=(themeId=="79455822331118"or themeId=="8180153808"or themeId=="11761613059");local isGray=(themeId=="vampire"or themeId=="139546609567893");local isYellow=(themeId=="golden"or themeId=="132372803152269");local isPurple=(themeId=="123540425987418"or themeId=="122195659108931");local isBrown=(themeId=="6457947928");local isPink=(themeId=="14430330747"or themeId=="17256388271");local palette=isGray and C_GRAY or isYellow and C_YELLOW or isGreen and C_GREEN or isBlue and C_BLUE or isBlack and C_BLACK or isPurple and C_PURPLE or isBrown and C_BROWN or isPink and C_PINK or C_ORIG
+local gradCol=palette.purple;local titleCol=isGray and _C(180,180,180)or palette.purple
+local speedCol=isGray and _C(160,160,160)or palette.lpurple;local newP={
+purple=palette.purple,
+dpurple=palette.dpurple,
+lpurple=palette.lpurple,
+on=palette.on,
+stkBg=palette.stkBg,
+stkBrd=palette.stkBrd,
+stkAct=palette.stkAct,
+}
+local wasBlack=(_appliedMonoTheme=="79455822331118"or _appliedMonoTheme=="8180153808"or _appliedMonoTheme=="11761613059");local matchTolerance=wasBlack and 0.001 or 0.05
+local function _close(a,b)
+return _ma(a.R-b.R)<matchTolerance and _ma(a.G-b.G)<matchTolerance and _ma(a.B-b.B)<matchTolerance
+end
+local function _colorKey(c)
+for k,oc in pairs(_curP)do if _close(c,oc)then return k end end
+return nil
+end
+local _themeObjects=gui:GetDescendants()
+for _,obj in ipairs(_themeObjects)do
+local binding=_themeBindings[obj]
+local isStealBarThemeObject=pbFrame and(obj==pbFrame or obj:IsDescendantOf(pbFrame))
+if isStealBarThemeObject then
+_themeBindings[obj]=nil
+elseif obj:IsA("UIGradient")then
+if binding and binding.gradient then pcall(function()obj.Color=ColorSequence.new(gradCol)end)
+else local ok,cs=pcall(function()return obj.Color end);if ok then for _,kp in ipairs(cs.Keypoints)do if _colorKey(kp.Value)then binding={gradient=true};_themeBindings[obj]=binding;pcall(function()obj.Color=ColorSequence.new(gradCol)end);break end end end end
+else
+binding=binding or{};for _,p in ipairs({"BackgroundColor3","TextColor3","Color","ImageColor3","ScrollBarImageColor3"})do local key=binding[p];if not key then local ok2,col=pcall(function()return obj[p]end);if ok2 and typeof(col)=="Color3"then key=_colorKey(col);if key then binding[p]=key end end end;if key then pcall(function()obj[p]=newP[key]end)end end;if next(binding)then _themeBindings[obj]=binding end
+end
+end
+for k,v in pairs(palette)do C[k]=v end;_curP=newP;_appliedMonoTheme=themeId;if applyBillboardTheme then applyBillboardTheme()end;_refreshTabs();_St.sideButtonLook="black";if applySideButtonLook then applySideButtonLook(true)end
 pcall(function()
-    getgenv()._AS_StealProgress = getgenv()._AS_StealProgress or 0
+for _,obj in ipairs(_themeObjects)do if obj:IsA(_SCF)then obj.ScrollBarImageColor3=C.purple end end
 end)
-_GACC = _GACC or {}
-_GACC.autoCarryWatch = _GACC.autoCarryWatch or function() end
-_GACC.accent = _GACC.accent or Color3.fromRGB(0, 190, 255)
-
-Steal = {
-    AutoStealEnabled = false,
-    StealRadius = 60,
-    StealDuration = 1.3,
-    StealDelay = 0.25,
-    StealMode = "semi",
-    StealRange = 10,
-    EntryDelay = 0.3,
-    HoldMax = 2.6,
-    Data = {},
-}
-lastStealTick = 0
-isStealing, stealStartTime = false, nil
-stealBarForce = nil
-stealBarStatus = nil
-autoGrabSetDelayRadius = 0
-autoGrabStopTime = 1.1
-autoGrabStopEnabled = false
-stealMode = "normal"
-normalStealVersion = "86"
-NORMAL_STEAL_PERCENT = { ["75"] = 0.75, ["80"] = 0.80, ["86"] = 0.86, ["90"] = 0.90 }
-normalStealProgress = 0
-normalStealPaused = false
-
-SemiSteal = {
-    State = {
-        active = false, startTime = 0, duration = 1.3, progress = 0, inRange = false,
-        paused = false, phase = "idle", label = "", lastResult = "", lastResultTime = 0,
-        totalSteals = 0, failedSteals = 0,
-    },
-    CONFIG = {
-        HOLD_MIN = 1.3, HOLD_MAX = 2.6, ENTRY_DELAY = 0.3, COOLDOWN = 0.05,
-        STEAL_RANGE = 9, PRIME_RANGE = 80, RADIUS = 60, DURATION = 1.3,
-        DELAY_RADIUS = 8, STOP_TIME = 1.29, STOP_TIME_ENABLED = true,
-        STOP_PERCENT = 75, USE_STOP_PERCENT = true,
-    },
-}
-local startSemiAutoSteal, stopSemiAutoSteal
-
-Conns = Conns or {}
-Conns.autoSteal = Conns.autoSteal
-Conns.antiRag = Conns.antiRag
-Conns.batCounter = Conns.batCounter
-Conns.anchor = Conns.anchor or {}
-MEDUSA_COOLDOWN = MEDUSA_COOLDOWN or 25
-batCounterDebounce = batCounterDebounce or false
-modeValLbl = modeValLbl
-lastMoveDir = lastMoveDir or Vector3.new(0, 0, 0)
-_lastRagExitTime = _lastRagExitTime or 0
-
-local function asIsMyPlotByName(plotName)
-    local plots = workspace:FindFirstChild("Plots")
-    if not plots then return false end
-    local plot = plots:FindFirstChild(plotName)
-    if not plot then return false end
-    local sign = plot:FindFirstChild("PlotSign")
-    if sign then
-        local yb = sign:FindFirstChild("YourBase")
-        if yb and yb:IsA("BillboardGui") then return yb.Enabled == true end
-    end
-    return false
+pcall(function()
+for _,player in ipairs(_PL:GetPlayers())do if player~=LP and player.Character then local hl=player.Character:FindFirstChild("VampireHighlight");if hl then hl.FillColor=C.purple;hl.OutlineColor=C.purple end;local head=player.Character:FindFirstChild("Head");local profile=head and head:FindFirstChild("CrimsonProfileESP");local profileStroke=profile and profile:FindFirstChild("CrimsonProfileStroke",true);if profileStroke then profileStroke.Color=C.purple end end end
+end)
+_themeObjects=nil
 end
-isMyPlotByName = asIsMyPlotByName
-
-isNearPodiumWithPrompt = function()
-    local char = LP.Character
-    local hrpL = char and char:FindFirstChild("HumanoidRootPart")
-    if not hrpL then return false end
-    local plots = workspace:FindFirstChild("Plots")
-    if not plots then return false end
-    for _, plot in ipairs(plots:GetChildren()) do
-        if asIsMyPlotByName(plot.Name) then continue end
-        local podiums = plot:FindFirstChild("AnimalPodiums")
-        if not podiums then continue end
-        for _, podium in ipairs(podiums:GetChildren()) do
-            local base = podium:FindFirstChild("Base")
-            if not base then continue end
-            local sp = base:FindFirstChild("Spawn")
-            if not sp then continue end
-            local d = (hrpL.Position - sp.Position).Magnitude
-            if d > Steal.StealRadius then continue end
-            local att = sp:FindFirstChild("PromptAttachment")
-            if not att then continue end
-            for _, obj in ipairs(att:GetChildren()) do
-                if obj:IsA("ProximityPrompt") and obj.Enabled then return true, d end
-            end
-        end
-    end
-    return false, math.huge
+setBgImgVisual=function(activeId)
+activeId="original";if girlImg then girlImg.Image="rbxassetid://92955877858671"end;_St.activeBgImg=activeId;if setMonoTheme then setMonoTheme(activeId)end
 end
-
-function findNearestPrompt()
-    local char = LP.Character
-    if not char then return nil, nil, nil end
-    local root = char:FindFirstChild("HumanoidRootPart")
-    if not root then return nil, nil, nil end
-    local plots = workspace:FindFirstChild("Plots")
-    if not plots then return nil, nil, nil end
-    local nearestPrompt, nearestDist, nearestName = nil, math.huge, nil
-    for _, plot in ipairs(plots:GetChildren()) do
-        local isMine = false
-        pcall(function() isMine = isMyPlotByName(plot.Name) end)
-        if isMine then continue end
-        local pods = plot:FindFirstChild("AnimalPodiums")
-        if not pods then continue end
-        for _, pod in ipairs(pods:GetChildren()) do
-            pcall(function()
-                local base = pod:FindFirstChild("Base")
-                local spawn = base and base:FindFirstChild("Spawn")
-                if spawn then
-                    local dist = (spawn.Position - root.Position).Magnitude
-                    if dist < nearestDist and dist <= (Steal.StealRadius or 60) then
-                        local att = spawn:FindFirstChild("PromptAttachment")
-                        if att then
-                            for _, child in ipairs(att:GetChildren()) do
-                                if child:IsA("ProximityPrompt")
-                                    and child.ActionText
-                                    and child.ActionText:find("Steal")
-                                then
-                                    nearestPrompt = child
-                                    nearestDist = dist
-                                    nearestName = pod.Name
-                                    break
-                                end
-                            end
-                        end
-                    end
-                end
-            end)
-        end
-    end
-    return nearestPrompt, nearestDist, nearestName
+if bgPickerFrame then bgPickerFrame:Destroy();bgPickerFrame=nil end;bgThumbBtns={};bgThumbStrokes={};bgThumbStars={};_G._VH_openBgPicker=nil;_G._VH_bgPickerSetTheme=nil;_G._VH_refreshBgFavorites=function()end
 end
-
-function executeSteal(prompt, podName)
-    if isStealing then return end
-    if not prompt then return end
-    if not Steal.Data[prompt] then
-        Steal.Data[prompt] = { hold = {}, trigger = {}, ready = true }
-        pcall(function()
-            if getconnections then
-                for _, c in ipairs(getconnections(prompt.PromptButtonHoldBegan)) do
-                    if c.Function then table.insert(Steal.Data[prompt].hold, c.Function) end
-                end
-                for _, c in ipairs(getconnections(prompt.Triggered)) do
-                    if c.Function then table.insert(Steal.Data[prompt].trigger, c.Function) end
-                end
-            end
-        end)
-    end
-    local data = Steal.Data[prompt]
-    if not data.ready then return end
-    data.ready = false
-    isStealing = true
-    stealStartTime = tick()
-    stealBarForce = nil
-    stealBarStatus = nil
-    normalStealProgress = 0
-    normalStealPaused = false
-    pcall(function() getgenv()._AS_StealProgress = 0 end)
-
-    if progressFill then
-        progressFill.Size = UDim2.new(0, 0, 1, 0)
-    end
-    if progressPct then progressPct.Text = "0%" end
-
-    task.spawn(function()
-        for _, f in ipairs(data.hold) do task.spawn(f) end
-        pcall(function()
-            if prompt.InputHoldBegin then prompt:InputHoldBegin() end
-        end)
-
-        local startTime = tick()
-        local duration = tonumber(Steal.StealDuration) or 1.3
-        if duration <= 0 then duration = 1.3 end
-        local stopEnabled = autoGrabStopEnabled == true
-        local stopTime = tonumber(autoGrabStopTime) or 1.1
-        local delayRadius = tonumber(autoGrabSetDelayRadius) or 0
-
-        local function promptPos()
-            local ok, pos = pcall(function()
-                if prompt.Parent and prompt.Parent.Parent and prompt.Parent.Parent:IsA("BasePart") then
-                    return prompt.Parent.Parent.Position
-                end
-                return nil
-            end)
-            return ok and pos or nil
-        end
-
-        local function fireTriggers()
-            for _, f in ipairs(data.trigger) do task.spawn(f) end
-            pcall(function()
-                if fireproximityprompt then fireproximityprompt(prompt) end
-            end)
-            pcall(function()
-                if prompt.InputHoldEnd then prompt:InputHoldEnd() end
-            end)
-        end
-
-        if stopEnabled then
-            while isStealing and Steal.AutoStealEnabled do
-                local elapsed = tick() - startTime
-                local prog = math.clamp(elapsed / duration, 0, 1)
-                normalStealProgress = prog
-                pcall(function() getgenv()._AS_StealProgress = prog end)
-                if progressFill then progressFill.Size = UDim2.new(prog, 0, 1, 0) end
-                if progressPct then progressPct.Text = math.floor(prog * 100) .. "%" end
-                if elapsed >= stopTime then break end
-                if not prompt.Parent or not prompt.Parent.Parent then break end
-                local char = LP.Character
-                local hrp = char and char:FindFirstChild("HumanoidRootPart")
-                local pos = promptPos()
-                if hrp and pos and (hrp.Position - pos).Magnitude > (Steal.StealRadius or 60) then
-                    break
-                end
-                task.wait()
-            end
-
-            local stopProgress = math.clamp(stopTime / duration, 0, 1)
-            normalStealProgress = stopProgress
-            normalStealPaused = true
-            pcall(function() getgenv()._AS_StealProgress = stopProgress end)
-            if progressFill then progressFill.Size = UDim2.new(stopProgress, 0, 1, 0) end
-            if progressPct then progressPct.Text = math.floor(stopProgress * 100) .. "%" end
-
-            local phase2Timeout = math.max(2.99 - stopTime - math.max(duration - stopTime, 0), 0.05)
-            local phase2Start = tick()
-            while isStealing and Steal.AutoStealEnabled do
-                if tick() - phase2Start >= phase2Timeout then
-                    if progressFill then progressFill.Size = UDim2.new(0, 0, 1, 0) end
-                    if progressPct then progressPct.Text = "0%" end
-                    data.ready = true
-                    isStealing = false
-                    stealStartTime = nil
-                    normalStealPaused = false
-                    task.wait()
-                    executeSteal(prompt, podName)
-                    return
-                end
-                if not prompt.Parent or not prompt.Parent.Parent then
-                    isStealing = false
-                    if progressFill then progressFill.Size = UDim2.new(0, 0, 1, 0) end
-                    if progressPct then progressPct.Text = "0%" end
-                    data.ready = true
-                    stealStartTime = nil
-                    normalStealPaused = false
-                    return
-                end
-                local char = LP.Character
-                local hrp = char and char:FindFirstChild("HumanoidRootPart")
-                local pos = promptPos()
-                if hrp and pos then
-                    local dist = (hrp.Position - pos).Magnitude
-                    if dist <= delayRadius then
-                        break
-                    elseif dist > (Steal.StealRadius or 60) then
-                        isStealing = false
-                        if progressFill then progressFill.Size = UDim2.new(0, 0, 1, 0) end
-                        if progressPct then progressPct.Text = "0%" end
-                        data.ready = true
-                        stealStartTime = nil
-                        normalStealPaused = false
-                        return
-                    end
-                end
-                task.wait()
-            end
-
-            if isStealing and Steal.AutoStealEnabled then
-                normalStealPaused = false
-                local fillStart = tick()
-                local fillDuration = math.max(duration - stopTime, 0.05)
-                while true do
-                    local fp = math.clamp((tick() - fillStart) / fillDuration, 0, 1)
-                    local prog = stopProgress + fp * (1 - stopProgress)
-                    normalStealProgress = prog
-                    pcall(function() getgenv()._AS_StealProgress = prog end)
-                    if progressFill then progressFill.Size = UDim2.new(prog, 0, 1, 0) end
-                    if progressPct then progressPct.Text = math.floor(prog * 100) .. "%" end
-                    if fp >= 1 then break end
-                    task.wait()
-                end
-                fireTriggers()
-            end
-        else
-            while isStealing and Steal.AutoStealEnabled do
-                local elapsed = tick() - startTime
-                local progress = math.clamp(elapsed / duration, 0, 1)
-                normalStealProgress = progress
-                pcall(function() getgenv()._AS_StealProgress = progress end)
-                if progressFill then progressFill.Size = UDim2.new(progress, 0, 1, 0) end
-                if progressPct then progressPct.Text = math.floor(progress * 100) .. "%" end
-                if not prompt.Parent or not prompt.Parent.Parent then break end
-                local char = LP.Character
-                local hrp = char and char:FindFirstChild("HumanoidRootPart")
-                local pos = promptPos()
-                if hrp and pos and (hrp.Position - pos).Magnitude > (Steal.StealRadius or 60) then
-                    break
-                end
-                if elapsed >= duration then
-                    fireTriggers()
-                    break
-                end
-                task.wait()
-            end
-        end
-
-        if progressFill then progressFill.Size = UDim2.new(0, 0, 1, 0) end
-        if progressPct then progressPct.Text = "0%" end
-        normalStealProgress = 0
-        pcall(function() getgenv()._AS_StealProgress = 0 end)
-        data.ready = true
-        isStealing = false
-        stealStartTime = nil
-        normalStealPaused = false
-        stealBarForce = nil
-        stealBarStatus = nil
-    end)
-end
-
-startAutoSteal = function()
-    Steal.AutoStealEnabled = true
-    if Conns.autoSteal then
-        pcall(function() Conns.autoSteal:Disconnect() end)
-        Conns.autoSteal = nil
-    end
-    Conns.autoSteal = RunService.Heartbeat:Connect(function()
-        if not Steal.AutoStealEnabled or isStealing then return end
-        local p, _, n = findNearestPrompt()
-        if p then executeSteal(p, n) end
-    end)
-end
-
-stopAutoSteal = function()
-    Steal.AutoStealEnabled = false
-    if Conns.autoSteal then
-        pcall(function() Conns.autoSteal:Disconnect() end)
-        Conns.autoSteal = nil
-    end
-    isStealing = false
-    stealStartTime = nil
-    normalStealProgress = 0
-    normalStealPaused = false
-    stealBarForce = nil
-    stealBarStatus = nil
-    pcall(function() getgenv()._AS_StealProgress = 0 end)
-    if progressFill then
-        pcall(function()
-            TweenService:Create(progressFill, TweenInfo.new(0.2), { Size = UDim2.new(0, 0, 1, 0) }):Play()
-        end)
-    end
-    if progressPct then progressPct.Text = "0%" end
-    pcall(function() if resetProgressBar then resetProgressBar() end end)
-end
-
+gap("Custom",6);div("Custom");gap("Custom",6);sect("Custom","Sizes")
 do
-    local opConnection = nil
-    local opPromptData = {}
+local hdrRow=mkRow("Custom",42);mkLbl(hdrRow,"GUI Scale",10,0,0.6,42,10,C.white,_EGB);local hdrVal=_I(_TL,hdrRow);hdrVal.Size=_U(0,50,0,28);hdrVal.Position=_U(1,-112,0.5,-14);hdrVal[_BgT]=1;hdrVal.Text=string.format("%.2f",_St.guiScale);hdrVal[_TC3]=C.purple;hdrVal.Font=_EGBK;hdrVal[_TSz]=13;hdrVal[_ZI]=5;hdrVal[_TXAl]=_TXR
+local arrow=_I(_TB,hdrRow);arrow.Size=_U(0,40,0,40);arrow.Position=_U(1,-48,0.5,-20);arrow[_BgC]=C.void;arrow[_BSP]=0;arrow.Text=_ARROW_CLOSED;arrow[_TC3]=C.lpurple;arrow.Font=_EGBK;arrow[_TSz]=18;arrow[_ABC]=false;arrow[_ZI]=5;_I(_UCR,arrow)[_CRad]=_UD(0,10);local arrowStk=_I(_USK,arrow);arrowStk.Color=C.border;arrowStk.Thickness=1.5;local ctrlRow=mkRow("Custom",42)
+ctrlRow.Visible=false;local minusBtn=_I(_TB,ctrlRow);minusBtn.Size=_U(0,28,0,28);minusBtn.Position=_U(1,-118,0.5,-14);minusBtn[_BgC]=C.void;minusBtn[_BSP]=0;minusBtn.Text="-";minusBtn[_TC3]=C.lpurple;minusBtn.Font=_EGBK;minusBtn[_TSz]=16;minusBtn[_ZI]=5;_I(_UCR,minusBtn)[_CRad]=_UD(0,8);_I(_USK,minusBtn).Color=C.border;local _cv=_I(_TL,ctrlRow)
+_cv.Size=_U(0,42,0,28);_cv.Position=_U(1,-86,0.5,-14);_cv[_BgC]=C.void;_cv[_BSP]=0;_cv.Text=string.format("%.2f",_St.guiScale);_cv[_TC3]=C.purple;_cv.Font=_EGBK;_cv[_TSz]=13;_cv[_ZI]=5;_I(_UCR,_cv)[_CRad]=_UD(0,8);_I(_USK,_cv).Color=C.border;local _pb=_I(_TB,ctrlRow);_pb.Size=_U(0,28,0,28);_pb.Position=_U(1,-40,0.5,-14)
+_pb[_BgC]=C.void;_pb[_BSP]=0;_pb.Text="+";_pb[_TC3]=C.lpurple;_pb.Font=_EGBK;_pb[_TSz]=16;_pb[_ZI]=5;_I(_UCR,_pb)[_CRad]=_UD(0,8);_I(_USK,_pb).Color=C.border;local expanded_gs=false
+local function applyGUIScale() _St.guiScale=_mc(_St.guiScale,0.5,1.5);uiScale.Scale=_St.guiScale;_cv.Text=string.format("%.2f",_St.guiScale);hdrVal.Text=string.format("%.2f",_St.guiScale) end;local clk=_I(_TB,hdrRow);clk.Size=_U(1,0,1,0);clk[_BgT]=1;clk.Text="";clk[_ZI]=6
+_tc(clk,function()
+expanded_gs=not expanded_gs;arrow.Text=expanded_gs and _ARROW_OPEN or _ARROW_CLOSED;ctrlRow.Visible=expanded_gs
+end)
+_tc(minusBtn,function()_St.guiScale=_mc(_St.guiScale-0.05,0.5,1.5);applyGUIScale()end)
+_tc(_pb,function()_St.guiScale=_mc(_St.guiScale+0.05,0.5,1.5);applyGUIScale()end)
+_G._applyGUIScaleLabel=function() _cv.Text=string.format("%.2f",_St.guiScale);hdrVal.Text=string.format("%.2f",_St.guiScale) end;_G._applyGUIScale=applyGUIScale
+end
+local _pbsh
+do
+local hdrRow=mkRow("Custom",42);_pbsh=hdrRow;mkLbl(hdrRow,"Progress Bar Size",10,0,0.6,42,10,C.white,_EGB);local minusBtn=_I(_TB,hdrRow);minusBtn.Size=_U(0,28,0,28);minusBtn.Position=_U(1,-118,0.5,-14);minusBtn[_BgC]=C.void;minusBtn[_BSP]=0;minusBtn.Text="-";minusBtn[_TC3]=C.lpurple;minusBtn.Font=_EGBK;minusBtn[_TSz]=16;minusBtn[_ZI]=5
+_I(_UCR,minusBtn)[_CRad]=_UD(0,8);_I(_USK,minusBtn).Color=C.border;local _cv=_I(_TL,hdrRow);_cv.Size=_U(0,42,0,28);_cv.Position=_U(1,-86,0.5,-14);_cv[_BgC]=C.void;_cv[_BSP]=0;_cv.Text=string.format("%.2f",_St.progressBarSize);_cv[_TC3]=C.purple;_cv.Font=_EGBK;_cv[_TSz]=13;_cv[_ZI]=5;_I(_UCR,_cv)[_CRad]=_UD(0,8)
+_I(_USK,_cv).Color=C.border;local _pb=_I(_TB,hdrRow);_pb.Size=_U(0,28,0,28);_pb.Position=_U(1,-40,0.5,-14);_pb[_BgC]=C.void;_pb[_BSP]=0;_pb.Text="+";_pb[_TC3]=C.lpurple;_pb.Font=_EGBK;_pb[_TSz]=16;_pb[_ZI]=5;_I(_UCR,_pb)[_CRad]=_UD(0,8);_I(_USK,_pb).Color=C.border
+local function applyProgressBarSize() _St.progressBarSize=_mc(_St.progressBarSize,0.6,1.4);_cv.Text=string.format("%.2f",_St.progressBarSize);_apbl() end
+_tc(minusBtn,function()_St.progressBarSize=_mc(_St.progressBarSize-0.05,0.6,1.4);applyProgressBarSize()end)
+_tc(_pb,function()_St.progressBarSize=_mc(_St.progressBarSize+0.05,0.6,1.4);applyProgressBarSize()end) _G._applyProgressBarSize=applyProgressBarSize end
+local _sbsh
+do
+local hdrRow=mkRow("Custom",42);_sbsh=hdrRow;mkLbl(hdrRow,"Side Button Scale",10,0,0.6,42,10,C.white,_EGB);local minusBtn=_I(_TB,hdrRow)
+minusBtn.Size=_U(0,28,0,28);minusBtn.Position=_U(1,-118,0.5,-14);minusBtn[_BgC]=C.void;minusBtn[_BSP]=0;minusBtn.Text="-";minusBtn[_TC3]=C.lpurple;minusBtn.Font=_EGBK;minusBtn[_TSz]=16;minusBtn[_ZI]=5;_I(_UCR,minusBtn)[_CRad]=_UD(0,8)
+_I(_USK,minusBtn).Color=C.border;local _cv=_I(_TL,hdrRow);_cv.Size=_U(0,42,0,28);_cv.Position=_U(1,-86,0.5,-14);_cv[_BgC]=C.void;_cv[_BSP]=0;_cv.Text=string.format("%.2f",_St.sideButtonScale);_cv[_TC3]=C.purple;_cv.Font=_EGBK;_cv[_TSz]=13;_cv[_ZI]=5;_I(_UCR,_cv)[_CRad]=_UD(0,8);_I(_USK,_cv).Color=C.border
+local _pb=_I(_TB,hdrRow);_pb.Size=_U(0,28,0,28);_pb.Position=_U(1,-40,0.5,-14);_pb[_BgC]=C.void;_pb[_BSP]=0;_pb.Text="+";_pb[_TC3]=C.lpurple;_pb.Font=_EGBK;_pb[_TSz]=16;_pb[_ZI]=5;_I(_UCR,_pb)[_CRad]=_UD(0,8);_I(_USK,_pb).Color=C.border
+local function _asbs()
+_St.sideButtonScale=_mc(_St.sideButtonScale,0.5,1.5);_cv.Text=string.format("%.2f",_St.sideButtonScale);if not SIDE_DEFS then return end;local hasCustom=_St.sideButtonPositions and next(_St.sideButtonPositions)~=nil
+for i,def in ipairs(SIDE_DEFS)do
+local ref=_sbr[def.key];if ref and ref.frame then local btn=ref.frame;applySideButtonSize(def.key);btn[_TSz]=def.wide and(14*_St.sideButtonScale)or(11*_St.sideButtonScale);if not hasCustom then btn.Position=sideDefaultPos(i) end end
+end
+end
+_tc(minusBtn,function()
+_St.sideButtonScale=_mc(_St.sideButtonScale-0.05,0.5,1.5);_asbs()
+end)
+_tc(_pb,function()
+_St.sideButtonScale=_mc(_St.sideButtonScale+0.05,0.5,1.5);_asbs()
+end)
+_G._applySideButtonScale=_asbs
+end
+gap("Custom",2);div("Custom");gap("Custom",2);sect("Custom","Sky Colors")
+do
+local _SKY_OPTS={
+{id="default",label="Def"},
+{id="crimson",label="Crimson"},
+{id="blue",label="Blue"},
+{id="night",label="Night"},
+{id="day",label="Day"},
+}
+local _skyLabels={default="Def",crimson="Crimson",blue="Blue",night="Night",day="Day"};local hdrRow=mkRow("Custom",42);mkLbl(hdrRow,"Sky Mode",10,0,0.6,42,10,C.white,_EGB);local hdrVal=_I(_TL,hdrRow);hdrVal.Size=_U(0,64,0,28);hdrVal.Position=_U(1,-126,0.5,-14);hdrVal[_BgT]=1;hdrVal.Text=_skyLabels[_St.activeSky]or"Def";hdrVal[_TC3]=C.purple;hdrVal.Font=_EGBK
+hdrVal[_TSz]=12;hdrVal[_ZI]=5;hdrVal[_TXAl]=_TXR;local arrow=_I(_TB,hdrRow);arrow.Size=_U(0,40,0,40);arrow.Position=_U(1,-48,0.5,-20);arrow[_BgC]=C.void;arrow[_BSP]=0;arrow.Text=_ARROW_CLOSED;arrow[_TC3]=C.lpurple;arrow.Font=_EGBK;arrow[_TSz]=18;arrow[_ABC]=false;arrow[_ZI]=5
+_I(_UCR,arrow)[_CRad]=_UD(0,10);local arrowStk=_I(_USK,arrow);arrowStk.Color=C.border;arrowStk.Thickness=1.5;local ctrlRow=mkRow("Custom",42);ctrlRow.Visible=false;local SKY_BTN_W=42;local SKY_BTN_GAP=3;local _custSkyBtns={};local _custSkyStrokes={}
+for i,opt in ipairs(_SKY_OPTS)do
+local b=_I(_TB,ctrlRow);b.Size=_U(0,SKY_BTN_W,0,28);local fromRight=(#_SKY_OPTS-i)*(SKY_BTN_W+SKY_BTN_GAP);b.Position=_U(1,-8-SKY_BTN_W-fromRight,0.5,-14);b[_BSP]=0;b.Text=opt.label;b.Font=_EGB;b[_TSz]=9;b[_ABC]=false;b[_ZI]=5;_I(_UCR,b)[_CRad]=_UD(0,9);local s=_I(_USK,b);s.Thickness=1.5;_custSkyBtns[i]=b;_custSkyStrokes[i]=s
+_tc(b,function()applySky(opt.id)end)
+end
+local _prevSkyVisual=_ssv
+_ssv=function(activeId)
+if _prevSkyVisual then _prevSkyVisual(activeId)end;if activeId==nil then activeId="default"end;hdrVal.Text=_skyLabels[activeId]or"Def";for i,opt in ipairs(_SKY_OPTS)do local matches=(opt.id==activeId);tw(_custSkyBtns[i],0.15,{BackgroundColor3=matches and C.purple or C.void});_custSkyBtns[i][_TC3]=matches and C.white or C.dim;tw(_custSkyStrokes[i],0.15,{Color=matches and C.purple or C.border}) end
+end
+local expanded_sky=false;local clk=_I(_TB,hdrRow);clk.Size=_U(1,0,1,0);clk[_BgT]=1;clk.Text="";clk[_ZI]=6
+_tc(clk,function()
+expanded_sky=not expanded_sky;arrow.Text=expanded_sky and _ARROW_OPEN or _ARROW_CLOSED;ctrlRow.Visible=expanded_sky
+end)
+_ssv(_St.activeSky)
+end
+_tw();gap("Custom",2);div("Custom");gap("Custom",2);sect("Custom","Avatar Items")
+setKorbloxToggle=_mkt("Custom","Korblox",nil,false,function(on)_St.korbloxEnabled=on;applyKorbloxToChar(LP.Character,on)end)
+setHeadlessToggle=_mkt("Custom","Headless",nil,false,function(on)_St.headlessEnabled=on;applyHeadlessToChar(LP.Character,on)end)
+_tw();gap("Custom",2);div("Custom");gap("Custom",2);sect("Custom","Safe Mode")
+do
+local hdrRow=mkRow("Custom",42);mkLbl(hdrRow,"Safe Mode",10,0,0.7,42,10,C.white,_EGB);local arrow=_I(_TB,hdrRow);arrow.Size=_U(0,40,0,40);arrow.Position=_U(1,-48,0.5,-20)
+arrow[_BgC]=C.void;arrow[_BSP]=0;arrow.Text=_ARROW_CLOSED;arrow[_TC3]=C.lpurple;arrow.Font=_EGBK;arrow[_TSz]=18;arrow[_ABC]=false;arrow[_ZI]=5;_I(_UCR,arrow)[_CRad]=_UD(0,10);local arrowStroke=_I(_USK,arrow);arrowStroke.Color=C.border;arrowStroke.Thickness=1.5;local smRow,dbRow
+setSafeMode,_,smRow=_mkt("Custom","Safe Mode",nil,_St.safeModeEnabled,function(on)
+_St.safeModeEnabled=on;if on then _St.dropBrainrotMode=false;if setDropBrainrotMode then setDropBrainrotMode(false)end end
+end)
+setDropBrainrotMode,_,dbRow=_mkt("Custom","Drop Brainrot",nil,_St.dropBrainrotMode,function(on)
+_St.dropBrainrotMode=on;if on then _St.safeModeEnabled=false;if setSafeMode then setSafeMode(false)end end
+end)
+smRow.LayoutOrder=nextLO("Custom");dbRow.LayoutOrder=nextLO("Custom");smRow.Visible=false;dbRow.Visible=false;local expanded=false
+local function refreshSafeMode() smRow.Visible=expanded;dbRow.Visible=expanded end;refreshSafeMode();local clk=_I(_TB,hdrRow);clk.Size=_Us(1,1);clk[_BgT]=1;clk.Text="";clk[_ZI]=6
+_tc(clk,function()expanded=not expanded;arrow.Text=expanded and _ARROW_OPEN or _ARROW_CLOSED;refreshSafeMode()end)
+end
+_tw();gap("Custom",2);gap("Custom",2);div("Custom");gap("Custom",2);sect("Custom","Mobile Buttons");_St.sideButtonType="square";_St.sideButtonLook="black";applySideButtonType();local setSideToggle;local sideButtonsRow
+setSideToggle,_,sideButtonsRow=_mkt("Custom","Side Buttons",nil,true,function(on)
+if type(setSideVisible)=="function"then setSideVisible(on)end
+end)
+local dragRow=mkRow("Custom",42);mkLbl(dragRow,"Drag",10,0,0,42,10,C.white,_EGB)
+local dragOneBtn=_I(_TB,dragRow);dragOneBtn.Size=_U(0,62,0,28);dragOneBtn.Position=_U(1,-138,0.5,-14);dragOneBtn[_BSP]=0;dragOneBtn.Text="One";dragOneBtn.Font=_EGB;dragOneBtn[_TSz]=10;dragOneBtn[_ABC]=false;dragOneBtn[_ZI]=5;_I(_UCR,dragOneBtn)[_CRad]=_UD(0,9);local dragOneStroke=_I(_USK,dragOneBtn);dragOneStroke.Thickness=1.5
+local dragAllBtn=_I(_TB,dragRow);dragAllBtn.Size=_U(0,62,0,28);dragAllBtn.Position=_U(1,-70,0.5,-14);dragAllBtn[_BSP]=0;dragAllBtn.Text="All";dragAllBtn.Font=_EGB;dragAllBtn[_TSz]=10;dragAllBtn[_ABC]=false;dragAllBtn[_ZI]=5;_I(_UCR,dragAllBtn)[_CRad]=_UD(0,9);local dragAllStroke=_I(_USK,dragAllBtn);dragAllStroke.Thickness=1.5
+setSideButtonDragModeUI=function(mode)
+if mode~="all"then mode="one"end;_St.sideButtonDragMode=mode;local oneOn=mode=="one"
+tw(dragOneBtn,0.12,{BackgroundColor3=oneOn and C.purple or C.void});dragOneBtn[_TC3]=oneOn and C.white or C.dim;tw(dragOneStroke,0.12,{Color=oneOn and C.purple or C.border})
+tw(dragAllBtn,0.12,{BackgroundColor3=(not oneOn)and C.purple or C.void});dragAllBtn[_TC3]=(not oneOn)and C.white or C.dim;tw(dragAllStroke,0.12,{Color=(not oneOn)and C.purple or C.border})
+end
+_tc(dragOneBtn,function()setSideButtonDragModeUI("one")end);_tc(dragAllBtn,function()setSideButtonDragModeUI("all")end);setSideButtonDragModeUI(_St.sideButtonDragMode)
+if _sbsh then _sbsh.LayoutOrder=nextLO("Custom")end
+mkBtn("Custom","Reset Button Positions",function()
+for i,def in ipairs(SIDE_DEFS)do if _sbr[def.key]and _sbr[def.key].frame then _sbr[def.key].frame.Position=sideDefaultPos(i) end end;_St.sideButtonPositions={};_scfg()
+end)
+setLockButtons,_=_mkt("Custom","Lock Buttons",nil,false,function(on)
+_St.sideButtonsLocked=on
+end)
+gap("Custom",4)
+do
+local _MOBILE_OPTS={
+{key="autoLeft",label="Auto L"},
+{key="autoRight",label="Auto R"},
+{key="aimbot",label="Bat Aimbot"},
+{key="lagger",label="Lagger Speed"},
+{key="laggerCarry",label="Lagger Carry"},
+{key="drop",label="Drop"},
+{key="carrySpeed",label="Carry Speed"},
+{key="tpDown",label="TP Down"},
+}
+local _sideVis={};local _mbToggleRows={};local hdrRow=mkRow("Custom",42);mkLbl(hdrRow,"Choose Mobile Buttons",10,0,0.75,42,10,C.white,_EGB)
+local arrow=_I(_TB,hdrRow);arrow.Size=_U(0,40,0,40);arrow.Position=_U(1,-48,0.5,-20);arrow[_BgC]=C.void;arrow[_BSP]=0;arrow.Text=_ARROW_CLOSED;arrow[_TC3]=C.lpurple;arrow.Font=_EGBK;arrow[_TSz]=18;arrow[_ABC]=false;arrow[_ZI]=5;_I(_UCR,arrow)[_CRad]=_UD(0,10);local arrowStk=_I(_USK,arrow);arrowStk.Color=C.border;arrowStk.Thickness=1.5;if not _G._VH_mbSetVis then _G._VH_mbSetVis={}end
+for i,opt in ipairs(_MOBILE_OPTS)do
+local _isHidden=false;for _,hk in ipairs(_St.hiddenSideButtons or{})do if hk==opt.key then _isHidden=true;break end end;_sideVis[opt.key]=not _isHidden;local trow=mkRow("Custom",36);trow.Visible=false;_mbToggleRows[i]=trow;mkLbl(trow,opt.label,12,0,0.6,36,9,C.white,_EGN);local pill=_I(_TB,trow)
+pill.Size=_U(0,66,0,24);pill.Position=_U(1,-76,0.5,-12);local _initOn=not _isHidden;pill[_BgC]=_initOn and C.purple or C.void;pill[_BSP]=0;pill.Text=_initOn and"ON"or"OFF"
+pill[_TC3]=_initOn and C.white or C.dim;pill.Font=_EGB;pill[_TSz]=11;pill[_ABC]=false;pill[_ZI]=5;_I(_UCR,pill)[_CRad]=_UD(0,8);local pillStk=_I(_USK,pill);pillStk.Thickness=1.5;pillStk.Color=_initOn and C.purple or C.border;local _key=opt.key
+local function _setPillOn(on)
+_sideVis[_key]=on;local _hid=_St.hiddenSideButtons or{};local _found=false;for j,k in ipairs(_hid)do if k==_key then _found=j;break end end;if on and _found then _tr(_hid,_found)
+elseif not on and not _found then _ti(_hid,_key)end
+_St.hiddenSideButtons=_hid;tw(pill,0.12,{BackgroundColor3=on and C.purple or C.void});pill[_TC3]=on and C.white or C.dim;tw(pillStk,0.12,{Color=on and C.purple or C.border});pill.Text=on and"ON"or"OFF";if _sbr[_key]and _sbr[_key].frame then _sbr[_key].frame.Visible=on end
+end
+_G._VH_mbSetVis[_key]=_setPillOn
+_tc(pill,function()_setPillOn(not _sideVis[_key])end)
+end
+local expanded_mb=false;local clk=_I(_TB,hdrRow);clk.Size=_U(1,0,1,0);clk[_BgT]=1;clk.Text="";clk[_ZI]=6
+_tc(clk,function()
+expanded_mb=not expanded_mb;arrow.Text=expanded_mb and _ARROW_OPEN or _ARROW_CLOSED;for _,r in ipairs(_mbToggleRows)do r.Visible=expanded_mb end
+end)
+end
+gap("Custom",2)
+do
+local _RESIZE_OPTS={
+{key="autoLeft",label="Auto L"},
+{key="autoRight",label="Auto R"},
+{key="aimbot",label="Bat Aimbot"},
+{key="lagger",label="Lagger Speed"},
+{key="laggerCarry",label="Lagger Carry"},
+{key="drop",label="Drop"},
+{key="carrySpeed",label="Carry Speed"},
+{key="tpDown",label="TP Down"},
+}
+local expandedResize=false;local selectedKey=nil;local selectorRows={};local selectorButtons={};local selectorStrokes={};local hdrRow=mkRow("Custom",42);mkLbl(hdrRow,"Resize Mobile Buttons",10,0,0.72,42,10,C.white,_EGB);local arrow=_I(_TB,hdrRow)
+arrow.Size=_U(0,40,0,40);arrow.Position=_U(1,-48,0.5,-20);arrow[_BgC]=C.void;arrow[_BSP]=0;arrow.Text=_ARROW_CLOSED;arrow[_TC3]=C.lpurple;arrow.Font=_EGBK;arrow[_TSz]=18;arrow[_ABC]=false;arrow[_ZI]=5;_I(_UCR,arrow)[_CRad]=_UD(0,10);local arrowStroke=_I(_USK,arrow);arrowStroke.Color=C.border;arrowStroke.Thickness=1.5;local selectButton
+for i,opt in ipairs(_RESIZE_OPTS)do
+local row,rowStroke=mkRow("Custom",36);row.Visible=false;selectorRows[i]=row;selectorStrokes[i]=rowStroke;local button=_I(_TB,row);button.Size=_Us(1,1);button[_BgT]=1;button[_BSP]=0;button.Text=opt.label;button[_TC3]=C.white;button.Font=_EGB;button[_TSz]=10;button[_TXAl]=_TXL;button[_ABC]=false;button[_ZI]=5;local inset=_I("UIPadding",button);inset.PaddingLeft=_UD(0,12);selectorButtons[i]=button
+_tc(button,function()selectButton(opt)end)
+end
+local detailRow=mkRow("Custom",42);detailRow.Visible=false;local detailLabel=mkLbl(detailRow,"Select a mobile button above",10,0,0.8,42,10,C.lpurple,_EGB)
+local function makeSizeSlider(row,label,minimum,maximum,onChanged)
+mkLbl(row,label,10,0,0.25,42,10,C.white,_EGB);local valueLabel=_I(_TL,row);valueLabel.Size=_U(0,48,0,28);valueLabel.Position=_U(1,-56,0.5,-14);valueLabel[_BgT]=1;valueLabel[_TC3]=C.purple;valueLabel.Font=_EGBK;valueLabel[_TSz]=10;valueLabel[_TXAl]=_TXR;valueLabel[_ZI]=5;local track=_I(_FR,row);track.Size=_U(0,118,0,6);track.Position=_U(1,-182,0.5,-3)
+track[_BgC]=C.void;track[_BSP]=0;track[_ZI]=5;_I(_UCR,track)[_CRad]=_UD(1,0);local trackStroke=_I(_USK,track);trackStroke.Color=C.border;trackStroke.Thickness=1;local fill=_I(_FR,track);fill.Size=_U(0,0,1,0);fill[_BgC]=C.purple;fill[_BSP]=0;fill[_ZI]=6;_I(_UCR,fill)[_CRad]=_UD(1,0);local knob=_I(_FR,track)
+knob.Size=_U(0,14,0,14);knob.Position=_U(0,-7,0.5,-7);knob[_BgC]=C.white;knob[_BSP]=0;knob[_ZI]=7;_I(_UCR,knob)[_CRad]=_UD(1,0);local knobStroke=_I(_USK,knob)
+knobStroke.Color=C.purple;knobStroke.Thickness=1.5;local hit=_I(_TB,track);hit.Size=_U(1,18,1,22);hit.Position=_U(0,-9,0.5,-11);hit[_BgT]=1;hit[_BSP]=0;hit.Text="";hit[_ABC]=false;hit[_ZI]=8;local value=minimum;local dragging=false;local dragInput=nil
+local function setValue(raw,commit) value=_mc(_mf((tonumber(raw)or value)+0.5),minimum,maximum);local alpha=(value-minimum)/(maximum-minimum);fill.Size=_U(alpha,0,1,0);knob.Position=_U(alpha,-7,0.5,-7);valueLabel.Text=string.format("%d px",value);if commit and onChanged then onChanged(value)end end
+local function setFromX(x) if track[_AbS].X<=0 then return end;local alpha=_mc((x-track.AbsolutePosition.X)/track[_AbS].X,0,1);setValue(minimum+(maximum-minimum)*alpha,true) end
+hit.InputBegan:Connect(function(input)
+if input.UserInputType~=_UIB and input.UserInputType~=_UIT then return end;dragging=true;dragInput=input;setFromX(input.Position.X)
+input.Changed:Connect(function()
+if input.UserInputState==Enum.UserInputState.End then dragging=false;dragInput=nil end
+end)
+end)
+hit.InputEnded:Connect(function(input)
+if input==dragInput then dragging=false;dragInput=nil end
+end)
+UIS.InputChanged:Connect(function(input)
+if not dragging then return end;local isMouseDrag=dragInput and dragInput.UserInputType==_UIB and input.UserInputType==_UIM;if input==dragInput or isMouseDrag then setFromX(input.Position.X)end
+end)
+return{
+getValue=function()return value end,
+setVisual=function(newValue)setValue(newValue,false)end,
+}
+end
+local widthRow=mkRow("Custom",42);widthRow.Visible=false;local heightRow=mkRow("Custom",42);heightRow.Visible=false;local widthSlider,heightSlider
+local function applySelectedSize(changedAxis,newValue)
+if not selectedKey or not widthSlider or not heightSlider then return end
 
-    local function opIsMyPlot(plot)
-        local sign = plot and plot:FindFirstChild("PlotSign")
-        local yourBase = sign and sign:FindFirstChild("YourBase")
-        return yourBase and yourBase:IsA("BillboardGui") and yourBase.Enabled == true
-    end
+local width=widthSlider.getValue()
+local height=heightSlider.getValue()
 
-    local function opPromptPosition(prompt)
-        local attachment = prompt and prompt.Parent
-        local spawn = attachment and attachment.Parent
-        return spawn and spawn:IsA("BasePart") and spawn.Position or nil
-    end
+_St.sideButtonSizes=_St.sideButtonSizes or{}
+_St.sideButtonSizes[selectedKey]={
+width=width,
+height=height,
+}
 
-    local function findNearestOPPrompt()
-        local character = LP.Character
-        local root = character and character:FindFirstChild("HumanoidRootPart")
-        local plotsFolder = workspace:FindFirstChild("Plots")
-        if not root or not plotsFolder then return nil end
-        local nearest, minDistance = nil, math.huge
-        for _, plot in ipairs(plotsFolder:GetChildren()) do
-            if not opIsMyPlot(plot) then
-                local podiums = plot:FindFirstChild("AnimalPodiums")
-                if podiums then
-                    for _, podium in ipairs(podiums:GetChildren()) do
-                        local base = podium:FindFirstChild("Base")
-                        local spawn = base and base:FindFirstChild("Spawn")
-                        local attachment = spawn and spawn:FindFirstChild("PromptAttachment")
-                        if spawn and attachment then
-                            local distance = (spawn.Position - root.Position).Magnitude
-                            if distance <= SemiSteal.CONFIG.RADIUS and distance < minDistance then
-                                for _, child in ipairs(attachment:GetChildren()) do
-                                    if child:IsA("ProximityPrompt") and child.Enabled then
-                                        local at = tostring(child.ActionText or "")
-                                        if at == "" or at:find("Steal") then
-                                            nearest, minDistance = child, distance
-                                        end
-                                    end
-                                end
-                            end
-                        end
-                    end
-                end
-            end
-        end
-        return nearest
-    end
-
-    local function finishOPSteal(data, fired)
-        if fired then
-            SemiSteal.State.totalSteals = SemiSteal.State.totalSteals + 1
-            SemiSteal.State.lastResult = "OP steal completed"
-            if _GACC.autoCarryWatch then _GACC.autoCarryWatch(1.25) end
-            stealBarForce = 1
-            stealBarStatus = "STOLE"
-            normalStealProgress = 1
-            pcall(function() getgenv()._AS_StealProgress = 1 end)
-            if setStealStatusText then pcall(setStealStatusText, "STOLE") end
-        else
-            SemiSteal.State.failedSteals = SemiSteal.State.failedSteals + 1
-            SemiSteal.State.lastResult = "OP steal cancelled"
-        end
-        SemiSteal.State.lastResultTime = tick()
-        SemiSteal.State.active = false
-        SemiSteal.State.progress = 0
-        SemiSteal.State.inRange = false
-        SemiSteal.State.paused = false
-        SemiSteal.State.phase = "idle"
-        isStealing = false
-        stealStartTime = nil
-        data.ready = true
-        task.delay(0.05, function()
-            if not isStealing and stealBarForce ~= 1 then
-                normalStealProgress = 0
-                pcall(function() getgenv()._AS_StealProgress = 0 end)
-            end
-        end)
-    end
-
-    local function executeOPSteal(prompt)
-        if isStealing or not prompt or not prompt.Parent then return end
-        if not opPromptData[prompt] then
-            local data = { hold = {}, trigger = {}, ready = true }
-            if getconnections then
-                local okHold, holdConnections = pcall(getconnections, prompt.PromptButtonHoldBegan)
-                if okHold then
-                    for _, connection in ipairs(holdConnections) do
-                        if connection.Function then table.insert(data.hold, connection.Function) end
-                    end
-                end
-                local okTrigger, triggerConnections = pcall(getconnections, prompt.Triggered)
-                if okTrigger then
-                    for _, connection in ipairs(triggerConnections) do
-                        if connection.Function then table.insert(data.trigger, connection.Function) end
-                    end
-                end
-            end
-            opPromptData[prompt] = data
-        end
-        local data = opPromptData[prompt]
-        if not data.ready then return end
-        data.ready = false
-        isStealing = true
-        stealStartTime = tick()
-        local duration = math.max(tonumber(SemiSteal.CONFIG.DURATION) or 1.4, 0.05)
-        SemiSteal.State.active = true
-        SemiSteal.State.startTime = stealStartTime
-        SemiSteal.State.duration = duration
-        SemiSteal.State.progress = 0
-        SemiSteal.State.paused = false
-        SemiSteal.State.phase = "holding"
-        SemiSteal.State.inRange = false
-
-        task.spawn(function()
-            for _, callback in ipairs(data.hold) do task.spawn(callback) end
-            local fired = false
-            local cancelled = false
-            local function distanceFromPrompt()
-                local position = opPromptPosition(prompt)
-                local root = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
-                if not position or not root then return nil end
-                return (root.Position - position).Magnitude
-            end
-            local function stillRunning()
-                return isStealing and Steal.AutoStealEnabled and stealMode == "op" and prompt.Parent ~= nil
-            end
-
-            if SemiSteal.CONFIG.STOP_TIME_ENABLED then
-                local stopAt
-                if SemiSteal.CONFIG.USE_STOP_PERCENT then
-                    local pct = math.clamp(tonumber(SemiSteal.CONFIG.STOP_PERCENT) or 75, 1, 100)
-                    stopAt = duration * (pct / 100)
-                else
-                    stopAt = math.clamp(tonumber(SemiSteal.CONFIG.STOP_TIME) or 1.29, 0.05, duration)
-                end
-                local started = tick()
-                while stillRunning() do
-                    local elapsed = tick() - started
-                    local distance = distanceFromPrompt()
-                    if not distance or distance > SemiSteal.CONFIG.RADIUS then cancelled = true break end
-                    SemiSteal.State.inRange = true
-                    SemiSteal.State.progress = math.clamp(elapsed / duration, 0, 1)
-                    normalStealProgress = SemiSteal.State.progress
-                    pcall(function() getgenv()._AS_StealProgress = SemiSteal.State.progress end)
-                    if elapsed >= stopAt then break end
-                    task.wait()
-                end
-                if not stillRunning() then cancelled = true end
-                if not cancelled then
-                    local stopProgress = math.clamp(stopAt / duration, 0, 1)
-                    SemiSteal.State.progress = stopProgress
-                    SemiSteal.State.paused = true
-                    SemiSteal.State.phase = "waiting"
-                    local delayTime = math.max(2.99 - stopAt - math.max(duration - stopAt, 0), 0.05)
-                    local delayStarted = tick()
-                    local enteredDelayRadius = false
-                    while stillRunning() and tick() - delayStarted < delayTime do
-                        local distance = distanceFromPrompt()
-                        if not distance or distance > SemiSteal.CONFIG.RADIUS then cancelled = true break end
-                        SemiSteal.State.inRange = distance <= SemiSteal.CONFIG.DELAY_RADIUS
-                        if SemiSteal.State.inRange then enteredDelayRadius = true break end
-                        task.wait()
-                    end
-                    if not stillRunning() then cancelled = true end
-                    if enteredDelayRadius and not cancelled then
-                        SemiSteal.State.paused = false
-                        SemiSteal.State.phase = "finishing"
-                        local finishStarted = tick()
-                        local remaining = math.max(duration - stopAt, 0.05)
-                        while stillRunning() do
-                            local finishProgress = math.clamp((tick() - finishStarted) / remaining, 0, 1)
-                            SemiSteal.State.progress = stopProgress + finishProgress * (1 - stopProgress)
-                            normalStealProgress = SemiSteal.State.progress
-                            pcall(function() getgenv()._AS_StealProgress = SemiSteal.State.progress end)
-                            if finishProgress >= 1 then break end
-                            task.wait()
-                        end
-                        if stillRunning() then
-                            for _, callback in ipairs(data.trigger) do task.spawn(callback) end
-                            fired = true
-                            SemiSteal.State.progress = 1
-                        end
-                    end
-                end
-            else
-                local started = tick()
-                while stillRunning() do
-                    local elapsed = tick() - started
-                    local distance = distanceFromPrompt()
-                    if not distance or distance > SemiSteal.CONFIG.RADIUS then cancelled = true break end
-                    SemiSteal.State.inRange = true
-                    SemiSteal.State.progress = math.clamp(elapsed / duration, 0, 1)
-                    normalStealProgress = SemiSteal.State.progress
-                    pcall(function() getgenv()._AS_StealProgress = SemiSteal.State.progress end)
-                    if elapsed >= duration then
-                        for _, callback in ipairs(data.trigger) do task.spawn(callback) end
-                        fired = true
-                        SemiSteal.State.progress = 1
-                        break
-                    end
-                    task.wait()
-                end
-            end
-            task.wait(0.05)
-            finishOPSteal(data, fired)
-        end)
-    end
-
-    startSemiAutoSteal = function()
-        if opConnection then return end
-        stealMode = "op"
-        opConnection = RunService.Heartbeat:Connect(function()
-            if not Steal.AutoStealEnabled or stealMode ~= "op" or isStealing or SemiSteal.State.active then return end
-            local prompt = findNearestOPPrompt()
-            if prompt then executeOPSteal(prompt) end
-        end)
-    end
-
-    stopSemiAutoSteal = function()
-        if opConnection then opConnection:Disconnect() opConnection = nil end
-        for _, data in pairs(opPromptData) do data.ready = true end
-        SemiSteal.State.active = false
-        SemiSteal.State.progress = 0
-        SemiSteal.State.inRange = false
-        SemiSteal.State.paused = false
-        SemiSteal.State.phase = "idle"
-        isStealing = false
-        stealStartTime = nil
-    end
+applySideButtonSize(selectedKey)
 end
 
-function getPingMs()
-    local candidates = {}
-    local function add(v)
-        local n = nil
-        if type(v) == "number" then n = v
-        elseif type(v) == "string" then n = tonumber((tostring(v):match("[%d%.]+")) or "") end
-        if type(n) == "number" and n > 0 and n < 5000 then
-            table.insert(candidates, math.floor(n + 0.5))
-        end
-    end
+widthSlider=makeSizeSlider(
+widthRow,
+"Width",
+SIDE_BUTTON_MIN_WIDTH,
+SIDE_BUTTON_MAX_WIDTH,
+function(value)
+applySelectedSize("width",value)
+end
+)
+
+heightSlider=makeSizeSlider(
+heightRow,
+"Height",
+SIDE_BUTTON_MIN_HEIGHT,
+SIDE_BUTTON_MAX_HEIGHT,
+function(value)
+applySelectedSize("height",value)
+end
+)
+local resetSizeBtn=mkBtn("Custom","Reset Button Size",function()
+resetSideButtonSizes();if selectedKey then for _,opt in ipairs(_RESIZE_OPTS)do if opt.key==selectedKey then selectButton(opt,true);break end end end;_scfg()
+end)
+resetSizeBtn.Visible=false
+local function refreshResizeUI()
+local hasSelection=selectedKey~=nil
+for i,row in ipairs(selectorRows)do
+local isSelected=_RESIZE_OPTS[i].key==selectedKey;row.Visible=expandedResize and(not hasSelection or isSelected);selectorButtons[i][_TC3]=isSelected and C.lpurple or C.white;selectorButtons[i].Text=isSelected and(_RESIZE_OPTS[i].label.."  (tap to change)") or _RESIZE_OPTS[i].label;selectorStrokes[i].Color=isSelected and C.purple or C.border
+end
+detailRow.Visible=expandedResize and hasSelection;widthRow.Visible=expandedResize and hasSelection;heightRow.Visible=expandedResize and hasSelection;resetSizeBtn.Visible=expandedResize
+end
+selectButton=function(opt,force)
+if selectedKey==opt.key and not force then
+selectedKey=nil;refreshResizeUI()
+return
+end
+selectedKey=opt.key;local selectedDef;for _,def in ipairs(SIDE_DEFS)do if def.key==selectedKey then selectedDef=def;break end end;local width,height=getSideButtonSize(selectedDef);detailLabel.Text="Resize: "..opt.label;widthSlider.setVisual(width);heightSlider.setVisual(height);refreshResizeUI()
+end
+_G._VH_refreshMobileSizeUI=function() if not selectedKey then return end;for _,opt in ipairs(_RESIZE_OPTS)do if opt.key==selectedKey then selectButton(opt,true);return end end end;local clk=_I(_TB,hdrRow);clk.Size=_Us(1,1);clk[_BgT]=1;clk.Text="";clk[_ZI]=6
+_tc(clk,function()
+expandedResize=not expandedResize;arrow.Text=expandedResize and _ARROW_OPEN or _ARROW_CLOSED;refreshResizeUI()
+end)
+end
+_tw();gap("Custom",4);div("Custom");gap("Custom",4);sect("Custom","Progress Bar")
+setStopOnHit,_=_mkt("Custom","Stop On Hit",nil,_St.stopOnHitEnabled,function(on)
+_St.stopOnHitEnabled=on
+end)
+_St.showProgressBar=true;_St.showProgressFPS=true;_St.showProgressPing=true;if _pbsh then _pbsh.LayoutOrder=nextLO("Custom");_pbsh.Visible=true end
+gap("Custom",6);local function corner(parent,r)local c=_I(_UCR,parent);c[_CRad]=_UD(0,r);return c end;local function pcorner(parent)local c=_I(_UCR,parent);c[_CRad]=_UD(1,0);return c end;local function strokeFn(parent,col,th)local s=_I(_USK,parent);s.Color=col;s.Thickness=th;return s end;local _BAR_RED1=_C(248,58,78);local _BAR_RED2=_C(177,13,37);pbFrame=_I(_FR,gui);pbFrame.Visible=false
+pbFrame.Size=_U(0,352,0,57);pbFrame.Position=_U(0.5,-176,1,-78);pbFrame[_BgC]=_C(2,3,5);pbFrame[_BSP]=0;pbFrame.Active=true;local grabArt=_I(_IL,pbFrame);grabArt.Name="BottegaGrabArtwork";grabArt.Size=_Us(1,1);grabArt.Position=_U(0,0,0,0);grabArt.Image="rbxassetid://92955877858671";grabArt.ScaleType=Enum.ScaleType.Crop;grabArt.ImageTransparency=0.42;grabArt[_ZI]=1;corner(pbFrame,18);local outerBarStroke=strokeFn(pbFrame,_C(105,24,38),1.5);outerBarStroke.Transparency=0.12
+makeDraggable(pbFrame);pbBg=_I(_FR,pbFrame);pbBg.Size=_U(0,328,0,18);pbBg.Position=_U(0,12,0,32);pbBg[_BgC]=_C(7,8,10);pbBg[_BSP]=0;pbBg[_ClD]=true;corner(pbBg,9);local trackStroke=strokeFn(pbBg,_C(25,27,31),1);trackStroke.Transparency=0.18;progressFill=_I(_FR,pbBg);progressFill.Size=_U(0,0,1,0);progressFill[_BgC]=_BAR_RED1;progressFill[_BSP]=0;corner(progressFill,9)
+do local g=_I("UIGradient",progressFill);g.Color=ColorSequence.new({_CSK(0,_BAR_RED1),_CSK(1,_BAR_RED2)}) end
+do stealLbl=_I(_TL,pbFrame);stealLbl.Visible=false;stealLbl[_BgT]=1;stealLbl.Text="" end
+progressPct=_I(_TL,pbFrame);progressPct.Size=_U(0,90,0,25);progressPct.Position=_U(0,13,0,4);progressPct[_BgT]=1;progressPct.Text="";progressPct[_TC3]=_C(248,248,250);progressPct.Font=_EGBK;progressPct[_TSz]=16;progressPct[_TXAl]=_TXL;progressPct[_ZI]=3;progressPct[_TST]=0.62;progressPct[_TSC]=Color3.new(0,0,0)
+do
+local _fillGradShim=progressFill and progressFill:FindFirstChildOfClass("UIGradient")
+local function _fillColor(c1,c2)
+if not progressFill then return end;c1=_BAR_RED1;c2=_BAR_RED2;progressFill[_BgC]=c1
+if _fillGradShim then
+_fillGradShim.Color=ColorSequence.new({
+_CSK(0,c1),
+_CSK(1,c2),
+})
+end
+end
+local function _themeC1()return _BAR_RED1 end
+local function _themeC2()return _BAR_RED2 end
+_G.StealBar={
+SetProgress=function(p)
+p=_mc(tonumber(p)or 0,0,1);if progressFill then progressFill.Size=_U(p,0,1,0)end;if progressPct then progressPct.Text=_mf(p*100+0.5).."%"end
+if p>=1 then
+_fillColor(_C(245,220,195),_C(220,190,160))
+else
+_fillColor(_themeC1(),_themeC2())
+end
+end,
+SetState=function(s)
+end,
+Reset=function()
+if progressFill then progressFill.Size=_U(0,0,1,0)end;if progressPct then progressPct.Text=""end;_fillColor(_themeC1(),_themeC2())
+end,
+}
+end
+_prl=_I(_TL,pbFrame);_prl.Size=_U(0,158,0,24);_prl.Position=_U(1,-171,0,5);_prl[_BgT]=1;_prl.Text="FPS --  |  PING -- ms";_prl[_TC3]=_C(184,184,193);_prl.Font=_EGB;_prl[_TSz]=11;_prl[_TXAl]=_TXR;_prl[_ZI]=3
+_apbl();mini=_I(_TB,gui);mini.Name="CrimsonMini";mini.Size=_U(0,145,0,42);mini.Position=_U(0,26,0,26);mini[_BgC]=C.void;mini[_BgT]=0;mini[_BSP]=0;mini.Text="";mini[_ZI]=20;mini.Visible=true;_I(_UCR,mini)[_CRad]=_UD(0,15)
+do
+local ms1=_I(_USK,mini);ms1.Color=C.border;ms1.Transparency=0.08;ms1.Thickness=1.5;local miniDot=_I(_FR,mini);miniDot.Size=_U(0,0,0,0);miniDot.Position=_U(0,0,0,0);miniDot[_BgC]=C.void;miniDot[_BgT]=1;miniDot.Visible=false;miniDot[_BSP]=0;miniDot[_ZI]=21
+_I(_UCR,miniDot)[_CRad]=_UD(1,0);local miniTxt=_I(_TL,mini);miniTxt.Size=_Us(1,1);miniTxt.Position=_U(0,0,0,0);miniTxt[_BgT]=1;miniTxt.Text="Bottega";miniTxt[_TC3]=C.white;miniTxt.Font=_EGB;miniTxt[_TSz]=12;miniTxt[_TXAl]=_TXC;miniTxt[_ZI]=21
+end
+_tc(mini,function()toggleGuiVis()end)
+makeDraggable(mini);resetProgressBar=function()progressPct.Text="";progressFill.Size=_U(0,0,1,0)end
+toggleGuiVis=function()
+_St.guiVisible=not _St.guiVisible
+if _St.guiVisible then
+local saved=root:GetAttribute("_hiddenPos");if saved then local parts={};for v in saved:gmatch("[^,]+")do parts[#parts+1]=tonumber(v)end;if#parts==4 then root.Position=_U(parts[1],parts[2],parts[3],parts[4]) end end;root.Visible=true;root.Active=true;uiScale.Scale=_St.guiScale*0.85;root[_BgT]=1;tw(root,0.22,{BackgroundTransparency=0.02},_ESQ)
+_TS:Create(uiScale,
+_TI(0.28,_ESB,_EDO),
+{Scale=_St.guiScale}
+):Play()
+else
+local p=root.Position
+root:SetAttribute("_hiddenPos",
+string.format("%.4f,%.4f,%.4f,%.4f",
+p.X.Scale,p.X.Offset,p.Y.Scale,p.Y.Offset))
+root.Active=false;tw(root,0.16,{BackgroundTransparency=1},_ESQ)
+local shrink=_TS:Create(uiScale,
+_TI(0.18,_ESQ,_EDN),
+{Scale=_St.guiScale*0.85}
+)
+shrink:Play()
+shrink.Completed:Connect(function()
+if not _St.guiVisible then root.Position=_U(0,-99999,0,-99999);root.Visible=false;uiScale.Scale=_St.guiScale end
+end)
+end
+_apbl()
+end
+end
+local BASE_BTN,BASE_GAP,COLS=SIDE_BUTTON_BASE_SIZE,SIDE_BUTTON_BASE_GAP,2;local sideStates={}
+applySideButtonLook=function(instant)
+_St.sideButtonLook="black";local inactiveBg=_C(67,17,25);local inactiveStroke=_C(210,82,98);local activeBg=_C(214,86,103);local activeStroke=_C(255,195,204);local buttonText=_C(255,255,255)
+for _,def in ipairs(SIDE_DEFS)do local ref=_sbr[def.key];if ref and ref.frame then local on=sideStates[def.key]==true;local bg=on and activeBg or inactiveBg;local strokeColor=on and activeStroke or inactiveStroke;local stroke=ref.frame:FindFirstChildOfClass(_USK);local corner=ref.frame:FindFirstChildOfClass(_UCR);if corner then corner[_CRad]=_UD(0,10)end;ref.frame.Font=_EGBK;ref.frame[_TST]=1;if stroke then stroke.ApplyStrokeMode=Enum.ApplyStrokeMode.Border;stroke.LineJoinMode=Enum.LineJoinMode.Round;stroke.Enabled=true;stroke.Thickness=2 end;if instant then ref.frame[_BgC]=bg;ref.frame[_BgT]=0;ref.frame[_TC3]=buttonText;if stroke then stroke.Color=strokeColor;stroke.Transparency=0 end else tw(ref.frame,0.12,{BackgroundColor3=bg,BackgroundTransparency=0,TextColor3=buttonText});if stroke then tw(stroke,0.12,{Color=strokeColor,Transparency=0})end end end end
+end
+sideDefaultPos=function(i)
+local s=_St.sideButtonScale or 1;local BTN_W=BASE_BTN*s;local BTN_H=BASE_BTN*s;local BTN_GAP=BASE_GAP;local EDGE=14*s;local DEFAULT_Y=0.43;local nonWideCount=0;for _,def in ipairs(SIDE_DEFS)do if not def.wide then nonWideCount=nonWideCount+1 end end;local rows=math.ceil(nonWideCount/COLS);local totalHeight=rows*(BTN_H+BTN_GAP)-BTN_GAP;local gridW=COLS*(BTN_W+BTN_GAP)-BTN_GAP;local def=SIDE_DEFS[i]
+if def and def.wide and def.key=="tpDesync"then
+local wideW=2*BTN_W+BTN_GAP;local yOffset=totalHeight/2+(4*s)
+return _U(1,-(wideW+EDGE),DEFAULT_Y,yOffset)
+end
+local nonWideIdx=0;for j=1,i-1 do if not SIDE_DEFS[j].wide then nonWideIdx=nonWideIdx+1 end end
+if def.wide then
+return _U(1,-(2*BTN_W+BTN_GAP+EDGE),DEFAULT_Y,-BTN_H/2)
+end
+local col=nonWideIdx%COLS;local row=_mf(nonWideIdx/COLS)
+return _U(1,-(gridW+EDGE)+col*(BTN_W+BTN_GAP),
+DEFAULT_Y,-totalHeight/2+row*(BTN_H+BTN_GAP))
+end
+local sidePosSaveDebounce=nil
+local function saveSidePositions()
+if sidePosSaveDebounce then sidePosSaveDebounce:Disconnect()end
+sidePosSaveDebounce=task.delay(0.5,function()
+_St.sideButtonPositions={};for key,ref in pairs(_sbr)do if ref and ref.frame then local pos=ref.frame.Position;_St.sideButtonPositions[key]=string.format("%.3f,%.3f,%.3f,%.3f",pos.X.Scale,pos.X.Offset,pos.Y.Scale,pos.Y.Offset) end end;_scfg();sidePosSaveDebounce=nil
+end)
+end
+for i,def in ipairs(SIDE_DEFS)do
+local btn=_I(_TB,gui);btn.Name="SideBtn_"..def.key;local initialWidth,initialHeight=getSideButtonSize(def);btn.Size=_U(0,initialWidth,0,initialHeight)
+btn.Position=sideDefaultPos(i);btn[_BgC]=_C(67,17,25);btn[_BgT]=1;btn[_BSP]=0;btn[_ABC]=false;local btnArt=_I(_IL,btn);btnArt.Name="BottegaButtonArtwork";btnArt.Size=_Us(1,1);btnArt.Position=_U(0,0,0,0);btnArt.Image="rbxassetid://92955877858671";btnArt.ScaleType=Enum.ScaleType.Crop;btnArt.ImageTransparency=0.28;btnArt[_ZI]=14;btn.Text=def.label;btn[_TC3]=_C(255,255,255);btn[_TSz]=def.wide and 14 or 11;btn.Font=_EGBK;btn.TextWrapped=true;btn.LineHeight=1.2;btn[_TST]=1;btn[_ZI]=15;btn.Visible=_St.sideButtonsVisible;local bCorner=_I(_UCR,btn);bCorner[_CRad]=_UD(0,10);local bStroke=_I(_USK,btn);bStroke.ApplyStrokeMode=Enum.ApplyStrokeMode.Border;bStroke.LineJoinMode=Enum.LineJoinMode.Round;bStroke.Color=_C(210,82,98);bStroke.Thickness=2;bStroke.Transparency=0;sideStates[def.key]=false
+local function setOn(on)
+sideStates[def.key]=on
+if applySideButtonLook then applySideButtonLook(false)end
+end
+_sbr[def.key]={setOn=setOn,frame=btn};local ds,sp,dragging,moved=nil,nil,false,false;local _tpFired=false;local _actCd=false;local dragInput=nil;local dragAll=false;local groupStartPositions=nil;local momentaryColorToken=0
+local function flashMomentaryColor()
+momentaryColorToken=momentaryColorToken+1;local token=momentaryColorToken;setOn(true);task.delay(0.15,function()if token==momentaryColorToken then setOn(false)end end)
+end
+local function doAction()
+if def.key=="tpDown"then if not _tpFired then flashMomentaryColor();doTpDown()end;return end
+if def.key=="tpDesync"then
+_St.desyncAimbotEnabled=not _St.desyncAimbotEnabled;if setDesyncAimbot then setDesyncAimbot(_St.desyncAimbotEnabled)end;if _St.desyncAimbotEnabled then _VH_forceAimbotOff();startDesyncAimbot()else stopDesyncAimbot()end;setOn(_St.desyncAimbotEnabled)
+return
+end
+if def.key=="instaReset"then flashMomentaryColor();instaReset();return end
+if def.key=="drop"then setOn(true);runDropBrainrot();_tw(0.15);setOn(false);return end
+if def.key=="lagger"then
+if _St.laggerMode==1 then
+_VH_speedToNormal()
+else
+_VH_speedToNormal();setLaggerMode(1)
+end
+return
+end
+if def.key=="laggerCarry"then
+if _St.laggerMode==2 then
+_VH_speedToNormal()
+else
+_VH_speedToNormal();setLaggerMode(2)
+end
+return
+end
+local ns=not sideStates[def.key];setOn(ns)
+if def.key=="autoLeft"then
+if ns then _VH_forceAimbotOff();_VH_forceDesyncOff()end;_St.autoLeftEnabled=ns;if setAutoLeft then setAutoLeft(ns)end;if ns then startAutoLeft()else stopAutoLeft()end
+elseif def.key=="autoRight"then
+if ns then _VH_forceAimbotOff();_VH_forceDesyncOff()end;_St.autoRightEnabled=ns;if setAutoRight then setAutoRight(ns)end;if ns then startAutoRight()else stopAutoRight()end
+elseif def.key=="aimbot"then
+_St.autoBatToggled=ns;if setAutoBat then setAutoBat(ns)end;if ns then _VH_forceDesyncOff();startBatAimbot()else stopBatAimbot()end
+elseif def.key=="carrySpeed"then
+if _St.laggerMode==0 and _St.speedToggled then
+_VH_speedToNormal()
+return
+end
+_VH_speedToNormal();_St.speedToggled=true;if modeValLbl then modeValLbl.Text="Carry"end;if _sbr and _sbr.carrySpeed then _sbr.carrySpeed.setOn(true)end
+end
+end
+local _sideEntry={btn=btn,cd=false,ibFired=false}
+_sideEntry.fire=function()
+if _sideEntry.cd then return end;if not(btn and btn.Parent)then return end;if btn[_AbS].X<=0 or btn[_AbS].Y<=0 then return end
+_sideEntry.cd=true;task.delay(0.3,function()_sideEntry.cd=false;_sideEntry.ibFired=false end)
+_ppop(btn)
+if def.key=="tpDown"then
+flashMomentaryColor();doTpDown();_tpFired=true
+else
+if not _actCd then _actCd=true;task.delay(0.25,function()_actCd=false end) _ts(doAction) end end
+end
+_ti(_treg,_sideEntry)
+btn.InputBegan:Connect(function(inp)
+if inp.UserInputType~=_UIB and inp.UserInputType~=_UIT then return end
+local bp=btn.AbsolutePosition;local bs=btn[_AbS];local bx,by=inp.Position.X,inp.Position.Y
+if not(bx>=bp.X and bx<=bp.X+bs.X and by>=bp.Y and by<=bp.Y+bs.Y)then return end
+if root and root.Visible then
+local rp=root.AbsolutePosition;local rs=root[_AbS];local px,py=inp.Position.X,inp.Position.Y
+if px>=rp.X and px<=rp.X+rs.X and py>=rp.Y and py<=rp.Y+rs.Y then
+return
+end
+end
+dragInput=inp;ds=inp.Position;sp=btn.Position;dragging=true;moved=false;_tpFired=false;dragAll=_St.sideButtonDragMode=="all";groupStartPositions=nil
+if dragAll then groupStartPositions={};for key,ref in pairs(_sbr)do if ref and ref.frame then groupStartPositions[key]=ref.frame.Position end end end
+end)
+UIS.InputChanged:Connect(function(inp)
+if not dragging or not dragInput then return end;local mouseMove=dragInput.UserInputType==_UIB and inp.UserInputType==_UIM;local touchMove=dragInput.UserInputType==_UIT and inp==dragInput;if not(mouseMove or touchMove)then return end;local d=inp.Position-ds;if d.Magnitude>20 then moved=true end;if moved and not _St.sideButtonsLocked then
+if dragAll and groupStartPositions then for key,startPos in pairs(groupStartPositions)do local ref=_sbr[key];if ref and ref.frame then ref.frame.Position=_U(startPos.X.Scale,startPos.X.Offset+d.X,startPos.Y.Scale,startPos.Y.Offset+d.Y)end end
+else btn.Position=_U(sp.X.Scale,sp.X.Offset+d.X,sp.Y.Scale,sp.Y.Offset+d.Y)end
+end
+end)
+local function finishSideDrag(inp)
+if not dragging or not dragInput then return end;local mouseEnd=dragInput.UserInputType==_UIB and inp.UserInputType==_UIB;local touchEnd=dragInput.UserInputType==_UIT and inp==dragInput;if not(mouseEnd or touchEnd)then return end
+dragging=false;dragInput=nil;dragAll=false;groupStartPositions=nil;if moved then saveSidePositions();return end
+local ep=btn.AbsolutePosition;local es=btn[_AbS];local ex,ey=inp.Position.X,inp.Position.Y
+if not(ex>=ep.X and ex<=ep.X+es.X and ey>=ep.Y and ey<=ep.Y+es.Y)then return end
+if _actCd then return end
+_actCd=true;task.delay(0.25,function()_actCd=false end)
+if def.key=="tpDown"then flashMomentaryColor();doTpDown();_tpFired=true else doAction()end
+end
+btn.InputEnded:Connect(finishSideDrag)
+UIS.InputEnded:Connect(finishSideDrag)
+end
+setSideVisible=function(on)
+_St.sideButtonsVisible=on;for _svKey,ref in pairs(_sbr)do if ref and ref.frame then local _hidIndiv=false;for _,hk in ipairs(_St.hiddenSideButtons or{})do if hk==_svKey then _hidIndiv=true;break end end;ref.frame.Visible=on and not _hidIndiv end end
+end
+setSideVisible(_St.sideButtonsVisible);if applySideButtonLook then applySideButtonLook(true)end;if _G._applySideButtonScale then _G._applySideButtonScale() end;local _arv={
+Enabled=false,
+Connection=nil,
+ResetCooldown=0,
+}
+startAntiRagdoll=function()
+if _arv.Connection then return end;_arv.Enabled=true
+_arv.Connection=game:GetService("RunService").Heartbeat:Connect(function()
+if not _arv.Enabled then return end;local char=LP.Character;if not char then return end;local hum=char:FindFirstChildOfClass(_HM);local root=char:FindFirstChild(_HR);if not hum or not root or hum.Health<=0 then return end;local state=hum:GetState();local now=tick()
+if state==_HST.Physics or state==_HST.Ragdoll or state==_HST.FallingDown then
+if now-_arv.ResetCooldown>0.15 then
+_arv.ResetCooldown=now
+pcall(function()
+hum:ChangeState(_HST.GettingUp);_pulseNamedVectorLinearVelocity(root,"VampireBrake",Vector3.zero,0.12);root.AssemblyAngularVelocity=Vector3.zero;for _,obj in ipairs(char:GetDescendants())do if obj:IsA("Motor6D")then obj.Enabled=true end;if obj:IsA("Constraint")then obj.Enabled=true end end
+workspace.CurrentCamera.CameraSubject=hum;local PM=LP.PlayerScripts:FindFirstChild("PlayerModule");if PM then local CM=require(PM:FindFirstChild("ControlModule"));if CM then CM:Enable()end end;hum.AutoRotate=true;hum.PlatformStand=false;hum.Sit=false
+end)
+end
+end
+end)
+end
+stopAntiRagdoll=function()
+_arv.Enabled=false;if _arv.Connection then _arv.Connection:Disconnect();_arv.Connection=nil end
+end
+local _batHitNames={bat=true,slap=true,["iron slap"]=true,["gold slap"]=true,["diamond slap"]=true,["emerald slap"]=true,["ruby slap"]=true,["dark matter slap"]=true,["flame slap"]=true,["nuclear slap"]=true,["galaxy slap"]=true,["glitched slap"]=true}
+local _batHitSequence=0;local _batHitTime=0;local _batHitLastTouch=0;local _batHitLastImpact=0;local _batHitLastVelocity=nil;local _batHitConns={};local _batHitBoundParts={}
+local function _isBatHitTool(tool)
+if not(tool and tool:IsA("Tool"))then return false end;local n=tool.Name:lower();return _batHitNames[n]==true or n:find("bat",1,true)~=nil or n:find("slap",1,true)~=nil
+end
+local function _nearbyBatAttacker(root)
+if not root then return false end
+for _,p in ipairs(_PL:GetPlayers())do if p~=LP and p.Character then local enemyRoot=p.Character:FindFirstChild(_HR);if enemyRoot and(enemyRoot.Position-root.Position).Magnitude<=24 then for _,obj in ipairs(p.Character:GetChildren())do if _isBatHitTool(obj)then return true end end end end end
+return false
+end
+local function _recordConfirmedBatHit()
+local now=tick();if now-_batHitTime<0.55 then return end;_batHitTime=now;_batHitSequence=_batHitSequence+1
+if not _St.stopOnHitEnabled then return end
+_St.stealPausedUntil=tick()+1.27
+_St.isStealing=false;_St.stealStartTime=nil;pcall(function()if Conns.progress then Conns.progress:Disconnect();Conns.progress=nil end end);if progressFill then progressFill.Size=_U(0,0,1,0)end;if progressPct then progressPct.Text=""end
+if _G._VH_abortSteal then pcall(_G._VH_abortSteal)end
+end
+local function _clearBatHitCharacterConns()
+for _,conn in ipairs(_batHitConns)do pcall(function()conn:Disconnect()end)end;_batHitConns={};_batHitBoundParts={}
+end
+local function _watchBatHitPart(part,char)
+if not part:IsA("BasePart")or _batHitBoundParts[part]then return end;_batHitBoundParts[part]=true
+_ti(_batHitConns,part.Touched:Connect(function(other)local tool=other and other:FindFirstAncestorOfClass("Tool");if tool and not tool:IsDescendantOf(char)and _isBatHitTool(tool)then _batHitLastTouch=tick()end end))
+end
+local function _bindBatHitDetector(char)
+_clearBatHitCharacterConns();_batHitLastTouch=0;_batHitLastImpact=0;_batHitLastVelocity=nil
+for _,obj in ipairs(char:GetDescendants())do _watchBatHitPart(obj,char)end
+_ti(_batHitConns,char.DescendantAdded:Connect(function(obj)_watchBatHitPart(obj,char)end));local hum=char:FindFirstChildOfClass(_HM)or char:WaitForChild(_HM,5)
+if hum then _ti(_batHitConns,hum.StateChanged:Connect(function(_,newState)
+if newState~=_HST.Physics and newState~=_HST.Ragdoll and newState~=_HST.FallingDown then return end
+_td(function()_tw(0.05);if not hum.Parent then return end;local root=char:FindFirstChild(_HR);local now=tick();local directContact=now-_batHitLastTouch<=0.75;local impact=now-_batHitLastImpact<=0.4 or(root and _readRootVelocity(root).Magnitude>=20);if directContact or(impact and _nearbyBatAttacker(root))then _recordConfirmedBatHit()end end)
+end))end
+end
+if LP.Character then _bindBatHitDetector(LP.Character)end;LP.CharacterAdded:Connect(function(char)_bindBatHitDetector(char)end)
+_RS.Heartbeat:Connect(function()
+local char=LP.Character;local root=char and char:FindFirstChild(_HR);if not root then _batHitLastVelocity=nil;return end;local velocity=_readRootVelocity(root);if _batHitLastVelocity and(velocity-_batHitLastVelocity).Magnitude>=18 then _batHitLastImpact=tick()end;_batHitLastVelocity=velocity
+end)
+do
+local _ragCountdownRunning=false
+local function _getRagBillboard()
+local char=LP.Character;if not char then return nil,nil end;local head=char:FindFirstChild("Head");if not head then return nil,nil end;local pGui=LP.PlayerGui;local existing=pGui:FindFirstChild("RagCountdownBillboard");if existing then existing:Destroy()end;local bb=_I("BillboardGui");bb.Name="RagCountdownBillboard";bb.Size=_U(0,84,0,42);bb.StudsOffset=_V3(0,0.5,0);bb.AlwaysOnTop=true
+bb.Adornee=head;bb.Parent=pGui;local lbl=_I(_TL);lbl.Size=_U(1,0,1,0);lbl.AnchorPoint=Vector2.new(0.5,0.5);lbl.Position=_U(0.5,0,0.5,0);lbl[_BgT]=1;lbl.Font=_EGBK;lbl.TextScaled=true;lbl[_TC3]=C.purple;lbl[_TSC]=_C(0,0,0);lbl[_TST]=0;lbl.Text="";lbl.Parent=bb
+return bb,lbl
+end
+local function _ragPunch(lbl,text) if not(lbl and lbl.Parent)then return end;lbl.Text=text end
+local function _startRagCountdown()
+if _ragCountdownRunning then return end;_ragCountdownRunning=true
+_ts(function()
+local bb,lbl=_getRagBillboard();if not bb then _ragCountdownRunning=false;return end;local timeLeft=2.5;local step=0.1;while timeLeft>0 and bb.Parent do _ragPunch(lbl,string.format("%.1f",timeLeft));_tw(step);timeLeft=timeLeft-step end;if bb and bb.Parent then _ragPunch(lbl,"READY!");_tw(0.5);if bb and bb.Parent then bb:Destroy()end end;_ragCountdownRunning=false
+end)
+end
+local _ragSeenBatHit=_batHitSequence
+game:GetService("RunService").Heartbeat:Connect(function()
+if _batHitSequence==_ragSeenBatHit then return end;_ragSeenBatHit=_batHitSequence;_startRagCountdown()
+end)
+end
+local _hic={};local _holdingSpace=false;local _holdingMobile=false;local _jumpTouch=nil
+startHoldInfJump=function()
+if _hic.loop then _hic.loop:Disconnect()end
+_hic.loop=_RS.Heartbeat:Connect(function()
+if not _St.holdInfJumpEnabled then return end
+local char=LP.Character;if not char then return end
+local root=char:FindFirstChild(_HR);local hum=char:FindFirstChildOfClass(_HM);if not root or not hum then return end
+local jumpHeld=UIS:IsKeyDown(_KC.Space)or hum.Jump==true
+local velocity=root.AssemblyLinearVelocity
+if jumpHeld and velocity.Y<35 then root.AssemblyLinearVelocity=_V3(velocity.X,55,velocity.Z)end
+if root.AssemblyLinearVelocity.Y<-120 then local v=root.AssemblyLinearVelocity;root.AssemblyLinearVelocity=_V3(v.X,-120,v.Z)end
+end)
+end
+stopHoldInfJump=function()
+if _hic.loop then _hic.loop:Disconnect();_hic.loop=nil end
+_hic={};_holdingSpace=false;_holdingMobile=false;_jumpTouch=nil
+end
+if _St.infJumpMode=="hold"and _St.holdInfJumpEnabled then startHoldInfJump()end
+do
+local _szc,_stretchFovConn=nil,nil;local function applyStretchFOV(val) local cam=workspace.CurrentCamera;if cam then pcall(function()cam.FieldOfView=val end)end end
+enableStretchRez=function()
+_St.stretchRezEnabled=true;_St.stretchedResEnabled=true;local cam=workspace.CurrentCamera;if not cam then return end;if _szc then _szc:Disconnect()end;if _stretchFovConn then _stretchFovConn:Disconnect()end
+_stretchFovConn=_RS.RenderStepped:Connect(function()
+if _St.stretchRezEnabled then applyStretchFOV(_St.stretchFOV)end
+end)
+_szc=_RS.RenderStepped:Connect(function()
+if not _St.stretchRezEnabled then
+if _szc then _szc:Disconnect();_szc=nil end
+return
+end
+local c=workspace.CurrentCamera;if c then c.CFrame=c.CFrame*_CF(0,0,0,1,0,0,0,0.7,0,0,0,1)end
+end)
+end
+disableStretchRez=function()
+_St.stretchRezEnabled=false;_St.stretchedResEnabled=false;if _szc then _szc:Disconnect();_szc=nil end;if _stretchFovConn then _stretchFovConn:Disconnect();_stretchFovConn=nil end
+pcall(function()workspace.CurrentCamera.FieldOfView=_St.lockedFOV or NORMAL_STRETCH_FOV end)
+end
+setStretchFOV=function(choice) local val;if choice=="Normal"or choice==nil then val=NORMAL_STRETCH_FOV else val=tonumber(choice)end;if not val then return end;_St.stretchFOV=val;if _St.stretchedResEnabled then applyStretchFOV(val)end;if setStretchFOVVisual then setStretchFOVVisual(choice)end end
+end
+do
+local _origLighting={
+Ambient=_LT.Ambient,Brightness=_LT.Brightness,ClockTime=_LT.ClockTime,
+FogColor=_LT.FogColor,FogEnd=_LT.FogEnd,GlobalShadows=_LT.GlobalShadows,
+EnvironmentDiffuseScale=_LT.EnvironmentDiffuseScale,
+EnvironmentSpecularScale=_LT.EnvironmentSpecularScale,
+}
+local _activeColorCorr=nil;local function _clearColorCorr() if _activeColorCorr then pcall(function()_activeColorCorr:Destroy()end);_activeColorCorr=nil end end
+local function _restoreLighting()
+_clearColorCorr()
+pcall(function()
+_LT.Ambient=_origLighting.Ambient;_LT.Brightness=_origLighting.Brightness;_LT.ClockTime=_origLighting.ClockTime;_LT.FogColor=_origLighting.FogColor;_LT.FogEnd=_origLighting.FogEnd;_LT.GlobalShadows=_origLighting.GlobalShadows;_LT.EnvironmentDiffuseScale=_origLighting.EnvironmentDiffuseScale;_LT.EnvironmentSpecularScale=_origLighting.EnvironmentSpecularScale
+end)
+end
+applySky=function(kind)
+if kind==nil or kind=="default"then
+_restoreLighting();_St.activeSky="default";if _ssv then _ssv("default")end
+return
+end
+_clearColorCorr();local cc=_I("ColorCorrectionEffect");cc.Parent=_LT;_activeColorCorr=cc
+if kind=="crimson"then
+_LT.Ambient=_C(105,12,18);_LT.FogColor=_C(135,18,26);cc.TintColor=_C(255,105,115);cc.Saturation=0.35;cc.Contrast=0.12
+elseif kind=="blue"then
+_LT.Ambient=_C(30,60,120);_LT.FogColor=_C(40,80,160);cc.TintColor=_C(140,180,255);cc.Saturation=0.4;cc.Contrast=0.1
+elseif kind=="night"then
+_LT.ClockTime=0;_LT.Brightness=0.2;_LT.Ambient=_C(20,20,35);cc.TintColor=_C(180,180,220);cc.Saturation=-0.2;cc.Contrast=0.1
+elseif kind=="day"then _LT.ClockTime=14;_LT.Brightness=2;_LT.Ambient=_C(140,140,140);cc.TintColor=_C(255,255,255);cc.Saturation=0.1;cc.Contrast=0 end
+_St.activeSky=kind;if _ssv then _ssv(kind)end
+end
+end
+do
+local removeAccessoriesEnabled=false;local antiLagDescConn=nil;local _al={defB=nil,defC=nil,defA=nil}
+local function applyAntiLagDerender(obj)
+pcall(function()
+if obj:IsA("Accessory")or obj:IsA("Hat")then obj:Destroy()
+elseif obj:IsA("BasePart")then obj.Material=Enum.Material.Plastic;obj.Reflectance=0;obj.CastShadow=false
+elseif obj:IsA("Decal")or obj:IsA("Texture")then obj.Transparency=1
+elseif obj:IsA("ParticleEmitter")or obj:IsA("Trail")or obj:IsA("Beam")or obj:IsA("Fire")or obj:IsA("Smoke")or obj:IsA("Sparkles")then obj.Enabled=false
+elseif obj:IsA("AnimationController")or obj:IsA("Animator")then for _,t in ipairs(obj:GetPlayingAnimationTracks())do pcall(function()t:Stop(0)end)end end
+end)
+end
+enableAntiLag=function()
+removeAccessoriesEnabled=true;_G._VH_antiLag=true;_al.defB=_al.defB or 2;_al.defC=_al.defC or 14;_al.defA=_al.defA or _C(70,70,70);_LT.GlobalShadows=false;_LT.FogEnd=1e10;_LT.Brightness=1;_LT.EnvironmentDiffuseScale=0;_LT.EnvironmentSpecularScale=0
+for _,e in pairs(_LT:GetChildren())do
+pcall(function()
+if e:IsA("BlurEffect")or e:IsA("SunRaysEffect")or e:IsA("ColorCorrectionEffect")or e:IsA("BloomEffect")or e:IsA("DepthOfFieldEffect")then e.Enabled=false end
+end)
+end
+local _antiLagObjects=workspace:GetDescendants();for i,obj in ipairs(_antiLagObjects)do applyAntiLagDerender(obj);if i%180==0 then _tw()end end;_antiLagObjects=nil;if antiLagDescConn then antiLagDescConn:Disconnect()end
+antiLagDescConn=workspace.DescendantAdded:Connect(function(obj)
+if removeAccessoriesEnabled then applyAntiLagDerender(obj)end
+end)
+end
+disableAntiLag=function()
+removeAccessoriesEnabled=false;_G._VH_antiLag=false;if antiLagDescConn then antiLagDescConn:Disconnect();antiLagDescConn=nil end
+pcall(function()
+if _al.defB then _LT.Brightness=_al.defB end;if _al.defC then _LT.ClockTime=_al.defC end;if _al.defA then _LT.OutdoorAmbient=_al.defA end;_LT.ExposureCompensation=0
+end)
+end
+end
+do
+-- K7 Anti Drop: local root-velocity filtering; replaces the old teleporting void guard.
+do
+ if _G._VH_AntiDropCleanup then pcall(_G._VH_AntiDropCleanup)end
+ local bridge={closed=false}
+-- Anti Drop: local root-velocity filtering, sharing the original engine and Drop BR.
+;(function()
+ local state={enabled=false,installed=false,spoofed=Vector3.zero,authorizedUntil=0,lastRequest=-math.huge,error=nil}
+ bridge.AntiDropState=state
+ _G._SecretAuthorizedDropUntil=0;_G._YZNAuthorizedDropUntil=0
+ function bridge.IsDropAuthorized() return _St.dropEnabled or tick()<state.authorizedUntil end
+ function bridge.AuthorizeDrop(source)
+  if source~='keybind' and source~='mobile' and source~='gui' then return false end
+  if _St.dropEnabled or tick()-state.lastRequest<.45 then return false end
+  local ok,jumping=pcall(function()
+   if UIS:IsKeyDown(Enum.KeyCode.Space) or UIS:IsKeyDown(Enum.KeyCode.ButtonA) then return true end
+   local character=LP.Character;local humanoid=character and character:FindFirstChildOfClass('Humanoid')
+   return humanoid and humanoid.Jump==true
+  end)
+  if ok and jumping then return false end
+  local character=LP.Character
+  local root=character and character:FindFirstChild('HumanoidRootPart')
+  local humanoid=character and character:FindFirstChildOfClass('Humanoid')
+  if not root or not humanoid or root.Anchored or (humanoid.Health and humanoid.Health<=0) or bridge.closed then return false end
+  state.lastRequest=tick();state.authorizedUntil=tick()+2.5
+  _G._SecretAuthorizedDropUntil=state.authorizedUntil;_G._YZNAuthorizedDropUntil=state.authorizedUntil
+  return true
+ end
+ local function target(object,key)
+  if key~='AssemblyLinearVelocity' and key~='Velocity' then return false end
+  if not state.enabled or bridge.closed or checkcaller() or bridge.IsDropAuthorized() then return false end
+  return typeof(object)=='Instance' and object:IsA('BasePart') and object.Name=='HumanoidRootPart' and LP.Character~=nil and object:IsDescendantOf(LP.Character)
+ end
+ function bridge.StartAntiDrop()
+  if state.installed then state.enabled=true;state.error=nil;return true end
+  for _,name in ipairs({'getrawmetatable','setreadonly','newcclosure','checkcaller'}) do
+   local available=name=='getrawmetatable' and getrawmetatable or name=='setreadonly' and setreadonly or name=='newcclosure' and newcclosure or name=='checkcaller' and checkcaller
+   if type(available)~='function' then state.error='Anti Drop requires '..name..' support';state.enabled=false;return false,state.error end
+  end
+  local ok,result=pcall(function()
+   local mt=getrawmetatable(game)
+   local previousIndex,previousNewIndex=mt.__index,mt.__newindex
+   assert(type(previousIndex)=='function' or type(previousIndex)=='table','Unsupported index hook')
+   assert(type(previousNewIndex)=='function' or type(previousNewIndex)=='table','Unsupported newindex hook')
+   local readHook=newcclosure(function(object,key)
+    if (key=='AssemblyLinearVelocity' or key=='Velocity') and target(object,key) then return state.spoofed end
+    if type(previousIndex)=='function' then return previousIndex(object,key) end
+    return previousIndex[key]
+   end)
+   local writeHook=newcclosure(function(object,key,value)
+    if (key=='AssemblyLinearVelocity' or key=='Velocity') and target(object,key) then state.spoofed=value;return end
+    if type(previousNewIndex)=='function' then return previousNewIndex(object,key,value) end
+    previousNewIndex[key]=value
+   end)
+   local changed,err=pcall(function()
+    setreadonly(mt,false);mt.__index=readHook;mt.__newindex=writeHook;setreadonly(mt,true)
+   end)
+   if not changed then
     pcall(function()
-        local Stats = game:GetService("Stats")
-        local network = nil
-        pcall(function() network = Stats.Network end)
-        if not network then pcall(function() network = Stats:FindFirstChild("Network") end) end
-        if network then
-            local ssi = nil
-            pcall(function() ssi = network.ServerStatsItem end)
-            if not ssi then pcall(function() ssi = network:FindFirstChild("ServerStatsItem") end) end
-            if ssi then
-                pcall(function()
-                    local item = ssi["Data Ping"]
-                    if item then
-                        pcall(function() add(item:GetValue()) end)
-                        pcall(function() add(item:GetValueString()) end)
-                    end
-                end)
-                pcall(function()
-                    local item = ssi:FindFirstChild("Data Ping")
-                    if item then
-                        pcall(function() add(item:GetValue()) end)
-                        pcall(function() add(item:GetValueString()) end)
-                    end
-                end)
-                pcall(function()
-                    for _, child in ipairs(ssi:GetChildren()) do
-                        if tostring(child.Name):lower():find("ping", 1, true) then
-                            pcall(function() add(child:GetValue()) end)
-                            pcall(function() add(child:GetValueString()) end)
-                        end
-                    end
-                end)
-            end
-        end
-        pcall(function()
-            local perf = Stats:FindFirstChild("PerformanceStats") or Stats.PerformanceStats
-            if perf then
-                local ps = perf:FindFirstChild("Ping") or perf.Ping
-                if ps then pcall(function() add(ps:GetValue()) end) end
-            end
-        end)
+     setreadonly(mt,false)
+     if mt.__index==readHook then mt.__index=previousIndex end
+     if mt.__newindex==writeHook then mt.__newindex=previousNewIndex end
+     setreadonly(mt,true)
     end)
-    pcall(function()
-        local p = LP:GetNetworkPing()
-        if type(p) == "number" and p > 0 then add(p * 1000) end
-    end)
-    if #candidates == 0 then return 0 end
-    table.sort(candidates)
-    return candidates[1]
+    error(err)
+   end
+   state.mt=mt;state.oldIndex=previousIndex;state.oldNewIndex=previousNewIndex;state.readHook=readHook;state.writeHook=writeHook
+  end)
+  state.installed=ok;state.enabled=ok;state.error=not ok and tostring(result) or nil
+  return ok,state.error
+ end
+ function bridge.StopAntiDrop()
+  -- Soft-disable: never rip out a newer speed/game hook that chained over this one.
+  state.enabled=false
+ end
+ function bridge.DestroyAntiDrop()
+  state.enabled=false;state.authorizedUntil=0
+  _G._SecretAuthorizedDropUntil=0;_G._YZNAuthorizedDropUntil=0
+  if not state.installed then return end
+  pcall(function()
+   setreadonly(state.mt,false)
+   if state.mt.__index==state.readHook then state.mt.__index=state.oldIndex end
+   if state.mt.__newindex==state.writeHook then state.mt.__newindex=state.oldNewIndex end
+   setreadonly(state.mt,true)
+  end)
+ end
+end)();
+
+
+ _G._VH_AntiDrop=bridge
+ _G._VH_AntiDropCleanup=function()
+  bridge.closed=true;bridge.DestroyAntiDrop()
+ end
+ local ok,err=bridge.StartAntiDrop()
+ if not ok then warn("[CRIMSON / K7 Anti Drop] "..tostring(err))end
 end
 
-local function createStealBar()
+local _wfConns={};local _dropConn=nil;local function disableOtherCollisions() for _,plr in ipairs(_PL:GetPlayers())do if plr~=LP and plr.Character then for _,part in ipairs(plr.Character:GetChildren())do if part:IsA("BasePart")then part.CanCollide=false end end end end end
+local function runStandDrop()
+if _St.dropEnabled then return end;_St.dropEnabled=true
+local _dropSafe=nil
+do local c=LP.Character;local root=c and c:FindFirstChild(_HR);if root and root.Position.Y>-50 then _dropSafe=root.CFrame end end
+local colConn=_RS.Stepped:Connect(function()
+if not _St.dropEnabled then return end;disableOtherCollisions()
+end)
+_ti(_wfConns,colConn)
+local flingThread=coroutine.create(function()
+while _St.dropEnabled do
+_RS.Heartbeat:Wait();local c=LP.Character;local root=c and c:FindFirstChild(_HR);if not root then break end;local vel=_readRootVelocity(root);_setNamedVectorLinearVelocity(root,"VampireStandDrop",vel*10000+_V3(0,10000,0));_RS.RenderStepped:Wait();if root and root.Parent then _setNamedVectorLinearVelocity(root,"VampireStandDrop",vel)end;_RS.Stepped:Wait();if root and root.Parent then _setNamedVectorLinearVelocity(root,"VampireStandDrop",vel+_V3(0,0.1,0))end
+end
+end)
+_ti(_wfConns,flingThread);coroutine.resume(flingThread)
+task.delay(0.1,function()
+_St.dropEnabled=false
+for _,c in ipairs(_wfConns)do
+if typeof(c)=="RBXScriptConnection"then c:Disconnect()
+elseif type(c)=="thread"then pcall(coroutine.close,c)end
+end
+_wfConns={}
+_td(function()
+local c=LP.Character;local root=c and c:FindFirstChild(_HR)
+if root then _stopNamedVectorLinearVelocity(root,"VampireStandDrop")end
+if root and _dropSafe and root.Position.Y<-80 then
+root.CFrame=_dropSafe+_V3(0,5,0);_pulseNamedVectorLinearVelocity(root,"VampireBrake",Vector3.zero,0.12)
+end
+end)
+end)
+end
+local _jumpDropState={active=false}
+local JUMP_HOLD_TIME=0.18
+local JUMP_VELOCITY=155
+local function finishJumpDrop()
+if _dropConn then _dropConn:Disconnect();_dropConn=nil end
+_jumpDropState.active=false;_St.dropEnabled=false;if _sbr.drop then _sbr.drop.setOn(false)end
+end
+local function runJumpDrop()
+if _jumpDropState.active then return end
+_jumpDropState.active=true;_St.dropEnabled=true;if _sbr.drop then _sbr.drop.setOn(true)end
+_G._RaVeDropToken=(_G._RaVeDropToken or 0)+1
+local dropToken=_G._RaVeDropToken
+local char=LP.Character
+local root=char and char:FindFirstChild("HumanoidRootPart")
+if not char or not root then finishJumpDrop();return end
+local rayParams=_G._RaVeDropRayParams
+if not rayParams then
+rayParams=RaycastParams.new();rayParams.FilterType=Enum.RaycastFilterType.Exclude;rayParams.RespectCanCollide=true;_G._RaVeDropRayParams=rayParams
+end
+rayParams.FilterDescendantsInstances={char}
+local initialFloor=workspace:Raycast(root.Position+Vector3.new(0,0.35,0),Vector3.new(0,-2000,0),rayParams)
+if not initialFloor then finishJumpDrop();return end
+local savedRotation=root.CFrame.Rotation
+local savedX,savedZ=root.Position.X,root.Position.Z
+local startedAt=tick()
+_dropConn=_RS.Heartbeat:Connect(function()
+local currentRoot=char and char:FindFirstChild("HumanoidRootPart")
+local humanoid=char and char:FindFirstChildOfClass("Humanoid")
+if dropToken~=_G._RaVeDropToken or not currentRoot or not humanoid or humanoid.Health<=0 then finishJumpDrop();return end
+if tick()-startedAt>=JUMP_HOLD_TIME then
+if _dropConn then _dropConn:Disconnect();_dropConn=nil end
+rayParams.FilterDescendantsInstances={char}
+local rayResult=workspace:Raycast(currentRoot.Position+Vector3.new(0,0.35,0),Vector3.new(0,-2000,0),rayParams)
+local surface=rayResult or initialFloor
+if surface then
+local offset=humanoid.HipHeight+(currentRoot.Size.Y*0.5)+0.20
+currentRoot.CFrame=CFrame.new(savedX,surface.Position.Y+offset,savedZ)*savedRotation
+currentRoot.AssemblyLinearVelocity=Vector3.zero
+currentRoot.AssemblyAngularVelocity=Vector3.zero
+end
+_jumpDropState.active=false;_St.dropEnabled=false;if _sbr.drop then _sbr.drop.setOn(false)end
+return
+end
+currentRoot.AssemblyLinearVelocity=Vector3.new(0,JUMP_VELOCITY,0)
+end)
+end
+runDropBrainrot=function(source)
+if _St.dropEnabled then return end
+local anti=_G._VH_AntiDrop
+if anti and anti.AntiDropState.enabled and not anti.AuthorizeDrop(source or "gui")then return end
+local wasAutoTp=_St.autoTpDownEnabled==true
+if wasAutoTp then _St.autoTpDownEnabled=false end
+task.delay(0.35,function()if wasAutoTp then _St.autoTpDownEnabled=true end end)
+if _St.dropType=="Jump Drop"then runJumpDrop()else runStandDrop()end
+end
+stopDropBrainrot=function()
+_G._RaVeDropToken=(_G._RaVeDropToken or 0)+1;finishJumpDrop()
+for _,c in ipairs(_wfConns)do
+if typeof(c)=="RBXScriptConnection"then c:Disconnect()
+elseif type(c)=="thread"then pcall(coroutine.close,c)end
+end
+_wfConns={};local char=LP.Character;local root=char and char:FindFirstChild(_HR);if root then _stopNamedVectorLinearVelocity(root,"VampireStandDrop")end
+end
+LP.CharacterRemoving:Connect(stopDropBrainrot)
+do
+local resetRemote=nil;local RESET_GUID="f888ee6e-c86d-46e1-93d7-0639d6635d42"
+-- Re-run cleanup: disconnect stale connections and validate cached remote
+if _G.__VR then for _,c in pairs(_G.__VR.conns or {})do pcall(function()c:Disconnect()end)end end
+_G.__VR=_G.__VR or {};_G.__VR.conns={}
+-- Validate any cached remote from a previous server
+if _G.__VR.remote then
+local ok=false
+pcall(function()
+local net=game:GetService("ReplicatedStorage"):FindFirstChild("Packages")
+net=net and net:FindFirstChild("Net")
+ok=net~=nil and _G.__VR.remote.Parent==net
+end)
+if ok then resetRemote=_G.__VR.remote
+else _G.__VR.remote=nil;_G.__VR.hooked=false end
+end
+-- Hook once: unhook the moment we capture the remote to avoid taxing every FireServer call
+if not resetRemote and not _G.__VR.hooked then
+_G.__VR.hooked=true
+pcall(function()
+local target=_I("RemoteEvent").FireServer
+local o;o=hookfunction(target,newcclosure(function(self,...)
+if not _G.__VR.remote then
+local nm;pcall(function()nm=self.Name end)
+if type(nm)=="string"and nm:sub(1,3)=="RE/"then
+_G.__VR.remote=self;resetRemote=self
+task.defer(function()
+local restore=restorefunction or(debug and debug.restorefunction)
+if restore then pcall(restore,target)end
+end)
+end
+end
+return o(self,...)
+end))
+end)
+end
+-- Fallback: only search ReplicatedStorage.Packages.Net, not the full game tree
+_ts(function()
+_tw(2)
+if resetRemote or _G.__VR.remote then if _G.__VR.remote then resetRemote=_G.__VR.remote end;return end
+pcall(function()
+local net=game:GetService("ReplicatedStorage"):FindFirstChild("Packages")
+net=net and net:FindFirstChild("Net")
+if not net then return end
+for _,d in ipairs(net:GetChildren())do
+if d:IsA("RemoteEvent")and d.Name:sub(1,3)=="RE/"then resetRemote=d;_G.__VR.remote=d;break end
+end
+end)
+end)
+-- instaReset: detects by character swap (not Health), fires sparingly, busy-guarded
+local _resetBusy=false
+function instaReset()
+if _resetBusy then return end;_resetBusy=true
+_ts(function()
+if not resetRemote then
+local w=0
+while not resetRemote and w<1.5 do w=w+_tw();if _G.__VR.remote then resetRemote=_G.__VR.remote end end
+end
+if not resetRemote then _resetBusy=false;return end
+local oldChar=LP.Character
+local MAX_FIRES=_G.__VR.maxFires or 6
+local GAP=_G.__VR.gap or 0.06
+for _=1,MAX_FIRES do
+if LP.Character~=oldChar then break end
+pcall(function()resetRemote:FireServer(RESET_GUID,LP,"balloon")end)
+local t=0;while LP.Character==oldChar and t<GAP do t=t+_tw()end
+end
+local t=0;while LP.Character==oldChar and t<5 do t=t+_tw()end
+_resetBusy=false
+end)
+end
+end
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+doTpDown=function()
     pcall(function()
-        if destroyOldGui then
-            destroyOldGui("K7InfoBar")
-            destroyOldGui("K7StealBar")
-            destroyOldGui("AspectStealBar")
-        end
-        local cg = game:GetService("CoreGui")
-        local pg = LP:FindFirstChild("PlayerGui")
-        for _, n in ipairs({"K7InfoBar", "K7StealBar", "AspectStealBar", "RyukStealBarUI", "RyukStealBar"}) do
-            local o = cg:FindFirstChild(n); if o then o:Destroy() end
-            if pg then local o2 = pg:FindFirstChild(n); if o2 then o2:Destroy() end end
-            if _gethui then
-                local h = _gethui()
-                local o3 = h and h:FindFirstChild(n)
-                if o3 then o3:Destroy() end
-            end
-        end
+        local character = LocalPlayer.Character
+        if not character then return end
+
+        local root = character:FindFirstChild("HumanoidRootPart")
+        if not root then return end
+
+        local _, yaw = root.CFrame:ToEulerAnglesYXZ()
+
+        root.CFrame =
+            CFrame.new(root.Position.X, -7, root.Position.Z)
+            * CFrame.Angles(0, yaw, 0)
+
+        root.Velocity = Vector3.zero
     end)
-    local th = (type(getTheme) == "function" and getTheme()) or {}
-    local COL_BG     = th.STEAL_BG or th.BG or Color3.fromRGB(6, 9, 15)
-    local COL_BG2    = th.BG2 or Color3.fromRGB(12, 17, 28)
-    local COL_ACCENT = th.STEAL_ACCENT or th.ACCENT or Color3.fromRGB(0, 190, 255)
-    local COL_FILL   = th.STEAL_FILL or th.ACCENT or Color3.fromRGB(0, 190, 255)
-    local COL_WHITE  = th.WHITE or Color3.fromRGB(228, 240, 255)
-    local COL_GRAY   = th.GRAY or Color3.fromRGB(120, 155, 205)
-    local COL_TRACK  = th.OFF or Color3.fromRGB(14, 20, 34)
-    local COL_BORDER = th.ROW_BORDER or COL_ACCENT
-    local stealGui = Instance.new("ScreenGui")
-    stealGui.Name = "K7InfoBar"
-    stealGui.ResetOnSpawn = false
-    stealGui.IgnoreGuiInset = true
-    stealGui.DisplayOrder = 12
-    pcall(function()
-        if parentGui then parentGui(stealGui)
-        else
-            if not pcall(function() stealGui.Parent = game:GetService("CoreGui") end) then
-                stealGui.Parent = LP:WaitForChild("PlayerGui")
-            end
-        end
-    end)
-    local bar = Instance.new("Frame", stealGui)
-    bar.Name = "K7StealBarFrame"
-    local _sbScale = tonumber(stealBarScale) or 1
-    if _sbScale < 0.5 then _sbScale = 0.5 elseif _sbScale > 1.2 then _sbScale = 1.2 end
-    stealBarScale = _sbScale
-    bar.Size = UDim2.new(0, 320, 0, 56)
-    do
-        local p = stealBarPos
-        if type(p) == "table" and p.sx ~= nil then bar.Position = UDim2.new(p.sx, p.ox, p.sy, p.oy)
-        else bar.Position = UDim2.new(0.5, -math.floor(160 * _sbScale), 0, 28) end
-    end
-    local barScale = Instance.new("UIScale", bar)
-    barScale.Name = "StealBarScale"
-    barScale.Scale = _sbScale
-    bar.BackgroundTransparency = 1
-    bar.BorderSizePixel = 0
-    bar.Active = true
-    bar.ZIndex = 80
-    local bg = Instance.new("Frame", bar)
-    bg.Size = UDim2.new(1, 0, 1, 0)
-    bg.BackgroundColor3 = COL_BG
-    bg.BackgroundTransparency = 0.08
-    bg.BorderSizePixel = 0
-    bg.ZIndex = 80
-    Instance.new("UICorner", bg).CornerRadius = UDim.new(0, 9)
-    local stroke = Instance.new("UIStroke", bg)
-    stroke.Color = Color3.fromRGB(0, 0, 0)
-    stroke.Thickness = 2
-    stroke.Transparency = 0
-    stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
-    local bannerFrame = Instance.new("Frame", bar)
-    bannerFrame.Size = UDim2.new(1, 0, 0, 22)
-    bannerFrame.BackgroundColor3 = COL_BG2
-    bannerFrame.BackgroundTransparency = 0.15
-    bannerFrame.BorderSizePixel = 0
-    bannerFrame.ZIndex = 82
-    Instance.new("UICorner", bannerFrame).CornerRadius = UDim.new(0, 9)
-    progressRadLbl = Instance.new("TextLabel", bannerFrame)
-    progressRadLbl.Name = "BannerLabel"
-    progressRadLbl.Size = UDim2.new(1, -54, 1, 0)
-    progressRadLbl.Position = UDim2.new(0, 10, 0, 0)
-    progressRadLbl.BackgroundTransparency = 1
-    progressRadLbl.Text = "Visible Hub  •  Ping: 0ms  •  FPS: 0"
-    progressRadLbl.TextColor3 = COL_WHITE
-    progressRadLbl.Font = Enum.Font.GothamBold
-    progressRadLbl.TextSize = 9
-    progressRadLbl.TextXAlignment = Enum.TextXAlignment.Left
-    progressRadLbl.TextYAlignment = Enum.TextYAlignment.Center
-    progressRadLbl.ZIndex = 83
-    statusDot = Instance.new("Frame", bannerFrame)
-    statusDot.Name = "StatusDot"
-    statusDot.Size = UDim2.new(0, 6, 0, 6)
-    statusDot.Position = UDim2.new(1, -52, 0.5, -3)
-    statusDot.BackgroundColor3 = Color3.fromRGB(0, 255, 120)
-    statusDot.BorderSizePixel = 0
-    statusDot.ZIndex = 83
-    Instance.new("UICorner", statusDot).CornerRadius = UDim.new(1, 0)
-    progressPct = Instance.new("TextLabel", bannerFrame)
-    progressPct.Name = "ProgressPct"
-    progressPct.Size = UDim2.new(0, 52, 1, 0)
-    progressPct.Position = UDim2.new(1, -56, 0, 0)
-    progressPct.BackgroundTransparency = 1
-    progressPct.Text = "0%"
-    progressPct.TextColor3 = COL_WHITE
-    progressPct.Font = Enum.Font.GothamBold
-    progressPct.TextSize = 13
-    progressPct.TextXAlignment = Enum.TextXAlignment.Center
-    progressPct.TextYAlignment = Enum.TextYAlignment.Center
-    progressPct.ZIndex = 83
-    local pbg = Instance.new("Frame", bar)
-    pbg.Size = UDim2.new(0.94, 0, 0, 14)
-    pbg.Position = UDim2.new(0.03, 0, 0, 32)
-    pbg.BackgroundColor3 = COL_TRACK
-    pbg.BackgroundTransparency = 0.35
-    pbg.BorderSizePixel = 0
-    pbg.ZIndex = 82
-    Instance.new("UICorner", pbg).CornerRadius = UDim.new(0, 6)
-    progressFill = Instance.new("Frame", pbg)
-    progressFill.Name = "ProgressFill"
-    progressFill.Size = UDim2.new(0, 0, 1, 0)
-    progressFill.BackgroundColor3 = COL_FILL
-    progressFill.BackgroundTransparency = 0
-    progressFill.BorderSizePixel = 0
-    progressFill.ZIndex = 83
-    Instance.new("UICorner", progressFill).CornerRadius = UDim.new(0, 6)
-    stealBarFrame = bar
-    local function getPingMsLocal()
-        if type(getPingMs) == "function" then
-            local ok, v = pcall(getPingMs)
-            if ok and type(v) == "number" then return v end
-        end
-        return 0
-    end
-    getPingMs = getPingMs
-    function formatStealPct(prog) return math.floor((prog or 0) * 100 + 0.5) .. "%" end
-    function setStealStatusText(status, extra)
-        if not progressPct or not progressPct.Parent then return end
-        if status == "SEARCHING" then
-            if statusDot then statusDot.BackgroundColor3 = Color3.fromRGB(0, 255, 120) end
-            if not isStealing and not stealBarForce then
-                progressPct.Text = "..."
-            end
-        elseif status == "STEALING" or status == "HOLDING" or status == "CLOSER" then
-            if statusDot then statusDot.BackgroundColor3 = Color3.fromRGB(255, 200, 50) end
-        elseif status == "STOLE" then
-            if statusDot then statusDot.BackgroundColor3 = Color3.fromRGB(0, 255, 120) end
-        elseif status == "MISSED" then
-            progressPct.Text = "MISS"
-            if statusDot then statusDot.BackgroundColor3 = Color3.fromRGB(255, 80, 80) end
-        end
-    end
-    function resetProgressBar()
-        stealBarForce = nil
-        stealBarStatus = nil
-        if progressFill and progressFill.Parent then progressFill.Size = UDim2.new(0, 0, 1, 0) end
-        if Steal and Steal.AutoStealEnabled then setStealStatusText("SEARCHING")
-        else
-            if progressPct then progressPct.Text = "0%" end
-            if statusDot then statusDot.BackgroundColor3 = Color3.fromRGB(0, 255, 120) end
-        end
-    end
-    local fpsCounter, fpsElapsed = 0, 0
-    local renderConn
-    renderConn = RunService.RenderStepped:Connect(function(dt)
-        if not bar or not bar.Parent then if renderConn then renderConn:Disconnect() end; return end
-        fpsCounter = fpsCounter + 1
-        fpsElapsed = fpsElapsed + dt
-    end)
-    bar.AncestryChanged:Connect(function() if not bar.Parent and renderConn then renderConn:Disconnect() end end)
-    task.spawn(function()
-        while bar and bar.Parent do
-            local fps = 0
-            if fpsElapsed > 0 then fps = math.floor(fpsCounter / fpsElapsed + 0.5) end
-            local ping = (type(getPingMs)=="function" and getPingMs()) or getPingMsLocal()
-            if progressRadLbl and progressRadLbl.Parent then
-                progressRadLbl.Text = string.format("Visible Hub  •  %dms  •  %dfps", ping, fps)
-            end
-            fpsCounter = 0; fpsElapsed = 0
-            task.wait(0.5)
-        end
-    end)
-    task.spawn(function()
-        while progressFill and progressFill.Parent do
-            if not isStealing then
-                if stealStartTime == nil and (not stealBarForce) then
-                end
-            end
-            task.wait(0.05)
-        end
-    end)
-    local dragging, dragStart, startPosition = false, nil, nil
-    bar.InputBegan:Connect(function(input)
-        if uiLocked then return end
-        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-            dragging = true
-            dragStart = input.Position
-            startPosition = bar.Position
-            input.Changed:Connect(function()
-                if input.UserInputState == Enum.UserInputState.End then
-                    dragging = false
-                    pcall(function()
-                        local pos = bar.Position
-                        stealBarPos = {sx = pos.X.Scale, ox = pos.X.Offset, sy = pos.Y.Scale, oy = pos.Y.Offset}
-                        if type(saveConfig) == "function" then saveConfig() end
-                    end)
-                end
-            end)
-        end
-    end)
-    UIS.InputChanged:Connect(function(input)
-        if uiLocked then dragging = false; return end
-        if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-            local delta = input.Position - dragStart
-            bar.Position = UDim2.new(startPosition.X.Scale, startPosition.X.Offset + delta.X, startPosition.Y.Scale, startPosition.Y.Offset + delta.Y)
-        end
-    end)
-    pcall(function()
-        local id = nil
-        pcall(function()
-            if getgenv and type(getgenv()._K7SelectedBgId) == "string" and getgenv()._K7SelectedBgId ~= "" and getgenv()._K7SelectedBgId ~= "0" then
-                id = getgenv()._K7SelectedBgId
-            end
-        end)
-        if (not id or id == "" or id == "0") and type(_G._K7SelectedBgId) == "string" and _G._K7SelectedBgId ~= "" and _G._K7SelectedBgId ~= "0" then
-            id = _G._K7SelectedBgId
-        end
-        if not id or id == "" or id == "0" then id = "129700697019613" end
-        local op = 0.95
-        pcall(function()
-            if getgenv and type(getgenv()._K7BgOpacity) == "number" then op = getgenv()._K7BgOpacity end
-        end)
-        if type(_G._K7BgOpacity) == "number" then op = _G._K7BgOpacity end
-        local function paint(parent, cornerR, trans)
-            if not parent then return end
-            local img = parent:FindFirstChild("CustomBgImg")
-            if not img then
-                img = Instance.new("ImageLabel")
-                img.Name = "CustomBgImg"
-                img.Size = UDim2.fromScale(1, 1)
-                img.BackgroundTransparency = 1
-                img.ScaleType = Enum.ScaleType.Crop
-                img.ZIndex = (parent.ZIndex or 1)
-                img.Visible = true
-                if cornerR then Instance.new("UICorner", img).CornerRadius = UDim.new(0, cornerR) end
-                img.Parent = parent
-            end
-            img.Image = "rbxassetid://" .. tostring(id)
-            img.ImageTransparency = math.clamp(1 - op, 0.02, 0.4)
-            img.Visible = true
-            if parent:IsA("GuiObject") then
-                parent.BackgroundTransparency = trans or 0.55
-            end
-        end
-        local solidBg = nil
-        local banner = nil
-        for _, ch in ipairs(bar:GetChildren()) do
-            if ch:IsA("Frame") then
-                if ch:FindFirstChild("BannerLabel") or (type(ch.Name) == "string" and ch.Name:lower():find("banner")) then
-                    banner = ch
-                elseif not solidBg and ch.Name ~= "ProgressFill" then
-                    solidBg = ch
-                end
-            end
-        end
-        if solidBg then
-            paint(solidBg, 9, 0.55)
-        else
-            paint(bar, 9, 0.55)
-        end
-        if banner then
-            paint(banner, 9, 0.5)
-        end
-    end)
-    return bar
+end
+local MIRROR_TP_DROP_THRESHOLD=3
+local mirrorTPPreviousY={}
+local mirrorTPLastTeleport=0
+
+local function mirrorTPAimbotActive()
+return _St.autoBatToggled==true or _St.desyncAimbotEnabled==true
 end
 
--- ============================================================
--- MOBILE BUTTONS
--- ============================================================
-local function destroyMobileButtons()
-    pcall(saveBtnPositions)
-    if mobGuiRef then pcall(function() mobGuiRef:Destroy() end); mobGuiRef=nil end
-    for _,n in ipairs({"K7MobileButtons"}) do
-        local old=game:GetService("CoreGui"):FindFirstChild(n);if old then old:Destroy() end
-        local pgui=LP:FindFirstChild("PlayerGui");if pgui then local o=pgui:FindFirstChild(n);if o then o:Destroy() end end
-    end
-    mobBtnRefs={}
-end
-local function buildMobileButtons()
-    destroyMobileButtons();if not mobileButtonsEnabled then return end
-    perButtonDragEnabled=true
-    local savedPositions=loadBtnPositions()
-    local BTN_SIZE=math.floor(mobileButtonsSize*0.55)
-    local BTN_GAP=12
-    local CORNER_R=circleButtonsEnabled and BTN_SIZE or math.max(8,math.floor(BTN_SIZE*0.22))
-    local fontSize=math.max(7,math.floor(mobileButtonsSize*0.10))
-    local buttons={
-        {key="drop",        label="DROP\nBR",       toggle=false, exclusive=false},
-        {key="autoLeft",    label="AUTO\nLEFT",     toggle=true,  exclusive=true},
-        {key="autoBat",     label="BAT\nAIMBOT",    toggle=true,  exclusive=true},
-        {key="autoRight",   label="AUTO\nRIGHT",    toggle=true,  exclusive=true},
-        {key="tpDown",      label="TP\nDOWN",       toggle=false, exclusive=false},
-        {key="carrySpeed",  label="CARRY\nSPD",     toggle=true,  exclusive=false},
-        {key="lagger",      label="LAGGER\nMODE",   toggle=true,  exclusive=false},
-        {key="laggerCarry", label="LAGGER\nCARRY",  toggle=true,  exclusive=false},
-    }
-    local COLS=2
-    local totalW=(COLS*(BTN_SIZE+BTN_GAP))-BTN_GAP
-    local totalH=(math.ceil(#buttons/COLS)*(BTN_SIZE+BTN_GAP))-BTN_GAP
-    local PAD=10
-    local vp=workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(800,600)
-    local savedPanel=savedPositions["_panel"]
-    local defPanelX=vp.X-totalW-PAD*2-18
-    local defPanelY=math.max(10,vp.Y/2-(totalH+PAD*2)/2)
-    local panelXO=savedPanel and savedPanel.xo or defPanelX
-    local panelYO=savedPanel and savedPanel.yo or defPanelY
-    local mobGui=Instance.new("ScreenGui")
-    mobGui.Name="K7MobileButtons";mobGui.ResetOnSpawn=false;mobGui.DisplayOrder=15;mobGui.IgnoreGuiInset=true
-    parentGui(mobGui)
-    mobGuiRef=mobGui
-    local th = getTheme()
-    local PINK_ON      = th.MOB_ON
-    local BTN_BG_OFF   = th.MOB_OFF
-    local PANEL_BG     = th.BG
-    local BORDER_OFF   = th.MOB_BORDER_OFF
-    local BORDER_ON    = th.MOB_ON
-    local TEXT_OFF     = th.MOB_TEXT_OFF
-    local TEXT_ON      = th.MOB_TEXT_ON
-    local STROKE_W     = 1
-    local panel
-    if not perButtonDragEnabled then
-        panel=Instance.new("Frame",mobGui)
-        panel.Name="MobPanel"
-        panel.Size=UDim2.new(0,totalW+PAD*2,0,totalH+PAD*2)
-        panel.Position=UDim2.new(0,panelXO,0,panelYO)
-        panel.BackgroundColor3=PANEL_BG
-        panel.BackgroundTransparency=1
-        panel.BorderSizePixel=0;panel.Active=true;panel.ZIndex=99
-        local panelStroke=Instance.new("UIStroke",panel)
-        panelStroke.Color=Color3.fromRGB(80,80,80);panelStroke.Thickness=1;panelStroke.Transparency=0.7
-        local gDragStart,gDragStartPos,gDragDown=nil,nil,false
-        panel.InputBegan:Connect(function(input)
-            if uiLocked or mobileButtonsLocked then return end
-            if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then
-                gDragDown=true;gDragStart=input.Position;gDragStartPos=panel.Position
-                input.Changed:Connect(function()
-                    if input.UserInputState==Enum.UserInputState.End then
-                        gDragDown=false
-                        if writefile then
-                            local posData=loadBtnPositions()
-                            posData["_panel"]={xo=panel.Position.X.Offset,yo=panel.Position.Y.Offset}
-                            pcall(function() writefile(MOB_POS_FILE,HS:JSONEncode(posData)) end)
-                        end
-                    end
-                end)
-            end
-        end)
-        UIS.InputChanged:Connect(function(input)
-            if gDragDown and not uiLocked and not mobileButtonsLocked and (input.UserInputType==Enum.UserInputType.MouseMovement or input.UserInputType==Enum.UserInputType.Touch) then
-                local delta=input.Position-gDragStart
-                panel.Position=UDim2.new(0,gDragStartPos.X.Offset+delta.X,0,gDragStartPos.Y.Offset+delta.Y)
-            end
-        end)
-    end
-    for i,def in ipairs(buttons) do
-        local col=(i-1)%COLS
-        local rowN=math.floor((i-1)/COLS)
-        local localX=PAD+col*(BTN_SIZE+BTN_GAP)
-        local localY=PAD+rowN*(BTN_SIZE+BTN_GAP)
-        local frameParent=perButtonDragEnabled and mobGui or panel
-        local frame=Instance.new("Frame",frameParent)
-        frame.Name="MobBtn_"..def.key
-        frame.Size=UDim2.new(0,BTN_SIZE,0,BTN_SIZE)
-        local sp = (not forceDefaultBtnPos) and savedPositions[def.key] or nil
-        local cam = workspace.CurrentCamera
-        local vpX = (cam and cam.ViewportSize.X) or 800
-        local vpY = (cam and cam.ViewportSize.Y) or 600
-        if sp and tonumber(sp.xo)~=nil and tonumber(sp.yo)~=nil and not forceDefaultBtnPos then
-            -- Restore every saved position, even when a button was dragged to the left side.
-            -- Clamp only to the current viewport so saved coordinates remain visible after a resize.
-            local restoredX = math.clamp(tonumber(sp.xo), 0, math.max(0, vpX-BTN_SIZE))
-            local restoredY = math.clamp(tonumber(sp.yo), 0, math.max(0, vpY-BTN_SIZE))
-            frame.Position = UDim2.new(0, restoredX, 0, restoredY)
-        else
-            local xo = vpX - (totalW + PAD + 18) + localX
-            local yo = math.max(10, vpY/2 - (totalH+PAD*2)/2) + localY
-            frame.Position = UDim2.new(0,xo,0,yo)
-        end
-        frame.BackgroundColor3=BTN_BG_OFF
-        frame.BackgroundTransparency=0.05
-        frame.BorderSizePixel=0;frame.Active=true;frame.ZIndex=102
-        frame:SetAttribute("BtnKey",def.key)
-        local uic=Instance.new("UICorner",frame)
-        uic.CornerRadius=circleButtonsEnabled and UDim.new(1,0) or UDim.new(0,math.max(8,CORNER_R))
-        local fstroke=Instance.new("UIStroke",frame)
-        fstroke.Color=BORDER_OFF;fstroke.Thickness=1;fstroke.Transparency=0.35
-        local btn=Instance.new("TextButton",frame)
-        btn.Size=UDim2.new(1,0,1,0);btn.BackgroundTransparency=1
-        btn.Text=def.label
-        btn.TextColor3=TEXT_OFF
-        btn.Font=Enum.Font.GothamBold
-        btn.TextSize=fontSize
-        btn.LineHeight=1.05
-        btn.TextWrapped=true;btn.AutoButtonColor=false;btn.ZIndex=105
-        btn.TextStrokeTransparency=1
-        local isOn=false
-        local function setOn(v)
-            isOn=v
-            if v then
-                frame:SetAttribute("BtnIsOn",true)
-                TweenService:Create(frame,TweenInfo.new(0.12,Enum.EasingStyle.Quad),{BackgroundColor3=Color3.fromRGB(240,246,255)}):Play()
-                TweenService:Create(fstroke,TweenInfo.new(0.12),{Color=PINK_ON,Thickness=STROKE_W+1}):Play()
-                TweenService:Create(btn,TweenInfo.new(0.12),{TextColor3=Color3.fromRGB(6,9,15)}):Play()
-            else
-                frame:SetAttribute("BtnIsOn",false)
-                TweenService:Create(frame,TweenInfo.new(0.12,Enum.EasingStyle.Quad),{BackgroundColor3=BTN_BG_OFF}):Play()
-                TweenService:Create(fstroke,TweenInfo.new(0.12),{Color=BORDER_OFF,Thickness=STROKE_W}):Play()
-                TweenService:Create(btn,TweenInfo.new(0.12),{TextColor3=TEXT_OFF}):Play()
-            end
-        end
-        mobBtnRefs[def.key]=setOn
-        local function flash()
-            TweenService:Create(frame,TweenInfo.new(0.06),{BackgroundColor3=Color3.fromRGB(240,240,240)}):Play()
-            task.delay(0.18,function() TweenService:Create(frame,TweenInfo.new(0.1),{BackgroundColor3=BTN_BG_OFF}):Play() end)
-        end
-        local dragStart2,dragStartPos2,dragMoved,dragDown=nil,nil,false,false
-        btn.InputBegan:Connect(function(input)
-            if uiLocked or mobileButtonsLocked then return end
-            if activeMobDrag and activeMobDrag~=frame then return end
-            if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then
-                dragMoved=false
-                dragDown=true
-                activeMobDrag=frame
-                dragStart2=input.Position
-                dragStartPos2=Vector2.new(frame.Position.X.Offset, frame.Position.Y.Offset)
-            end
-        end)
-        UIS.InputChanged:Connect(function(input)
-            if not dragDown or uiLocked or mobileButtonsLocked or activeMobDrag~=frame then return end
-            if input.UserInputType==Enum.UserInputType.MouseMovement or input.UserInputType==Enum.UserInputType.Touch then
-                local delta=input.Position-dragStart2
-                if delta.Magnitude>18 then dragMoved=true end
-                if dragMoved then
-                    frame.Position=UDim2.new(0,dragStartPos2.X+delta.X,0,dragStartPos2.Y+delta.Y)
-                end
-            end
-        end)
-        UIS.InputEnded:Connect(function(input)
-            if not dragDown or activeMobDrag~=frame then return end
-            if input.UserInputType==Enum.UserInputType.MouseButton1 or input.UserInputType==Enum.UserInputType.Touch then
-                local wasDrag=dragMoved
-                dragDown=false
-                activeMobDrag=nil
-                if wasDrag then pcall(saveBtnPositions) end
-                task.delay(0.08,function() dragMoved=false end)
-            end
-        end)
-        btn.Activated:Connect(function()
-            if dragMoved then return end
-            if def.key=="tpDown" then runTPFloor();flash();return end
-            if def.key=="drop" then runDrop();flash();return end
-            if def.exclusive then
-                local alreadyOn=(def.key=="autoLeft" and autoLeftEnabled) or (def.key=="autoRight" and autoRightEnabled) or (def.key=="autoBat" and autoBatEnabled)
-                if alreadyOn then
-                    if def.key=="autoLeft" then autoLeftEnabled=false;stopAutoLeft();if autoLeftSetVisual then autoLeftSetVisual(false) end;setOn(false)
-                    elseif def.key=="autoRight" then autoRightEnabled=false;stopAutoRight();if autoRightSetVisual then autoRightSetVisual(false) end;setOn(false)
-                    elseif def.key=="autoBat" then stopBatAimbot();if autoBatSetVisual then autoBatSetVisual(false) end;setOn(false)
-                    end
-                    return
-                end
-                if autoLeftEnabled and def.key~="autoLeft" then autoLeftEnabled=false;stopAutoLeft();if autoLeftSetVisual then autoLeftSetVisual(false) end;if mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(false) end end
-                if autoRightEnabled and def.key~="autoRight" then autoRightEnabled=false;stopAutoRight();if autoRightSetVisual then autoRightSetVisual(false) end;if mobBtnRefs.autoRight then mobBtnRefs.autoRight(false) end end
-                if autoBatEnabled and def.key~="autoBat" then stopBatAimbot();if autoBatSetVisual then autoBatSetVisual(false) end;if mobBtnRefs.autoBat then mobBtnRefs.autoBat(false) end end
-                if def.key=="autoLeft" then autoLeftEnabled=true;if safeModeTryStart and not safeModeTryStart() then return end;startAutoLeft();if autoLeftSetVisual then autoLeftSetVisual(true) end;setOn(true)
-                elseif def.key=="autoRight" then autoRightEnabled=true;if safeModeTryStart and not safeModeTryStart() then return end;startAutoRight();if autoRightSetVisual then autoRightSetVisual(true) end;setOn(true)
-                elseif def.key=="autoBat" then queueAutoBatStart();if autoBatSetVisual then autoBatSetVisual(true) end;setOn(true)
-                end
-                return
-            end
-            if def.key=="laggerCarry" then toggleLaggerCarryMode();setOn(laggerCarryActive);if mobBtnRefs.lagger then mobBtnRefs.lagger(laggerModeEnabled) end;saveConfig();return end
-        end)
-    end
-    if mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(autoLeftEnabled) end
-    if mobBtnRefs.autoRight then mobBtnRefs.autoRight(autoRightEnabled) end
-    if mobBtnRefs.autoBat then mobBtnRefs.autoBat(autoBatEnabled) end
-    if mobBtnRefs.carrySpeed then mobBtnRefs.carrySpeed(carrySpeedActive) end
-    if mobBtnRefs.lagger then mobBtnRefs.lagger(laggerModeEnabled) end
-    if mobBtnRefs.laggerCarry then mobBtnRefs.laggerCarry(laggerCarryActive) end
+local function mirrorTPTeleportDown()
+local character=LP.Character
+local rootPart=character and character:FindFirstChild(_HR)
+local humanoid=character and character:FindFirstChildOfClass(_HM)
+
+if not rootPart or not humanoid or humanoid.Health<=0 then
+return
 end
 
--- ============================================================
--- SAFE MODE
--- ============================================================
-local function safeModeGetCountdownLabel()
-    local ok, label = pcall(function()
-        local pg = LP:FindFirstChild("PlayerGui")
-        if not pg then return nil end
-        local top = pg:FindFirstChild("DuelsMachineTopFrame")
-        if not top then return nil end
-        local inner = top:FindFirstChild("DuelsMachineTopFrame") or top
-        local timer = inner:FindFirstChild("Timer", true)
-        if not timer then return nil end
-        return timer:FindFirstChild("Label") or timer:FindFirstChildWhichIsA("TextLabel")
-    end)
-    return (ok and label) or nil
+local now=tick()
+if now-mirrorTPLastTeleport<0.08 then
+return
 end
-local function safeModeCountdownNumber(text)
-    local t = tostring(text or ""):upper():gsub("^%s+", ""):gsub("%s+$", "")
-    if t == "GO" or t == "START" or t == "READY" then return true end
-    local n = tonumber(t)
-    return n ~= nil and n >= 0 and n <= 10
+
+mirrorTPLastTeleport=now
+pcall(function()
+doTpDown()
+end)
 end
-local function safeModeInDuelCountdown()
-    local label = safeModeGetCountdownLabel()
-    return label and safeModeCountdownNumber(label.Text) or false
+
+_RS.Heartbeat:Connect(function()
+if not _St.mirrorTPDownEnabled or not mirrorTPAimbotActive()then
+table.clear(mirrorTPPreviousY)
+return
 end
-local function safeModeHoldingBrainrot()
-    local ok, val = pcall(function() return LP:GetAttribute("Stealing") end)
-    if ok and val == true then return true end
-    local ok2, val2 = pcall(function() return LP:GetAttribute("AntiKick") end)
-    if ok2 and val2 == true then return true end
-    if brainrotDetected then return true end
-    local char = LP.Character
-    if not char then return false end
-    local ok3, val3 = pcall(function() return char:GetAttribute("Stealing") end)
-    if ok3 and val3 == true then return true end
-    for _, tool in ipairs(char:GetChildren()) do
-        if tool:IsA("Tool") then
-            local n = tool.Name:lower()
-            if n:find("brainrot") or n:find("skibidi") or n:find("toilet") then return true end
-        end
+
+for _,player in ipairs(_PL:GetPlayers())do
+if player~=LP and player.Character then
+local enemyRoot=player.Character:FindFirstChild(_HR)
+
+if enemyRoot then
+local currentY=enemyRoot.Position.Y
+local previousY=mirrorTPPreviousY[player.UserId]
+
+if previousY and previousY-currentY>=MIRROR_TP_DROP_THRESHOLD then
+pcall(mirrorTPTeleportDown)
+table.clear(mirrorTPPreviousY)
+return
+end
+
+mirrorTPPreviousY[player.UserId]=currentY
+end
+end
+end
+end)
+
+startAutoTpDown=function()
+if Conns.autoTpDown then
+Conns.autoTpDown:Disconnect()
+Conns.autoTpDown=nil
+end
+Conns.autoTpDown=_RS.Heartbeat:Connect(function()
+if not _St.autoTpDownEnabled then return end
+local c=LP.Character
+local root=c and c:FindFirstChild("HumanoidRootPart")
+if not root then return end
+if root.Position.Y>=math.abs(_St.tpDownHeight)then
+root.CFrame=CFrame.new(root.Position.X,-8.80,root.Position.Z)
+_stopWalkLinearVelocity(root);_pulseNamedVectorLinearVelocity(root,"VampireBrake",Vector3.zero,0.12);root.AssemblyAngularVelocity=Vector3.zero
+end
+end)
+end
+stopAutoTpDown=function()
+_St.autoTpDownEnabled=false
+if Conns.autoTpDown then
+Conns.autoTpDown:Disconnect()
+Conns.autoTpDown=nil
+end
+end
+end
+do
+local BAT_COUNTER_SLAP_LIST={"Bat","Slap","Iron Slap","Gold Slap","Diamond Slap","Emerald Slap","Ruby Slap","Dark Matter Slap","Flame Slap","Nuclear Slap","Galaxy Slap","Glitched Slap"}
+local function findBatForCounter()
+local c=LP.Character;if not c then return nil end;local bp=LP:FindFirstChildOfClass("Backpack");for _,name in ipairs(BAT_COUNTER_SLAP_LIST)do local t=c:FindFirstChild(name)or(bp and bp:FindFirstChild(name));if t then return t end end
+for _,ch in ipairs(c:GetChildren())do if ch:IsA("Tool")and ch.Name:lower():find("bat")then return ch end end;if bp then for _,ch in ipairs(bp:GetChildren())do if ch:IsA("Tool")and ch.Name:lower():find("bat")then return ch end end end
+return nil
+end
+local function swingBatForCounter(bat,char)
+local hum2=char:FindFirstChildOfClass(_HM);if bat.Parent~=char then if hum2 then pcall(function()hum2:EquipTool(bat)end)end;_tw(0.05)end;local remote=bat:FindFirstChildOfClass("RemoteEvent")or bat:FindFirstChildOfClass("RemoteFunction")
+if remote and remote:IsA("RemoteEvent")then
+pcall(function()remote:FireServer()end);_tw(0.15);pcall(function()remote:FireServer()end)
+else pcall(function()bat:Activate()end);_tw(0.15);pcall(function()bat:Activate()end)end
+end
+local Conns_batCounter=nil
+startBatCounter=function()
+if Conns_batCounter then return end
+local seenHit=_batHitSequence
+Conns_batCounter=game:GetService("RunService").Heartbeat:Connect(function()
+if not _St.autoSwingEnabled or(not _St.autoBatToggled and not _St.desyncAimbotEnabled)or not _St.batCounterEnabled or _batHitSequence==seenHit then return end;seenHit=_batHitSequence;if batCounterDebounce then return end;local char=LP.Character;if not char then return end;batCounterDebounce=true
+_ts(function()
+local bat=findBatForCounter();if bat then swingBatForCounter(bat,char)end;_tw(0.5);batCounterDebounce=false
+end)
+end)
+end
+stopBatCounter=function() if Conns_batCounter then Conns_batCounter:Disconnect();Conns_batCounter=nil end;batCounterDebounce=false end
+end
+do
+local BYPASS_SLAP_LIST={
+"Bat","Slap","Iron Slap","Gold Slap","Diamond Slap",
+"Emerald Slap","Ruby Slap","Dark Matter Slap","Flame Slap",
+"Nuclear Slap","Galaxy Slap","Glitched Slap"
+}
+local bypassHitCD=false;local bypassSwingCD=0.35;local bypassHitDist=8
+local function findBatV1()
+local char=LP.Character;if not char then return nil end;for _,name in ipairs(BYPASS_SLAP_LIST)do local t=char:FindFirstChild(name);if t and t:IsA("Tool")then return t end end;local bp=LP:FindFirstChild("Backpack")
+if bp then
+for _,name in ipairs(BYPASS_SLAP_LIST)do
+local t=bp:FindFirstChild(name)
+if t and t:IsA("Tool")then
+local hum=char:FindFirstChildOfClass(_HM);if hum then pcall(function()hum:EquipTool(t)end)end
+return t
+end
+end
+end
+for _,ch in ipairs(char:GetChildren())do
+if ch:IsA("Tool")and(ch.Name:lower():find("bat")or ch.Name:lower():find("slap"))then
+return ch
+end
+end
+return nil
+end
+local autoSwingLast=0
+
+_RS.Heartbeat:Connect(function()
+if not _St.autoSwingEnabled then return end
+if not _St.autoBatToggled and not _St.desyncAimbotEnabled then return end
+
+local now=tick()
+if now-autoSwingLast<0.08 then return end
+
+local character=LP.Character
+local humanoid=character and character:FindFirstChildOfClass(_HM)
+if not character or not humanoid or humanoid.Health<=0 then return end
+
+local bat=findBatV1()
+if not bat then return end
+
+if bat.Parent~=character then
+pcall(function()
+humanoid:EquipTool(bat)
+end)
+end
+
+autoSwingLast=now
+pcall(function()
+bat:Activate()
+end)
+end)
+
+local function trySwingV1()
+if bypassHitCD then return end;bypassHitCD=true
+pcall(function()
+local char=LP.Character
+if char then
+local bat=findBatV1()
+if bat then
+if bat.Parent~=char then local hum=char:FindFirstChildOfClass(_HM);if hum then pcall(function()hum:EquipTool(bat)end)end end
+pcall(function()bat:Activate()end)
+end
+end
+end)
+task.delay(bypassSwingCD,function()bypassHitCD=false end)
+end
+local function getClosestTargetV1()
+local root=LP.Character and LP.Character:FindFirstChild(_HR);if not root then return nil,_mh end;local closest,minDist=nil,_mh
+for _,plr in ipairs(_PL:GetPlayers())do
+if plr~=LP and plr.Character then
+local tRoot=plr.Character:FindFirstChild(_HR);local hum=plr.Character:FindFirstChildOfClass(_HM);if tRoot and hum and hum.Health>0 then local dist=(tRoot.Position-root.Position).Magnitude;if dist<minDist then minDist=dist;closest=tRoot end end
+end
+end
+return closest,minDist
+end
+local function startBatAimbotV1()
+if Conns.batAimbot then Conns.batAimbot:Disconnect()end;local hum0=LP.Character and LP.Character:FindFirstChildOfClass(_HM);if hum0 then hum0.AutoRotate=false end
+Conns.batAimbot=_RS.RenderStepped:Connect(function(dt)
+if not _St.autoBatToggled then return end;local char=LP.Character;if not char then return end;local root=char:FindFirstChild(_HR);if not root then return end;local hum=char:FindFirstChildOfClass(_HM);if not hum then return end;if not char:FindFirstChildOfClass("Tool")then local bat=findBatV1();if bat then pcall(function()hum:EquipTool(bat)end)end end
+local target,targetDist=getClosestTargetV1();if not target then _setNamedVectorLinearVelocity(root,"VampireBat",Vector3.zero);return end;local myPos=root.Position;local targetPos=target.Position;local direction=targetPos-myPos;local flatDir=_V3(direction.X,0,direction.Z);if flatDir.Magnitude>0 then flatDir=flatDir.Unit else flatDir=Vector3.zero end;local chaseSpeed=_St.autoBatSpeed
+local desiredHeight=targetPos.Y+3.7;local yVel=(desiredHeight-myPos.Y)*19.5;if hum.FloorMaterial~=Enum.Material.Air then yVel=_mx(yVel,13)end;yVel=_mc(yVel,-70,110);local safeHorizontal,wallBlocked=_resolveCollisionHorizontal(root,_V3(flatDir.X*chaseSpeed,0,flatDir.Z*chaseSpeed),dt);local desiredVel=_V3(safeHorizontal.X,yVel,safeHorizontal.Z);local batLV=_getNamedVectorLinearVelocity(root,"VampireBat");if batLV then local nextVelocity=wallBlocked and desiredVel or batLV.VectorVelocity:Lerp(desiredVel,0.8);_setNamedVectorLinearVelocity(root,"VampireBat",nextVelocity)end;local toTarget=targetPos-myPos
+if toTarget.Magnitude>0.1 then
+local goalCF=CFrame.lookAt(myPos,targetPos);local diffCF=root.CFrame:Inverse()*goalCF;local rx,ry,rz=diffCF:ToEulerAnglesXYZ();rx=_mc(rx,-2.5,2.5);ry=_mc(ry,-2.5,2.5);rz=_mc(rz,-2.5,2.5);root.AssemblyAngularVelocity=root.CFrame:VectorToWorldSpace(wallBlocked and _V3(0,ry*42,0)or _V3(rx*42,ry*42,rz*42))
+end
+if _St.autoSwingEnabled and targetDist<=bypassHitDist then trySwingV1()end
+end)
+end
+local function stopBatAimbotV1()
+if Conns.batAimbot then Conns.batAimbot:Disconnect();Conns.batAimbot=nil end;local c=LP.Character;local root=c and c:FindFirstChild(_HR);if root then _stopNamedVectorLinearVelocity(root,"VampireBat");_pulseNamedVectorLinearVelocity(root,"VampireBrake",Vector3.zero,0.12);root.AssemblyAngularVelocity=Vector3.zero end;local hum2=c and c:FindFirstChildOfClass(_HM)
+if hum2 then
+hum2.AutoRotate=true;hum2.PlatformStand=false
+pcall(function()hum2:ChangeState(_HST.GettingUp)end)
+end
+bypassHitCD=false
+end
+local circleLastTargetPos,circleTargetVel;local circleOrigWalkSpeed,circleOrigJumpPower;local circlePredSphere
+local function circleGetNearest()
+local char=LP.Character;if not char then return nil end;local root=char:FindFirstChild(_HR);if not root then return nil end;local myPos=root.Position;local nearest,bestDist=nil,_mh
+for _,p in ipairs(_PL:GetPlayers())do
+if p~=LP and p.Character then
+local oRoot=p.Character:FindFirstChild(_HR);if oRoot then local d=(myPos-oRoot.Position).Magnitude;if d<bestDist then bestDist=d;nearest=p end end
+end
+end
+return nearest
+end
+local function circleCreateSphere()
+if circlePredSphere then circlePredSphere:Destroy()end;circlePredSphere=_I("Part");circlePredSphere.Shape=Enum.PartType.Ball;circlePredSphere.Size=_V3(2,2,2);circlePredSphere.Anchored=true;circlePredSphere.CanCollide=false;circlePredSphere.Material=Enum.Material.Neon;circlePredSphere.Color=_C(0,150,255);circlePredSphere.Transparency=1;circlePredSphere.Parent=workspace
+return circlePredSphere
+end
+local function startBatAimbotV2()
+if Conns.batAimbot then Conns.batAimbot:Disconnect()end;local char=LP.Character;if not char then return end;local hum=char:FindFirstChildOfClass(_HM);local root=char:FindFirstChild(_HR)
+if not hum or not root then return end;circleOrigWalkSpeed=hum.WalkSpeed;circleOrigJumpPower=hum.JumpPower;hum.WalkSpeed=0;hum.JumpPower=0;if not circlePredSphere then circleCreateSphere()end;circleLastTargetPos=nil;circleTargetVel=nil
+Conns.batAimbot=_RS.RenderStepped:Connect(function(dt)
+if not _St.autoBatToggled then return end;local ch=LP.Character;if not ch then return end;local rt=ch:FindFirstChild(_HR);if not rt then return end;local hm=ch:FindFirstChildOfClass(_HM);if not hm then return end;local targetPlr=circleGetNearest();if not targetPlr or not targetPlr.Character then _setNamedVectorLinearVelocity(rt,"VampireBat",Vector3.zero);return end;local tRoot=targetPlr.Character:FindFirstChild(_HR);if not tRoot then _setNamedVectorLinearVelocity(rt,"VampireBat",Vector3.zero);return end
+local tPos=tRoot.Position;local myPos=rt.Position;if circleLastTargetPos then circleTargetVel=(tPos-circleLastTargetPos)/dt end;circleLastTargetPos=tPos;local shiftLock=LP.CameraMode==Enum.CameraMode.LockFirstPerson;hm.AutoRotate=shiftLock;local predictionVelocity=circleTargetVel or Vector3.zero;local predictionAllowed=_readRootVelocity(tRoot).Magnitude<180;local predPos=tPos+(predictionAllowed and predictionVelocity*0.22 or Vector3.zero)
+if not shiftLock then
+local toTarget=predPos-myPos
+if toTarget.Magnitude>0.1 then
+local lookDir=toTarget.Unit;local curLook=rt.CFrame.LookVector;local axis=curLook:Cross(lookDir);local angle=_mas(_mc(axis.Magnitude,-1,1))
+if axis.Magnitude>0.01 then
+rt.AssemblyAngularVelocity=axis.Unit*angle*80
+else
+rt.AssemblyAngularVelocity=Vector3.zero
+end
+end
+else
+rt.AssemblyAngularVelocity=Vector3.zero
+end
+local dir=predPos-myPos
+if dir.Magnitude>1 then
+local wanted=dir.Unit*_St.autoBatSpeed;local safeHorizontal=_resolveCollisionHorizontal(rt,_V3(wanted.X,0,wanted.Z),dt);_setNamedVectorLinearVelocity(rt,"VampireBat",_V3(safeHorizontal.X,wanted.Y,safeHorizontal.Z))
+else
+local batLV=_getNamedVectorLinearVelocity(rt,"VampireBat");_setNamedVectorLinearVelocity(rt,"VampireBat",_V3(0,batLV and batLV.VectorVelocity.Y*0.5 or 0,0))
+end
+local swingDist=(tPos-myPos).Magnitude;if _St.autoSwingEnabled and swingDist<=bypassHitDist then trySwingV1()end
+end)
+end
+local function stopBatAimbotV2()
+if Conns.batAimbot then Conns.batAimbot:Disconnect();Conns.batAimbot=nil end;if circlePredSphere then circlePredSphere:Destroy();circlePredSphere=nil end;local c=LP.Character
+if c then
+local hm=c:FindFirstChildOfClass(_HM);if hm then hm.AutoRotate=true;if circleOrigWalkSpeed then hm.WalkSpeed=circleOrigWalkSpeed end;if circleOrigJumpPower then hm.JumpPower=circleOrigJumpPower end;circleOrigWalkSpeed=nil;circleOrigJumpPower=nil end;local rt=c:FindFirstChild(_HR);if rt then _stopNamedVectorLinearVelocity(rt,"VampireBat");_pulseNamedVectorLinearVelocity(rt,"VampireBrake",Vector3.zero,0.12);rt.AssemblyAngularVelocity=Vector3.zero end
+end
+circleLastTargetPos=nil;circleTargetVel=nil
+end
+local v3Aim={target=nil,lastPosition=nil,velocity=Vector3.zero,intended=Vector3.zero}
+local function startBatAimbotV3()
+if Conns.batAimbot then Conns.batAimbot:Disconnect();Conns.batAimbot=nil end;local char=LP.Character;if not char then return end;local hum=char:FindFirstChildOfClass(_HM);local root=char:FindFirstChild(_HR)
+if not hum or not root then return end
+v3Aim.target=nil;v3Aim.lastPosition=nil;v3Aim.velocity=Vector3.zero;v3Aim.intended=Vector3.zero;hum.AutoRotate=false
+Conns.batAimbot=_RS.RenderStepped:Connect(function(dt)
+if not _St.autoBatToggled then if Conns.batAimbot then Conns.batAimbot:Disconnect();Conns.batAimbot=nil end;return end
+local ch=LP.Character;local rt=ch and ch:FindFirstChild(_HR);local hm=ch and ch:FindFirstChildOfClass(_HM);if not rt or not hm or hm.Health<=0 then return end
+hm.AutoRotate=false
+local targetPlr=circleGetNearest();local tCh=targetPlr and targetPlr.Character;local tRoot=tCh and tCh:FindFirstChild(_HR);local tHum=tCh and tCh:FindFirstChildOfClass(_HM)
+if not tRoot or not tHum or tHum.Health<=0 then v3Aim.target=nil;v3Aim.lastPosition=nil;v3Aim.velocity=Vector3.zero;hm.AutoRotate=true;rt.AssemblyAngularVelocity=Vector3.zero;return end
+if v3Aim.target~=tRoot then v3Aim.target=tRoot;v3Aim.lastPosition=tRoot.Position;v3Aim.velocity=Vector3.zero end
+local safeDt=math.max(tonumber(dt)or 1/60,1/240);local tPos=tRoot.Position;local measured=(tPos-v3Aim.lastPosition)/safeDt
+if measured.Magnitude>150 then measured=measured.Unit*150 end
+local hv=Vector3.new(measured.X,0,measured.Z);if hv.Magnitude>80 then hv=hv.Unit*80;measured=Vector3.new(hv.X,measured.Y,hv.Z)end
+v3Aim.velocity=v3Aim.velocity:Lerp(measured,0.35);v3Aim.lastPosition=tPos
+local motion=v3Aim.velocity;local leadTime=math.clamp(motion.Magnitude/130,0.04,0.12);local hLead=Vector3.new(motion.X,0,motion.Z)*leadTime
+if hLead.Magnitude>4 then hLead=hLead.Unit*4 end
+local predicted=tPos+hLead+Vector3.new(0,math.clamp(motion.Y*leadTime,-2,2),0);local myPos=rt.Position;local toTarget=predicted-myPos
+if toTarget.Magnitude>0.01 then
+local look=rt.CFrame.LookVector;local axis=look:Cross(toTarget.Unit);local angle=math.acos(math.clamp(look:Dot(toTarget.Unit),-1,1))
+if axis.Magnitude<=0.01 and angle>1 then axis=rt.CFrame.UpVector end
+if axis.Magnitude>0.01 then rt.AssemblyAngularVelocity=axis.Unit*math.min(angle*80,120)else rt.AssemblyAngularVelocity=Vector3.zero end
+end
+if toTarget.Magnitude>1 then
+local speed=math.clamp(tonumber(_St.autoBatSpeed)or 58,1,120);local desired=motion+toTarget*10;if desired.Magnitude>speed then desired=desired.Unit*speed end
+rt.AssemblyLinearVelocity=desired;v3Aim.intended=desired
+else
+local y=rt.AssemblyLinearVelocity.Y*0.5;rt.AssemblyLinearVelocity=Vector3.new(0,y,0);v3Aim.intended=Vector3.new(0,y,0)
+end
+local vel=rt.AssemblyLinearVelocity;if math.abs(vel.X)>350 or math.abs(vel.Z)>350 then rt.AssemblyLinearVelocity=v3Aim.intended end
+local swingDist=(tPos-myPos).Magnitude;if _St.autoSwingEnabled and swingDist<=bypassHitDist then trySwingV1()end
+end)
+end
+local function stopBatAimbotV3()
+if Conns.batAimbot then Conns.batAimbot:Disconnect();Conns.batAimbot=nil end
+local function recover()
+local c=LP.Character;if not c then return end;local hm=c:FindFirstChildOfClass(_HM);local rt=c:FindFirstChild(_HR)
+if rt then pcall(function()local y=rt.AssemblyLinearVelocity.Y;if y>40 then y=20 elseif y<-80 then y=-40 end;rt.AssemblyLinearVelocity=Vector3.new(0,y*0.35,0);rt.AssemblyAngularVelocity=Vector3.zero end)end
+if hm then pcall(function()hm.AutoRotate=true;hm.PlatformStand=false;local st=hm:GetState();if st==Enum.HumanoidStateType.Physics or st==Enum.HumanoidStateType.Ragdoll or st==Enum.HumanoidStateType.FallingDown or st==Enum.HumanoidStateType.Flying then hm:ChangeState(Enum.HumanoidStateType.GettingUp)end end)end
+end
+recover();_td(function()_tw();recover()end)
+v3Aim.target=nil;v3Aim.lastPosition=nil;v3Aim.velocity=Vector3.zero;v3Aim.intended=Vector3.zero
+end
+startBatAimbot=function(_droppedAlready)
+if not _droppedAlready and isHoldingBrainrot and isHoldingBrainrot()then
+if _St.safeModeEnabled then _St.autoBatToggled=false;if setAutoBat then setAutoBat(false)end;if _sbr and _sbr.aimbot then _sbr.aimbot.setOn(false)end;return end
+if _St.dropBrainrotMode then if runDropBrainrot then pcall(runDropBrainrot)end;_td(function()_tw(0.22);if _St.autoBatToggled then startBatAimbot(true)end end);return end
+end
+if _St.autoBatVersion=="v3"then
+startBatAimbotV3()
+elseif _St.autoBatVersion=="v2"then
+startBatAimbotV2()
+else
+startBatAimbotV1()
+end
+end
+stopBatAimbot=function()
+if _St.autoBatVersion=="v3"then
+stopBatAimbotV3()
+elseif _St.autoBatVersion=="v2"then
+stopBatAimbotV2()
+else
+stopBatAimbotV1()
+end
+end
+end
+do
+local _desyncCooldown=false
+local function desyncGetBat()
+local char=LP.Character;if not char then return nil end;local tool=char:FindFirstChild("Bat");if tool then return tool end;local bp=LP:FindFirstChild("Backpack");if bp then tool=bp:FindFirstChild("Bat");if tool then tool.Parent=char;return tool end end
+return nil
+end
+local function desyncTryHit()
+if _desyncCooldown then return end;_desyncCooldown=true
+pcall(function()
+local bat=desyncGetBat();if bat then bat:Activate();local ev=bat:FindFirstChildWhichIsA("RemoteEvent");if ev then ev:FireServer()end end
+end)
+task.delay(0.08,function()_desyncCooldown=false end)
+end
+local function desyncGetClosest()
+if not hrp then return nil,_mh end;local cp,cd=nil,_mh
+for _,p in pairs(_PL:GetPlayers())do
+if p~=LP and p.Character then
+local tr=p.Character:FindFirstChild(_HR);if tr and tr.Position.Y>-30 then local d=(hrp.Position-tr.Position).Magnitude;if d<cd then cd=d;cp=p end end
+end
+end
+return cp,cd
+end
+startDesyncAimbot=function(_droppedAlready)
+if not _droppedAlready and isHoldingBrainrot and isHoldingBrainrot()then
+if _St.safeModeEnabled then _St.desyncAimbotEnabled=false;if setDesyncAimbot then setDesyncAimbot(false)end;if _sbr and _sbr.tpDesync then _sbr.tpDesync.setOn(false)end;return end
+if _St.dropBrainrotMode then if runDropBrainrot then pcall(runDropBrainrot)end;_td(function()_tw(0.22);if _St.desyncAimbotEnabled then startDesyncAimbot(true)end end);return end
+end
+if Conns.desyncAimbot then return end
+Conns.desyncAimbot=game:GetService("RunService").Heartbeat:Connect(function()
+if not(_St.desyncAimbotEnabled and h and hrp)then return end;local target=desyncGetClosest()
+local locked=false
+if target and target.Character then
+local tr=target.Character:FindFirstChild(_HR)
+if tr and tr.Position.Y>-30 then
+locked=true
+if sethiddenproperty then
+pcall(function()sethiddenproperty(hrp,"PhysicsRepRootPart",tr)end)
+end
+local targetPos=tr.Position+_V3(0,0.9,0);if(hrp.Position-targetPos).Magnitude>8 then hrp.CFrame=_CF(targetPos)end;local cam=workspace.CurrentCamera;if cam then cam.CFrame=_CF(cam.CFrame.Position,tr.Position)end;desyncTryHit()
+end
+end
+if not locked and sethiddenproperty then
+pcall(function()sethiddenproperty(hrp,"PhysicsRepRootPart",hrp)end)
+end
+end)
+end
+stopDesyncAimbot=function() if Conns.desyncAimbot then Conns.desyncAimbot:Disconnect();Conns.desyncAimbot=nil end;_desyncCooldown=false;if sethiddenproperty and hrp then pcall(function()sethiddenproperty(hrp,"PhysicsRepRootPart",hrp)end)end end
+end
+function _VH_forceAimbotOff() if _St.autoBatToggled then _St.autoBatToggled=false;if setAutoBat then setAutoBat(false)end;if _sbr and _sbr.aimbot then _sbr.aimbot.setOn(false)end;stopBatAimbot() end end
+function _VH_forceDesyncOff() if _St.desyncAimbotEnabled then _St.desyncAimbotEnabled=false;if setDesyncAimbot then setDesyncAimbot(false)end;if _sbr and _sbr.tpDesync then _sbr.tpDesync.setOn(false)end;stopDesyncAimbot() end end
+do
+local function findMedusa()
+local char=LP.Character;if not char then return nil end;for _,tool in ipairs(char:GetChildren())do if tool:IsA("Tool")then local tn=tool.Name:lower();if tn:find("medusa")or tn:find("head")or tn:find("stone")then return tool end end end;local bp2=LP:FindFirstChild("Backpack")
+if bp2 then for _,tool in ipairs(bp2:GetChildren())do
+if tool:IsA("Tool")then local tn=tool.Name:lower();if tn:find("medusa")or tn:find("head")or tn:find("stone")then return tool end end
+end end
+return nil
+end
+local function useMedusaCounter()
+if _St.medusaDebounce then return end;if tick()-_St.medusaLastUsed<MEDUSA_COOLDOWN then return end;local char=LP.Character;if not char then return end;_St.medusaDebounce=true
+local med=findMedusa();if not med then _St.medusaDebounce=false;return end;if med.Parent~=char then local hum2=char:FindFirstChildOfClass(_HM);if hum2 then hum2:EquipTool(med)end end;pcall(function()med:Activate()end) _St.medusaLastUsed=tick();_St.medusaDebounce=false end
+local function onAnchorChanged(part)
+return part:GetPropertyChangedSignal("Anchored"):Connect(function()
+if part.Anchored and part.Transparency==1 then if _St.medusaCounterEnabled then useMedusaCounter()end;if _St.resetBeforeMedEnabled then instaReset()end end
+end)
+end
+setupMedusaCounter=function(char)
+stopMedusaCounter();if not char then return end;for _,part in ipairs(char:GetDescendants())do if part:IsA("BasePart")then _ti(Conns.anchor,onAnchorChanged(part))end end
+_ti(Conns.anchor,char.DescendantAdded:Connect(function(part)
+if part:IsA("BasePart")then _ti(Conns.anchor,onAnchorChanged(part))end
+end))
+end
+stopMedusaCounter=function() for _,c in pairs(Conns.anchor)do pcall(function()c:Disconnect()end)end;Conns.anchor={} end
+end
+local leftWaypoints={
+_V3(-475.25999755859375,-9.140000343322754,92.94999694824219),
+_V3(-485.0200134277344,-7.889999866485596,93.62000274658203),
+_V3(-477.010009765625,-8.930000305175781,93.06999969482422),
+_V3(-475.2699890136719,-6.579999923706055,21.549999237060547),
+}
+local rightWaypoints={
+_V3(-475.2299865722656,-9.010000228881836,28.510000228881836),
+_V3(-485.0299987792969,-7.889999866485596,27.790000915527344),
+_V3(-476.9200134277344,-8.970000267028809,28.030000686645508),
+_V3(-476.17999267578125,-6.099999904632568,97.7300033569336),
+}
+local ARRIVAL_DISTANCE=1;local CHECKPOINT_3_WAIT=0.1
+local _autoFacingHum,_autoFacingRestore=nil,nil;local _autoFacingToken=0
+local function _lockAutoFacing()
+_autoFacingToken=_autoFacingToken+1;local char=LP.Character;local hum=char and char:FindFirstChildOfClass(_HM);if not hum then return end
+if _autoFacingHum~=hum then if _autoFacingHum and _autoFacingHum.Parent and _autoFacingRestore~=nil then _autoFacingHum.AutoRotate=_autoFacingRestore end;_autoFacingHum=hum;_autoFacingRestore=hum.AutoRotate end;hum.AutoRotate=false
+end
+local function _releaseAutoFacing()
+_autoFacingToken=_autoFacingToken+1;local token=_autoFacingToken;local hum=_autoFacingHum;local restore=_autoFacingRestore
+_td(function()
+if token~=_autoFacingToken or hum~=_autoFacingHum then return end
+if hum and hum.Parent then local root=hum.Parent:FindFirstChild(_HR);if root then root.AssemblyAngularVelocity=Vector3.zero end;hum.AutoRotate=(restore==nil)and true or restore end;_autoFacingHum=nil;_autoFacingRestore=nil
+end)
+end
+local _walkLV=nil;local _walkLVRoot=nil
+local function _getWalkLinearVelocity(root)
+    if not _isAliveRoot(root)then return nil end
+    if _walkLVRoot~=root or not(_walkLV and _walkLV.Parent==root) then
+        if _walkLV and _walkLV.Parent then pcall(function()_walkLV.Enabled=false;_walkLV:Destroy()end) end
+        local watt=root:FindFirstChild("VampireWalkAttachment")
+        if not(watt and watt:IsA("Attachment")) then watt=_I("Attachment");watt.Name="VampireWalkAttachment";watt.Parent=root end
+        local wlv=root:FindFirstChild("VampireWalkLinearVelocity")
+        if not(wlv and wlv:IsA("LinearVelocity")) then wlv=_I("LinearVelocity");wlv.Name="VampireWalkLinearVelocity";wlv.Parent=root end
+        wlv.Attachment0=watt;wlv.RelativeTo=Enum.ActuatorRelativeTo.World;wlv.VelocityConstraintMode=Enum.VelocityConstraintMode.Plane;wlv.PrimaryTangentAxis=_V3(1,0,0);wlv.SecondaryTangentAxis=_V3(0,0,1);pcall(function()wlv.ForceLimitsEnabled=false end);wlv.PlaneVelocity=Vector2.zero;wlv.Enabled=true
+        _walkLV=wlv;_walkLVRoot=root
     end
-    return false
+    return _walkLV
 end
-local function safeModeIsLocked()
-    if not safeModeEnabled then return false end
-    return safeModeInDuelCountdown() or safeModeHoldingBrainrot()
-end
-local function safeModeForceStop(reason)
-    if autoBatEnabled then
-        autoBatEnabled=false
-        if stopBatAimbot then pcall(stopBatAimbot) end
-        if autoBatSetVisual then autoBatSetVisual(false) end
-        if mobBtnRefs and mobBtnRefs.autoBat then mobBtnRefs.autoBat(false) end
-    end
-    if autoLeftEnabled then
-        autoLeftEnabled=false
-        if stopAutoLeft then pcall(stopAutoLeft) end
-        if autoLeftSetVisual then autoLeftSetVisual(false) end
-        if mobBtnRefs and mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(false) end
-    end
-    if autoRightEnabled then
-        autoRightEnabled=false
-        if stopAutoRight then pcall(stopAutoRight) end
-        if autoRightSetVisual then autoRightSetVisual(false) end
-        if mobBtnRefs and mobBtnRefs.autoRight then mobBtnRefs.autoRight(false) end
-    end
-end
-local function safeModeTryStart()
+local function _checkRoofCollision(root,dt)
+    local char=LP.Character;if not(char and root and root.Parent)then return false end
+    local oldRoofLV=root:FindFirstChild("VampireRoofLinearVelocity");if oldRoofLV then pcall(function()oldRoofLV.Enabled=false;oldRoofLV:Destroy()end)end
+    local oldRoofAttachment=root:FindFirstChild("VampireRoofAttachment");if oldRoofAttachment then pcall(function()oldRoofAttachment:Destroy()end)end
+    _moveCollisionParams.FilterDescendantsInstances={char}
+    local upwardSpeed=math.max(_readRootVelocity(root).Y,0)
+    if upwardSpeed<=0.25 then return false end
+    local frameTime=math.clamp(dt or(1/60),1/240,1/15)
+    local roofDistance=3.05+math.min(upwardSpeed*frameTime,0.9)
+    local roofHit=workspace:Raycast(root.Position,_V3(0,roofDistance,0),_moveCollisionParams)
+    if not roofHit then return false end
+    local hum=char:FindFirstChildOfClass(_HM)
+    if hum then hum.Jump=false end
+    if root:FindFirstChild("VampireInfJumpLinearVelocity")then _stopNamedVectorLinearVelocity(root,"VampireInfJump")end
+    if root:FindFirstChild("VampireStepLinearVelocity")then _stopNamedVectorLinearVelocity(root,"VampireStep")end
     return true
 end
-local function enableSafeMode() safeModeEnabled = false end
-local function disableSafeMode() safeModeEnabled = false end
-safeModeEnabled = false
-antiKickEnabled = false
-_antiKickConns = {}
-enableAntiKick = function()
-    antiKickEnabled = false
-    brainrotDetected = false
+local function _stopWalkLinearVelocity(root)
+    if _walkLV and _walkLV.Parent then pcall(function()_walkLV.PlaneVelocity=Vector2.zero;_walkLV.Enabled=false;_walkLV:Destroy()end) end
+    _walkLV=nil;_walkLVRoot=nil
+    if root then local wlv=root:FindFirstChild("VampireWalkLinearVelocity");if wlv then pcall(function()wlv.Enabled=false;wlv:Destroy()end) end end
 end
-disableAntiKick = function()
-    antiKickEnabled = false
-    brainrotDetected = false
-    for _, c in ipairs(_antiKickConns) do pcall(function() c:Disconnect() end) end
-    _antiKickConns = {}
+local function _resolveAutoWalkHorizontal(root,desiredVelocity,dt)
+    _checkRoofCollision(root,dt)
+    local safeVelocity=_resolveCollisionHorizontal(root,desiredVelocity,dt)
+    return safeVelocity
 end
-
--- ============================================================
--- MAIN GUI
--- ============================================================
-local function buildGui()
-    clearPersistentConns()
-    pcall(createStealBar)
-    local th = getTheme()
-    local BG, BG2, ROW_BG, ROW_BORDER = th.BG, th.BG2, th.ROW_BG, th.ROW_BORDER
-    local WHITE, GRAY, INP = th.WHITE, th.GRAY, th.INP
-    local PINK, PINK2, PINK3 = th.ACCENT, th.ACCENT2, th.ACCENT3
-    local OFF, TAB_ACTIVE, TAB_INACT, SECT_LBL = th.OFF, th.ACCENT, th.GRAY, th.SECT
-    local animUI
-    pcall(function() if mainGuiRef then mainGuiRef:Destroy() end end)
-    mainGuiRef = nil
-    pcall(function() destroyOldGui("K7Duels") end)
-    pcall(function()
-        local cg=game:GetService("CoreGui")
-        local o=cg:FindFirstChild("K7Duels"); if o then o:Destroy() end
-        local pg=LP:FindFirstChild("PlayerGui")
-        if pg then local o2=pg:FindFirstChild("K7Duels"); if o2 then o2:Destroy() end end
-    end)
-    local gui=Instance.new("ScreenGui");gui.Name="K7Duels";gui.ResetOnSpawn=false;gui.DisplayOrder=10;gui.IgnoreGuiInset=true
-    parentGui(gui)
-    mainGuiRef = gui
-    local W, H = 300, 420
-    mainFrame=Instance.new("Frame",gui);mainFrame.Name="Main"
-    mainFrame.Size=UDim2.new(0,W,0,H);mainFrame.Position=UDim2.new(0.5,-W/2,0.5,-H/2)
-    mainFrame.BackgroundColor3=BG
-    mainFrame.BackgroundTransparency=0
-    mainFrame.BorderSizePixel=0;mainFrame.ClipsDescendants=true;mainFrame.ZIndex=5
-    Instance.new("UICorner",mainFrame).CornerRadius=UDim.new(0,12)
-    local mfStroke=Instance.new("UIStroke",mainFrame)
-    mfStroke.Color=Color3.fromRGB(0,0,0);mfStroke.Thickness=2;mfStroke.Transparency=0
-    local mainUiScale = Instance.new("UIScale", mainFrame)
-    mainUiScale.Name = "MainUIScale"
-    do
-        local s = tonumber(uiScale) or 0.80
-        if s < 0.5 then s = 0.5 elseif s > 2 then s = 2 end
-        uiScale = s
-        mainUiScale.Scale = s
-    end
-    local function applyMainUiScale(v)
-        local s = tonumber(v)
-        if not s then return false end
-        if s < 0.5 then s = 0.5 elseif s > 2 then s = 2 end
-        uiScale = s
-        if mainFrame and mainFrame.Parent then
-            local sc = mainFrame:FindFirstChild("MainUIScale")
-            if not sc then
-                sc = Instance.new("UIScale")
-                sc.Name = "MainUIScale"
-                sc.Parent = mainFrame
-            end
-            sc.Scale = s
-        end
-        return true
-    end
-    _G._K7ApplyMainUiScale = applyMainUiScale
-
-    local customBg = Instance.new("ImageLabel", mainFrame)
-    customBg.Name = "CustomBg"
-    customBg.Size = UDim2.fromScale(1, 1)
-    customBg.BackgroundTransparency = 1
-    customBg.ScaleType = Enum.ScaleType.Crop
-    customBg.ImageTransparency = 1
-    customBg.Visible = false
-    customBg.ZIndex = 1
-    Instance.new("UICorner", customBg).CornerRadius = UDim.new(0, 12)
-
-    local selectedBgId = "129700697019613"
-    local bgOpacity = 0.95
-    pcall(function()
-        if getgenv and type(getgenv()._K7SelectedBgId) == "string" and getgenv()._K7SelectedBgId ~= "" and getgenv()._K7SelectedBgId ~= "0" then
-            selectedBgId = getgenv()._K7SelectedBgId
-        elseif type(_G._K7SelectedBgId) == "string" and _G._K7SelectedBgId ~= "" and _G._K7SelectedBgId ~= "0" then
-            selectedBgId = _G._K7SelectedBgId
-        end
-        if getgenv and type(getgenv()._K7BgOpacity) == "number" then
-            bgOpacity = getgenv()._K7BgOpacity
-        elseif type(_G._K7BgOpacity) == "number" then
-            bgOpacity = _G._K7BgOpacity
-        end
-    end)
-    do
-        local hasBg = selectedBgId ~= "" and selectedBgId ~= "0"
-        if hasBg then
-            customBg.Image = "rbxassetid://" .. selectedBgId
-            customBg.ImageTransparency = math.clamp(1 - bgOpacity, 0.02, 0.4)
-            customBg.Visible = true
-            mainFrame.BackgroundTransparency = 0.8
-            task.spawn(function()
-                pcall(function()
-                    game:GetService("ContentProvider"):PreloadAsync({customBg.Image})
-                end)
-            end)
-        end
-    end
-    local headerRef, headerFixRef, tabBarRef, miniBtnRef = nil, nil, nil, nil
-    local function ensureBgImage(parent, cornerR)
-        if not parent then return nil end
-        local img = parent:FindFirstChild("CustomBgImg")
-        if not img then
-            img = Instance.new("ImageLabel")
-            img.Name = "CustomBgImg"
-            img.Size = UDim2.fromScale(1, 1)
-            img.BackgroundTransparency = 1
-            img.ScaleType = Enum.ScaleType.Crop
-            img.ZIndex = (parent.ZIndex or 1)
-            img.Visible = false
-            if cornerR then
-                Instance.new("UICorner", img).CornerRadius = UDim.new(0, cornerR)
-            end
-            img.Parent = parent
-        end
-        return img
-    end
-    local function setExtraBg(parent, hasBg, cornerR)
-        if not parent then return end
-        local img = ensureBgImage(parent, cornerR)
-        if hasBg then
-            img.Image = "rbxassetid://" .. selectedBgId
-            img.ImageTransparency = math.clamp(1 - bgOpacity, 0.02, 0.4)
-            img.Visible = true
-            if parent:IsA("GuiObject") then
-                parent.BackgroundTransparency = math.max(parent.BackgroundTransparency, 0.55)
-            end
-        else
-            img.Image = ""
-            img.ImageTransparency = 1
-            img.Visible = false
-        end
-    end
-    local function applyCustomBg(id, op)
-        selectedBgId = tostring(id or "")
-        bgOpacity = tonumber(op) or bgOpacity
-        local hasBg = selectedBgId ~= "" and selectedBgId ~= "0"
-        local rowT = hasBg and 0.55 or 0
-        local chromeT = hasBg and 0.65 or 0
-        local frameT = hasBg and 0.8 or 0
-        pcall(function()
-            if getgenv then
-                getgenv()._K7SelectedBgId = hasBg and selectedBgId or ""
-                getgenv()._K7BgOpacity = bgOpacity
-            end
-            _G._K7SelectedBgId = hasBg and selectedBgId or ""
-            _G._K7BgOpacity = bgOpacity
-        end)
-        if hasBg then
-            customBg.Image = "rbxassetid://" .. selectedBgId
-            customBg.ImageTransparency = math.clamp(1 - bgOpacity, 0.02, 0.4)
-            customBg.Visible = true
-            task.spawn(function()
-                pcall(function()
-                    game:GetService("ContentProvider"):PreloadAsync({customBg.Image})
-                end)
-            end)
-        else
-            customBg.Image = ""
-            customBg.ImageTransparency = 1
-            customBg.Visible = false
-        end
-        mainFrame.BackgroundTransparency = frameT
-        if headerRef then headerRef.BackgroundTransparency = chromeT end
-        if headerFixRef then headerFixRef.BackgroundTransparency = chromeT end
-        if tabBarRef then tabBarRef.BackgroundTransparency = chromeT end
-        if miniBtnRef then
-            local img = miniBtnRef:FindFirstChild("MiniCircle") and miniBtnRef.MiniCircle:FindFirstChild("MiniBg")
-            if img then
-                k7ApplyMiniLogo(img)
-            end
-        end
-        pcall(function()
-            local bar = stealBarFrame
-            if not bar or not bar.Parent then
-                local function findBar(root)
-                    if not root then return nil end
-                    local sg = root:FindFirstChild("K7InfoBar") or root:FindFirstChild("K7StealBar")
-                    if sg then return sg:FindFirstChild("K7StealBarFrame") or sg end
-                    return nil
-                end
-                bar = findBar(game:GetService("CoreGui"))
-                if not bar and _gethui then
-                    local h = nil
-                    pcall(function() h = _gethui() end)
-                    bar = findBar(h)
-                end
-                if not bar and LP then
-                    bar = findBar(LP:FindFirstChild("PlayerGui"))
-                end
-            end
-            if bar then
-                local solidBg, banner = nil, nil
-                for _, ch in ipairs(bar:GetChildren()) do
-                    if ch:IsA("Frame") then
-                        if ch:FindFirstChild("BannerLabel") or (type(ch.Name) == "string" and ch.Name:lower():find("banner")) then
-                            banner = ch
-                        elseif not solidBg then
-                            solidBg = ch
-                        end
-                    end
-                end
-                if solidBg then
-                    setExtraBg(solidBg, hasBg, 9)
-                    if hasBg then solidBg.BackgroundTransparency = 0.55 else solidBg.BackgroundTransparency = 0.08 end
-                else
-                    setExtraBg(bar, hasBg, 9)
-                end
-                if banner and banner:IsA("Frame") then
-                    setExtraBg(banner, hasBg, 9)
-                    if hasBg then banner.BackgroundTransparency = 0.5 else banner.BackgroundTransparency = 0.15 end
-                end
-            end
-        end)
-        pcall(function()
-            for _, f in ipairs(bgAwareFrames or {}) do
-                if f and f.Parent then
-                    f.BackgroundTransparency = rowT
-                end
-            end
-            for _, d in ipairs(mainFrame:GetDescendants()) do
-                if d:GetAttribute("BgAware") then
-                    d.BackgroundTransparency = rowT
-                elseif d:IsA("Frame") and d.Parent and d.Parent:GetAttribute("BgAware") then
-                    if d.BackgroundTransparency < 0.85 then
-                        d.BackgroundTransparency = hasBg and 0.35 or 0
-                    end
-                elseif (d:IsA("TextButton") or d:IsA("TextBox")) and d.Parent and d.Parent:GetAttribute("BgAware") then
-                    if d.BackgroundTransparency < 0.85 and d.Text ~= "X" and d.Text ~= "-" then
-                        d.BackgroundTransparency = hasBg and 0.3 or 0
-                    end
-                end
-            end
-        end)
-    end
-
-    local function dragHandle(handle)
-        local dn,ds,sp,di=false
-        handle.InputBegan:Connect(function(i)
-            if uiLocked then return end
-            if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then
-                dn=true;ds=i.Position;sp=mainFrame.Position
-                i.Changed:Connect(function() if i.UserInputState==Enum.UserInputState.End then dn=false end end)
-            end
-        end)
-        handle.InputChanged:Connect(function(i) if i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch then di=i end end)
-        trackConn(UIS.InputChanged:Connect(function(i)
-            if i==di and dn and not uiLocked then
-                mainFrame.Position=UDim2.new(sp.X.Scale,sp.X.Offset+(i.Position.X-ds.X),sp.Y.Scale,sp.Y.Offset+(i.Position.Y-ds.Y))
-            end
-        end))
-    end
-    pcall(function() applyCustomBg(selectedBgId, bgOpacity) end)
-    local headerH = 40
-    local header=Instance.new("Frame",mainFrame)
-    header.Name = "Header"
-    header.Size=UDim2.new(1,0,0,headerH)
-    header.BackgroundColor3=BG;header.BorderSizePixel=0;header.ZIndex=6
-    local headerUic=Instance.new("UICorner",header)
-    headerUic.CornerRadius=UDim.new(0,12)
-    headerRef = header
-    local headerFix=Instance.new("Frame",mainFrame)
-    headerFix.Name = "HeaderFix"
-    headerFix.Size=UDim2.new(1,0,0,14);headerFix.Position=UDim2.new(0,0,0,headerH-12)
-    headerFix.BackgroundColor3=BG;headerFix.BorderSizePixel=0;headerFix.ZIndex=5
-    headerFixRef = headerFix
-    pcall(function()
-        if type(applyCustomBg) == "function" then
-            applyCustomBg(selectedBgId, bgOpacity)
-        end
-    end)
-    local accentTick=Instance.new("Frame",header)
-    accentTick.Size=UDim2.new(0,3,0,16);accentTick.Position=UDim2.new(0,10,0.5,-8)
-    accentTick.BackgroundColor3=PINK;accentTick.BorderSizePixel=0;accentTick.ZIndex=8
-    Instance.new("UICorner",accentTick).CornerRadius=UDim.new(1,0)
-    local hDivider=Instance.new("Frame",mainFrame)
-    hDivider.Size=UDim2.new(1,-20,0,1);hDivider.Position=UDim2.new(0,10,0,headerH)
-    hDivider.BackgroundColor3=Color3.fromRGB(32,60,110);hDivider.BackgroundTransparency=0.35;hDivider.BorderSizePixel=0;hDivider.ZIndex=7
-    dragHandle(header)
-    local titleLbl=Instance.new("TextLabel",header)
-    titleLbl.Size=UDim2.new(1,-120,0,18);titleLbl.Position=UDim2.new(0,18,0,4)
-    titleLbl.BackgroundTransparency=1;titleLbl.Text="Visible Hub"
-    titleLbl.TextColor3=WHITE;titleLbl.Font=Enum.Font.GothamMedium
-    titleLbl.TextSize=13;titleLbl.TextXAlignment=Enum.TextXAlignment.Left;titleLbl.ZIndex=8
-    local discSmall=Instance.new("TextLabel",header)
-    discSmall.Size=UDim2.new(0,120,0,12);discSmall.Position=UDim2.new(0,18,0,22)
-    discSmall.BackgroundTransparency=1;discSmall.Text="Made By Scoom"
-    discSmall.TextColor3=Color3.fromRGB(120,155,205);discSmall.Font=Enum.Font.Gotham
-    discSmall.TextSize=9;discSmall.TextXAlignment=Enum.TextXAlignment.Left;discSmall.ZIndex=8
-    local pingFpsLbl=Instance.new("TextLabel",header)
-    pingFpsLbl.Size=UDim2.new(0,88,0,12);pingFpsLbl.Position=UDim2.new(1,-122,0,14)
-    pingFpsLbl.BackgroundTransparency=1;pingFpsLbl.Text="-- ms  ·  -- fps"
-    pingFpsLbl.TextColor3=Color3.fromRGB(110,150,200);pingFpsLbl.Font=Enum.Font.Code
-    pingFpsLbl.TextSize=9;pingFpsLbl.TextXAlignment=Enum.TextXAlignment.Right;pingFpsLbl.ZIndex=8
-    task.spawn(function()
-        local frames=0;local t0=tick()
-        while pingFpsLbl and pingFpsLbl.Parent do
-            frames=frames+1;local now=tick()
-            if now-t0>=0.5 then
-                local fps=math.floor(frames/(now-t0)+0.5)
-                local ms = (type(getPingMs)=="function" and getPingMs()) or 0
-                if ms <= 0 then
-                    pcall(function()
-                        local Stats = game:GetService("Stats")
-                        local network = Stats:FindFirstChild("Network") or Stats.Network
-                        local serverStats = network and (network:FindFirstChild("ServerStatsItem") or network.ServerStatsItem)
-                        local item = serverStats and (serverStats:FindFirstChild("Data Ping") or serverStats["Data Ping"])
-                        if item then
-                            local v = nil
-                            pcall(function() v = item:GetValue() end)
-                            if type(v) == "number" then ms = math.floor(v + 0.5)
-                            elseif type(v) == "string" then
-                                local num = tonumber((tostring(v):match("[%d%.]+")) or "")
-                                if num then ms = math.floor(num + 0.5) end
-                            end
-                        end
-                    end)
-                end
-                if ms <= 0 then
-                    pcall(function()
-                        local p = LP:GetNetworkPing()
-                        if type(p) == "number" and p > 0 then ms = math.floor((p * 1000) + 0.5) end
-                    end)
-                end
-                pingFpsLbl.Text = (ms > 0 and ms or "--") .. " ms  ·  " .. fps .. " fps"
-                frames=0;t0=now
-            end
-            task.wait()
-        end
-    end)
-    local closeBtn=Instance.new("TextButton",header)
-    closeBtn.Size=UDim2.new(0,22,0,22);closeBtn.Position=UDim2.new(1,-30,0.5,-11)
-    closeBtn.BackgroundColor3=Color3.fromRGB(20,42,76);closeBtn.BorderSizePixel=0
-    closeBtn.Text="–";closeBtn.TextColor3=Color3.fromRGB(180,205,235)
-    closeBtn.Font=Enum.Font.GothamMedium;closeBtn.TextSize=14;closeBtn.ZIndex=10
-    Instance.new("UICorner",closeBtn).CornerRadius=UDim.new(0,6)
-    local miniBtn=Instance.new("TextButton",gui)
-    miniBtn.Name="MiniFrame"
-    miniBtn.Size=UDim2.new(0,64,0,84)
-    miniBtn.Position=UDim2.new(0,16,0.5,-42)
-    miniBtn.BackgroundTransparency=1
-    miniBtn.BorderSizePixel=0
-    miniBtn.Text=""
-    miniBtn.AutoButtonColor=false
-    miniBtn.ZIndex=20
-    miniBtn.Visible=false
-    miniBtnRef = miniBtn
-
-    local MiniCircle=Instance.new("Frame",miniBtn)
-    MiniCircle.Name="MiniCircle"
-    MiniCircle.Size=UDim2.new(0,56,0,56)
-    MiniCircle.Position=UDim2.new(0.5,-28,0,0)
-    MiniCircle.BackgroundColor3=Color3.fromRGB(6,9,15)
-    MiniCircle.BorderSizePixel=0
-    MiniCircle.ZIndex=21
-    Instance.new("UICorner",MiniCircle).CornerRadius=UDim.new(1,0)
-    local miniStroke=Instance.new("UIStroke",MiniCircle)
-    miniStroke.Name="MiniStroke"
-    miniStroke.Color=Color3.fromRGB(0,0,0)
-    miniStroke.Thickness=2
-    miniStroke.Transparency=0
-    miniStroke.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-
-    local MiniBg=Instance.new("ImageLabel",MiniCircle)
-    MiniBg.Name="MiniBg"
-    MiniBg.Size=UDim2.new(1,0,1,0)
-    MiniBg.BackgroundTransparency=1
-    MiniBg.BorderSizePixel=0
-    MiniBg.ScaleType=Enum.ScaleType.Crop
-    MiniBg.ZIndex=22
-    Instance.new("UICorner",MiniBg).CornerRadius=UDim.new(1,0)
-
-    local MiniLabel=Instance.new("TextLabel",miniBtn)
-    MiniLabel.Name="MiniLabel"
-    MiniLabel.Size=UDim2.new(1,0,0,18)
-    MiniLabel.Position=UDim2.new(0,0,0,58)
-    MiniLabel.BackgroundTransparency=1
-    MiniLabel.Text="VISIBLE"
-    MiniLabel.TextColor3=Color3.fromRGB(0,190,255)
-    MiniLabel.Font=Enum.Font.GothamBlack
-    MiniLabel.TextSize=11
-    MiniLabel.TextStrokeTransparency=0.3
-    MiniLabel.TextStrokeColor3=Color3.fromRGB(0,0,0)
-    MiniLabel.ZIndex=23
-
-    k7ApplyMiniLogo(MiniBg)
-    pcall(function() if type(applyCustomBg)=="function" then applyCustomBg(selectedBgId, bgOpacity) end end)
-
-    miniBtn.MouseEnter:Connect(function()
-        TweenService:Create(miniStroke,TweenInfo.new(0.16),{Transparency=0,Color=Color3.fromRGB(0,0,0)}):Play()
-    end)
-    miniBtn.MouseLeave:Connect(function()
-        TweenService:Create(miniStroke,TweenInfo.new(0.18),{Transparency=0,Color=Color3.fromRGB(0,0,0)}):Play()
-    end)
-
-    do
-        local mdn,mds,msp,moved=false,nil,nil,false
-        miniBtn.InputBegan:Connect(function(i)
-            if uiLocked then return end
-            if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then
-                mdn=true;moved=false;mds=i.Position;msp=miniBtn.Position
-                i.Changed:Connect(function() if i.UserInputState==Enum.UserInputState.End then mdn=false end end)
-            end
-        end)
-        trackConn(UIS.InputChanged:Connect(function(i)
-            if mdn and not uiLocked and (i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch) then
-                local dx,dy=i.Position.X-mds.X,i.Position.Y-mds.Y
-                if math.abs(dx)+math.abs(dy)>4 then moved=true end
-                miniBtn.Position=UDim2.new(msp.X.Scale,msp.X.Offset+dx,msp.Y.Scale,msp.Y.Offset+dy)
-            end
-        end))
-        miniBtn:SetAttribute("K7MiniMoved",false)
-        miniBtn.MouseButton1Click:Connect(function()
-            if moved then moved=false; return end
-            mainFrame.Visible=true;miniBtn.Visible=false
-            TweenService:Create(mainFrame,TweenInfo.new(0.18,Enum.EasingStyle.Back,Enum.EasingDirection.Out),{Size=UDim2.new(0,W,0,H)}):Play()
-        end)
-    end
-    closeBtn.MouseButton1Click:Connect(function() mainFrame.Visible=false;miniBtn.Visible=true end)
-    local TAB_H = 30
-    local contentFrameY = headerH + TAB_H + 1
-    local contentH = H - contentFrameY
-    local tabBar = Instance.new("Frame", mainFrame)
-    tabBar.Name = "TabBar"
-    tabBar.Size = UDim2.new(1, 0, 0, TAB_H)
-    tabBar.Position = UDim2.new(0, 0, 0, headerH)
-    tabBar.BackgroundColor3 = BG
-    tabBar.BorderSizePixel = 0
-    tabBar.ZIndex = 9
-    tabBarRef = tabBar
-    pcall(function() if type(applyCustomBg)=="function" then applyCustomBg(selectedBgId, bgOpacity) end end)
-    local tabBarDivider = Instance.new("Frame", mainFrame)
-    tabBarDivider.Size = UDim2.new(1, -20, 0, 1)
-    tabBarDivider.Position = UDim2.new(0, 10, 0, headerH + TAB_H)
-    tabBarDivider.BackgroundColor3 = Color3.fromRGB(32,60,110)
-    tabBarDivider.BackgroundTransparency = 0.4
-    tabBarDivider.BorderSizePixel = 0
-    tabBarDivider.ZIndex = 10
-    local tabNames = {"Main", "Combat", "Visual", "Keybinds", "Settings"}
-    local tabPages = {}
-    local tabButtons = {}
-    local currentTab = "Main"
-    local function makePage(name)
-        local page = Instance.new("ScrollingFrame", mainFrame)
-        page.Name = "Page_" .. name
-        page.Size = UDim2.new(1, 0, 0, contentH)
-        page.Position = UDim2.new(0, 0, 0, contentFrameY)
-        page.BackgroundTransparency = 1
-        page.BorderSizePixel = 0
-        page.ScrollBarThickness = 2
-        page.ScrollBarImageColor3 = PINK3
-        page.CanvasSize = UDim2.new(0, 0, 0, 0)
-        page.AutomaticCanvasSize = Enum.AutomaticSize.Y
-        page.ScrollingDirection = Enum.ScrollingDirection.Y
-        page.Visible = false
-        page.ZIndex = 8
-        page.Active = true
-        page.ClipsDescendants = true
-        local ll = Instance.new("UIListLayout", page)
-        ll.SortOrder = Enum.SortOrder.LayoutOrder
-        ll.Padding = UDim.new(0, 0)
-        local pd = Instance.new("UIPadding", page)
-        pd.PaddingLeft = UDim.new(0, 12)
-        pd.PaddingRight = UDim.new(0, 12)
-        pd.PaddingTop = UDim.new(0, 6)
-        pd.PaddingBottom = UDim.new(0, 12)
-        return page
-    end
-    for _, name in ipairs(tabNames) do tabPages[name] = makePage(name) end
-    tabPages["Speed"] = tabPages["Main"]
-    tabPages["Auto"] = tabPages["Combat"]
-    tabPages["Visuals"] = tabPages["Visual"]
-    tabPages["Steal"] = tabPages["Combat"]
-    local function switchTab(name)
-        if not tabPages[name] then return end
-        currentTab = name
-        if tabLayoutMode == "None" then
-            for _, n in ipairs(tabNames) do
-                local page = tabPages[n]
-                if page then page.Visible = true end
-            end
-            return
-        end
-        for _, n in ipairs(tabNames) do
-            local page = tabPages[n]
-            if page then page.Visible = (n == name) end
-        end
-        for n, btn in pairs(tabButtons) do
-            local active = (n == name)
-            btn.TextColor3 = active and WHITE or Color3.fromRGB(130,155,195)
-            btn.BackgroundTransparency = 1
-            local underline = btn:FindFirstChild("Underline")
-            if underline then
-                underline.BackgroundTransparency = active and 0 or 1
-                underline.BackgroundColor3 = PINK
-            end
-        end
-    end
-    local tabBtnW = 1 / #tabNames
-    for i, name in ipairs(tabNames) do
-        local btn = Instance.new("TextButton", tabBar)
-        btn.Name = "Tab_" .. name
-        btn.Size = UDim2.new(tabBtnW, -2, 1, -2)
-        btn.Position = UDim2.new(tabBtnW * (i - 1), 1, 0, 1)
-        btn.BackgroundTransparency = 1
-        btn.BorderSizePixel = 0
-        btn.Text = name
-        btn.TextColor3 = Color3.fromRGB(130,155,195)
-        btn.Font = Enum.Font.GothamMedium
-        btn.TextSize = 11
-        btn.AutoButtonColor = false
-        btn.ZIndex = 11
-        local underline = Instance.new("Frame", btn)
-        underline.Name = "Underline"
-        underline.Size = UDim2.new(0.42, 0, 0, 2)
-        underline.Position = UDim2.new(0.29, 0, 1, -2)
-        underline.BackgroundColor3 = PINK
-        underline.BackgroundTransparency = 1
-        underline.BorderSizePixel = 0
-        underline.ZIndex = 12
-        Instance.new("UICorner", underline).CornerRadius = UDim.new(1, 0)
-        btn.Activated:Connect(function()
-            if _anyKeyListening then return end
-            switchTab(name)
-        end)
-        tabButtons[name] = btn
-    end
-    switchTab("Main")
-
-    local combinedScroll = Instance.new("ScrollingFrame", mainFrame)
-    combinedScroll.Name = "CombinedScroll"
-    combinedScroll.Size = UDim2.new(1, 0, 0, contentH)
-    combinedScroll.Position = UDim2.new(0, 0, 0, contentFrameY)
-    combinedScroll.BackgroundTransparency = 1
-    combinedScroll.BorderSizePixel = 0
-    combinedScroll.ScrollBarThickness = 2
-    combinedScroll.ScrollBarImageColor3 = PINK3
-    combinedScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
-    combinedScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
-    combinedScroll.ScrollingDirection = Enum.ScrollingDirection.Y
-    combinedScroll.Visible = false
-    combinedScroll.ZIndex = 8
-    combinedScroll.Active = true
-    combinedScroll.ClipsDescendants = true
-    combinedScroll.ElasticBehavior = Enum.ElasticBehavior.Never
-    combinedScroll.ScrollingEnabled = true
-    local combinedLay = Instance.new("UIListLayout", combinedScroll)
-    combinedLay.SortOrder = Enum.SortOrder.LayoutOrder
-    combinedLay.Padding = UDim.new(0, 4)
-    local combinedPad = Instance.new("UIPadding", combinedScroll)
-    combinedPad.PaddingLeft = UDim.new(0, 0)
-    combinedPad.PaddingRight = UDim.new(0, 0)
-    combinedPad.PaddingTop = UDim.new(0, 2)
-    combinedPad.PaddingBottom = UDim.new(0, 8)
-
-    local BASE_H = H
-    local BASE_W = W
-    local NONE_H = BASE_H
-    local NONE_W = 268
-    local SIDEBAR_W = 64
-    local SIDEBAR_BTN_H = 30
-    local SIDEBAR_BTN_GAP = 4
-    local _noneSizeConns = {}
-
-    local function setMainSize(w, h)
-        W, H = w, h
-        mainFrame.Size = UDim2.new(0, w, 0, h)
-        local pos = mainFrame.Position
-        mainFrame.Position = UDim2.new(0.5, -math.floor(w / 2), pos.Y.Scale, pos.Y.Offset)
-    end
-
-    local function clearNoneSizeConns()
-        for _, c in ipairs(_noneSizeConns) do
-            pcall(function() c:Disconnect() end)
-        end
-        table.clear(_noneSizeConns)
-    end
-
-    local function refreshCombinedCanvas()
-        if not combinedScroll or not combinedScroll.Parent then return end
-        local total = 8
-        for _, name in ipairs(tabNames) do
-            local page = tabPages[name]
-            if page and page.Parent == combinedScroll then
-                local lay = page:FindFirstChildOfClass("UIListLayout")
-                local h = 40
-                if lay then
-                    h = math.max(lay.AbsoluteContentSize.Y + 18, 40)
-                else
-                    h = math.max(page.AbsoluteSize.Y, 40)
-                end
-                page.Size = UDim2.new(1, 0, 0, h)
-                total = total + h + 6
-            end
-        end
-        combinedScroll.CanvasSize = UDim2.new(0, 0, 0, total + 12)
-    end
-
-    local function applyTabLayout(mode)
-        mode = mode or tabLayoutMode or "Top"
-        if mode ~= "Top" and mode ~= "Sidebar" and mode ~= "Bottom" and mode ~= "None" then
-            mode = "Top"
-        end
-        tabLayoutMode = mode
-        clearNoneSizeConns()
-
-        for i, name in ipairs(tabNames) do
-            local page = tabPages[name]
-            if page and page.Parent == combinedScroll then
-                page.Parent = mainFrame
-            end
-            if page then
-                page.ScrollingEnabled = true
-                page.AutomaticSize = Enum.AutomaticSize.None
-                page.ClipsDescendants = true
-                page.CanvasSize = UDim2.new(0, 0, 0, 0)
-                page.AutomaticCanvasSize = Enum.AutomaticSize.Y
-                local pad = page:FindFirstChildOfClass("UIPadding")
-                if pad then
-                    pad.PaddingLeft = UDim.new(0, 12)
-                    pad.PaddingRight = UDim.new(0, 12)
-                end
-            end
-            local btn = tabButtons[name]
-            if btn then
-                btn.TextSize = 11
-                btn.TextWrapped = false
-            end
-        end
-        combinedScroll.Visible = false
-        combinedScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
-
-        local nTabs = #tabNames
-        if mode == "None" then
-            setMainSize(NONE_W, NONE_H)
-            tabBar.Visible = false
-            tabBarDivider.Visible = false
-            combinedScroll.Visible = true
-            combinedScroll.Position = UDim2.new(0, 0, 0, headerH + 2)
-            combinedScroll.Size = UDim2.new(1, 0, 0, H - headerH - 4)
-            combinedScroll.ScrollingEnabled = true
-            combinedScroll.Active = true
-            combinedScroll.ScrollBarThickness = 3
-            for i, name in ipairs(tabNames) do
-                local page = tabPages[name]
-                if page then
-                    page.Parent = combinedScroll
-                    page.Visible = true
-                    page.ScrollingEnabled = false
-                    page.AutomaticCanvasSize = Enum.AutomaticSize.None
-                    page.CanvasSize = UDim2.new(0, 0, 0, 0)
-                    page.AutomaticSize = Enum.AutomaticSize.None
-                    page.Size = UDim2.new(1, 0, 0, 80)
-                    page.Position = UDim2.new(0, 0, 0, 0)
-                    page.LayoutOrder = i
-                    page.ClipsDescendants = false
-                    local pad = page:FindFirstChildOfClass("UIPadding")
-                    if pad then
-                        pad.PaddingLeft = UDim.new(0, 12)
-                        pad.PaddingRight = UDim.new(0, 12)
-                        pad.PaddingTop = UDim.new(0, 4)
-                        pad.PaddingBottom = UDim.new(0, 8)
-                    end
-                    local lay = page:FindFirstChildOfClass("UIListLayout")
-                    if lay then
-                        table.insert(_noneSizeConns, lay:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
-                            if tabLayoutMode == "None" then refreshCombinedCanvas() end
-                        end))
-                    end
-                end
-            end
-            task.defer(refreshCombinedCanvas)
-            task.delay(0.15, refreshCombinedCanvas)
-            task.delay(0.4, refreshCombinedCanvas)
-        elseif mode == "Sidebar" then
-            setMainSize(BASE_W, BASE_H)
-            tabBar.Visible = true
-            tabBarDivider.Visible = true
-            tabBar.Size = UDim2.new(0, SIDEBAR_W, 0, H - headerH - 4)
-            tabBar.Position = UDim2.new(0, 0, 0, headerH)
-            tabBarDivider.Size = UDim2.new(0, 1, 0, H - headerH - 8)
-            tabBarDivider.Position = UDim2.new(0, SIDEBAR_W, 0, headerH + 4)
-            for i, name in ipairs(tabNames) do
-                local btn = tabButtons[name]
-                if btn then
-                    btn.Size = UDim2.new(1, -8, 0, SIDEBAR_BTN_H)
-                    btn.Position = UDim2.new(0, 4, 0, 8 + (i - 1) * (SIDEBAR_BTN_H + SIDEBAR_BTN_GAP))
-                    btn.TextSize = 10
-                    btn.TextWrapped = true
-                    local underline = btn:FindFirstChild("Underline")
-                    if underline then
-                        underline.Size = UDim2.new(0, 2, 0.55, 0)
-                        underline.Position = UDim2.new(0, 0, 0.225, 0)
-                        underline.AnchorPoint = Vector2.new(0, 0)
-                    end
-                end
-                local page = tabPages[name]
-                if page then
-                    page.Position = UDim2.new(0, SIDEBAR_W + 2, 0, headerH + 2)
-                    page.Size = UDim2.new(1, -(SIDEBAR_W + 2), 0, H - headerH - 4)
-                    page.Visible = (name == currentTab)
-                end
-            end
-        elseif mode == "Bottom" then
-            setMainSize(BASE_W, BASE_H)
-            tabBar.Visible = true
-            tabBarDivider.Visible = true
-            tabBar.Size = UDim2.new(1, 0, 0, TAB_H)
-            tabBar.Position = UDim2.new(0, 0, 1, -TAB_H)
-            tabBarDivider.Size = UDim2.new(1, -20, 0, 1)
-            tabBarDivider.Position = UDim2.new(0, 10, 1, -TAB_H)
-            local tabBtnW = 1 / nTabs
-            for i, name in ipairs(tabNames) do
-                local btn = tabButtons[name]
-                if btn then
-                    btn.Size = UDim2.new(tabBtnW, -2, 1, -2)
-                    btn.Position = UDim2.new(tabBtnW * (i - 1), 1, 0, 1)
-                    local underline = btn:FindFirstChild("Underline")
-                    if underline then
-                        underline.Size = UDim2.new(0.42, 0, 0, 2)
-                        underline.Position = UDim2.new(0.29, 0, 0, 0)
-                        underline.AnchorPoint = Vector2.new(0, 0)
-                    end
-                end
-                local page = tabPages[name]
-                if page then
-                    page.Position = UDim2.new(0, 0, 0, headerH + 2)
-                    page.Size = UDim2.new(1, 0, 0, H - headerH - TAB_H - 4)
-                    page.Visible = (name == currentTab)
-                end
-            end
-        else
-            setMainSize(BASE_W, BASE_H)
-            tabBar.Visible = true
-            tabBarDivider.Visible = true
-            tabBar.Size = UDim2.new(1, 0, 0, TAB_H)
-            tabBar.Position = UDim2.new(0, 0, 0, headerH)
-            tabBarDivider.Size = UDim2.new(1, -20, 0, 1)
-            tabBarDivider.Position = UDim2.new(0, 10, 0, headerH + TAB_H)
-            local tabBtnW = 1 / nTabs
-            for i, name in ipairs(tabNames) do
-                local btn = tabButtons[name]
-                if btn then
-                    btn.Size = UDim2.new(tabBtnW, -2, 1, -2)
-                    btn.Position = UDim2.new(tabBtnW * (i - 1), 1, 0, 1)
-                    local underline = btn:FindFirstChild("Underline")
-                    if underline then
-                        underline.Size = UDim2.new(0.42, 0, 0, 2)
-                        underline.Position = UDim2.new(0.29, 0, 1, -2)
-                        underline.AnchorPoint = Vector2.new(0, 0)
-                    end
-                end
-                local page = tabPages[name]
-                if page then
-                    page.Position = UDim2.new(0, 0, 0, headerH + TAB_H + 1)
-                    page.Size = UDim2.new(1, 0, 0, H - headerH - TAB_H - 1)
-                    page.Visible = (name == currentTab)
-                end
-            end
-        end
-        if mode ~= "None" then
-            switchTab(currentTab or "Main")
-        end
-    end
-
-    task.defer(function()
-        pcall(function() applyTabLayout(tabLayoutMode) end)
-    end)
-
-    local contentFrame = tabPages["Main"]
-    local function mkSectionLbl(parent, txt)
-        local spacer=Instance.new("Frame",parent)
-        spacer.Size=UDim2.new(1,0,0,10);spacer.BackgroundTransparency=1;spacer.LayoutOrder=#parent:GetChildren()
-        local row=Instance.new("Frame",parent)
-        row.Size=UDim2.new(1,0,0,14);row.BackgroundTransparency=1;row.LayoutOrder=#parent:GetChildren()
-        local l=Instance.new("TextLabel",row)
-        l.Size=UDim2.new(1,0,1,0);l.BackgroundTransparency=1
-        l.Text=txt;l.TextColor3=Color3.fromRGB(0,190,255)
-        l.Font=Enum.Font.GothamMedium;l.TextSize=10
-        l.TextXAlignment=Enum.TextXAlignment.Left;l.ZIndex=9
-        local line=Instance.new("Frame",row)
-        line.Size=UDim2.new(1,-(#txt*6+12),0,1);line.Position=UDim2.new(0,#txt*6+10,0.5,0)
-        line.BackgroundColor3=Color3.fromRGB(32,60,110);line.BackgroundTransparency=0.35;line.BorderSizePixel=0;line.ZIndex=9
-        local sp2=Instance.new("Frame",parent)
-        sp2.Size=UDim2.new(1,0,0,3);sp2.BackgroundTransparency=1;sp2.LayoutOrder=#parent:GetChildren()
-    end
-    local bgAwareFrames = {}
-    local function mkRow(parent, h)
-        local f=Instance.new("Frame",parent)
-        f.Size=UDim2.new(1,0,0,h or 34)
-        f.BackgroundColor3=Color3.fromRGB(16,22,36);f.BorderSizePixel=0;f.ZIndex=8
-        f.LayoutOrder=#parent:GetChildren()
-        f:SetAttribute("BgAware", true)
-        if selectedBgId ~= "" and selectedBgId ~= "0" then
-            f.BackgroundTransparency = 0.55
-        else
-            f.BackgroundTransparency = 0.15
-        end
-        table.insert(bgAwareFrames, f)
-        local stroke=Instance.new("UIStroke",f)
-        stroke.Color=Color3.fromRGB(32,60,110);stroke.Thickness=1;stroke.Transparency=0.65
-        Instance.new("UICorner",f).CornerRadius=UDim.new(0,6)
-        local spacer=Instance.new("Frame",parent)
-        spacer.Size=UDim2.new(1,0,0,3);spacer.BackgroundTransparency=1
-        spacer.LayoutOrder=#parent:GetChildren()+1
-        return f
-    end
-    local function mkLabel(row, txt)
-        local l=Instance.new("TextLabel",row)
-        l.Size=UDim2.new(0.58,0,1,0);l.Position=UDim2.new(0,11,0,0)
-        l.BackgroundTransparency=1;l.Text=txt
-        l.TextColor3=Color3.fromRGB(228,240,255);l.Font=Enum.Font.Gotham
-        l.TextSize=12;l.TextXAlignment=Enum.TextXAlignment.Left;l.ZIndex=9
-        return l
-    end
-    local function mkPill(row)
-        local pill=Instance.new("Frame",row)
-        pill.Size=UDim2.new(0,36,0,18);pill.Position=UDim2.new(1,-46,0.5,-9)
-        pill.BackgroundColor3=OFF;pill.BorderSizePixel=0;pill.ZIndex=9
-        Instance.new("UICorner",pill).CornerRadius=UDim.new(1,0)
-        local pStroke=Instance.new("UIStroke",pill)
-        pStroke.Name="PillStroke";pStroke.Color=ROW_BORDER;pStroke.Thickness=1;pStroke.Transparency=0.55
-        local dot=Instance.new("Frame",pill)
-        dot.Size=UDim2.new(0,12,0,12);dot.Position=UDim2.new(0,3,0.5,-6)
-        dot.BackgroundColor3=GRAY;dot.BorderSizePixel=0;dot.ZIndex=10
-        Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
-        return pill,dot
-    end
-    local function animPill(pill, dot, on)
-        TweenService:Create(pill,TweenInfo.new(0.14,Enum.EasingStyle.Quad),{BackgroundColor3=on and WHITE or OFF}):Play()
-        TweenService:Create(dot,TweenInfo.new(0.14,Enum.EasingStyle.Quad),{
-            Position=on and UDim2.new(1,-15,0.5,-6) or UDim2.new(0,3,0.5,-6),
-            BackgroundColor3=on and PINK or GRAY
-        }):Play()
-        local ps=pill:FindFirstChild("PillStroke")
-        if ps then TweenService:Create(ps,TweenInfo.new(0.14),{Transparency=on and 0.35 or 0.55, Color=on and PINK or ROW_BORDER}):Play() end
-    end
-    local function mkToggle(parent, txt, cb)
-        local row=mkRow(parent,34);mkLabel(row,txt)
-        local pill,dot=mkPill(row)
-        local on=false
-        local function sv(state) on=state; animPill(pill,dot,state) end
-        local clk=Instance.new("TextButton",pill)
-        clk.Size=UDim2.new(1,0,1,0)
-        clk.BackgroundTransparency=1
-        clk.Text=""
-        clk.ZIndex=11
-        clk.Activated:Connect(function()
-            on = not on
-            sv(on)
-            if cb then local ok, err = pcall(cb, on) end
-        end)
-        return sv
-    end
-    local function mkToggleWithMode(parent, txt, options, current, onToggle, onMode)
-        local selected = current
-        for _, o in ipairs(options or {}) do
-            if o == current then selected = o break end
-        end
-        options = options or {}
-        local open = false
-        local row = mkRow(parent, 34)
-        mkLabel(row, txt)
-
-        local pill, dot = mkPill(row)
-        local on = false
-        local function sv(state) on = state; animPill(pill, dot, state) end
-        local clk = Instance.new("TextButton", pill)
-        clk.Size = UDim2.new(1, 0, 1, 0)
-        clk.BackgroundTransparency = 1
-        clk.Text = ""
-        clk.ZIndex = 12
-        clk.Activated:Connect(function()
-            on = not on
-            sv(on)
-            if onToggle then pcall(onToggle, on) end
-        end)
-
-        local valueLbl = Instance.new("TextLabel", row)
-        valueLbl.Size = UDim2.new(0, 78, 0, 22)
-        valueLbl.Position = UDim2.new(1, -158, 0.5, -11)
-        valueLbl.BackgroundTransparency = 1
-        valueLbl.Text = tostring(selected)
-        valueLbl.TextColor3 = PINK
-        valueLbl.Font = Enum.Font.GothamBold
-        valueLbl.TextSize = 9
-        valueLbl.TextXAlignment = Enum.TextXAlignment.Right
-        valueLbl.ZIndex = 11
-
-        local arrow = Instance.new("TextButton", row)
-        arrow.Size = UDim2.fromOffset(28, 22)
-        arrow.Position = UDim2.new(1, -78, 0.5, -11)
-        arrow.BackgroundColor3 = Color3.fromRGB(20,32,52)
-        arrow.BackgroundTransparency = 0.15
-        arrow.BorderSizePixel = 0
-        arrow.Text = "▼"
-        arrow.TextColor3 = WHITE
-        arrow.Font = Enum.Font.GothamBold
-        arrow.TextSize = 11
-        arrow.AutoButtonColor = false
-        arrow.ZIndex = 12
-        Instance.new("UICorner", arrow).CornerRadius = UDim.new(0, 6)
-        local arrowStroke = Instance.new("UIStroke", arrow)
-        arrowStroke.Color = ROW_BORDER
-        arrowStroke.Thickness = 1
-        arrowStroke.Transparency = 0.35
-
-        local drop = Instance.new("Frame", parent)
-        drop.Size = UDim2.new(1, 0, 0, 0)
-        drop.BackgroundTransparency = 1
-        drop.BorderSizePixel = 0
-        drop.ClipsDescendants = true
-        drop.LayoutOrder = (row.LayoutOrder or 0) + 1
-        drop.ZIndex = 8
-
-        local panel = Instance.new("Frame", drop)
-        panel.Size = UDim2.new(1, 0, 0, 34)
-        panel.BackgroundColor3 = ROW_BG
-        panel.BackgroundTransparency = 0.12
-        panel.BorderSizePixel = 0
-        panel.ZIndex = 9
-        Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 8)
-        local panelStroke = Instance.new("UIStroke", panel)
-        panelStroke.Color = ROW_BORDER
-        panelStroke.Thickness = 1
-        panelStroke.Transparency = 0.3
-
-        local optionBoxes, optionStrokes = {}, {}
-        local function refreshGlow()
-            for opt, box in pairs(optionBoxes) do
-                local active = (opt == selected)
-                box.BackgroundTransparency = 1
-                local lbl = box:FindFirstChild("Label")
-                if lbl then lbl.TextColor3 = active and PINK or WHITE end
-                local s = optionStrokes[opt]
-                if s then
-                    s.Color = active and PINK or ROW_BORDER
-                    s.Transparency = active and 0.05 or 0.4
-                    s.Thickness = active and 1.6 or 1
-                end
-            end
-        end
-
-        for i, opt in ipairs(options) do
-            local box = Instance.new("Frame", panel)
-            box.Size = UDim2.new(1 / math.max(#options, 1), -8, 1, -8)
-            box.Position = UDim2.new((i - 1) / math.max(#options, 1), 4, 0, 4)
-            box.BackgroundTransparency = 1
-            box.BorderSizePixel = 0
-            box.ZIndex = 14
-            Instance.new("UICorner", box).CornerRadius = UDim.new(0, 6)
-
-            local b = Instance.new("TextButton", box)
-            b.Name = "Label"
-            b.Size = UDim2.fromScale(1, 1)
-            b.BackgroundTransparency = 1
-            b.BorderSizePixel = 0
-            b.Text = opt
-            b.TextColor3 = WHITE
-            b.Font = Enum.Font.GothamBold
-            b.TextSize = 10
-            b.ZIndex = 15
-            b.AutoButtonColor = false
-
-            optionBoxes[opt] = box
-            local s = Instance.new("UIStroke", box)
-            s.Color = ROW_BORDER
-            s.Thickness = 1
-            s.Transparency = 0.4
-            optionStrokes[opt] = s
-
-            b.Activated:Connect(function()
-                if _anyKeyListening then return end
-                selected = opt
-                valueLbl.Text = selected
-                refreshGlow()
-                if onMode then pcall(onMode, selected) end
-            end)
-        end
-        refreshGlow()
-
-        arrow.Activated:Connect(function()
-            if _anyKeyListening then return end
-            open = not open
-            arrow.Text = open and "▲" or "▼"
-            TweenService:Create(drop, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {
-                Size = open and UDim2.new(1, 0, 0, 38) or UDim2.new(1, 0, 0, 0)
-            }):Play()
-        end)
-
-        return sv
-    end
-    local function mkBoxRow(parent, txt, default, cb)
-        local row=mkRow(parent,34);mkLabel(row,txt)
-        local tb=Instance.new("TextBox",row)
-        tb.Size=UDim2.new(0,54,0,20);tb.Position=UDim2.new(1,-62,0.5,-10)
-        tb.BackgroundColor3=Color3.fromRGB(10,15,26);tb.BorderSizePixel=0
-        tb.Text=tostring(default);tb.TextColor3=Color3.fromRGB(228,240,255)
-        tb.Font=Enum.Font.Code;tb.TextSize=11
-        tb.ClearTextOnFocus=false;tb.ZIndex=9
-        Instance.new("UICorner",tb).CornerRadius=UDim.new(0,5)
-        local tbs=Instance.new("UIStroke",tb);tbs.Color=Color3.fromRGB(32,60,110);tbs.Thickness=1;tbs.Transparency=0.5
-        tb.FocusLost:Connect(function()
-            if cb then local n=tonumber(tb.Text);if n then cb(n) else tb.Text=tostring(default) end end
-        end)
-        return tb
-    end
-    local GAMEPAD_KEYS={[Enum.KeyCode.ButtonA]=true,[Enum.KeyCode.ButtonB]=true,[Enum.KeyCode.ButtonX]=true,[Enum.KeyCode.ButtonY]=true,[Enum.KeyCode.ButtonL1]=true,[Enum.KeyCode.ButtonR1]=true,[Enum.KeyCode.ButtonL2]=true,[Enum.KeyCode.ButtonR2]=true,[Enum.KeyCode.ButtonL3]=true,[Enum.KeyCode.ButtonR3]=true,[Enum.KeyCode.ButtonStart]=true,[Enum.KeyCode.ButtonSelect]=true,[Enum.KeyCode.DPadUp]=true,[Enum.KeyCode.DPadDown]=true,[Enum.KeyCode.DPadLeft]=true,[Enum.KeyCode.DPadRight]=true}
-    local function isGamepadInput(inp) return inp and inp.UserInputType and inp.UserInputType.Name:match("^Gamepad")~=nil end
-    local function isBindableInput(inp)
-        if not inp or inp.KeyCode==Enum.KeyCode.Unknown then return false end
-        if inp.UserInputType==Enum.UserInputType.Keyboard then return true end
-        return isGamepadInput(inp) and GAMEPAD_KEYS[inp.KeyCode]==true
-    end
-    local function kbMatch(entry,kc)
-        if not kc or kc == Enum.KeyCode.Unknown then return false end
-        if not entry or type(entry)~="table" then return false end
-        if entry.kb == nil and entry.gp == nil then return false end
-        local ok, hit = pcall(function()
-            if entry.kb ~= nil and kc == entry.kb then return true end
-            if entry.gp ~= nil and kc == entry.gp then return true end
-            return false
-        end)
-        return ok and hit == true
-    end
-    local function formatKeybindText(entry)
-        if not entry then return "..." end
-        local parts = {}
-        if entry.kb then table.insert(parts, entry.kb.Name) end
-        if entry.gp then table.insert(parts, entry.gp.Name) end
-        if #parts == 0 then return "..." end
-        return table.concat(parts, " / ")
-    end
-    local function mkKBButton(row, kbEntry, cb)
-        local function getLabel() return formatKeybindText(kbEntry) end
-        local btn=Instance.new("TextButton",row)
-        btn.Size=UDim2.new(0,90,0,22);btn.Position=UDim2.new(1,-98,0.5,-11)
-        btn.BackgroundColor3=INP;btn.BorderSizePixel=0
-        btn.Text=getLabel();btn.TextColor3=WHITE
-        btn.Font=Enum.Font.GothamMedium;btn.TextSize=10
-        btn.TextTruncate=Enum.TextTruncate.AtEnd
-        btn.AutoButtonColor=false;btn.ZIndex=9
-        Instance.new("UICorner",btn).CornerRadius=UDim.new(0,6)
-        local kbs=Instance.new("UIStroke",btn);kbs.Color=ROW_BORDER;kbs.Thickness=1;kbs.Transparency=0.4
-        local li=false;local lc;local pv=btn.Text;local ls=0
-        btn.Activated:Connect(function()
-            if li then
-                li=false;_anyKeyListening=false
-                if lc then lc:Disconnect();lc=nil end
-                btn.Text=getLabel();btn.TextColor3=PINK
-                return
-            end
-            pv=btn.Text;li=true;_anyKeyListening=true;ls=tick()
-            btn.Text="Press key...";btn.TextColor3=WHITE
-            lc=UIS.InputBegan:Connect(function(inp)
-                if not li then return end
-                if inp.KeyCode==Enum.KeyCode.Escape then
-                    li=false;_anyKeyListening=false
-                    if lc then lc:Disconnect();lc=nil end
-                    btn.Text=getLabel();btn.TextColor3=PINK
-                    return
-                end
-                local isGp=isGamepadInput(inp)
-                if isGp and not(tick()-ls>=0.15) then return end
-                if not isBindableInput(inp) then return end
-                if isGp then kbEntry.gp=inp.KeyCode
-                else kbEntry.kb=inp.KeyCode end
-                li=false;_anyKeyListening=false
-                if lc then lc:Disconnect();lc=nil end
-                btn.Text=getLabel();btn.TextColor3=PINK
-                if cb then cb(inp.KeyCode,isGp) end
-                pcall(saveConfig)
-            end)
-        end)
-        return btn
-    end
-    local function mkKBRow(parent, txt, kbEntry, onKB)
-        local row=mkRow(parent,34);mkLabel(row,txt)
-        mkKBButton(row,kbEntry,function(k,isGp) if onKB then onKB(k,isGp) end end)
-        return row
-    end
-
-    -- Speed tab
-    local pg=tabPages["Speed"]
-    mkSectionLbl(pg,"Speed Cycle")
-    do
-        local options = {"V1", "V2"}
-        local selected = (speedCycleMode == "V2") and "V2" or "V1"
-        local open = false
-
-        local row = mkRow(pg, 34)
-        mkLabel(row, "Cycle Mode")
-
-        local valueLbl = Instance.new("TextLabel", row)
-        valueLbl.Size = UDim2.new(0, 78, 0, 22)
-        valueLbl.Position = UDim2.new(1, -110, 0.5, -11)
-        valueLbl.BackgroundTransparency = 1
-        valueLbl.Text = selected
-        valueLbl.TextColor3 = PINK
-        valueLbl.Font = Enum.Font.GothamBold
-        valueLbl.TextSize = 9
-        valueLbl.TextXAlignment = Enum.TextXAlignment.Right
-        valueLbl.ZIndex = 11
-
-        local arrow = Instance.new("TextButton", row)
-        arrow.Size = UDim2.fromOffset(28, 22)
-        arrow.Position = UDim2.new(1, -30, 0.5, -11)
-        arrow.BackgroundColor3 = Color3.fromRGB(20,32,52)
-        arrow.BackgroundTransparency = 0.15
-        arrow.BorderSizePixel = 0
-        arrow.Text = "▼"
-        arrow.TextColor3 = WHITE
-        arrow.Font = Enum.Font.GothamBold
-        arrow.TextSize = 11
-        arrow.AutoButtonColor = false
-        arrow.ZIndex = 12
-        Instance.new("UICorner", arrow).CornerRadius = UDim.new(0, 6)
-        local arrowStroke = Instance.new("UIStroke", arrow)
-        arrowStroke.Color = ROW_BORDER
-        arrowStroke.Thickness = 1
-        arrowStroke.Transparency = 0.35
-
-        local drop = Instance.new("Frame", pg)
-        drop.Size = UDim2.new(1, 0, 0, 0)
-        drop.BackgroundTransparency = 1
-        drop.BorderSizePixel = 0
-        drop.ClipsDescendants = true
-        drop.LayoutOrder = (row.LayoutOrder or 0) + 1
-        drop.ZIndex = 8
-
-        local panel = Instance.new("Frame", drop)
-        panel.Size = UDim2.new(1, 0, 0, 34)
-        panel.BackgroundColor3 = ROW_BG
-        panel.BackgroundTransparency = 0.12
-        panel.BorderSizePixel = 0
-        panel.ZIndex = 9
-        Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 8)
-        local panelStroke = Instance.new("UIStroke", panel)
-        panelStroke.Color = ROW_BORDER
-        panelStroke.Thickness = 1
-        panelStroke.Transparency = 0.3
-
-        local optionBoxes, optionStrokes = {}, {}
-        local function refreshGlow()
-            for opt, box in pairs(optionBoxes) do
-                local active = (opt == selected)
-                box.BackgroundTransparency = 1
-                local lbl = box:FindFirstChild("Label")
-                if lbl then lbl.TextColor3 = active and PINK or WHITE end
-                local s = optionStrokes[opt]
-                if s then
-                    s.Color = active and PINK or ROW_BORDER
-                    s.Transparency = active and 0.05 or 0.4
-                    s.Thickness = active and 1.6 or 1
-                end
-            end
-        end
-
-        for i, opt in ipairs(options) do
-            local box = Instance.new("Frame", panel)
-            box.Size = UDim2.new(1 / #options, -8, 1, -8)
-            box.Position = UDim2.new((i - 1) / #options, 4, 0, 4)
-            box.BackgroundTransparency = 1
-            box.BorderSizePixel = 0
-            box.ZIndex = 14
-            Instance.new("UICorner", box).CornerRadius = UDim.new(0, 6)
-
-            local b = Instance.new("TextButton", box)
-            b.Name = "Label"
-            b.Size = UDim2.fromScale(1, 1)
-            b.BackgroundTransparency = 1
-            b.BorderSizePixel = 0
-            b.Text = opt
-            b.TextColor3 = WHITE
-            b.Font = Enum.Font.GothamBold
-            b.TextSize = 10
-            b.ZIndex = 15
-            b.AutoButtonColor = false
-
-            optionBoxes[opt] = box
-            local s = Instance.new("UIStroke", box)
-            s.Color = ROW_BORDER
-            s.Thickness = 1
-            s.Transparency = 0.4
-            optionStrokes[opt] = s
-
-            b.Activated:Connect(function()
-                if _anyKeyListening then return end
-                selected = opt
-                speedCycleMode = (opt == "V2") and "V2" or "V1"
-                valueLbl.Text = selected
-                refreshGlow()
-                saveConfig()
-            end)
-        end
-        refreshGlow()
-
-        arrow.Activated:Connect(function()
-            if _anyKeyListening then return end
-            open = not open
-            arrow.Text = open and "▲" or "▼"
-            TweenService:Create(drop, TweenInfo.new(0.2, Enum.EasingStyle.Quint), {
-                Size = open and UDim2.new(1, 0, 0, 38) or UDim2.new(1, 0, 0, 0)
-            }):Play()
-        end)
-    end
-    mkSectionLbl(pg,"Normal Mode")
-    normalBox=mkBoxRow(pg,"Normal Speed",NS,function(v) if v>0 and v<=500 then NS=v end;saveConfig() end)
-    carryBox=mkBoxRow(pg,"Carry Speed",CS,function(v) if v>0 and v<=500 then CS=v end;saveConfig() end)
-    mkSectionLbl(pg,"Lagger Mode")
-    laggerBox=mkBoxRow(pg,"Lagger Speed",LAGGER_SPEED,function(v) if v>0 and v<=500 then LAGGER_SPEED=v end;saveConfig() end)
-    laggerCarryBox=mkBoxRow(pg,"Lagger Carry Speed",LAGGER_CARRY_SPEED,function(v) if v>0 and v<=500 then LAGGER_CARRY_SPEED=v end;saveConfig() end)
-    do
-        local switchRow = mkRow(pg, 34)
-        mkLabel(switchRow, "Auto Switch Speed")
-        local switchPill = Instance.new("Frame", switchRow)
-        switchPill.Size = UDim2.new(0, 40, 0, 20)
-        switchPill.Position = UDim2.new(1, -50, 0.5, -10)
-        switchPill.BackgroundColor3 = OFF
-        switchPill.BorderSizePixel = 0
-        switchPill.ZIndex = 9
-        Instance.new("UICorner", switchPill).CornerRadius = UDim.new(1, 0)
-        local switchStroke = Instance.new("UIStroke", switchPill)
-        switchStroke.Name = "PillStroke"
-        switchStroke.Color = ROW_BORDER
-        switchStroke.Thickness = 1
-        switchStroke.Transparency = 0.45
-        local switchDot = Instance.new("Frame", switchPill)
-        switchDot.Size = UDim2.new(0, 14, 0, 14)
-        switchDot.Position = UDim2.new(0, 3, 0.5, -7)
-        switchDot.BackgroundColor3 = GRAY
-        switchDot.BorderSizePixel = 0
-        switchDot.ZIndex = 10
-        Instance.new("UICorner", switchDot).CornerRadius = UDim.new(1, 0)
-        local function setAutoSwitchVisual(state) animPill(switchPill, switchDot, state) end
-        setAutoSwitchVisual(autoSwitchSpeedEnabled == true)
-        local switchClick = Instance.new("TextButton", switchPill)
-        switchClick.Size = UDim2.new(1, 0, 1, 0)
-        switchClick.BackgroundTransparency = 1
-        switchClick.Text = ""
-        switchClick.ZIndex = 11
-        switchClick.Activated:Connect(function()
-            autoSwitchSpeedEnabled = not autoSwitchSpeedEnabled
-            setAutoSwitchVisual(autoSwitchSpeedEnabled)
-            pcall(updateAutoSwitchSpeed)
-            saveConfig()
-        end)
-    end
-
-    -- Combat tab
-    pg=tabPages["Combat"]
-    mkSectionLbl(pg,"Combat")
-    setInfJumpVisual=mkToggleWithMode(pg,"Infinite Jump",
-        {"Manual","Hold"},
-        (InfJump.mode=="hold") and "Hold" or "Manual",
-        function(on)
-            InfJump:toggle(on)
-            saveConfig()
-        end,
-        function(mode)
-            local m = (mode == "Hold") and "hold" or "manual"
-            InfJump:setMode(m)
-            if InfJump.enabled and m == "hold" then startHoldMode() end
-            saveConfig()
-        end
-    )
-    setAntiRagVisual=mkToggleWithMode(pg,"Anti Ragdoll",
-        {"V1","V2"},
-        (antiRagdollMode == "V2") and "V2" or "V1",
-        function(on)
-            antiRagdollEnabled = on
-            if on then startAntiRagdoll() else stopAntiRagdoll() end
-            saveConfig()
-        end,
-        function(mode)
-            antiRagdollMode = (mode == "V2") and "V2" or "V1"
-            if antiRagdollEnabled then
-                stopAntiRagdoll()
-                task.wait(0.05)
-                startAntiRagdoll()
-            end
-            saveConfig()
-        end
-    )
-
-    tpBatVersion = (_G._VisibleTPBat and _G._VisibleTPBat.version) or tpBatVersion or "V1"
-    local function _setCamLock(on)
-        on = on == true
-        if _G._AmbitiousSetTPBatCameraLock then
-            _G._AmbitiousSetTPBatCameraLock(on)
-        end
-        if _G._VisibleTPBat then
-            _G._VisibleTPBat.cameraLock = on
-        end
-    end
-    local function _getCamLock()
-        if _G._AmbitiousGetTPBatCameraLock then
-            return _G._AmbitiousGetTPBatCameraLock() == true
-        end
-        return _G._VisibleTPBat and _G._VisibleTPBat.cameraLock == true
-    end
-
-    setTpBatCamLockVisual=mkToggle(pg, "TP Camera Lock", function(on)
-        _setCamLock(on)
-        saveConfig()
-    end)
-    if setTpBatCamLockVisual then pcall(setTpBatCamLockVisual, _getCamLock()) end
-
-    setAimbotVisual=mkToggleWithMode(pg,"Aimbot",
-        {"Default","Bypass","Bypass V2"},
-        (aimbotMode == "Bypass V2" and "Bypass V2") or (aimbotMode == "Bypass" and "Bypass") or "Default",
-        function(on)
-            if on then
-                if autoLeftEnabled then autoLeftEnabled=false;stopAutoLeft();if autoLeftSetVisual then autoLeftSetVisual(false) end end
-                if autoRightEnabled then autoRightEnabled=false;stopAutoRight();if autoRightSetVisual then autoRightSetVisual(false) end end
-                queueAutoBatStart()
-            else
-                stopBatAimbot()
-                if autoBatSetVisual then autoBatSetVisual(false) end
-                if mobBtnRefs.autoBat then mobBtnRefs.autoBat(false) end
-            end
-            saveConfig()
-        end,
-        function(mode)
-            if mode == "Bypass V2" then
-                aimbotMode = "Bypass V2"
-            elseif mode == "Bypass" then
-                aimbotMode = "Bypass"
-            else
-                aimbotMode = "Default"
-            end
-            if autoBatEnabled or batAimbotEnabled then
-                -- instant restart, no delay (Ace-style)
-                pcall(stopBatAimbot)
-                pcall(startBatAimbot)
-            end
-            saveConfig()
-        end
-    )
-    autoBatSetVisual = setAimbotVisual
-    setBatAimbotVisual = setAimbotVisual
-
-    setTpBatVisual=mkToggle(pg,"TP Bat",function(on)
-        -- Clean Hub full TP Bat only (no V1/V2/V3/Cam modes)
-        if type(toggleVisibleTpBat) == "function" then
-            toggleVisibleTpBat(on)
-        elseif _G.toggleVisibleTpBat then
-            _G.toggleVisibleTpBat(on)
-        end
-        saveConfig()
-    end)
-    if setTpBatVisual and _G._VisibleTPBat and _G._VisibleTPBat.enabled then
-        pcall(setTpBatVisual, true)
-    end
-
-
-    do
-        local row = mkRow(pg, 34)
-        mkLabel(row, "Aimbot Speed")
-        local speedBox = Instance.new("TextBox", row)
-        speedBox.Size = UDim2.new(0, 58, 0, 22)
-        speedBox.Position = UDim2.new(1, -66, 0.5, -11)
-        speedBox.BackgroundColor3 = INP
-        speedBox.BorderSizePixel = 0
-        speedBox.Text = tostring(AIMBOT_SPEED or 50)
-        speedBox.TextColor3 = PINK
-        speedBox.Font = Enum.Font.GothamBold
-        speedBox.TextSize = 10
-        speedBox.ClearTextOnFocus = false
-        speedBox.ZIndex = 9
-        Instance.new("UICorner", speedBox).CornerRadius = UDim.new(0, 5)
-        speedBox.FocusLost:Connect(function()
-            local n = tonumber(speedBox.Text)
-            if n and n >= 10 and n <= 200 then
-                AIMBOT_SPEED = n
-                speedBox.Text = tostring(n)
-                saveConfig()
-            else
-                speedBox.Text = tostring(AIMBOT_SPEED or 50)
-            end
-        end)
-    end
-
-    batCounterMode = batCounterMode or "V1"
-    _G.AmbitiousBatCounterV2On = false
-    setBatCounterVisual=mkToggleWithMode(pg,"Bat Counter",
-        {"V1","V2"},
-        (batCounterMode == "V2") and "V2" or "V1",
-        function(on)
-            batCounterEnabled = on
-            if on then startBatCounter() else stopBatCounter() end
-            saveConfig()
-        end,
-        function(mode)
-            batCounterMode = (mode == "V2") and "V2" or "V1"
-            if batCounterEnabled then
-                stopBatCounter()
-                task.wait(0.05)
-                startBatCounter()
-            end
-            saveConfig()
-        end
-    )
-    setMedusaVisual=mkToggle(pg,"Medusa Counter",function(on) medusaCounterEnabled=on;if on then setupMedusa(LP.Character) else stopMedusaCounter() end;saveConfig() end)
-    setAutoSwingVisual=mkToggle(pg,"Auto Swing",function(on) autoSwingEnabled=on;saveConfig() end)
-    if setAutoSwingVisual then setAutoSwingVisual(autoSwingEnabled) end
-    setMirrorTPVisual=mkToggle(pg,"Mirror TP Down",function(on) setMirrorTPDown(on);saveConfig() end)
-    if setMirrorTPVisual then setMirrorTPVisual(mirrorTPDownEnabled==true) end
-    setUnwalkVisual=mkToggle(pg,"Unwalk",function(on) unwalkEnabled=on;if on then startUnwalk() else stopUnwalk() end;saveConfig() end)
-    setAutoTPVisual=mkToggle(pg,"Auto TP",function(on) autoTPEnabled=on;if on then startAutoTP() else stopAutoTP() end;saveConfig() end)
-    autoTPHeightBox=mkBoxRow(pg,"TP Height",autoTPHeight,function(v) if v>=0 and v<=500 then autoTPHeight=v end;saveConfig() end)
-
-    mkSectionLbl(pg,"Auto Steal")
-    radInput=mkBoxRow(pg,"Steal Radius",Steal.StealRadius,function(v)
-        if v>=0.5 and v<=300 then
-            Steal.StealRadius=v
-            SemiSteal.CONFIG.RADIUS = v
-        end
-        saveConfig()
-    end)
-    durationBox=mkBoxRow(pg,"Steal Duration",Steal.StealDuration,function(v) if v>=0.1 and v<=10 then Steal.StealDuration=v else durationBox.Text=tostring(Steal.StealDuration) end;saveConfig() end)
-    delayRadBox=mkBoxRow(pg,"Delay Radius",autoGrabSetDelayRadius > 0 and autoGrabSetDelayRadius or (SemiSteal.CONFIG.DELAY_RADIUS or 8),function(v)
-        if v>=0 and v<=40 then
-            autoGrabSetDelayRadius=v
-            SemiSteal.CONFIG.DELAY_RADIUS = v
-        else
-            if delayRadBox then delayRadBox.Text=tostring(autoGrabSetDelayRadius) end
-        end
-        saveConfig()
-    end)
-    stopTimeBox=mkBoxRow(pg,"Stop % (Semi V3)",SemiSteal.CONFIG.STOP_PERCENT or 75,function(v)
-        if v and v>=1 and v<=100 then
-            SemiSteal.CONFIG.STOP_PERCENT = math.floor(v)
-            SemiSteal.CONFIG.USE_STOP_PERCENT = true
-            SemiSteal.CONFIG.STOP_TIME_ENABLED = true
-            autoGrabStopEnabled = true
-            autoGrabStopTime = (SemiSteal.CONFIG.DURATION or 1.3) * (SemiSteal.CONFIG.STOP_PERCENT / 100)
-        else
-            if stopTimeBox then stopTimeBox.Text=tostring(SemiSteal.CONFIG.STOP_PERCENT or 75) end
-        end
-        saveConfig()
-    end)
-    delayRadBox2=nil
-    setStopModeVisual=mkToggle(pg,"Stop Mode (Semi V3)",function(on)
-        autoGrabStopEnabled = on == true
-        SemiSteal.CONFIG.STOP_TIME_ENABLED = on == true
-        SemiSteal.CONFIG.USE_STOP_PERCENT = on == true
-        saveConfig()
-    end)
-    if setStopModeVisual then pcall(setStopModeVisual, autoGrabStopEnabled==true) end
-    do
-        local row=mkRow(pg,30);mkLabel(row,"Enable Auto Steal")
-        local pill=Instance.new("Frame",row);pill.Size=UDim2.new(0,40,0,20);pill.Position=UDim2.new(1,-50,0.5,-10)
-        pill.BackgroundColor3=OFF;pill.BorderSizePixel=0;pill.ZIndex=9
-        Instance.new("UICorner",pill).CornerRadius=UDim.new(1,0)
-        local pStroke=Instance.new("UIStroke",pill);pStroke.Name="PillStroke";pStroke.Color=ROW_BORDER;pStroke.Thickness=1;pStroke.Transparency=0.45
-        local dot=Instance.new("Frame",pill);dot.Size=UDim2.new(0,14,0,14);dot.Position=UDim2.new(0,3,0.5,-7)
-        dot.BackgroundColor3=GRAY;dot.BorderSizePixel=0;dot.ZIndex=10
-        Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
-        local on=false
-        local function sv(s) on=s;animPill(pill,dot,s) end
-        setInstaGrab=sv
-        local function toggleSteal()
-            on = not on
-            sv(on)
-            Steal.AutoStealEnabled = on
-            if on then
-                if Conns.autoSteal then pcall(function() Conns.autoSteal:Disconnect() end); Conns.autoSteal=nil end
-                startAutoSteal()
-            else
-                stopAutoSteal()
-                Steal.AutoStealEnabled = false
-            end
-            saveConfig()
-        end
-        local clk=Instance.new("TextButton",pill)
-        clk.Size=UDim2.new(1,0,1,0);clk.BackgroundTransparency=1;clk.Text="";clk.ZIndex=11
-        clk.Activated:Connect(toggleSteal)
-    end
-
-    -- Visual tab
-    pg=tabPages["Visual"]
-    -- Avatar Changer port (native Visual-tab controls)
-    mkSectionLbl(pg,"AVATAR CHANGER")
-    local avatarPortOpen = false
-    local avatarPortBody = Instance.new("Frame", pg)
-    avatarPortBody.Name = "AvatarChangerPort"
-    avatarPortBody.Size = UDim2.new(1, 0, 0, 0)
-    avatarPortBody.BackgroundColor3 = Color3.fromRGB(18, 28, 48)
-    avatarPortBody.BackgroundTransparency = 0.08
-    avatarPortBody.ClipsDescendants = false
-    avatarPortBody.LayoutOrder = 2
-    avatarPortBody.Visible = false
-    avatarPortBody.ZIndex = 20
-    Instance.new("UICorner", avatarPortBody).CornerRadius = UDim.new(0, 6)
-    -- Detach from the scrolling Visual page: this is a standalone modal.
-    avatarPortBody.Parent = mainFrame
-    avatarPortBody.AnchorPoint = Vector2.new(0.5, 0.5)
-    avatarPortBody.Position = UDim2.new(0.5, 0, 0.5, 0)
-    avatarPortBody.Size = UDim2.new(0, 360, 0, 340)
-    avatarPortBody.ZIndex = 100
-    local avatarPortGui = Instance.new("ScreenGui")
-    avatarPortGui.Name = "VisibleHubAvatarChanger"
-    avatarPortGui.ResetOnSpawn = false
-    avatarPortGui.IgnoreGuiInset = true
-    avatarPortGui.DisplayOrder = 10000
-    avatarPortGui.ZIndexBehavior = Enum.ZIndexBehavior.Global
-    avatarPortGui.Parent = LP:WaitForChild("PlayerGui")
-    avatarPortBody.Parent = avatarPortGui
-    avatarPortBody.BackgroundColor3 = Color3.fromRGB(8, 13, 24)
-    avatarPortBody.BackgroundTransparency = 0
-    local pickerFrame = Instance.new("Frame")
-    pickerFrame.Name = "AvatarCatalogPicker"
-    pickerFrame.Size = UDim2.new(0, 360, 0, 430)
-    pickerFrame.Position = UDim2.new(0.5, -180, 0.5, -215)
-    pickerFrame.BackgroundColor3 = Color3.fromRGB(8, 13, 24)
-    pickerFrame.BorderSizePixel = 0
-    pickerFrame.Visible = false
-    pickerFrame.ZIndex = 1000
-    pickerFrame.Parent = avatarPortGui
-    Instance.new("UICorner", pickerFrame).CornerRadius = UDim.new(0, 10)
-    local AvatarPortInput = game:GetService("UserInputService")
-    local function makeDraggable(frame, handle)
-        local dragging, dragStart, startPos
-        handle = handle or frame
-        handle.InputBegan:Connect(function(input)
-            if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-                dragging = true
-                dragStart = input.Position
-                startPos = frame.Position
-                input.Changed:Connect(function()
-                    if input.UserInputState == Enum.UserInputState.End then dragging = false end
-                end)
-            end
-        end)
-        AvatarPortInput.InputChanged:Connect(function(input)
-            if not dragging then return end
-            if input.UserInputType ~= Enum.UserInputType.MouseMovement and input.UserInputType ~= Enum.UserInputType.Touch then return end
-            local delta = input.Position - dragStart
-            frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
-        end)
-    end
-    makeDraggable(pickerFrame)
-    makeDraggable(avatarPortBody)
-    local pickerTitle = Instance.new("TextLabel", pickerFrame)
-    pickerTitle.Size = UDim2.new(1, -50, 0, 34)
-    pickerTitle.Position = UDim2.new(0, 14, 0, 8)
-    pickerTitle.BackgroundTransparency = 1
-    pickerTitle.Text = "Select Avatar Item"
-    pickerTitle.TextColor3 = WHITE
-    pickerTitle.Font = Enum.Font.GothamBold
-    pickerTitle.TextSize = 15
-    pickerTitle.TextXAlignment = Enum.TextXAlignment.Left
-    pickerTitle.ZIndex = 1001
-    local pickerClose = Instance.new("TextButton", pickerFrame)
-    pickerClose.Size = UDim2.new(0, 30, 0, 26)
-    pickerClose.Position = UDim2.new(1, -40, 0, 10)
-    pickerClose.Text = "X"
-    pickerClose.TextColor3 = WHITE
-    pickerClose.BackgroundColor3 = Color3.fromRGB(35, 52, 82)
-    pickerClose.ZIndex = 1001
-    Instance.new("UICorner", pickerClose).CornerRadius = UDim.new(0, 6)
-    pickerClose.MouseButton1Click:Connect(function() pickerFrame.Visible = false end)
-    local pickerSearch = Instance.new("TextBox", pickerFrame)
-    pickerSearch.Size = UDim2.new(1, -28, 0, 34)
-    pickerSearch.Position = UDim2.new(0, 14, 0, 50)
-    pickerSearch.PlaceholderText = "Search..."
-    pickerSearch.Text = ""
-    pickerSearch.TextColor3 = WHITE
-    pickerSearch.BackgroundColor3 = Color3.fromRGB(20, 31, 52)
-    pickerSearch.ZIndex = 1001
-    Instance.new("UICorner", pickerSearch).CornerRadius = UDim.new(0, 7)
-    local pickerHint = Instance.new("TextLabel", pickerFrame)
-    pickerHint.Size = UDim2.new(1, -28, 0, 80)
-    pickerHint.Position = UDim2.new(0, 14, 0, 96)
-    pickerHint.BackgroundTransparency = 1
-    pickerHint.Text = "Type an item name to search the catalog.\nSelect an item to equip it visually."
-    pickerHint.TextColor3 = Color3.fromRGB(180, 195, 220)
-    pickerHint.TextWrapped = true
-    pickerHint.TextSize = 13
-    pickerHint.ZIndex = 1001
-    local pickerResults = Instance.new("ScrollingFrame", pickerFrame)
-    pickerResults.Size = UDim2.new(1, -28, 1, -145)
-    pickerResults.Position = UDim2.new(0, 14, 0, 135)
-    pickerResults.BackgroundTransparency = 1
-    pickerResults.BorderSizePixel = 0
-    pickerResults.ScrollBarThickness = 4
-    pickerResults.CanvasSize = UDim2.new(0, 0, 0, 0)
-    pickerResults.AutomaticCanvasSize = Enum.AutomaticSize.Y
-    pickerResults.ZIndex = 1001
-    local pickerResultsLayout = Instance.new("UIGridLayout", pickerResults)
-    pickerResultsLayout.CellSize = UDim2.new(0, 104, 0, 124)
-    pickerResultsLayout.CellPadding = UDim2.new(0, 7, 0, 7)
-    pickerResultsLayout.SortOrder = Enum.SortOrder.LayoutOrder
-    local pickerCategory = nil
-    local selectedByCategory = _G._VisibleAvatarPortSelectedByCategory or {}
-    _G._VisibleAvatarPortSelectedByCategory = selectedByCategory
-    local function equipRominaStyle(itemId, itemType, itemName)
-        local character = LP.Character
-        if not character then return false end
-        local ok, applied = pcall(function()
-            local objects = game:GetObjects("rbxassetid://" .. tostring(itemId))
-            if not objects or not objects[1] then return false end
-            local item = objects[1]
-            if item:IsA("Folder") or item:IsA("Model") then
-                item = item:FindFirstChildOfClass("Accessory") or item:FindFirstChildOfClass("Shirt") or item:FindFirstChildOfClass("Pants") or item:FindFirstChildOfClass("ShirtGraphic")
-            end
-            if not item then return false end
-            if item:IsA("Shirt") then
-                for _, c in ipairs(character:GetChildren()) do if c:IsA("Shirt") then c:Destroy() end end
-                item.Name = "VisibleShirt"
-                item.Parent = character
-                return true
-            elseif item:IsA("Pants") then
-                for _, c in ipairs(character:GetChildren()) do if c:IsA("Pants") then c:Destroy() end end
-                item.Name = "VisiblePants"
-                item.Parent = character
-                return true
-            elseif item:IsA("ShirtGraphic") then
-                for _, c in ipairs(character:GetChildren()) do if c:IsA("ShirtGraphic") then c:Destroy() end end
-                item.Name = "VisibleTShirt"
-                item.Parent = character
-                return true
-            elseif item:IsA("Accessory") then
-                local handle = item:FindFirstChild("Handle")
-                if not handle then return false end
-                local attachment = handle:FindFirstChildOfClass("Attachment")
-                local targetPart = character:FindFirstChild("Head") or character:FindFirstChild("HumanoidRootPart")
-                local targetAttachment
-                if attachment then
-                    for _, part in ipairs(character:GetChildren()) do
-                        if part:IsA("BasePart") then
-                            targetAttachment = part:FindFirstChild(attachment.Name)
-                            if targetAttachment then targetPart = part break end
-                        end
-                    end
-                end
-                if not targetPart then return false end
-                item.Name = "Visible" .. tostring(itemName or "Accessory")
-                item.Parent = character
-                handle.CFrame = targetPart.CFrame
-                for _, child in ipairs(handle:GetChildren()) do
-                    if child:IsA("Weld") or child:IsA("ManualWeld") or child:IsA("WeldConstraint") then child:Destroy() end
-                end
-                local weld = Instance.new("Weld")
-                weld.Part0 = handle
-                weld.Part1 = targetPart
-                if attachment and targetAttachment then weld.C0 = attachment.CFrame; weld.C1 = targetAttachment.CFrame end
-                weld.Parent = handle
-                return true
-            end
-            return false
-        end)
-        return ok and applied == true
-    end
-    local function removeRominaStyle(categoryName, saved)
-        local character = LP.Character
-        if not character then return end
-        local itemName = saved and saved.name or ""
-        for _, child in ipairs(character:GetChildren()) do
-            if categoryName == "Shirts" and child:IsA("Shirt") and child.Name == "VisibleShirt" then
-                child:Destroy()
-            elseif categoryName == "Pants" and child:IsA("Pants") and child.Name == "VisiblePants" then
-                child:Destroy()
-            elseif categoryName == "T-Shirts" and child:IsA("ShirtGraphic") and child.Name == "VisibleTShirt" then
-                child:Destroy()
-            elseif child:IsA("Accessory") and child.Name == "Visible" .. itemName then
-                child:Destroy()
-      end
-    end
-    _G._VisibleAvatarPortRestore = function()
-        local enabledMap = _G._VisibleAvatarPortEnabled or {}
-        local selectedMap = _G._VisibleAvatarPortSelectedByCategory or {}
-        for categoryName, saved in pairs(selectedMap) do
-            if enabledMap[categoryName] == true and saved and saved.id then
-                pcall(equipRominaStyle, saved.id, nil, saved.name)
-            end
-        end
-    end
-    end
-    local avatarVisualOverlay = nil
-    local avatarVisualConn = nil
-    local function clearAvatarVisualOverlay()
-        if avatarVisualConn then pcall(function() avatarVisualConn:Disconnect() end) end
-        avatarVisualConn = nil
-        if avatarVisualOverlay then pcall(function() avatarVisualOverlay:Destroy() end) end
-        avatarVisualOverlay = nil
-    end
-    local function applyAvatarVisualOverlay(desc)
-        clearAvatarVisualOverlay()
-        local char = LP.Character
-        local hum = char and char:FindFirstChildOfClass("Humanoid")
-        if not (char and hum and desc) then return end
-        local ok, model = pcall(function()
-            return Players:CreateHumanoidModelFromDescriptionAsync(desc, hum.RigType)
-        end)
-        if not ok or not model then
-            pickerHint.Visible = true
-            pickerHint.Text = "Could not create visual item:\n" .. tostring(model)
-            warn("[Visible Hub] Could not create avatar visual model: " .. tostring(model))
-            return
-        end
-        model.Name = "VisibleAvatarItems"
-        model.Parent = workspace
-        for _, obj in ipairs(model:GetDescendants()) do
-            if obj:IsA("Humanoid") or obj:IsA("Animator") or obj:IsA("Script") or obj:IsA("LocalScript") then
-                obj:Destroy()
-            elseif obj:IsA("BasePart") then
-                obj.Anchored = true
-                obj.CanCollide = false
-                obj.CanTouch = false
-                obj.CanQuery = false
-                obj.Massless = true
-                if obj.Parent and obj.Parent:IsA("Model") and obj.Name ~= "Handle" then
-                    obj.Transparency = 1
-                end
-            end
-        end
-        avatarVisualOverlay = model
-        pickerHint.Visible = true
-        pickerHint.Text = "Item selected. Visual overlay created."
-        avatarVisualConn = RunService.RenderStepped:Connect(function()
-            if avatarVisualOverlay and avatarVisualOverlay.Parent and LP.Character then
-                avatarVisualOverlay:PivotTo(LP.Character:GetPivot())
-            end
-        end)
-    end
-    local function clearPickerResults()
-        for _, child in ipairs(pickerResults:GetChildren()) do
-            if not child:IsA("UIListLayout") and not child:IsA("UIGridLayout") then child:Destroy() end
-        end
-    end
-    pickerSearch.FocusLost:Connect(function(enter)
-        if not enter or pickerSearch.Text == "" then return end
-        clearPickerResults()
-        pickerHint.Text = "Searching catalog..."
-        task.spawn(function()
-            local ok, pages = pcall(function()
-                local params = CatalogSearchParams.new()
-                params.SearchKeyword = pickerSearch.Text
-                params.Limit = 30
-                local typeMap = {
-                    HairAccessory = Enum.AvatarAssetType.HairAccessory,
-                    HatAccessory = Enum.AvatarAssetType.Hat,
-                    FaceAccessory = Enum.AvatarAssetType.FaceAccessory,
-                    Shirt = Enum.AvatarAssetType.Shirt,
-                    Pants = Enum.AvatarAssetType.Pants,
-                    FrontAccessory = Enum.AvatarAssetType.FrontAccessory,
-                    BackAccessory = Enum.AvatarAssetType.BackAccessory,
-                    WaistAccessory = Enum.AvatarAssetType.WaistAccessory,
-                }
-                if pickerCategory and typeMap[pickerCategory[2]] then
-                    params.AssetTypes = {typeMap[pickerCategory[2]]}
-                end
-                return game:GetService("AvatarEditorService"):SearchCatalogAsync(params)
-            end)
-            if not ok or not pages then
-                pickerHint.Text = "Catalog search unavailable in this client."
-                return
-            end
-            local okPage, items = pcall(function() return pages:GetCurrentPage() end)
-            if not okPage or type(items) ~= "table" or #items == 0 then
-                pickerHint.Text = "No catalog items found."
-                return
-            end
-            pickerHint.Text = "Select an item"
-            pickerHint.Visible = false
-            for _, item in ipairs(items) do
-                local id = tonumber(item.Id or item.AssetId)
-                if id then
-                    local result = Instance.new("TextButton", pickerResults)
-                    result.Size = UDim2.new(0, 104, 0, 124)
-                    result.BackgroundColor3 = Color3.fromRGB(20, 31, 52)
-                    result.TextColor3 = WHITE
-                    result.Text = ""
-                    result.ZIndex = 1002
-                    Instance.new("UICorner", result).CornerRadius = UDim.new(0, 6)
-                    local thumb = Instance.new("ImageLabel", result)
-                    thumb.Size = UDim2.new(1, -12, 0, 86)
-                    thumb.Position = UDim2.new(0, 6, 0, 6)
-                    thumb.BackgroundTransparency = 1
-                    thumb.Image = "rbxthumb://type=Asset&id=" .. tostring(id) .. "&w=150&h=150"
-                    thumb.ScaleType = Enum.ScaleType.Fit
-                    thumb.ZIndex = 1003
-                    local nameLabel = Instance.new("TextLabel", result)
-                    nameLabel.Size = UDim2.new(1, -8, 0, 30)
-                    nameLabel.Position = UDim2.new(0, 4, 1, -34)
-                    nameLabel.BackgroundTransparency = 1
-                    nameLabel.Text = tostring(item.Name or "Catalog item")
-                    nameLabel.TextColor3 = Color3.fromRGB(235, 200, 55)
-                    nameLabel.TextSize = 8
-                    nameLabel.TextWrapped = true
-                    nameLabel.TextTruncate = Enum.TextTruncate.AtEnd
-                    nameLabel.ZIndex = 1003
-                    result.MouseButton1Click:Connect(function()
-                        _G._VisibleAvatarPortSelectedId = id
-                        _G._VisibleAvatarPortSelectedName = tostring(item.Name or "")
-                        if pickerCategory then selectedByCategory[pickerCategory[1]] = {id = id, name = tostring(item.Name or "")} end
-                        _G._VisibleAvatarPortSelectedByCategory = selectedByCategory
-                        local char = LP.Character
-                        local hum = char and char:FindFirstChildOfClass("Humanoid")
-                        if hum then
-                            pickerCategory = pickerCategory or {"Hair", "HairAccessory"}
-                            local ok, desc = pcall(function() return hum:GetAppliedDescription() end)
-                            if ok and desc then
-                                local prop = pickerCategory[2]
-                                if prop == "HairAccessory" or prop == "HatAccessory" or prop == "FaceAccessory" or prop == "FrontAccessory" or prop == "BackAccessory" or prop == "WaistAccessory" then
-                                    desc[prop] = tostring(id)
-                                else
-                                    desc[prop] = id
-                                end
-                                _G._VisibleAvatarPortDescription = desc
-                                local enabledMap = _G._VisibleAvatarPortEnabled or {}
-                                local categoryEnabled = enabledMap[pickerCategory[1]] == true
-                                local equipped = categoryEnabled and equipRominaStyle(id, nil, item.Name) or false
-                                if not equipped then
-                                    pickerHint.Visible = true
-                                    pickerHint.Text = categoryEnabled and "Could not equip this catalog item." or "Turn this category ON first."
-                                end
-                            end
-                        end
-                        pickerSearch.Text = tostring(item.Name or "")
-                        pickerFrame.Visible = false
-                    end)
-                end
-            end
-        end)
-    end)
-    local avatarPortLayout = Instance.new("UIListLayout", avatarPortBody)
-    avatarPortLayout.Padding = UDim.new(0, 3)
-    avatarPortLayout.SortOrder = Enum.SortOrder.LayoutOrder
-    local avatarPortRow = mkRow(pg, 34)
-    mkLabel(avatarPortRow, "Avatar Changer")
-    local avatarPortButton = Instance.new("TextButton", avatarPortRow)
-    avatarPortButton.Size = UDim2.new(0, 58, 0, 24)
-    avatarPortButton.Position = UDim2.new(1, -68, 0.5, -12)
-    avatarPortButton.BackgroundColor3 = Color3.fromRGB(32, 52, 86)
-    avatarPortButton.TextColor3 = WHITE
-    avatarPortButton.Text = "Open"
-    avatarPortButton.TextSize = 12
-    avatarPortButton.Font = Enum.Font.GothamBold
-    avatarPortButton.AutoButtonColor = true
-    avatarPortButton.ZIndex = 10
-    Instance.new("UICorner", avatarPortButton).CornerRadius = UDim.new(0, 6)
-    local function toggleAvatarPort()
-        avatarPortOpen = not avatarPortOpen
-        avatarPortBody.Visible = avatarPortOpen
-        avatarPortBody.Size = avatarPortOpen and UDim2.new(0,360,0,340) or UDim2.new(0,360,0,0)
-        avatarPortBody.AutomaticSize = Enum.AutomaticSize.None
-        avatarPortButton.Text = avatarPortOpen and "Close" or "Open"
-    end
-    avatarPortButton.MouseButton1Click:Connect(toggleAvatarPort)
-    local avatarPortCategories = {
-        {"Hair", "HairAccessory"}, {"Hats", "HatAccessory"},
-        {"Face", "FaceAccessory"}, {"Shirts", "Shirt"},
-        {"Pants", "Pants"}, {"Front", "FrontAccessory"},
-        {"Back", "BackAccessory"}, {"Waist", "WaistAccessory"},
-    }
-    for _, category in ipairs(avatarPortCategories) do
-        local row = mkRow(avatarPortBody, 30)
-        row.ZIndex = 110
-        mkLabel(row, category[1])
-        local box = Instance.new("TextButton", row)
-        box.Size = UDim2.new(0, 110, 0, 24)
-        box.Position = UDim2.new(1, -120, 0.5, -12)
-        box.BackgroundColor3 = Color3.fromRGB(24, 35, 58)
-        box.TextColor3 = WHITE
-        box.Text = "PICK"
-        box.Font = Enum.Font.GothamBold
-        box.AutoButtonColor = true
-        box.TextSize = 12
-        box.ZIndex = 10
-        Instance.new("UICorner", box).CornerRadius = UDim.new(0, 5)
-        for _, child in ipairs(row:GetDescendants()) do
-            if child:IsA("GuiObject") then child.ZIndex = 111 end
-        end
-        box.ZIndex = 112
-        local enabled = (_G._VisibleAvatarPortEnabled and _G._VisibleAvatarPortEnabled[category[1]]) == true
-        local toggle = Instance.new("TextButton", row)
-        toggle.Size = UDim2.new(0, 42, 0, 24)
-        toggle.Position = UDim2.new(1, -166, 0.5, -12)
-        toggle.BackgroundColor3 = Color3.fromRGB(45, 55, 75)
-        toggle.TextColor3 = WHITE
-        toggle.Text = "OFF"
-        toggle.TextSize = 10
-        toggle.Font = Enum.Font.GothamBold
-        toggle.ZIndex = 112
-        Instance.new("UICorner", toggle).CornerRadius = UDim.new(0, 5)
-        if enabled then
-            toggle.Text = "ON"
-            toggle.BackgroundColor3 = Color3.fromRGB(25, 150, 95)
-            local saved = selectedByCategory[category[1]]
-            if saved then task.defer(function() equipRominaStyle(saved.id, nil, saved.name) end) end
-        end
-        toggle.MouseButton1Click:Connect(function()
-            enabled = not enabled
-            toggle.Text = enabled and "ON" or "OFF"
-            toggle.BackgroundColor3 = enabled and Color3.fromRGB(25, 150, 95) or Color3.fromRGB(45, 55, 75)
-            _G._VisibleAvatarPortEnabled = _G._VisibleAvatarPortEnabled or {}
-            _G._VisibleAvatarPortEnabled[category[1]] = enabled
-            saveConfig()
-            local saved = selectedByCategory[category[1]]
-            if enabled and saved then
-                if not equipRominaStyle(saved.id, nil, saved.name) then
-                    pickerHint.Visible = true
-                    pickerHint.Text = "Could not equip the selected " .. category[1] .. "."
-                end
-            elseif not enabled then
-                removeRominaStyle(category[1], saved)
-            end
-        end)
-        box.MouseButton1Click:Connect(function()
-            pickerCategory = category
-            pickerTitle.Text = "Pick " .. category[1]
-            pickerHint.Text = "Search " .. category[1] .. " in the catalog.\nEnter a catalog ID below to select it."
-            pickerFrame.Visible = true
-        end)
-        box.Activated:Connect(function()
-            pickerCategory = category
-            pickerTitle.Text = "Pick " .. category[1]
-            pickerFrame.Visible = true
-        end)
-        pickerSearch.FocusLost:Connect(function(enter)
-            if not enter then return end
-            local id = tonumber(pickerSearch.Text)
-            if not id then return end
-            local char = LP.Character
-            local hum = char and char:FindFirstChildOfClass("Humanoid")
-            if not (id and hum) then return end
-            local ok, desc = pcall(function() return hum:GetAppliedDescription() end)
-            if not ok or not desc then return end
-            if category[2] == "HairAccessory" or category[2] == "HatAccessory" or category[2] == "FaceAccessory" or category[2] == "FrontAccessory" or category[2] == "BackAccessory" or category[2] == "WaistAccessory" then
-                desc[category[2]] = tostring(id)
-            else
-                desc[category[2]] = id
-            end
-            -- Client-side ApplyDescription is restricted; keep this port
-            -- ready for the local visual overlay path.
-            _G._VisibleAvatarPortDescription = desc
-            box.Text = tostring(id)
-            pickerFrame.Visible = false
-        end)
-    end
-    mkSectionLbl(pg,"AVATAR PRESETS")
-    local deathspeakerOverlay = nil
-    local deathspeakerFollow = nil
-    local deathspeakerOriginalTransparency = {}
-    local function clearDeathspeakerVisual()
-        if deathspeakerFollow then pcall(function() deathspeakerFollow:Disconnect() end) end
-        deathspeakerFollow = nil
-        if deathspeakerOverlay then pcall(function() deathspeakerOverlay:Destroy() end) end
-        deathspeakerOverlay = nil
-        for part, value in pairs(deathspeakerOriginalTransparency) do
-            if part and part.Parent then part.LocalTransparencyModifier = value end
-        end
-        deathspeakerOriginalTransparency = {}
-    end
-    local function showDeathspeakerVisual()
-        clearDeathspeakerVisual()
-        local char = LP.Character
-        local hum = char and char:FindFirstChildOfClass("Humanoid")
-        if not (char and hum) then return false end
-        local ok, desc = pcall(function()
-            return Players:GetHumanoidDescriptionFromOutfitIdAsync(131929437)
-        end)
-        if not ok or not desc then return false end
-        local made, model = pcall(function()
-            return Players:CreateHumanoidModelFromDescriptionAsync(desc, hum.RigType)
-        end)
-        if not made or not model then return false end
-        model.Name = "VisibleDeathspeaker"
-        model.Parent = workspace
-        for _, original in ipairs(char:GetDescendants()) do
-            if original:IsA("BasePart") and original.Name ~= "HumanoidRootPart" then
-                deathspeakerOriginalTransparency[original] = original.LocalTransparencyModifier
-                original.LocalTransparencyModifier = 1
-            end
-        end
-        for _, obj in ipairs(model:GetDescendants()) do
-            if obj:IsA("Humanoid") or obj:IsA("Animator") or obj:IsA("Script") or obj:IsA("LocalScript") then
-                obj:Destroy()
-            elseif obj:IsA("BasePart") then
-                obj.Anchored = true
-                obj.CanCollide = false
-                obj.CanTouch = false
-                obj.CanQuery = false
-                obj.Massless = true
-                if obj.Name == "HumanoidRootPart" then
-                    obj.Transparency = 1
-                    obj.LocalTransparencyModifier = 1
-                end
-            end
-        end
-        deathspeakerOverlay = model
-        model:PivotTo(char:GetPivot())
-        deathspeakerFollow = RunService.RenderStepped:Connect(function()
-            if deathspeakerOverlay and deathspeakerOverlay.Parent and LP.Character then
-                deathspeakerOverlay:PivotTo(LP.Character:GetPivot())
-            end
-        end)
-        return true
-    end
-    mkToggle(pg,"Deathspeaker Preset",function(on)
-        if on then
-            if not showDeathspeakerVisual() then clearDeathspeakerVisual() end
-        else
-            clearDeathspeakerVisual()
-        end
-    end)
-    mkSectionLbl(pg,"Visual")
-    setAntiLagVisual=mkToggle(pg,"Anti Lag",function(on) if on then enableAntiLag() else disableAntiLag() end;saveConfig() end)
-    setAntiDieVisual=mkToggle(pg,"Anti Die",function(on)
-        antiDieEnabled = on == true
-        if AntiDie then
-            if on then AntiDie:toggle(true) else AntiDie:toggle(false) end
-        end
-        saveConfig()
-    end)
-    antiBatMode = (antiBatMode == "V2") and "V2" or "V1"
-    setAntiBatVisual=mkToggleWithMode(pg,"Anti Bat",
-        {"V1","V2"},
-        (antiBatMode == "V2") and "V2" or "V1",
-        function(on)
-            if _G.AmbitiousAntiBat and _G.AmbitiousAntiBat.setEnabled then
-                _G.AmbitiousAntiBat.setEnabled(on)
-            else
-                _G.AmbitiousAntiBatEnabled = on == true
-                if on then startAntiBat() else stopAntiBat() end
-            end
-            saveConfig()
-        end,
-        function(mode)
-            antiBatMode = (mode == "V2") and "V2" or "V1"
-            if _G.AmbitiousAntiBatEnabled then
-                if _G.AmbitiousAntiBat and _G.AmbitiousAntiBat.setEnabled then
-                    _G.AmbitiousAntiBat.setEnabled(false)
-                    task.wait(0.05)
-                    _G.AmbitiousAntiBat.setEnabled(true)
-                else
-                    stopAntiBat(); startAntiBat()
-                end
-            end
-            saveConfig()
-        end
-    )
-    if setAntiBatVisual and _G.AmbitiousAntiBatEnabled then setAntiBatVisual(true) end
-
-    setAntiBatV2SpeenVisual=mkToggle(pg,"Anti Bat V2 (Speen Body)",function(on)
-        if on then startAntiBatV2Speen() else stopAntiBatV2Speen() end
-        if mobBtnRefs and mobBtnRefs.antiBatV2 then mobBtnRefs.antiBatV2(antiBatV2SpeenEnabled) end
-        saveConfig()
-    end)
-    if setAntiBatV2SpeenVisual then setAntiBatV2SpeenVisual(antiBatV2SpeenEnabled==true) end
-    antiBatV2SpeenBox=mkBoxRow(pg,"Speen Body Speed",antiBatV2SpeenSpeed or 80,function(v)
-        if v and v>0 and v<=500 then
-            antiBatV2SpeenSpeed=v
-            saveConfig()
-        end
-    end)
-
-    setBodyLockVisual=mkToggle(pg,"Body Lock",function(on)
-        if _G._VisibleSetBodyLock then _G._VisibleSetBodyLock(on) else bodyLockEnabled = on == true end
-        saveConfig()
-    end)
-    if setBodyLockVisual then setBodyLockVisual(bodyLockEnabled==true) end
-    setMedusaDelayVisual=mkToggle(pg,"Medusa Steal Delay",function(on)
-        medusaStealDelayEnabled = on == true
-        saveConfig()
-    end)
-    if setMedusaDelayVisual then setMedusaDelayVisual(medusaStealDelayEnabled~=false) end
-
-    if setAntiDieVisual then setAntiDieVisual(antiDieEnabled==true) end
-    setPlayerEspVisual=mkToggle(pg,"Player ESP",function(on)
-        if on then startPlayerEsp() else stopPlayerEsp() end
-        saveConfig()
-    end)
-    setNoCamCollisionVisual=mkToggle(pg,"No Cam Collision",function(on)
-        noCamCollisionEnabled = on == true
-        pcall(function()
-            LP.DevCameraOcclusionMode = on and Enum.DevCameraOcclusionMode.Invisicam or Enum.DevCameraOcclusionMode.Zoom
-        end)
-        saveConfig()
-    end)
-    if setNoCamCollisionVisual then setNoCamCollisionVisual(noCamCollisionEnabled==true) end
-    if noCamCollisionEnabled then
-        pcall(function() LP.DevCameraOcclusionMode = Enum.DevCameraOcclusionMode.Invisicam end)
-    end
-    setXRaySuiteVisual=mkToggle(pg,"X-Ray (Plot + Brainrot + Tools)",function(on)
-        if type(setXRaySuite)=="function" then setXRaySuite(on) end
-        saveConfig()
-    end)
-    if setXRaySuiteVisual and xraySuiteEnabled then setXRaySuiteVisual(true) end
-    mkSectionLbl(pg,"Charter / Anims")
-    do
-        local row=mkRow(pg,34);mkLabel(row,"Animation Studio")
-        local openBtn=Instance.new("TextButton",row)
-        openBtn.Size=UDim2.new(0,58,0,22);openBtn.Position=UDim2.new(1,-66,0.5,-11)
-        openBtn.BackgroundColor3=PINK3;openBtn.BorderSizePixel=0
-        openBtn.Text="Open";openBtn.TextColor3=WHITE
-        openBtn.Font=Enum.Font.GothamBold;openBtn.TextSize=10
-        openBtn.AutoButtonColor=false;openBtn.ZIndex=10
-        Instance.new("UICorner",openBtn).CornerRadius=UDim.new(0,6)
-        openBtn.Activated:Connect(function()
-            if _anyKeyListening then return end
-            if animUI and animUI.open then animUI.open() end
-        end)
-    end
-    setAnimPackVisual=mkToggle(pg,"Anim Pack On",function(on)
-        animPackEnabled = on == true
-        if animPackEnabled then
-            if not animPack or animPack == "NONE" then animPack = "Catwalk Glam" end
-            if type(applyAnimPack)=="function" then pcall(applyAnimPack, animPack) end
-        else
-            if type(stopAnimPack)=="function" then pcall(stopAnimPack) end
-        end
-        pcall(saveConfig)
-    end)
-    if setAnimPackVisual then setAnimPackVisual(animPackEnabled==true) end
-    setHeadlessVisual=mkToggle(pg,"Headless",function(on)
-        headlessEnabled = on == true
-        if type(applyHeadlessToChar)=="function" then pcall(applyHeadlessToChar, LP.Character, headlessEnabled) end
-        pcall(saveConfig)
-    end)
-    if setHeadlessVisual then setHeadlessVisual(headlessEnabled==true) end
-    setKorbloxVisual=mkToggle(pg,"Korblox",function(on)
-        korbloxEnabled = on == true
-        if type(applyKorbloxToChar)=="function" then pcall(applyKorbloxToChar, LP.Character, korbloxEnabled) end
-        pcall(saveConfig)
-    end)
-    if setKorbloxVisual then setKorbloxVisual(korbloxEnabled==true) end
-
-    kawatanSkinEnabled = false
-    kawatanSkinColor = kawatanSkinColor or "PURPLE"
-    kawatanBodyType = kawatanBodyType or "OFF"
-    local SKIN_COLORS = {
-        PURPLE = Color3.fromRGB(140, 70, 220),
-        RED = Color3.fromRGB(220, 50, 70),
-        BLUE = Color3.fromRGB(50, 120, 255),
-        GALAXY = Color3.fromRGB(80, 40, 160),
-    }
-    local function applyKawatanSkin(char)
-        if not kawatanSkinEnabled then return end
-        char = char or LP.Character
-        if not char then return end
-        local col = SKIN_COLORS[kawatanSkinColor] or SKIN_COLORS.PURPLE
-        for _, d in ipairs(char:GetDescendants()) do
-            if d:IsA("BasePart") and d.Name ~= "HumanoidRootPart" then
-                pcall(function() d.Color = col end)
-            end
-        end
-    end
-    local function applyKawatanBody(char)
-        char = char or LP.Character
-        local hum = char and char:FindFirstChildOfClass("Humanoid")
-        if not hum then return end
-        local function setScale(name, val)
-            local n = hum:FindFirstChild(name)
-            if n and n:IsA("NumberValue") then n.Value = val end
-        end
-        if kawatanBodyType == "OFF" then
-            return
-        elseif kawatanBodyType == "CLASSIC" then
-            setScale("BodyTypeScale", 0)
-            setScale("BodyProportionScale", 0)
-            setScale("BodyHeightScale", 1)
-            setScale("BodyWidthScale", 1)
-            setScale("BodyDepthScale", 1)
-            setScale("HeadScale", 1)
-            pcall(function()
-                local d = hum:GetAppliedDescription()
-                d.BodyTypeScale = 0
-                d.BodyProportionScale = 0
-                hum:ApplyDescription(d)
-            end)
-        elseif kawatanBodyType == "WOMAN" then
-            setScale("BodyTypeScale", 1)
-            setScale("BodyProportionScale", 1)
-            pcall(function()
-                local d = hum:GetAppliedDescription()
-                d.BodyTypeScale = 1
-                d.BodyProportionScale = 1
-                hum:ApplyDescription(d)
-            end)
-            task.spawn(function()
-                pcall(function()
-                    local IS = game:GetService("InsertService")
-                    local m = IS:LoadAsset(239)
-                    if m and char then
-                        for _, ch in ipairs(m:GetChildren()) do
-                            if ch:IsA("Folder") or ch:IsA("Model") then
-                                for _, p in ipairs(ch:GetDescendants()) do
-                                    if p:IsA("CharacterMesh") or p:IsA("Shirt") or p:IsA("Pants") then
-                                        pcall(function() p.Parent = char end)
-                                    end
-                                end
-                            end
-                        end
-                        m:Destroy()
-                    end
-                end)
-            end)
-        end
-    end
-    _G._VisibleApplyKawatanLooks = function(char)
-        applyKawatanSkin(char)
-        applyKawatanBody(char)
-    end
-    LP.CharacterAdded:Connect(function(c)
-        task.delay(0.6, function()
-            if _G._VisibleApplyKawatanLooks then
-                _G._VisibleApplyKawatanLooks(c)
-            else
-                applyKawatanSkin(c)
-                applyKawatanBody(c)
-            end
-        end)
-    end)
-
-    local KAWATAN_SKINS = {
-        PURPLE = { hats = "1744060292,439945661,1125510,1029025", hair = "", clothing = {7424637509, 7689651773}, acc = {1744060292,439945661,1125510,1029025,11748356,8465506143,11444217173}, col = Color3.fromRGB(140,70,220) },
-        BLUE = { hats = "74891470", hair = "16630147,6346833550,6594911228,6594919952,6823338112,7097747842", clothing = {18423061209,18423154566}, acc = {74891470,16630147,6346833550,6594911228,6594919952,6823338112,7097747842}, col = Color3.fromRGB(50,120,255) },
-        RED = { hats = "215718515,439945661", hair = "7183785281", clothing = {15998365201,7689651773}, acc = {215718515,439945661,7183785281}, col = Color3.fromRGB(220,50,70) },
-        BLACK = { hats = "10159600649,439946249,17798262442,92482095662016", hair = "139101716417676", clothing = {18766106994,13925390578}, acc = {10159600649,439946249,17798262442,92482095662016,139101716417676,12490213797}, col = Color3.fromRGB(30,30,36) },
-        GREEN = { hats = "553970961,1744060292", hair = "93268856876777", clothing = {9478068776,6348682339}, acc = {553970961,1744060292,93268856876777}, col = Color3.fromRGB(40,180,80) },
-        WHITE = { hats = "74891470,215718515,439945661,1016143686,1744060292,10159600649", hair = "126447390530523", clothing = {}, acc = {74891470,215718515,439945661,1016143686,1744060292,10159600649}, col = Color3.fromRGB(230,230,235) },
-    }
-    applyKawatanSkin = function(char)
-        if not kawatanSkinEnabled then return end
-        char = char or LP.Character
-        local hum = char and char:FindFirstChildOfClass("Humanoid")
-        if not hum then return end
-        local set = KAWATAN_SKINS[kawatanSkinColor] or KAWATAN_SKINS.PURPLE
-        pcall(function()
-            local desc = hum:GetAppliedDescription()
-            desc.HatAccessory = set.hats or ""
-            desc.HairAccessory = set.hair or ""
-            if set.clothing[1] then desc.Shirt = set.clothing[1] end
-            if set.clothing[2] then desc.Pants = set.clothing[2] end
-            hum:ApplyDescription(desc)
-        end)
-        -- body recolor removed — Vanta uses real accessories, not neon body tint
-
-        local IS = game:GetService("InsertService")
-        _G._VisibleApplyKawatanLooks = function(c)
-            applyKawatanSkin(c)
-            applyKawatanBody(c)
-        end
-        task.spawn(function()
-            for _, id in ipairs(set.acc or {}) do
-                pcall(function()
-                    local m = IS:LoadAsset(id)
-                    if m then
-                        for _, ch in ipairs(m:GetChildren()) do
-                            if ch:IsA("Accessory") or ch:IsA("Shirt") or ch:IsA("Pants") then
-                                ch.Parent = char
-                            end
-                        end
-                        m:Destroy()
-                    end
-                end)
-            end
-        end)
-    end
-
-    do
-        local row=mkRow(pg,34);mkLabel(row,"Sky Themes")
-        local openBtn=Instance.new("TextButton",row)
-        openBtn.Size=UDim2.new(0,58,0,22);openBtn.Position=UDim2.new(1,-66,0.5,-11)
-        openBtn.BackgroundColor3=PINK3;openBtn.BorderSizePixel=0
-        openBtn.Text="Open";openBtn.TextColor3=WHITE
-        openBtn.Font=Enum.Font.GothamBold;openBtn.TextSize=10
-        openBtn.AutoButtonColor=false;openBtn.ZIndex=10
-        Instance.new("UICorner",openBtn).CornerRadius=UDim.new(0,6)
-        openBtn.Activated:Connect(function()
-            if _anyKeyListening then return end
-            if skyUI and skyUI.open then skyUI.open() end
-        end)
-    end
-
-    do
-        local row = mkRow(pg, 30)
-        mkLabel(row, "FOV (70-180)")
-        local fovInput = Instance.new("TextBox", row)
-        fovInput.Size = UDim2.new(0, 58, 0, 22)
-        fovInput.Position = UDim2.new(1, -66, 0.5, -11)
-        fovInput.BackgroundColor3 = INP
-        fovInput.BorderSizePixel = 0
-        fovInput.Text = tostring(fovValue)
-        fovInput.TextColor3 = PINK
-        fovInput.Font = Enum.Font.GothamBold
-        fovInput.TextSize = 11
-        fovInput.ClearTextOnFocus = false
-        fovInput.ZIndex = 11
-        Instance.new("UICorner", fovInput).CornerRadius = UDim.new(0, 5)
-        local fovStroke = Instance.new("UIStroke", fovInput)
-        fovStroke.Color = ROW_BORDER; fovStroke.Thickness = 1; fovStroke.Transparency = 0.5
-        fovInput.FocusLost:Connect(function()
-            local n = tonumber(fovInput.Text)
-            if n and n >= 70 and n <= 180 then
-                fovValue = math.floor(n)
-                fovInput.Text = tostring(fovValue)
-                pcall(function() workspace.CurrentCamera.FieldOfView = fovValue end)
-            else
-                fovInput.Text = tostring(fovValue)
-            end
-            pcall(saveConfig)
-        end)
-    end
-
-    -- Backgrounds modal: selectable image assets. Keep previews and applied background IDs in sync.
-    local BG_PRESETS = {
-        {id = "129700697019613", name = "Nuovo Default"},
-        {id = "108697485255882", name = "BG 2"},
-        {id = "71211662493854", name = "BG 3"},
-        {id = "118953269416540", name = "BG 4"},
-        {id = "90631990302263", name = "BG 5"},
-        {id = "109619268613730", name = "BG 6"},
-        {id = "88369503310562", name = "BG 7"},
-        {id = "80708025126373", name = "BG 8"},
-        {id = "102253425322931", name = "BG 9"},
-        {id = "90453834580322", name = "BG 10"},
-        {id = "135181794444219", name = "BG 11"},
-        {id = "93489483341327", name = "BG 4 Legacy"},
-    }
-
-    local function makeCureModal(name, title, w, h)
-        local dim = Instance.new("TextButton", gui)
-        dim.Name = name .. "Dim"
-        dim.Size = UDim2.fromScale(1, 1)
-        dim.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-        dim.BackgroundTransparency = 0.55
-        dim.BorderSizePixel = 0
-        dim.Text = ""
-        dim.AutoButtonColor = false
-        dim.Visible = false
-        dim.ZIndex = 180
-
-        local m = Instance.new("Frame", gui)
-        m.Name = name
-        m.Size = UDim2.fromOffset(w, h)
-        m.AnchorPoint = Vector2.new(0.5, 0.5)
-        m.Position = UDim2.fromScale(0.5, 0.5)
-        m.BackgroundColor3 = BG
-        m.BackgroundTransparency = 0
-        m.BorderSizePixel = 0
-        m.Visible = false
-        m.ZIndex = 200
-        m.ClipsDescendants = true
-        m.Active = true
-        Instance.new("UICorner", m).CornerRadius = UDim.new(0, 16)
-        local mStroke = Instance.new("UIStroke", m)
-        mStroke.Color = ROW_BORDER
-        mStroke.Thickness = 1.2
-        mStroke.Transparency = 0.25
-
-        local topLine = Instance.new("Frame", m)
-        topLine.Size = UDim2.new(0.5, 0, 0, 2)
-        topLine.Position = UDim2.new(0.25, 0, 0, 0)
-        topLine.BackgroundColor3 = PINK
-        topLine.BorderSizePixel = 0
-        topLine.ZIndex = 210
-        Instance.new("UICorner", topLine).CornerRadius = UDim.new(0, 2)
-
-        local header = Instance.new("Frame", m)
-        header.Size = UDim2.new(1, 0, 0, 44)
-        header.BackgroundTransparency = 1
-        header.ZIndex = 201
-        header.Active = true
-
-        local titleLbl = Instance.new("TextLabel", header)
-        titleLbl.Position = UDim2.fromOffset(16, 12)
-        titleLbl.Size = UDim2.new(1, -56, 0, 20)
-        titleLbl.BackgroundTransparency = 1
-        titleLbl.Text = title
-        titleLbl.TextColor3 = WHITE
-        titleLbl.Font = Enum.Font.GothamBold
-        titleLbl.TextSize = 14
-        titleLbl.TextXAlignment = Enum.TextXAlignment.Left
-        titleLbl.ZIndex = 202
-
-        local closeBtn = Instance.new("TextButton", header)
-        closeBtn.Size = UDim2.fromOffset(26, 26)
-        closeBtn.Position = UDim2.new(1, -36, 0.5, -13)
-        closeBtn.BackgroundColor3 = PINK3
-        closeBtn.BorderSizePixel = 0
-        closeBtn.Text = "X"
-        closeBtn.TextColor3 = WHITE
-        closeBtn.Font = Enum.Font.GothamBold
-        closeBtn.TextSize = 12
-        closeBtn.ZIndex = 210
-        closeBtn.AutoButtonColor = false
-        Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 7)
-
-        local body = Instance.new("ScrollingFrame", m)
-        body.Name = "Body"
-        body.Size = UDim2.new(1, -16, 1, -52)
-        body.Position = UDim2.fromOffset(8, 46)
-        body.BackgroundTransparency = 1
-        body.BorderSizePixel = 0
-        body.ScrollBarThickness = 3
-        body.ScrollBarImageColor3 = PINK3
-        body.CanvasSize = UDim2.fromOffset(0, 0)
-        body.AutomaticCanvasSize = Enum.AutomaticSize.Y
-        body.ZIndex = 201
-        local bodyPad = Instance.new("UIPadding", body)
-        bodyPad.PaddingTop = UDim.new(0, 4)
-        bodyPad.PaddingBottom = UDim.new(0, 10)
-        bodyPad.PaddingLeft = UDim.new(0, 2)
-        bodyPad.PaddingRight = UDim.new(0, 4)
-        local bodyLay = Instance.new("UIListLayout", body)
-        bodyLay.Padding = UDim.new(0, 8)
-        bodyLay.SortOrder = Enum.SortOrder.LayoutOrder
-
-        local function openFn()
-            dim.Visible = true
-            m.Visible = true
-            m.Size = UDim2.fromOffset(math.floor(w * 0.92), math.floor(h * 0.92))
-            TweenService:Create(m, TweenInfo.new(0.25, Enum.EasingStyle.Quint), {Size = UDim2.fromOffset(w, h)}):Play()
-        end
-        local function closeFn()
-            dim.Visible = false
-            m.Visible = false
-        end
-        closeBtn.MouseButton1Click:Connect(closeFn)
-
-        local dn, ds, sp = false, nil, nil
-        header.InputBegan:Connect(function(i)
-            if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
-                dn = true; ds = i.Position; sp = m.Position
-                i.Changed:Connect(function() if i.UserInputState == Enum.UserInputState.End then dn = false end end)
-            end
-        end)
-        trackConn(UIS.InputChanged:Connect(function(i)
-            if dn and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
-                m.Position = UDim2.new(sp.X.Scale, sp.X.Offset + (i.Position.X - ds.X), sp.Y.Scale, sp.Y.Offset + (i.Position.Y - ds.Y))
-            end
-        end))
-
-        return {m = m, body = body, open = openFn, close = closeFn, dim = dim}
-    end
-
-    -- Animation Studio
-
-    animUI = makeCureModal("K7AnimPackModal", "Animation Studio", 300, 400)
-    do
-        local packHdr = Instance.new("TextLabel", animUI.body)
-        packHdr.Size = UDim2.new(1, -4, 0, 14)
-        packHdr.BackgroundTransparency = 1
-        packHdr.Text = "PACK LIBRARY"
-        packHdr.TextColor3 = Color3.fromRGB(150, 180, 220)
-        packHdr.Font = Enum.Font.GothamBold
-        packHdr.TextSize = 10
-        packHdr.TextXAlignment = Enum.TextXAlignment.Left
-        packHdr.LayoutOrder = 1
-        packHdr.ZIndex = 202
-
-        local animPacks = {"NONE"}
-        for name in pairs(PACKS or {}) do
-            if name ~= "CUSTOM" and name ~= "NONE" then table.insert(animPacks, name) end
-        end
-        table.sort(animPacks, function(a,b)
-            if a == "NONE" then return true end
-            if b == "NONE" then return false end
-            return a < b
-        end)
-        table.insert(animPacks, "CUSTOM")
-
-        local animSelected = 0
-        for i, name in ipairs(animPacks) do
-            if animPackEnabled and name == animPack then
-                animSelected = i
-                break
-            end
-        end
-        local animRows = {}
-
-        local animStatus = Instance.new("Frame", animUI.body)
-        animStatus.Size = UDim2.new(1, -4, 0, 44)
-        animStatus.BackgroundColor3 = Color3.fromRGB(10, 15, 26)
-        animStatus.BackgroundTransparency = 0.18
-        animStatus.BorderSizePixel = 0
-        animStatus.LayoutOrder = 2
-        animStatus.ZIndex = 202
-        Instance.new("UICorner", animStatus).CornerRadius = UDim.new(0, 10)
-        local statusStroke = Instance.new("UIStroke", animStatus)
-        statusStroke.Color = PINK
-        statusStroke.Thickness = 1
-        statusStroke.Transparency = 0.24
-
-        local curLbl = Instance.new("TextLabel", animStatus)
-        curLbl.Position = UDim2.fromOffset(12, 5)
-        curLbl.Size = UDim2.new(1, -24, 0, 13)
-        curLbl.BackgroundTransparency = 1
-        curLbl.Text = "CURRENT PACK"
-        curLbl.Font = Enum.Font.GothamBold
-        curLbl.TextSize = 8
-        curLbl.TextColor3 = Color3.fromRGB(150, 180, 220)
-        curLbl.TextXAlignment = Enum.TextXAlignment.Left
-        curLbl.ZIndex = 203
-
-        local animStatusText = Instance.new("TextLabel", animStatus)
-        animStatusText.Position = UDim2.fromOffset(12, 18)
-        animStatusText.Size = UDim2.new(1, -24, 0, 20)
-        animStatusText.BackgroundTransparency = 1
-        animStatusText.Text = (animSelected > 0 and animPacks[animSelected]) or "None selected"
-        animStatusText.Font = Enum.Font.GothamBold
-        animStatusText.TextSize = 12
-        animStatusText.TextColor3 = WHITE
-        animStatusText.TextXAlignment = Enum.TextXAlignment.Left
-        animStatusText.ZIndex = 203
-
-        local animSearchWrap = Instance.new("Frame", animUI.body)
-        animSearchWrap.Size = UDim2.new(1, -4, 0, 36)
-        animSearchWrap.BackgroundColor3 = Color3.fromRGB(8, 12, 22)
-        animSearchWrap.BackgroundTransparency = 0.16
-        animSearchWrap.BorderSizePixel = 0
-        animSearchWrap.LayoutOrder = 3
-        animSearchWrap.ZIndex = 202
-        Instance.new("UICorner", animSearchWrap).CornerRadius = UDim.new(0, 9)
-        local searchStroke = Instance.new("UIStroke", animSearchWrap)
-        searchStroke.Color = ROW_BORDER
-        searchStroke.Thickness = 1
-        searchStroke.Transparency = 0.38
-
-        local findLbl = Instance.new("TextLabel", animSearchWrap)
-        findLbl.Position = UDim2.fromOffset(11, 0)
-        findLbl.Size = UDim2.fromOffset(48, 36)
-        findLbl.BackgroundTransparency = 1
-        findLbl.Text = "FIND"
-        findLbl.Font = Enum.Font.GothamBold
-        findLbl.TextSize = 9
-        findLbl.TextColor3 = Color3.fromRGB(150, 180, 220)
-        findLbl.ZIndex = 203
-
-        local animSearch = Instance.new("TextBox", animSearchWrap)
-        animSearch.Position = UDim2.fromOffset(54, 4)
-        animSearch.Size = UDim2.new(1, -60, 0, 28)
-        animSearch.BackgroundTransparency = 1
-        animSearch.BorderSizePixel = 0
-        animSearch.ClearTextOnFocus = false
-        animSearch.PlaceholderText = "Search animation packs..."
-        animSearch.PlaceholderColor3 = Color3.fromRGB(120, 155, 205)
-        animSearch.Text = ""
-        animSearch.TextColor3 = WHITE
-        animSearch.TextXAlignment = Enum.TextXAlignment.Left
-        animSearch.Font = Enum.Font.GothamMedium
-        animSearch.TextSize = 11
-        animSearch.ZIndex = 204
-
-        local function refreshAnim()
-            for i, row in ipairs(animRows) do
-                local on = (i == animSelected)
-                row.BackgroundColor3 = on and Color3.fromRGB(20, 32, 52) or Color3.fromRGB(10, 15, 26)
-                row.BackgroundTransparency = on and 0.06 or 0.18
-                local st = row:FindFirstChildOfClass("UIStroke")
-                if st then
-                    st.Color = on and PINK or ROW_BORDER
-                    st.Transparency = on and 0.05 or 0.4
-                end
-                local tag = row:FindFirstChild("OnTag")
-                if tag then tag.Visible = on end
-            end
-            animStatusText.Text = (animSelected > 0 and animPacks[animSelected]) or "None selected"
-        end
-
-        for i, name in ipairs(animPacks) do
-            local row = Instance.new("TextButton", animUI.body)
-            row.Size = UDim2.new(1, -4, 0, 36)
-            row.BackgroundColor3 = Color3.fromRGB(10, 15, 26)
-            row.BackgroundTransparency = 0.18
-            row.BorderSizePixel = 0
-            row.Text = ""
-            row.AutoButtonColor = false
-            row.LayoutOrder = i + 3
-            row.ZIndex = 202
-            Instance.new("UICorner", row).CornerRadius = UDim.new(0, 9)
-            local st = Instance.new("UIStroke", row)
-            st.Color = ROW_BORDER
-            st.Thickness = 1
-            st.Transparency = 0.4
-
-            local nameLbl = Instance.new("TextLabel", row)
-            nameLbl.Position = UDim2.fromOffset(12, 0)
-            nameLbl.Size = UDim2.new(1, -50, 1, 0)
-            nameLbl.BackgroundTransparency = 1
-            nameLbl.Text = name
-            nameLbl.Font = Enum.Font.GothamBold
-            nameLbl.TextSize = 12
-            nameLbl.TextColor3 = WHITE
-            nameLbl.TextXAlignment = Enum.TextXAlignment.Left
-            nameLbl.ZIndex = 203
-
-            local tag = Instance.new("TextLabel", row)
-            tag.Name = "OnTag"
-            tag.Size = UDim2.fromOffset(28, 16)
-            tag.Position = UDim2.new(1, -36, 0.5, -8)
-            tag.BackgroundTransparency = 1
-            tag.Text = "ON"
-            tag.TextColor3 = PINK
-            tag.Font = Enum.Font.GothamBlack
-            tag.TextSize = 10
-            tag.Visible = false
-            tag.ZIndex = 204
-
-            row.MouseButton1Click:Connect(function()
-                animSelected = i
-                refreshAnim()
-                animPack = name
-                if name == "NONE" then
-                    animPackEnabled = false
-                    if setAnimPackVisual then setAnimPackVisual(false) end
-                    if type(stopAnimPack) == "function" then pcall(stopAnimPack) end
-                else
-                    animPackEnabled = true
-                    if setAnimPackVisual then setAnimPackVisual(true) end
-                    if type(applyAnimPack) == "function" then pcall(applyAnimPack, animPack) end
-                end
-                pcall(saveConfig)
-            end)
-            row.MouseEnter:Connect(function()
-                if animSelected ~= i then
-                    TweenService:Create(row, TweenInfo.new(0.16), {
-                        BackgroundColor3 = Color3.fromRGB(18, 28, 44),
-                        BackgroundTransparency = 0.04
-                    }):Play()
-                end
-            end)
-            row.MouseLeave:Connect(function()
-                if animSelected ~= i then
-                    TweenService:Create(row, TweenInfo.new(0.18), {
-                        BackgroundColor3 = Color3.fromRGB(10, 15, 26),
-                        BackgroundTransparency = 0.18
-                    }):Play()
-                end
-            end)
-            animRows[i] = row
-        end
-
-        animSearch:GetPropertyChangedSignal("Text"):Connect(function()
-            local query = animSearch.Text:lower():gsub("^%s+", ""):gsub("%s+$", "")
-            for i, row in ipairs(animRows) do
-                row.Visible = query == "" or animPacks[i]:lower():find(query, 1, true) ~= nil
-            end
-        end)
-        refreshAnim()
-
-        local customHdr = Instance.new("TextLabel", animUI.body)
-        customHdr.Size = UDim2.new(1, -4, 0, 14)
-        customHdr.BackgroundTransparency = 1
-        customHdr.Text = "CUSTOM IDS (select CUSTOM pack)"
-        customHdr.TextColor3 = Color3.fromRGB(150, 180, 220)
-        customHdr.Font = Enum.Font.GothamBold
-        customHdr.TextSize = 10
-        customHdr.TextXAlignment = Enum.TextXAlignment.Left
-        customHdr.LayoutOrder = 200
-        customHdr.ZIndex = 202
-        for si, slot in ipairs(_G.AmbitiousCustomAnimSlots or {"idle","walk","run","jump","fall","climb"}) do
-            local row = Instance.new("Frame", animUI.body)
-            row.Size = UDim2.new(1, -4, 0, 28)
-            row.BackgroundColor3 = Color3.fromRGB(10, 15, 26)
-            row.BackgroundTransparency = 0.2
-            row.BorderSizePixel = 0
-            row.LayoutOrder = 200 + si
-            row.ZIndex = 202
-            Instance.new("UICorner", row).CornerRadius = UDim.new(0, 6)
-            local lbl = Instance.new("TextLabel", row)
-            lbl.Size = UDim2.new(0, 50, 1, 0)
-            lbl.Position = UDim2.fromOffset(8, 0)
-            lbl.BackgroundTransparency = 1
-            lbl.Text = string.upper(slot)
-            lbl.TextColor3 = WHITE
-            lbl.Font = Enum.Font.GothamBold
-            lbl.TextSize = 10
-            lbl.TextXAlignment = Enum.TextXAlignment.Left
-            lbl.ZIndex = 203
-            local box = Instance.new("TextBox", row)
-            box.Size = UDim2.new(1, -66, 0, 22)
-            box.Position = UDim2.new(0, 58, 0.5, -11)
-            box.BackgroundColor3 = Color3.fromRGB(20, 32, 52)
-            box.BorderSizePixel = 0
-            box.Text = tostring((_G.AmbitiousCustomAnimIds and _G.AmbitiousCustomAnimIds[slot]) or "")
-            box.PlaceholderText = "asset id"
-            box.TextColor3 = PINK
-            box.Font = Enum.Font.Code
-            box.TextSize = 11
-            box.ClearTextOnFocus = false
-            box.ZIndex = 203
-            Instance.new("UICorner", box).CornerRadius = UDim.new(0, 5)
-            box.FocusLost:Connect(function()
-                local n = tostring(box.Text or ""):gsub("%D", "")
-                _G.AmbitiousCustomAnimIds = _G.AmbitiousCustomAnimIds or {}
-                _G.AmbitiousCustomAnimIds[slot] = n
-                box.Text = n
-                if animPack == "CUSTOM" and type(applyAnimPack) == "function" then
-                    pcall(applyAnimPack, "CUSTOM")
-                end
-                pcall(saveConfig)
-            end)
-        end
-    end
-
-    skyUI = makeCureModal("K7SkyThemeModal", "Sky Themes", 300, 420)
-    do
-        local packHdr = Instance.new("TextLabel", skyUI.body)
-        packHdr.Size = UDim2.new(1, -4, 0, 14)
-        packHdr.BackgroundTransparency = 1
-        packHdr.Text = "SKY LIBRARY"
-        packHdr.TextColor3 = Color3.fromRGB(150, 180, 220)
-        packHdr.Font = Enum.Font.GothamBold
-        packHdr.TextSize = 10
-        packHdr.TextXAlignment = Enum.TextXAlignment.Left
-        packHdr.LayoutOrder = 1
-        packHdr.ZIndex = 202
-
-        local skyStatus = Instance.new("Frame", skyUI.body)
-        skyStatus.Size = UDim2.new(1, -4, 0, 44)
-        skyStatus.BackgroundColor3 = Color3.fromRGB(10, 15, 26)
-        skyStatus.BackgroundTransparency = 0.18
-        skyStatus.BorderSizePixel = 0
-        skyStatus.LayoutOrder = 2
-        skyStatus.ZIndex = 202
-        Instance.new("UICorner", skyStatus).CornerRadius = UDim.new(0, 10)
-        local statusStroke = Instance.new("UIStroke", skyStatus)
-        statusStroke.Color = PINK
-        statusStroke.Thickness = 1
-        statusStroke.Transparency = 0.24
-
-        local curLbl = Instance.new("TextLabel", skyStatus)
-        curLbl.Position = UDim2.fromOffset(12, 5)
-        curLbl.Size = UDim2.new(1, -24, 0, 13)
-        curLbl.BackgroundTransparency = 1
-        curLbl.Text = "CURRENT THEME"
-        curLbl.Font = Enum.Font.GothamBold
-        curLbl.TextSize = 8
-        curLbl.TextColor3 = Color3.fromRGB(150, 180, 220)
-        curLbl.TextXAlignment = Enum.TextXAlignment.Left
-        curLbl.ZIndex = 203
-
-        local skyStatusText = Instance.new("TextLabel", skyStatus)
-        skyStatusText.Position = UDim2.fromOffset(12, 18)
-        skyStatusText.Size = UDim2.new(1, -24, 0, 20)
-        skyStatusText.BackgroundTransparency = 1
-        skyStatusText.Text = currentSkyTheme or "Off"
-        skyStatusText.Font = Enum.Font.GothamBold
-        skyStatusText.TextSize = 12
-        skyStatusText.TextColor3 = WHITE
-        skyStatusText.TextXAlignment = Enum.TextXAlignment.Left
-        skyStatusText.ZIndex = 203
-
-        local skySearch = Instance.new("TextBox", skyUI.body)
-        skySearch.Size = UDim2.new(1, -4, 0, 28)
-        skySearch.BackgroundColor3 = Color3.fromRGB(20, 32, 52)
-        skySearch.BorderSizePixel = 0
-        skySearch.PlaceholderText = "Search themes..."
-        skySearch.Text = ""
-        skySearch.TextColor3 = WHITE
-        skySearch.PlaceholderColor3 = Color3.fromRGB(120, 155, 205)
-        skySearch.Font = Enum.Font.Gotham
-        skySearch.TextSize = 12
-        skySearch.ClearTextOnFocus = false
-        skySearch.LayoutOrder = 3
-        skySearch.ZIndex = 202
-        Instance.new("UICorner", skySearch).CornerRadius = UDim.new(0, 8)
-
-        local skyList = Instance.new("Frame", skyUI.body)
-        skyList.Size = UDim2.new(1, -4, 0, 0)
-        skyList.AutomaticSize = Enum.AutomaticSize.Y
-        skyList.BackgroundTransparency = 1
-        skyList.LayoutOrder = 4
-        skyList.ZIndex = 202
-        local listLayout = Instance.new("UIListLayout", skyList)
-        listLayout.SortOrder = Enum.SortOrder.LayoutOrder
-        listLayout.Padding = UDim.new(0, 4)
-
-        local skyRows = {}
-        local function refreshSky()
-            skyStatusText.Text = currentSkyTheme or "Off"
-            for i, name in ipairs(SkyOrder) do
-                local row = skyRows[i]
-                if not row then continue end
-                local on = (name == currentSkyTheme)
-                local tag = row:FindFirstChild("OnTag")
-                if tag then tag.Visible = on end
-                row.BackgroundColor3 = on and Color3.fromRGB(20, 32, 52) or Color3.fromRGB(10, 15, 26)
-                row.BackgroundTransparency = on and 0.04 or 0.18
-            end
-        end
-
-        for i, name in ipairs(SkyOrder) do
-            local row = Instance.new("TextButton", skyList)
-            row.Size = UDim2.new(1, 0, 0, 34)
-            row.BackgroundColor3 = Color3.fromRGB(10, 15, 26)
-            row.BackgroundTransparency = 0.18
-            row.BorderSizePixel = 0
-            row.Text = ""
-            row.AutoButtonColor = false
-            row.LayoutOrder = i
-            row.ZIndex = 202
-            Instance.new("UICorner", row).CornerRadius = UDim.new(0, 8)
-
-            local nameLbl = Instance.new("TextLabel", row)
-            nameLbl.Position = UDim2.fromOffset(12, 0)
-            nameLbl.Size = UDim2.new(1, -50, 1, 0)
-            nameLbl.BackgroundTransparency = 1
-            nameLbl.Text = name
-            nameLbl.Font = Enum.Font.GothamBold
-            nameLbl.TextSize = 12
-            nameLbl.TextColor3 = WHITE
-            nameLbl.TextXAlignment = Enum.TextXAlignment.Left
-            nameLbl.ZIndex = 203
-
-            local tag = Instance.new("TextLabel", row)
-            tag.Name = "OnTag"
-            tag.Size = UDim2.fromOffset(28, 16)
-            tag.Position = UDim2.new(1, -36, 0.5, -8)
-            tag.BackgroundTransparency = 1
-            tag.Text = "ON"
-            tag.TextColor3 = PINK
-            tag.Font = Enum.Font.GothamBlack
-            tag.TextSize = 10
-            tag.Visible = false
-            tag.ZIndex = 204
-
-            row.MouseButton1Click:Connect(function()
-                currentSkyTheme = name
-                K7ApplyCustomSky(name)
-                refreshSky()
-                pcall(saveConfig)
-            end)
-            row.MouseEnter:Connect(function()
-                if name ~= currentSkyTheme then
-                    TweenService:Create(row, TweenInfo.new(0.16), {
-                        BackgroundColor3 = Color3.fromRGB(18, 28, 44),
-                        BackgroundTransparency = 0.04
-                    }):Play()
-                end
-            end)
-            row.MouseLeave:Connect(function()
-                if name ~= currentSkyTheme then
-                    TweenService:Create(row, TweenInfo.new(0.18), {
-                        BackgroundColor3 = Color3.fromRGB(10, 15, 26),
-                        BackgroundTransparency = 0.18
-                    }):Play()
-                end
-            end)
-            skyRows[i] = row
-        end
-
-        skySearch:GetPropertyChangedSignal("Text"):Connect(function()
-            local query = skySearch.Text:lower():gsub("^%s+", ""):gsub("%s+$", "")
-            for i, row in ipairs(skyRows) do
-                row.Visible = query == "" or SkyOrder[i]:lower():find(query, 1, true) ~= nil
-            end
-        end)
-        refreshSky()
-    end
-
-    local bgUI = makeCureModal("K7BgModal", "Backgrounds", 280, 220)
-
-    local grid = Instance.new("Frame", bgUI.body)
-    grid.Size = UDim2.new(1, -4, 0, 0)
-    grid.AutomaticSize = Enum.AutomaticSize.Y
-    grid.BackgroundTransparency = 1
-    grid.LayoutOrder = 1
-    grid.ZIndex = 202
-    local gridLay = Instance.new("UIGridLayout", grid)
-    gridLay.CellSize = UDim2.fromOffset(84, 72)
-    gridLay.CellPadding = UDim2.fromOffset(8, 8)
-    gridLay.SortOrder = Enum.SortOrder.LayoutOrder
-    gridLay.HorizontalAlignment = Enum.HorizontalAlignment.Center
-
-    local bgCards = {}
-    for i, pr in ipairs(BG_PRESETS) do
-        local cell = Instance.new("TextButton", grid)
-        cell.BackgroundColor3 = ROW_BG
-        cell.BorderSizePixel = 0
-        cell.Text = ""
-        cell.AutoButtonColor = false
-        cell.LayoutOrder = i
-        cell.ZIndex = 203
-        Instance.new("UICorner", cell).CornerRadius = UDim.new(0, 10)
-        local st = Instance.new("UIStroke", cell)
-        st.Color = ROW_BORDER
-        st.Thickness = 1.2
-        st.Transparency = 0.4
-
-        if pr.id ~= "" then
-            local img = Instance.new("ImageLabel", cell)
-            img.Size = UDim2.new(1, -6, 1, -22)
-            img.Position = UDim2.fromOffset(3, 3)
-            img.BackgroundColor3 = Color3.fromRGB(10, 15, 26)
-            img.BorderSizePixel = 0
-            img.Image = "rbxassetid://" .. pr.id
-            img.ScaleType = Enum.ScaleType.Crop
-            img.ZIndex = 204
-            Instance.new("UICorner", img).CornerRadius = UDim.new(0, 8)
-            task.spawn(function()
-                pcall(function()
-                    game:GetService("ContentProvider"):PreloadAsync({img.Image})
-                end)
-            end)
-        else
-            local none = Instance.new("TextLabel", cell)
-            none.Size = UDim2.new(1, 0, 1, -18)
-            none.BackgroundTransparency = 1
-            none.Text = "NONE"
-            none.TextColor3 = GRAY
-            none.Font = Enum.Font.GothamBold
-            none.TextSize = 11
-            none.TextXAlignment = Enum.TextXAlignment.Center
-            none.TextYAlignment = Enum.TextYAlignment.Center
-            none.ZIndex = 204
-        end
-
-        local nameLbl = Instance.new("TextLabel", cell)
-        nameLbl.AnchorPoint = Vector2.new(0.5, 1)
-        nameLbl.Position = UDim2.new(0.5, 0, 1, -2)
-        nameLbl.Size = UDim2.new(1, -4, 0, 16)
-        nameLbl.BackgroundTransparency = 1
-        nameLbl.Text = pr.name
-        nameLbl.TextColor3 = GRAY
-        nameLbl.Font = Enum.Font.GothamBold
-        nameLbl.TextSize = 10
-        nameLbl.TextXAlignment = Enum.TextXAlignment.Center
-        nameLbl.ZIndex = 205
-
-        cell.MouseButton1Click:Connect(function()
-            applyCustomBg(pr.id, bgOpacity)
-            pcall(saveConfig)
-            for _, other in pairs(bgCards) do
-                other.stroke.Color = ROW_BORDER
-                other.stroke.Transparency = 0.4
-            end
-            st.Color = PINK
-            st.Transparency = 0.05
-            pcall(saveConfig)
-        end)
-        bgCards[i] = {btn = cell, stroke = st, id = pr.id}
-        if pr.id == selectedBgId then
-            st.Color = PINK
-            st.Transparency = 0.05
-        end
-    end
-    if selectedBgId == "" or selectedBgId == "0" then
-        selectedBgId = "129700697019613"
-    end
-    pcall(function() applyCustomBg(selectedBgId, bgOpacity) end)
-    for _, entry in pairs(bgCards) do
-        if entry.id == selectedBgId then
-            entry.stroke.Color = PINK
-            entry.stroke.Transparency = 0.05
-        end
-    end
-
-    -- Tabs Layout modal
-
-    local layUI = makeCureModal("K7TabsLayoutModal", "Tabs Layout", 280, 340)
-    local layoutDefs = {
-        {id = "Top", name = "Top Bar", desc = "Tabs in one bar across the top"},
-        {id = "Sidebar", name = "Sidebar", desc = "Vertical strip on the left"},
-        {id = "Bottom", name = "Bottom Bar", desc = "Clean bar along the bottom"},
-        {id = "None", name = "No Tabs", desc = "Hide tabs — one scrollable list"},
-    }
-    local layoutRows = {}
-
-    local function drawLayoutPreview(parent, id)
-        local box = Instance.new("Frame", parent)
-        box.Size = UDim2.fromOffset(64, 48)
-        box.Position = UDim2.fromOffset(12, 10)
-        box.BackgroundColor3 = Color3.fromRGB(8, 12, 22)
-        box.BorderSizePixel = 0
-        box.ZIndex = 210
-        Instance.new("UICorner", box).CornerRadius = UDim.new(0, 6)
-        local title = Instance.new("Frame", box)
-        title.Size = UDim2.new(1, 0, 0, 8)
-        title.BackgroundColor3 = Color3.fromRGB(20, 32, 52)
-        title.BorderSizePixel = 0
-        title.ZIndex = 211
-        Instance.new("UICorner", title).CornerRadius = UDim.new(0, 6)
-        local tabs = Instance.new("Frame", box)
-        tabs.BackgroundColor3 = PINK
-        tabs.BorderSizePixel = 0
-        tabs.ZIndex = 212
-        Instance.new("UICorner", tabs).CornerRadius = UDim.new(0, 3)
-        if id == "Bottom" then
-            tabs.Size = UDim2.new(0.7, 0, 0, 5)
-            tabs.Position = UDim2.new(0.15, 0, 1, -7)
-        elseif id == "Top" then
-            tabs.Size = UDim2.new(0.7, 0, 0, 5)
-            tabs.Position = UDim2.new(0.15, 0, 0, 10)
-        elseif id == "Sidebar" then
-            tabs.Size = UDim2.new(0, 6, 0.55, 0)
-            tabs.Position = UDim2.fromOffset(3, 14)
-        else
-            tabs.Size = UDim2.new(0.8, 0, 0, 22)
-            tabs.Position = UDim2.new(0.1, 0, 0, 14)
-            tabs.BackgroundTransparency = 0.55
-        end
-    end
-
-    local function refreshLayoutSelection()
-        for id, entry in pairs(layoutRows) do
-            local active = (id == tabLayoutMode)
-            if entry.stroke then
-                entry.stroke.Color = active and PINK or ROW_BORDER
-                entry.stroke.Transparency = active and 0.05 or 0.3
-            end
-        end
-    end
-
-    for i, L in ipairs(layoutDefs) do
-        local row = Instance.new("TextButton", layUI.body)
-        row.Size = UDim2.new(1, -4, 0, 56)
-        row.BackgroundColor3 = ROW_BG
-        row.BorderSizePixel = 0
-        row.Text = ""
-        row.AutoButtonColor = false
-        row.LayoutOrder = i
-        row.ZIndex = 202
-        Instance.new("UICorner", row).CornerRadius = UDim.new(0, 12)
-        local st = Instance.new("UIStroke", row)
-        st.Color = ROW_BORDER
-        st.Thickness = 1.15
-        st.Transparency = 0.3
-        drawLayoutPreview(row, L.id)
-        local nameLbl = Instance.new("TextLabel", row)
-        nameLbl.Position = UDim2.fromOffset(90, 14)
-        nameLbl.Size = UDim2.new(1, -110, 0, 18)
-        nameLbl.BackgroundTransparency = 1
-        nameLbl.Text = L.name
-        nameLbl.TextColor3 = WHITE
-        nameLbl.Font = Enum.Font.GothamBold
-        nameLbl.TextSize = 13
-        nameLbl.TextXAlignment = Enum.TextXAlignment.Left
-        nameLbl.ZIndex = 210
-        local descLbl = Instance.new("TextLabel", row)
-        descLbl.Position = UDim2.fromOffset(90, 34)
-        descLbl.Size = UDim2.new(1, -110, 0, 16)
-        descLbl.BackgroundTransparency = 1
-        descLbl.Text = L.desc
-        descLbl.TextColor3 = GRAY
-        descLbl.Font = Enum.Font.Gotham
-        descLbl.TextSize = 10
-        descLbl.TextXAlignment = Enum.TextXAlignment.Left
-        descLbl.ZIndex = 210
-        layoutRows[L.id] = {btn = row, stroke = st}
-        row.MouseButton1Click:Connect(function()
-            applyTabLayout(L.id)
-            refreshLayoutSelection()
-            pcall(saveConfig)
-            if layUI and layUI.close then layUI.close() end
-        end)
-        row.MouseEnter:Connect(function()
-            if L.id ~= tabLayoutMode then
-                st.Color = PINK
-                st.Transparency = 0.2
-            end
-        end)
-        row.MouseLeave:Connect(function()
-            refreshLayoutSelection()
-        end)
-    end
-    refreshLayoutSelection()
-
-    -- Music Studio (Keep Song)
-    musicUI = makeCureModal("K7MusicModal", "Music Studio", 300, 420)
-    do
-        local packHdr = Instance.new("TextLabel", musicUI.body)
-        packHdr.Size = UDim2.new(1, -4, 0, 14)
-        packHdr.BackgroundTransparency = 1
-        packHdr.Text = "SONG LIBRARY"
-        packHdr.TextColor3 = Color3.fromRGB(150, 180, 220)
-        packHdr.Font = Enum.Font.GothamBold
-        packHdr.TextSize = 10
-        packHdr.TextXAlignment = Enum.TextXAlignment.Left
-        packHdr.LayoutOrder = 1
-        packHdr.ZIndex = 202
-
-        local songNames = KEEP_MUSIC_NAMES or {}
-        local songSelected = math.clamp(tonumber(keepMusicIndex) or 1, 1, math.max(1, #songNames))
-        local songRows = {}
-
-        local songStatus = Instance.new("Frame", musicUI.body)
-        songStatus.Size = UDim2.new(1, -4, 0, 44)
-        songStatus.BackgroundColor3 = Color3.fromRGB(10, 15, 26)
-        songStatus.BackgroundTransparency = 0.18
-        songStatus.BorderSizePixel = 0
-        songStatus.LayoutOrder = 2
-        songStatus.ZIndex = 202
-        Instance.new("UICorner", songStatus).CornerRadius = UDim.new(0, 10)
-        local statusStroke = Instance.new("UIStroke", songStatus)
-        statusStroke.Color = PINK
-        statusStroke.Thickness = 1
-        statusStroke.Transparency = 0.24
-
-        local curLbl = Instance.new("TextLabel", songStatus)
-        curLbl.Position = UDim2.fromOffset(12, 5)
-        curLbl.Size = UDim2.new(1, -24, 0, 13)
-        curLbl.BackgroundTransparency = 1
-        curLbl.Text = "CURRENT SONG"
-        curLbl.Font = Enum.Font.GothamBold
-        curLbl.TextSize = 8
-        curLbl.TextColor3 = Color3.fromRGB(150, 180, 220)
-        curLbl.TextXAlignment = Enum.TextXAlignment.Left
-        curLbl.ZIndex = 203
-
-        local songStatusText = Instance.new("TextLabel", songStatus)
-        songStatusText.Position = UDim2.fromOffset(12, 18)
-        songStatusText.Size = UDim2.new(1, -24, 0, 20)
-        songStatusText.BackgroundTransparency = 1
-        songStatusText.Text = (songSelected > 0 and songNames[songSelected]) or "None selected"
-        songStatusText.Font = Enum.Font.GothamBold
-        songStatusText.TextSize = 12
-        songStatusText.TextColor3 = WHITE
-        songStatusText.TextXAlignment = Enum.TextXAlignment.Left
-        songStatusText.ZIndex = 203
-
-        local searchWrap = Instance.new("Frame", musicUI.body)
-        searchWrap.Size = UDim2.new(1, -4, 0, 36)
-        searchWrap.BackgroundColor3 = Color3.fromRGB(8, 12, 22)
-        searchWrap.BackgroundTransparency = 0.16
-        searchWrap.BorderSizePixel = 0
-        searchWrap.LayoutOrder = 3
-        searchWrap.ZIndex = 202
-        Instance.new("UICorner", searchWrap).CornerRadius = UDim.new(0, 9)
-        local searchStroke = Instance.new("UIStroke", searchWrap)
-        searchStroke.Color = ROW_BORDER
-        searchStroke.Thickness = 1
-        searchStroke.Transparency = 0.38
-
-        local findLbl = Instance.new("TextLabel", searchWrap)
-        findLbl.Position = UDim2.fromOffset(11, 0)
-        findLbl.Size = UDim2.fromOffset(48, 36)
-        findLbl.BackgroundTransparency = 1
-        findLbl.Text = "FIND"
-        findLbl.Font = Enum.Font.GothamBold
-        findLbl.TextSize = 9
-        findLbl.TextColor3 = Color3.fromRGB(150, 180, 220)
-        findLbl.ZIndex = 203
-
-        local songSearch = Instance.new("TextBox", searchWrap)
-        songSearch.Position = UDim2.fromOffset(54, 4)
-        songSearch.Size = UDim2.new(1, -60, 0, 28)
-        songSearch.BackgroundTransparency = 1
-        songSearch.BorderSizePixel = 0
-        songSearch.ClearTextOnFocus = false
-        songSearch.PlaceholderText = "Search songs..."
-        songSearch.PlaceholderColor3 = Color3.fromRGB(120, 155, 205)
-        songSearch.Text = ""
-        songSearch.TextColor3 = WHITE
-        songSearch.TextXAlignment = Enum.TextXAlignment.Left
-        songSearch.Font = Enum.Font.GothamMedium
-        songSearch.TextSize = 11
-        songSearch.ZIndex = 204
-
-        local function refreshSongRows()
-            for i, row in ipairs(songRows) do
-                local on = (i == songSelected)
-                row.BackgroundColor3 = on and Color3.fromRGB(20, 32, 52) or Color3.fromRGB(10, 15, 26)
-                row.BackgroundTransparency = on and 0.06 or 0.18
-                local st = row:FindFirstChildOfClass("UIStroke")
-                if st then
-                    st.Color = on and PINK or ROW_BORDER
-                    st.Transparency = on and 0.05 or 0.4
-                end
-                local tag = row:FindFirstChild("OnTag")
-                if tag then tag.Visible = on end
-            end
-            songStatusText.Text = (songSelected > 0 and songNames[songSelected]) or "None selected"
-        end
-
-        for i, name in ipairs(songNames) do
-            local row = Instance.new("TextButton", musicUI.body)
-            row.Size = UDim2.new(1, -4, 0, 36)
-            row.BackgroundColor3 = Color3.fromRGB(10, 15, 26)
-            row.BackgroundTransparency = 0.18
-            row.BorderSizePixel = 0
-            row.Text = ""
-            row.AutoButtonColor = false
-            row.LayoutOrder = i + 3
-            row.ZIndex = 202
-            Instance.new("UICorner", row).CornerRadius = UDim.new(0, 9)
-            local st = Instance.new("UIStroke", row)
-            st.Color = ROW_BORDER
-            st.Thickness = 1
-            st.Transparency = 0.4
-
-            local nameLbl = Instance.new("TextLabel", row)
-            nameLbl.Position = UDim2.fromOffset(12, 0)
-            nameLbl.Size = UDim2.new(1, -90, 1, 0)
-            nameLbl.BackgroundTransparency = 1
-            nameLbl.Text = name
-            nameLbl.Font = Enum.Font.GothamBold
-            nameLbl.TextSize = 12
-            nameLbl.TextColor3 = WHITE
-            nameLbl.TextXAlignment = Enum.TextXAlignment.Left
-            nameLbl.ZIndex = 203
-
-            local previewBtn = Instance.new("TextButton", row)
-            previewBtn.Size = UDim2.fromOffset(44, 22)
-            previewBtn.Position = UDim2.new(1, -86, 0.5, -11)
-            previewBtn.BackgroundColor3 = Color3.fromRGB(20, 32, 52)
-            previewBtn.BorderSizePixel = 0
-            previewBtn.Text = "▶"
-            previewBtn.TextColor3 = WHITE
-            previewBtn.Font = Enum.Font.GothamBold
-            previewBtn.TextSize = 11
-            previewBtn.AutoButtonColor = false
-            previewBtn.ZIndex = 204
-            Instance.new("UICorner", previewBtn).CornerRadius = UDim.new(0, 6)
-            previewBtn.Activated:Connect(function()
-                playPreview(i)
-            end)
-
-            local tag = Instance.new("TextLabel", row)
-            tag.Name = "OnTag"
-            tag.Size = UDim2.fromOffset(28, 16)
-            tag.Position = UDim2.new(1, -36, 0.5, -8)
-            tag.BackgroundTransparency = 1
-            tag.Text = "ON"
-            tag.TextColor3 = PINK
-            tag.Font = Enum.Font.GothamBlack
-            tag.TextSize = 10
-            tag.Visible = false
-            tag.ZIndex = 204
-
-            row.MouseButton1Click:Connect(function()
-                songSelected = i
-                keepMusicIndex = i
-                refreshSongRows()
-                if keepMusicEnabled then
-                    startKeepMusic(keepMusicIndex)
-                end
-                pcall(saveConfig)
-            end)
-            row.MouseEnter:Connect(function()
-                if songSelected ~= i then
-                    TweenService:Create(row, TweenInfo.new(0.16), {
-                        BackgroundColor3 = Color3.fromRGB(18, 28, 44),
-                        BackgroundTransparency = 0.04
-                    }):Play()
-                end
-            end)
-            row.MouseLeave:Connect(function()
-                if songSelected ~= i then
-                    TweenService:Create(row, TweenInfo.new(0.18), {
-                        BackgroundColor3 = Color3.fromRGB(10, 15, 26),
-                        BackgroundTransparency = 0.18
-                    }):Play()
-                end
-            end)
-            songRows[i] = row
-        end
-
-        songSearch:GetPropertyChangedSignal("Text"):Connect(function()
-            local query = songSearch.Text:lower():gsub("^%s+", ""):gsub("%s+$", "")
-            for i, row in ipairs(songRows) do
-                row.Visible = query == "" or (songNames[i] and songNames[i]:lower():find(query, 1, true) ~= nil)
-            end
-        end)
-        refreshSongRows()
-    end
-
-    -- Settings tab
-    pg=tabPages["Settings"]
-    mkSectionLbl(pg,"Settings")
-    setE01Visual=mkToggle(pg,"E01 Warning",function(on)
-        e01WarningEnabled = on == true
-        if not on and _G._VisibleE01Stop then pcall(_G._VisibleE01Stop) end
-        saveConfig()
-    end)
-    if setE01Visual then setE01Visual(e01WarningEnabled~=false) end
-    setOppSpeedVisual=mkToggle(pg,"Opponent Speed",function(on)
-        opponentSpeedEnabled = on == true
-        saveConfig()
-    end)
-    if setOppSpeedVisual then setOppSpeedVisual(opponentSpeedEnabled~=false) end
-
-    setKeepMusicVisual = mkToggle(pg, "Keep Song On", function(on)
-        if on then
-            startKeepMusic(keepMusicIndex or 1)
-        else
-            stopKeepMusic()
-            stopPreview()
-        end
-        pcall(saveConfig)
-    end)
-    if setKeepMusicVisual then setKeepMusicVisual(keepMusicEnabled == true) end
-
-    do
-        local row = mkRow(pg, 34)
-        mkLabel(row, "Music Studio")
-        local openBtn = Instance.new("TextButton", row)
-        openBtn.Size = UDim2.new(0, 58, 0, 22)
-        openBtn.Position = UDim2.new(1, -66, 0.5, -11)
-        openBtn.BackgroundColor3 = PINK3
-        openBtn.BorderSizePixel = 0
-        openBtn.Text = "Open"
-        openBtn.TextColor3 = WHITE
-        openBtn.Font = Enum.Font.GothamBold
-        openBtn.TextSize = 10
-        openBtn.AutoButtonColor = false
-        openBtn.ZIndex = 10
-        Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 6)
-        openBtn.Activated:Connect(function()
-            if _anyKeyListening then return end
-            if musicUI and musicUI.open then musicUI.open() end
-        end)
-    end
-
-    do
-        local row = mkRow(pg, 34)
-        mkLabel(row, "Backgrounds")
-        local openBtn = Instance.new("TextButton", row)
-        openBtn.Size = UDim2.new(0, 58, 0, 22)
-        openBtn.Position = UDim2.new(1, -66, 0.5, -11)
-        openBtn.BackgroundColor3 = PINK3
-        openBtn.BorderSizePixel = 0
-        openBtn.Text = "Open"
-        openBtn.TextColor3 = WHITE
-        openBtn.Font = Enum.Font.GothamBold
-        openBtn.TextSize = 10
-        openBtn.AutoButtonColor = false
-        openBtn.ZIndex = 10
-        Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 6)
-        openBtn.Activated:Connect(function()
-            if bgUI and bgUI.open then bgUI.open() end
-        end)
-    end
-
-
-    do
-        local row = mkRow(pg, 34)
-        mkLabel(row, "Tabs Layout")
-        local openBtn = Instance.new("TextButton", row)
-        openBtn.Size = UDim2.new(0, 58, 0, 22)
-        openBtn.Position = UDim2.new(1, -66, 0.5, -11)
-        openBtn.BackgroundColor3 = PINK3
-        openBtn.BorderSizePixel = 0
-        openBtn.Text = "Open"
-        openBtn.TextColor3 = WHITE
-        openBtn.Font = Enum.Font.GothamBold
-        openBtn.TextSize = 10
-        openBtn.AutoButtonColor = false
-        openBtn.ZIndex = 10
-        Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 6)
-        openBtn.Activated:Connect(function()
-            refreshLayoutSelection()
-            if layUI and layUI.open then layUI.open() end
-        end)
-    end
-
-    setIntroVisual=mkToggle(pg,"Show Intro",function(on)
-        introEnabled = on == true
-        pcall(function()
-            if getgenv then
-                getgenv()._K7IntroEnabled = introEnabled
-                if type(getgenv()._K7DuelsCfg)~="table" then getgenv()._K7DuelsCfg = {} end
-                getgenv()._K7DuelsCfg.introEnabled = introEnabled
-            end
-        end)
-        saveConfig()
-    end)
-    if setIntroVisual then setIntroVisual(introEnabled==true) end
-    if setNoCamCollisionVisual then setNoCamCollisionVisual(noCamCollisionEnabled==true) end
-    if noCamCollisionEnabled then pcall(function() LP.DevCameraOcclusionMode = Enum.DevCameraOcclusionMode.Invisicam end) end
-    setLockVisual=mkToggle(pg,"Lock UI",function(on) uiLocked=on==true;saveConfig() end)
-    if setLockVisual then setLockVisual(uiLocked==true) end
-    setMobLockVisual=mkToggle(pg,"Lock Mobile Btns",function(on)
-        mobileButtonsLocked=on==true
-        if mobileButtonsLocked then
-            activeMobDrag=nil
-        end
-        saveConfig()
-    end)
-    if setMobLockVisual then setMobLockVisual(mobileButtonsLocked==true) end
-    do
-        local row=mkRow(pg,34);mkLabel(row,"UI Scale")
-        local scaleBox=Instance.new("TextBox",row)
-        scaleBox.Size=UDim2.new(0,58,0,22);scaleBox.Position=UDim2.new(1,-66,0.5,-11)
-        scaleBox.BackgroundColor3=INP;scaleBox.BorderSizePixel=0
-        scaleBox.Text=string.format("%.2f", tonumber(uiScale) or 0.80)
-        scaleBox.TextColor3=PINK
-        scaleBox.Font=Enum.Font.GothamBold;scaleBox.TextSize=10;scaleBox.ClearTextOnFocus=false;scaleBox.ZIndex=9
-        Instance.new("UICorner",scaleBox).CornerRadius=UDim.new(0,5)
-        local scaleStroke=Instance.new("UIStroke",scaleBox)
-        scaleStroke.Color=ROW_BORDER;scaleStroke.Thickness=1;scaleStroke.Transparency=0.5
-        scaleBox.FocusLost:Connect(function()
-            local n=tonumber(scaleBox.Text)
-            if n and n>=0.5 and n<=2 then
-                if type(_G._K7ApplyMainUiScale)=="function" then
-                    _G._K7ApplyMainUiScale(n)
-                else
-                    uiScale=n
-                    if mainFrame then
-                        local sc=mainFrame:FindFirstChild("MainUIScale")
-                        if sc then sc.Scale=n end
-                    end
-                end
-                scaleBox.Text=string.format("%.2f", uiScale)
-                saveConfig()
-            else
-                scaleBox.Text=string.format("%.2f", tonumber(uiScale) or 0.80)
-            end
-        end)
-    end
-
-    setMobVisual=mkToggle(pg,"Mobile Buttons",function(on) mobileButtonsEnabled=on;if on then buildMobileButtons() else destroyMobileButtons() end;saveConfig() end)
-    if mobileButtonsEnabled then setMobVisual(true) end
-    do
-        local row=mkRow(pg,30);mkLabel(row,"Btn Size")
-        local sizeBox=Instance.new("TextBox",row)
-        sizeBox.Size=UDim2.new(0,58,0,22);sizeBox.Position=UDim2.new(1,-66,0.5,-11)
-        sizeBox.BackgroundColor3=INP;sizeBox.BorderSizePixel=0
-        sizeBox.Text=tostring(mobileButtonsSize);sizeBox.TextColor3=PINK
-        sizeBox.Font=Enum.Font.GothamBold;sizeBox.TextSize=10;sizeBox.ClearTextOnFocus=false;sizeBox.ZIndex=9
-        Instance.new("UICorner",sizeBox).CornerRadius=UDim.new(0,5)
-        sizeBox.FocusLost:Connect(function()
-            local n=tonumber(sizeBox.Text)
-            if n and n>=40 and n<=150 then mobileButtonsSize=n;if mobileButtonsEnabled then buildMobileButtons() end;saveConfig()
-            else sizeBox.Text=tostring(mobileButtonsSize) end
-        end)
-    end
-    do
-        local row=mkRow(pg,30);mkLabel(row,"Steal Bar Size %")
-        local sbBox=Instance.new("TextBox",row)
-        sbBox.Size=UDim2.new(0,58,0,22);sbBox.Position=UDim2.new(1,-66,0.5,-11)
-        sbBox.BackgroundColor3=INP;sbBox.BorderSizePixel=0
-        sbBox.Text=tostring(math.floor((tonumber(stealBarScale) or 1)*100+0.5));sbBox.TextColor3=PINK
-        sbBox.Font=Enum.Font.GothamBold;sbBox.TextSize=10;sbBox.ClearTextOnFocus=false;sbBox.ZIndex=9
-        Instance.new("UICorner",sbBox).CornerRadius=UDim.new(0,5)
-        sbBox.FocusLost:Connect(function()
-            local n=tonumber(sbBox.Text)
-            if n and n>=50 and n<=120 then
-                stealBarScale = n / 100
-                sbBox.Text = tostring(math.floor(n+0.5))
-                pcall(function()
-                    local bar = stealBarFrame
-                    if bar and bar.Parent then
-                        local sc = bar:FindFirstChild("StealBarScale")
-                        if not sc then
-                            sc = Instance.new("UIScale")
-                            sc.Name = "StealBarScale"
-                            sc.Parent = bar
-                        end
-                        sc.Scale = stealBarScale
-                    elseif type(createStealBar)=="function" then
-                        createStealBar()
-                    end
-                end)
-                saveConfig()
-            else
-                sbBox.Text=tostring(math.floor((tonumber(stealBarScale) or 1)*100+0.5))
-            end
-        end)
-    end
-    do
-        local row=mkRow(pg,30);mkLabel(row,"Reset Btn Pos")
-        local resetPosBtn=Instance.new("TextButton",row)
-        resetPosBtn.Size=UDim2.new(0,58,0,22);resetPosBtn.Position=UDim2.new(1,-66,0.5,-11)
-        resetPosBtn.BackgroundColor3=PINK3;resetPosBtn.BorderSizePixel=0
-        resetPosBtn.Text="Reset";resetPosBtn.TextColor3=WHITE
-        resetPosBtn.Font=Enum.Font.GothamBold;resetPosBtn.TextSize=9;resetPosBtn.ZIndex=9
-        Instance.new("UICorner",resetPosBtn).CornerRadius=UDim.new(0,5)
-        resetPosBtn.Activated:Connect(function()
-            pcall(function() if writefile then writefile(MOB_POS_FILE,"{}") end end)
-            pcall(function()
-                local raw=readfile("k7duels.json")
-                if raw and writefile then
-                    local cfg=HS:JSONDecode(raw)
-                    if type(cfg)=="table" then cfg.btnPositions={}; writefile("k7duels.json",HS:JSONEncode(cfg)) end
-                end
-            end)
-            forceDefaultBtnPos=true
-            if mobileButtonsEnabled then buildMobileButtons() end
-            forceDefaultBtnPos=false
-            pcall(saveBtnPositions)
-        end)
-    end
-    do
-        local row=mkRow(pg,30);mkLabel(row,"Reset Steal Bar")
-        local resetStealBtn=Instance.new("TextButton",row)
-        resetStealBtn.Size=UDim2.new(0,58,0,22);resetStealBtn.Position=UDim2.new(1,-66,0.5,-11)
-        resetStealBtn.BackgroundColor3=PINK3;resetStealBtn.BorderSizePixel=0
-        resetStealBtn.Text="Reset";resetStealBtn.TextColor3=WHITE
-        resetStealBtn.Font=Enum.Font.GothamBold;resetStealBtn.TextSize=9;resetStealBtn.ZIndex=9
-        Instance.new("UICorner",resetStealBtn).CornerRadius=UDim.new(0,5)
-        resetStealBtn.Activated:Connect(function()
-            stealBarPos = nil
-            pcall(function()
-                local bar = stealBarFrame
-                if not bar or not bar.Parent then
-                    local sg = nil
-                    if _gethui then
-                        local h = _gethui()
-                        sg = h and (h:FindFirstChild("K7InfoBar") or h:FindFirstChild("K7StealBar"))
-                    end
-                    if not sg then
-                        local cg = game:GetService("CoreGui")
-                        sg = cg:FindFirstChild("K7InfoBar") or cg:FindFirstChild("K7StealBar")
-                    end
-                    if not sg and LP then
-                        local pg = LP:FindFirstChild("PlayerGui")
-                        if pg then sg = pg:FindFirstChild("K7InfoBar") or pg:FindFirstChild("K7StealBar") end
-                    end
-                    if sg then bar = sg:FindFirstChild("K7StealBarFrame") or sg end
-                end
-                if bar then
-                    bar.Position = UDim2.new(0.5, -160, 0, 28)
-                end
-            end)
-            pcall(saveConfig)
-        end)
-    end
-
-    -- Keybinds
-    local kbPage = tabPages["Keybinds"]
-    mkSectionLbl(kbPage,"Keybinds (PC + Gamepad)")
-    mkKBRow(kbPage,"Hide GUI",KB.GuiHide,function() saveConfig() end)
-    mkKBRow(kbPage,"Carry Speed",KB.SpeedToggle,function() saveConfig() end)
-    mkKBRow(kbPage,"Lagger Mode",KB.LaggerToggle,function() saveConfig() end)
-    mkKBRow(kbPage,"Lagger Carry",KB.LaggerCarry,function() saveConfig() end)
-    mkKBRow(kbPage,"Auto Bat",KB.AutoBat,function() saveConfig() end)
-    mkKBRow(kbPage,"TP Bat",KB.TPBat,function() saveConfig() end)
-    mkKBRow(kbPage,"Auto Left",KB.AutoLeft,function() saveConfig() end)
-    mkKBRow(kbPage,"Auto Right",KB.AutoRight,function() saveConfig() end)
-    mkKBRow(kbPage,"Drop Brainrot",KB.DropBrainrot,function() saveConfig() end)
-    mkKBRow(kbPage,"TP Down",KB.TPFloor,function() saveConfig() end)
-    mkKBRow(kbPage,"Instant Reset",KB.InstantReset,function() saveConfig() end)
-
-    trackConn(UIS.InputBegan:Connect(function(input,gpe)
-        if _anyKeyListening then return end
-        if input.UserInputType==Enum.UserInputType.Keyboard then if gpe or UIS:GetFocusedTextBox() then return end elseif not isGamepadInput(input) then return end
-        if not isBindableInput(input) then return end
-        local kc=input.KeyCode
-        if kbMatch(KB.LaggerToggle,kc) then toggleLaggerMode();saveConfig()
-        elseif kbMatch(KB.LaggerCarry,kc) then toggleLaggerCarryMode();saveConfig()
-        elseif kbMatch(KB.SpeedToggle,kc) then toggleCarryMode();saveConfig()
-        elseif kbMatch(KB.DropBrainrot,kc) then runDrop()
-        elseif kbMatch(KB.TPFloor,kc) then runTPFloor()
-        elseif kbMatch(KB.AutoLeft,kc) then
-            autoLeftEnabled=not autoLeftEnabled
-            if autoLeftEnabled then
-                if autoRightEnabled then autoRightEnabled=false;stopAutoRight();if autoRightSetVisual then autoRightSetVisual(false) end;if mobBtnRefs.autoRight then mobBtnRefs.autoRight(false) end end
-                if autoBatEnabled then stopBatAimbot();if autoBatSetVisual then autoBatSetVisual(false) end;if mobBtnRefs.autoBat then mobBtnRefs.autoBat(false) end end
-                if safeModeTryStart and not safeModeTryStart() then return end;startAutoLeft();if autoLeftSetVisual then autoLeftSetVisual(true) end;if mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(true) end
-            else stopAutoLeft();if autoLeftSetVisual then autoLeftSetVisual(false) end;if mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(false) end end
-        elseif kbMatch(KB.AutoRight,kc) then
-            autoRightEnabled=not autoRightEnabled
-            if autoRightEnabled then
-                if autoLeftEnabled then autoLeftEnabled=false;stopAutoLeft();if autoLeftSetVisual then autoLeftSetVisual(false) end;if mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(false) end end
-                if autoBatEnabled then stopBatAimbot();if autoBatSetVisual then autoBatSetVisual(false) end;if mobBtnRefs.autoBat then mobBtnRefs.autoBat(false) end end
-                if safeModeTryStart and not safeModeTryStart() then return end;startAutoRight();if autoRightSetVisual then autoRightSetVisual(true) end;if mobBtnRefs.autoRight then mobBtnRefs.autoRight(true) end
-            else stopAutoRight();if autoRightSetVisual then autoRightSetVisual(false) end;if mobBtnRefs.autoRight then mobBtnRefs.autoRight(false) end end
-        elseif kbMatch(KB.AutoBat,kc) then
-            if not autoBatEnabled then
-                if autoLeftEnabled then autoLeftEnabled=false;stopAutoLeft();if autoLeftSetVisual then autoLeftSetVisual(false) end;if mobBtnRefs.autoLeft then mobBtnRefs.autoLeft(false) end end
-                if autoRightEnabled then autoRightEnabled=false;stopAutoRight();if autoRightSetVisual then autoRightSetVisual(false) end;if mobBtnRefs.autoRight then mobBtnRefs.autoRight(false) end end
-                queueAutoBatStart()
-            else stopBatAimbot();if autoBatSetVisual then autoBatSetVisual(false) end;if mobBtnRefs.autoBat then mobBtnRefs.autoBat(false) end end
-        elseif kbMatch(KB.TPBat,kc) then
-            local on
-            if type(toggleVisibleTpBat) == "function" then
-                on = toggleVisibleTpBat()
-            elseif _G.toggleVisibleTpBat then
-                on = _G.toggleVisibleTpBat()
-            end
-            if setTpBatVisual then pcall(setTpBatVisual, on == true) end
-            saveConfig()
-        elseif kbMatch(KB.GuiHide,kc) then
-            if mainFrame.Visible then mainFrame.Visible=false;miniBtn.Visible=true
-            else mainFrame.Visible=true;miniBtn.Visible=false end
-        elseif kbMatch(KB.InstantReset,kc) then
-            InstantReset()
-        end
-    end))
+local PathWalker={};PathWalker.__index=PathWalker
+function PathWalker.new(waypoints,name)
+local self=setmetatable({},PathWalker);self.waypoints=table.clone(waypoints);self.name=name or"path";self.active=false;self.index=1;self.useCarry=false;self.pauseTime=0;self.connection=nil;self.onComplete=nil
+return self
 end
-
-_savedCfg=nil
-local function loadConfigKeys()
-    local cfg = nil
-    local diskCfg = nil
-    do
-        local raw = nil
-        pcall(function() if isfile and isfile("k7duels.json") then raw = readfile("k7duels.json") end end)
-        if not raw then pcall(function() if isfile and isfile("K7DuelsConfig.json") then raw = readfile("K7DuelsConfig.json") end end) end
-        if not raw then pcall(function() raw = readfile("k7duels.json") end) end
-        if raw then
-            local ok, decoded = pcall(function() return HS:JSONDecode(raw) end)
-            if ok and type(decoded)=="table" then diskCfg = decoded end
-        end
-    end
-    local sessionCfg = nil
-    pcall(function()
-        if getgenv and type(getgenv()._K7DuelsCfg)=="table" then sessionCfg = getgenv()._K7DuelsCfg end
-    end)
-    if diskCfg and sessionCfg then
-        cfg = {}
-        for k,v in pairs(diskCfg) do cfg[k]=v end
-        for k,v in pairs(sessionCfg) do cfg[k]=v end
-    else cfg = sessionCfg or diskCfg end
-    if not cfg then return end
-    _savedCfg = cfg
-    currentGuiTheme = "Azure"
-    local function lk(e,d)
-        if type(e)~="table" then return end
-        if type(d)~="table" then return end
-        if d.kb and Enum.KeyCode[d.kb] then e.kb=Enum.KeyCode[d.kb] else e.kb=nil end
-        if d.gp and Enum.KeyCode[d.gp] then e.gp=Enum.KeyCode[d.gp] else e.gp=nil end
-    end
-    lk(KB.DropBrainrot,cfg.dropBrainrotKey);lk(KB.AutoLeft,cfg.autoLeftKey);lk(KB.AutoRight,cfg.autoRightKey)
-    lk(KB.AutoBat,cfg.autoBatKey);lk(KB.TPBat,cfg.tpBatKey);lk(KB.LaggerToggle,cfg.laggerToggleKey);lk(KB.LaggerCarry,cfg.laggerCarryKey);lk(KB.TPFloor,cfg.tpFloorKey)
-    lk(KB.GuiHide,cfg.guiHideKey);lk(KB.SpeedToggle,cfg.speedToggleKey)
-    lk(KB.AntiDesync,cfg.antiDesyncKey)
-    lk(KB.InstantReset,cfg.instantResetKey)
-    if cfg.normalSpeed then NS=cfg.normalSpeed end;if cfg.carrySpeed then CS=cfg.carrySpeed end
-    if cfg.laggerSpeed then LAGGER_SPEED=cfg.laggerSpeed end;if cfg.laggerCarrySpeed then LAGGER_CARRY_SPEED=cfg.laggerCarrySpeed end
-    if cfg.grabRadius then Steal.StealRadius=cfg.grabRadius end;if cfg.stealDuration then Steal.StealDuration=cfg.stealDuration end
-    if cfg.autoGrabSetDelayRadius~=nil then autoGrabSetDelayRadius=tonumber(cfg.autoGrabSetDelayRadius) or autoGrabSetDelayRadius end
-    if cfg.autoGrabStopTime then autoGrabStopTime=tonumber(cfg.autoGrabStopTime) or autoGrabStopTime end
-    if cfg.autoGrabStopEnabled~=nil then autoGrabStopEnabled=cfg.autoGrabStopEnabled==true end
-    if cfg.stealMode then Steal.StealMode=(cfg.stealMode=="semi") and "semi" or "normal" end
-    if cfg.autoTPHeight then autoTPHeight=cfg.autoTPHeight end
-    if cfg.mirrorTPDown~=nil then mirrorTPDownEnabled=cfg.mirrorTPDown==true end
-    if cfg.autoSwing~=nil then autoSwingEnabled=cfg.autoSwing==true end
-    if cfg.guiTransparencyEnabled~=nil then guiTransparencyEnabled=cfg.guiTransparencyEnabled end
-    if cfg.mobileButtonsEnabled~=nil then mobileButtonsEnabled=cfg.mobileButtonsEnabled end
-    if cfg.uiLocked~=nil then uiLocked=cfg.uiLocked==true end
-    if cfg.mobileButtonsLocked~=nil then mobileButtonsLocked=cfg.mobileButtonsLocked==true end
-    if cfg.mobileButtonsSize~=nil then mobileButtonsSize=cfg.mobileButtonsSize end
-    if cfg.stealBarScale~=nil then local s=tonumber(cfg.stealBarScale); if s and s>=0.5 and s<=1.2 then stealBarScale=s end end
-    if cfg.circleButtonsEnabled~=nil then circleButtonsEnabled=cfg.circleButtonsEnabled==true end
-    antiKickEnabled = false
-    safeModeEnabled = false
-    if cfg.antiDie~=nil then antiDieEnabled=cfg.antiDie==true end
-    if type(cfg.animPack)=="string" then animPack=cfg.animPack end
-    if type(cfg.stealBarPos)=="table" and cfg.stealBarPos.sx then
-        stealBarPos = {sx=cfg.stealBarPos.sx, ox=cfg.stealBarPos.ox, sy=cfg.stealBarPos.sy, oy=cfg.stealBarPos.oy}
-    end
-    if cfg.animPackEnabled~=nil then animPackEnabled=cfg.animPackEnabled==true end
-    if cfg.headlessEnabled~=nil then headlessEnabled=cfg.headlessEnabled==true end
-    if cfg.korbloxEnabled~=nil then korbloxEnabled=cfg.korbloxEnabled==true end
-    if type(cfg.visibleAvatarEnabled)=="table" then _G._VisibleAvatarPortEnabled=cfg.visibleAvatarEnabled end
-    if type(cfg.visibleAvatarSelected)=="table" then _G._VisibleAvatarPortSelectedByCategory=cfg.visibleAvatarSelected end
-    if cfg.playerEsp~=nil then playerEspEnabled=cfg.playerEsp==true end
-    if cfg.carrySpeedActive~=nil then carrySpeedActive=cfg.carrySpeedActive end
-    if cfg.laggerModeEnabled~=nil then laggerModeEnabled=cfg.laggerModeEnabled end
-    if cfg.laggerCarryActive~=nil then laggerCarryActive=cfg.laggerCarryActive end
-    if cfg.infJumpMode then InfJump.mode = cfg.infJumpMode end
-
-    if cfg.tpBatVersion == "V1" or cfg.tpBatVersion == "V2" or cfg.tpBatVersion == "V3" or cfg.tpBatVersion == "Cam" then
-        tpBatVersion = cfg.tpBatVersion
-        local engineVer = (tpBatVersion == "Cam") and "V1" or tpBatVersion
-        if _G.setVisibleTpBatVersion then _G.setVisibleTpBatVersion(engineVer) end
-        if _G._VisibleTPBat then _G._VisibleTPBat.version = engineVer end
-        pcall(function()
-            if getgenv then
-                getgenv()._K7DuelsCfg = getgenv()._K7DuelsCfg or {}
-                getgenv()._K7DuelsCfg.tpBatVersion = tpBatVersion
-            end
-        end)
-    end
-    if cfg.aimbotMode == "Bypass V2" or cfg.aimbotMode == "Bypass" or cfg.aimbotMode == "Default" then
-        aimbotMode = cfg.aimbotMode
-    end
-    if cfg.tpBatCameraLock ~= nil then
-        if _G._AmbitiousSetTPBatCameraLock then
-            _G._AmbitiousSetTPBatCameraLock(cfg.tpBatCameraLock == true)
-        elseif _G._VisibleTPBat then
-            _G._VisibleTPBat.cameraLock = cfg.tpBatCameraLock == true
-        end
-    end
-    if cfg.antiRagdollMode == "V1" or cfg.antiRagdollMode == "V2" then
-        antiRagdollMode = cfg.antiRagdollMode
-    elseif cfg.antiRagdollMode == "No Splatter" then
-        antiRagdollMode = "V2"
-    elseif cfg.antiRagdollMode == "Splatter" then
-        antiRagdollMode = "V1"
-    end
-
-    if cfg.xraySuite ~= nil then
-        xraySuiteEnabled = cfg.xraySuite == true
-        if xraySuiteEnabled and type(setXRaySuite)=="function" then
-            task.defer(function() setXRaySuite(true) end)
-        end
-    end
-
-    if cfg.e01Warning ~= nil then e01WarningEnabled = cfg.e01Warning == true end
-    if cfg.kawatanSkin ~= nil then kawatanSkinEnabled = cfg.kawatanSkin == true end
-    if cfg.kawatanSkinColor == "PURPLE" or cfg.kawatanSkinColor == "RED" or cfg.kawatanSkinColor == "BLUE" or cfg.kawatanSkinColor == "GALAXY" then
-        kawatanSkinColor = cfg.kawatanSkinColor
-    end
-    if cfg.kawatanBodyType == "OFF" or cfg.kawatanBodyType == "WOMAN" or cfg.kawatanBodyType == "CLASSIC" then
-        kawatanBodyType = cfg.kawatanBodyType
-    end
-    
-    if cfg.antiBatV2SpeenEnabled ~= nil then antiBatV2SpeenEnabled = cfg.antiBatV2SpeenEnabled == true end
-    if cfg.antiBatV2SpeenSpeed then antiBatV2SpeenSpeed = tonumber(cfg.antiBatV2SpeenSpeed) or antiBatV2SpeenSpeed end
-
-    if cfg.antiBatMode == "V1" or cfg.antiBatMode == "V2" then antiBatMode = cfg.antiBatMode end
-    if cfg.antiBat ~= nil then
-        _G.AmbitiousAntiBatEnabled = cfg.antiBat == true
-        if _G.AmbitiousAntiBat and _G.AmbitiousAntiBat.setEnabled then
-            pcall(_G.AmbitiousAntiBat.setEnabled, _G.AmbitiousAntiBatEnabled)
-        end
-    end
-    if cfg.batCounterMode == "V1" or cfg.batCounterMode == "V2" then
-        batCounterMode = cfg.batCounterMode
-    end
-    if cfg.stealStopPercent then
-        SemiSteal.CONFIG.STOP_PERCENT = math.clamp(tonumber(cfg.stealStopPercent) or 75, 1, 100)
-        SemiSteal.CONFIG.USE_STOP_PERCENT = true
-    end
-    if cfg.stealDelayRadius then
-        SemiSteal.CONFIG.DELAY_RADIUS = tonumber(cfg.stealDelayRadius) or 8
-        autoGrabSetDelayRadius = SemiSteal.CONFIG.DELAY_RADIUS
-    end
-
-    if cfg.optimizerMode == "Normal" or cfg.optimizerMode == "Ultra" then
-        optimizerMode = cfg.optimizerMode
-    end
-    if cfg.optimizerEnabled ~= nil then
-        optimizerEnabled = cfg.optimizerEnabled == true
-    end
-
-    if cfg.fovValue then fovValue=cfg.fovValue;for idx,v in ipairs(fovOptions) do if v==fovValue then fovIndex=idx end end end
-    if cfg.chromeImageVisible~=nil then _G._K7Duels_bgImageVisible=cfg.chromeImageVisible==true end
-    perButtonDragEnabled=true
-    if cfg.autoMoveSwing~=nil then autoMoveSwingEnabled=cfg.autoMoveSwing==true end
-    if cfg.autoMoveSwingInterval then autoMoveSwingInterval=cfg.autoMoveSwingInterval end
-    if cfg.skyTheme then currentSkyTheme=cfg.skyTheme;K7ApplyCustomSky(currentSkyTheme) end
-    if type(cfg.btnPositions)=="table" and next(cfg.btnPositions)~=nil and writefile then
-        pcall(function() writefile(MOB_POS_FILE,HS:JSONEncode(cfg.btnPositions)) end)
-    end
-    ragdollGuiEnabled=true
-    if cfg.noCamCollision ~= nil then noCamCollisionEnabled = cfg.noCamCollision == true end
-    -- Force VX7 ragdoll timers always on (no UI)
-    ragdollGuiEnabled = true
-    enemyRagdollTimerEnabled = true
-    if _G._VisibleRagdollTimer then
-        pcall(function() _G._VisibleRagdollTimer.SetPlayerEnabled(true) end)
-        pcall(function() _G._VisibleRagdollTimer.SetEnemyEnabled(true) end)
-    end
-    if cfg.introEnabled ~= nil then introEnabled = cfg.introEnabled == true end
-    if cfg.selectedIntroMusic~=nil then selectedIntroMusic=math.clamp(tonumber(cfg.selectedIntroMusic) or 1, 1, 10) end
-    if cfg.keepMusicIndex~=nil then keepMusicIndex=math.clamp(tonumber(cfg.keepMusicIndex) or 1, 1, math.max(1, #KEEP_MUSIC_SONGS)) end
-    if cfg.keepMusicEnabled~=nil then keepMusicEnabled=cfg.keepMusicEnabled==true end
-    if cfg.aimbotSpeed then AIMBOT_SPEED=tonumber(cfg.aimbotSpeed) or AIMBOT_SPEED end
-    if cfg.autoSwitchSpeedEnabled ~= nil then autoSwitchSpeedEnabled = cfg.autoSwitchSpeedEnabled == true end
-    if type(cfg.tabLayoutMode) == "string" then
-        local m = cfg.tabLayoutMode
-        if m == "Top" or m == "Sidebar" or m == "Bottom" or m == "None" then
-            tabLayoutMode = m
-        end
-    end
-    if cfg.speedCycleMode == "V1" or cfg.speedCycleMode == "V2" then
-        speedCycleMode = cfg.speedCycleMode
-    end
-    do
-        local s = tonumber(cfg.uiScale)
-        if s and s >= 0.5 and s <= 2 then
-            uiScale = s
-        end
-    end
-    do
-        local bgId = cfg.selectedBgId
-        if type(bgId) == "string" and bgId ~= "" and bgId ~= "0" then
-            pcall(function()
-                if getgenv then getgenv()._K7SelectedBgId = bgId end
-                _G._K7SelectedBgId = bgId
-            end)
-        end
-        local op = tonumber(cfg.bgOpacity)
-        if op and op > 0 and op <= 1 then
-            pcall(function()
-                if getgenv then getgenv()._K7BgOpacity = op end
-                _G._K7BgOpacity = op
-            end)
-        end
-    end
+function PathWalker:start()
+if self.active then return end;if#self.waypoints==0 then return end;self.active=true;self.index=1;self.useCarry=false;self.pauseTime=0
+self.connection=_RS.RenderStepped:Connect(function(dt)
+if not self.active then return end;local char=LP.Character
+if not char then
+self:stop()
+return
 end
-
-local function loadConfigState()
-    local cfg=_savedCfg;if not cfg then return end
-    if type(cfg.visibleAvatarEnabled)=="table" then _G._VisibleAvatarPortEnabled=cfg.visibleAvatarEnabled end
-    if type(cfg.visibleAvatarSelected)=="table" then _G._VisibleAvatarPortSelectedByCategory=cfg.visibleAvatarSelected end
-    task.delay(0.8, function()
-        if _G._VisibleAvatarPortRestore then pcall(_G._VisibleAvatarPortRestore) end
-    end)
-    if setIntroVisual then setIntroVisual(introEnabled==true) end
-    if setKeepMusicVisual then setKeepMusicVisual(keepMusicEnabled==true) end
-    if keepMusicEnabled then
-        task.spawn(function()
-            task.wait(1.5)
-            if keepMusicEnabled then startKeepMusic(keepMusicIndex or 1) end
-        end)
-    end
-    if normalBox then normalBox.Text=tostring(NS) end;if carryBox then carryBox.Text=tostring(CS) end
-    if radInput then radInput.Text=tostring(Steal.StealRadius) end;if durationBox then durationBox.Text=tostring(Steal.StealDuration) end
-    if delayRadBox then delayRadBox.Text=tostring(autoGrabSetDelayRadius) end
-    if laggerBox then laggerBox.Text=tostring(LAGGER_SPEED) end
-    if laggerCarryBox then laggerCarryBox.Text=tostring(LAGGER_CARRY_SPEED) end
-    if autoTPHeightBox then autoTPHeightBox.Text=tostring(autoTPHeight) end
-    task.spawn(function()
-        task.wait(0.15)
-        if cfg.antiRagdoll then antiRagdollEnabled=true;if setAntiRagVisual then setAntiRagVisual(true) end;startAntiRagdoll() end
-        pcall(startAntiFling)
-        if cfg.playerEsp then playerEspEnabled=true;if setPlayerEspVisual then setPlayerEspVisual(true) end;startPlayerEsp() end
-        if cfg.autoStealEnabled then Steal.AutoStealEnabled=true;if setInstaGrab then setInstaGrab(true) end;pcall(startAutoSteal) end
-        if cfg.infiniteJump then
-            InfJump.enabled = true
-            if setInfJumpVisual then setInfJumpVisual(true) end
-            if InfJump.mode == "hold" then startHoldMode() end
-        end
-        if cfg.medusaCounter then medusaCounterEnabled=true;if setMedusaVisual then setMedusaVisual(true) end;setupMedusa(LP.Character) end
-        if cfg.antiBatV2SpeenEnabled then
-            antiBatV2SpeenEnabled = true
-            if setAntiBatV2SpeenVisual then setAntiBatV2SpeenVisual(true) end
-            task.defer(function() pcall(startAntiBatV2Speen) end)
-        end
-        if cfg.batCounter then batCounterEnabled=true;if setBatCounterVisual then setBatCounterVisual(true) end;startBatCounter() end
-        refreshSpeedModeLabel()
-        if cfg.autoTPEnabled then autoTPEnabled=true;if setAutoTPVisual then setAutoTPVisual(true) end;startAutoTP() end
-        if cfg.mirrorTPDown then mirrorTPDownEnabled=true;if setMirrorTPVisual then setMirrorTPVisual(true) end end
-        if setAutoSwingVisual then setAutoSwingVisual(autoSwingEnabled) end
-        if cfg.aimbotSpeed then AIMBOT_SPEED=tonumber(cfg.aimbotSpeed) or AIMBOT_SPEED end
-        autoBatEnabled = false
-        autoLeftEnabled = false
-        autoRightEnabled = false
-        if cfg.unwalkEnabled then unwalkEnabled=true;if setUnwalkVisual then setUnwalkVisual(true) end;task.spawn(function() task.wait(0.5);startUnwalk() end) end
-        if cfg.antiLag then enableAntiLag();if setAntiLagVisual then setAntiLagVisual(true) end end
-        if cfg.antiDie then antiDieEnabled=true;if setAntiDieVisual then setAntiDieVisual(true) end;if AntiDie then AntiDie:toggle(true) end end
-        if circleButtonsEnabled and setCircleBtnsVisual then setCircleBtnsVisual(true) end
-        if cfg.skyTheme then K7ApplyCustomSky(cfg.skyTheme) end
-    end)
+local root=char:FindFirstChild(_HR);if not root then return end
+if self.index>#self.waypoints then
+self:stop();if self.onComplete then self.onComplete() end
+return
 end
-
-local _okInit, _errInit = pcall(function()
-    loadConfigKeys()
-    buildGui()
-    if mobileButtonsEnabled then buildMobileButtons() end
-    task.spawn(function()
-        task.wait(0.6)
-        pcall(function()
-            if headlessEnabled or korbloxEnabled then applyCharterToChar(LP.Character) end
-            if animPackEnabled and animPack and animPack ~= "NONE" then applyAnimPack(animPack) end
-        end)
-    end)
-    loadConfigState()
-    K7ApplyCustomSky(currentSkyTheme)
+local target=self.waypoints[self.index];local pos=root.Position;local flatDist=(_V3(target.X-pos.X,0,target.Z-pos.Z)).Magnitude
+if flatDist<=ARRIVAL_DISTANCE then
+if self.index==2 then self.pauseTime=CHECKPOINT_3_WAIT end;self.index=self.index+1;if self.index>2 and not self.useCarry then self.useCarry=true end
+return
+end
+if self.pauseTime>0 then
+self.pauseTime=self.pauseTime-dt;local _pwlv=_getWalkLinearVelocity(root);if _pwlv then _pwlv.PlaneVelocity=Vector2.zero end
+return
+end
+local dir=(target-pos)*_V3(1,0,1);dir=dir.Unit;local speed=(self.useCarry or _St.speedToggled)and _St.carrySpeed or _St.normalSpeed;local moveSpeed=_mn(speed,(flatDist/_mx(dt,1/240))*0.8);local safeVelocity=_resolveAutoWalkHorizontal(root,dir*moveSpeed,dt);local _pwlv=_getWalkLinearVelocity(root);if _pwlv then _pwlv.PlaneVelocity=Vector2.new(safeVelocity.X,safeVelocity.Z) end
 end)
-if not _okInit then
-    warn("[Visible Hub] init failed:", tostring(_errInit))
-    pcall(function()
-        if getgenv then getgenv()._K7DuelsRunning = false end
-    end)
+end
+function PathWalker:stop()
+self.active=false;if self.connection then self.connection:Disconnect();self.connection=nil end;self.index=1;self.useCarry=false;self.pauseTime=0;local char=LP.Character;if char then local root=char:FindFirstChild(_HR);if root then _stopWalkLinearVelocity(root);_pulseNamedVectorLinearVelocity(root,"VampireBrake",Vector3.zero,0.12);root.AssemblyAngularVelocity=Vector3.zero end end
+end
+local leftWalker=PathWalker.new(leftWaypoints,"left");leftWalker.onComplete=function() _St.autoLeftEnabled=false;if setAutoLeft then setAutoLeft(false)end;if _sbr and _sbr.autoLeft then _sbr.autoLeft.setOn(false)end;_releaseAutoFacing() end
+local rightWalker=PathWalker.new(rightWaypoints,"right");rightWalker.onComplete=function() _St.autoRightEnabled=false;if setAutoRight then setAutoRight(false)end;if _sbr and _sbr.autoRight then _sbr.autoRight.setOn(false)end;_releaseAutoFacing() end
+local function velocityWalkTo(targetPos,stopOnArrival,continueIntoNextSegment)
+local conn=nil;local arrived=false
+conn=_RS.RenderStepped:Connect(function(dt)
+if arrived then
+if conn then conn:Disconnect()end
+return
+end
+local char=LP.Character
+if not char then
+if conn then conn:Disconnect()end
+return
+end
+local root=char:FindFirstChild(_HR)
+if not root then
+if conn then conn:Disconnect()end
+return
+end
+local pos=root.Position;local flatDist=(_V3(targetPos.X-pos.X,0,targetPos.Z-pos.Z)).Magnitude
+if flatDist<=ARRIVAL_DISTANCE then
+arrived=true;if continueIntoNextSegment then local transitionLV=_getWalkLinearVelocity(root);if transitionLV then transitionLV.PlaneVelocity=Vector2.zero end else _stopWalkLinearVelocity(root);_pulseNamedVectorLinearVelocity(root,"VampireBrake",Vector3.zero,0.12);root.AssemblyAngularVelocity=Vector3.zero end;if stopOnArrival then stopOnArrival()end;if conn then conn:Disconnect()end
+return
+end
+local dir=(targetPos-pos)*_V3(1,0,1);dir=dir.Unit;local speed
+if _St.laggerMode==2 then
+speed=_St.burstCarrySpeed
+elseif _St.laggerMode==1 then
+speed=_St.burstNormalSpeed
+else
+speed=_St.normalSpeed
+end
+local moveSpeed=_mn(speed,(flatDist/_mx(dt,1/240))*0.8);local safeVelocity=_resolveAutoWalkHorizontal(root,dir*moveSpeed,dt);local _vwlv=_getWalkLinearVelocity(root);if _vwlv then _vwlv.PlaneVelocity=Vector2.new(safeVelocity.X,safeVelocity.Z) end
+end)
+return conn
+end
+local leftConn=nil;local rightConn=nil;local leftPhase=1;local rightPhase=1
+local _savedWalkSpeed=nil
+local function _lockWalk()
+local c=LP.Character;local hum=c and c:FindFirstChildOfClass(_HM);if hum then if _savedWalkSpeed==nil then _savedWalkSpeed=hum.WalkSpeed end;hum.WalkSpeed=0 end
+end
+local function _unlockWalk() local c=LP.Character;local hum=c and c:FindFirstChildOfClass(_HM);if hum and _savedWalkSpeed~=nil then hum.WalkSpeed=_savedWalkSpeed end;_savedWalkSpeed=nil end
+startAutoLeft=function(_droppedAlready)
+if not _droppedAlready and isHoldingBrainrot and isHoldingBrainrot()then
+if _St.safeModeEnabled then _St.autoLeftEnabled=false;if setAutoLeft then setAutoLeft(false)end;if _sbr and _sbr.autoLeft then _sbr.autoLeft.setOn(false)end;return end
+if _St.dropBrainrotMode then if runDropBrainrot then pcall(runDropBrainrot)end;_td(function()_tw(0.22);if _St.autoLeftEnabled then startAutoLeft(true)end end);return end
+end
+_lockWalk();_lockAutoFacing()
+if _St.autoPlayMode=="full"then
+oldStopAutoLeft();if _St.autoRightEnabled then _St.autoRightEnabled=false;if setAutoRight then setAutoRight(false)end;if _sbr and _sbr.autoRight then _sbr.autoRight.setOn(false)end;stopAutoRight() end;leftWalker:start()
+return
+end
+if leftConn then return end;leftPhase=1
+local function stopLeft()
+if leftConn then leftConn:Disconnect();leftConn=nil end;_St.autoLeftEnabled=false;leftPhase=1;if setAutoLeft then setAutoLeft(false)end;if _sbr and _sbr.autoLeft then _sbr.autoLeft.setOn(false)end;local char=LP.Character;if char then local root=char:FindFirstChild(_HR);if root then _stopWalkLinearVelocity(root);_pulseNamedVectorLinearVelocity(root,"VampireBrake",Vector3.zero,0.12);root.AssemblyAngularVelocity=Vector3.zero end end;_releaseAutoFacing()
+end
+local function startPhase1()
+leftConn=velocityWalkTo(_V3(POS.L1.X,0,POS.L1.Z),function()
+leftPhase=2;if leftConn then leftConn:Disconnect()end
+leftConn=velocityWalkTo(_V3(POS.L2.X,0,POS.L2.Z),function()
+stopLeft()
+end)
+end,true)
+end
+startPhase1()
+end
+stopAutoLeft=function()
+if _St.autoPlayMode=="full"then
+leftWalker:stop()
+else
+if leftConn then leftConn:Disconnect();leftConn=nil end;_St.autoLeftEnabled=false;leftPhase=1;local char=LP.Character;if char then local root=char:FindFirstChild(_HR);if root then _stopWalkLinearVelocity(root);_pulseNamedVectorLinearVelocity(root,"VampireBrake",Vector3.zero,0.12);root.AssemblyAngularVelocity=Vector3.zero end end
+end
+if not _St.autoRightEnabled then _unlockWalk();_releaseAutoFacing()end
+end
+startAutoRight=function(_droppedAlready)
+if not _droppedAlready and isHoldingBrainrot and isHoldingBrainrot()then
+if _St.safeModeEnabled then _St.autoRightEnabled=false;if setAutoRight then setAutoRight(false)end;if _sbr and _sbr.autoRight then _sbr.autoRight.setOn(false)end;return end
+if _St.dropBrainrotMode then if runDropBrainrot then pcall(runDropBrainrot)end;_td(function()_tw(0.22);if _St.autoRightEnabled then startAutoRight(true)end end);return end
+end
+_lockWalk();_lockAutoFacing()
+if _St.autoPlayMode=="full"then
+oldStopAutoRight();if _St.autoLeftEnabled then _St.autoLeftEnabled=false;if setAutoLeft then setAutoLeft(false)end;if _sbr and _sbr.autoLeft then _sbr.autoLeft.setOn(false)end;stopAutoLeft() end;rightWalker:start()
+return
+end
+if rightConn then return end;rightPhase=1
+local function stopRight()
+if rightConn then rightConn:Disconnect();rightConn=nil end;_St.autoRightEnabled=false;rightPhase=1;if setAutoRight then setAutoRight(false)end;if _sbr and _sbr.autoRight then _sbr.autoRight.setOn(false)end;local char=LP.Character;if char then local root=char:FindFirstChild(_HR);if root then _stopWalkLinearVelocity(root);_pulseNamedVectorLinearVelocity(root,"VampireBrake",Vector3.zero,0.12);root.AssemblyAngularVelocity=Vector3.zero end end;_releaseAutoFacing()
+end
+local function startPhase1()
+rightConn=velocityWalkTo(_V3(POS.R1.X,0,POS.R1.Z),function()
+rightPhase=2;if rightConn then rightConn:Disconnect()end
+rightConn=velocityWalkTo(_V3(POS.R2.X,0,POS.R2.Z),function()
+stopRight()
+end)
+end,true)
+end
+startPhase1()
+end
+stopAutoRight=function()
+if _St.autoPlayMode=="full"then
+rightWalker:stop()
+else
+if rightConn then rightConn:Disconnect();rightConn=nil end;_St.autoRightEnabled=false;rightPhase=1;local char=LP.Character;if char then local root=char:FindFirstChild(_HR);if root then _stopWalkLinearVelocity(root);_pulseNamedVectorLinearVelocity(root,"VampireBrake",Vector3.zero,0.12);root.AssemblyAngularVelocity=Vector3.zero end end
+end
+if not _St.autoLeftEnabled then _unlockWalk();_releaseAutoFacing()end
+end
+oldStartAutoLeft=function()end;oldStopAutoLeft=function()end;oldStartAutoRight=function()end;oldStopAutoRight=function()end
+do
+local _fps={descConn=nil,lightCache=nil,terrainCache=nil,baseParts={},effectsDisabled={}}
+local function processFPSObj(v)
+pcall(function()
+if v:IsA("Model")then v.LevelOfDetail=Enum.ModelLevelOfDetail.Disabled;v.ModelStreamingMode=Enum.ModelStreamingMode.Nonatomic
+elseif v:IsA("MeshPart")then
+if _fps.baseParts[v]==nil then _fps.baseParts[v]={Material=v.Material,Reflectance=v.Reflectance,CastShadow=v.CastShadow}end;v.CastShadow=false;v.DoubleSided=false;v.RenderFidelity=Enum.RenderFidelity.Performance
+elseif v:IsA("BasePart")then
+if _fps.baseParts[v]==nil then _fps.baseParts[v]={Material=v.Material,Reflectance=v.Reflectance,CastShadow=v.CastShadow}end;v.CastShadow=false;v.Material=Enum.Material.Plastic;v.Reflectance=0
+elseif v:IsA("Fire")or v:IsA("SpotLight")or v:IsA("Smoke")or v:IsA("Sparkles")or v:IsA("ParticleEmitter")or v:IsA("Trail")or v:IsA("Beam")then
+if v.Enabled then _ti(_fps.effectsDisabled,v)end;v.Enabled=false
+elseif v:IsA("Explosion")then v.BlastPressure=1;v.BlastRadius=1
+elseif v:IsA("Attachment")then v.Visible=false end
+end)
+end
+applyFPSBoost=function()
+pcall(function()if setfpscap then setfpscap(99999)end end)
+pcall(function()if set_fps_cap then set_fps_cap(99999)end end)
+pcall(function()if setfflag then setfflag("DFIntTaskSchedulerTargetFps","99999")end end)
+local _fpsObjects=workspace:GetDescendants();for i,v in ipairs(_fpsObjects)do processFPSObj(v);if i%180==0 then _tw()end end;_fpsObjects=nil
+pcall(function()
+local lighting=game:GetService("Lighting");if not _fps.lightCache then _fps.lightCache={GlobalShadows=lighting.GlobalShadows,FogEnd=lighting.FogEnd,Brightness=lighting.Brightness} end
+for _,v in pairs(lighting:GetDescendants())do
+pcall(function()
+if v:IsA("BloomEffect")or v:IsA("BlurEffect")or v:IsA("SunRaysEffect")or v:IsA("DepthOfFieldEffect")or v:IsA("ColorCorrectionEffect")then if v.Enabled then _ti(_fps.effectsDisabled,v)end;v.Enabled=false end
+end)
+end
+lighting.GlobalShadows=false;lighting.FogEnd=9e9;lighting.Brightness=0;local terrain=workspace:FindFirstChildOfClass("Terrain")
+if terrain then
+if not _fps.terrainCache then _fps.terrainCache={WaterReflectance=terrain.WaterReflectance,WaterTransparency=terrain.WaterTransparency,WaterWaveSize=terrain.WaterWaveSize,WaterWaveSpeed=terrain.WaterWaveSpeed} end;terrain.WaterReflectance=0;terrain.WaterTransparency=0.7;terrain.WaterWaveSize=0;terrain.WaterWaveSpeed=0
+end
+end)
+if _fps.descConn then _fps.descConn:Disconnect()end
+_fps.descConn=workspace.DescendantAdded:Connect(function(v)if _St.fpsBoostEnabled then _ts(processFPSObj,v)end end)
+end
+disableFPSBoost=function()
+_St.fpsBoostEnabled=false;if _fps.descConn then _fps.descConn:Disconnect();_fps.descConn=nil end
+for part,info in pairs(_fps.baseParts)do
+pcall(function()
+if part and part.Parent then part.Material=info.Material;part.Reflectance=info.Reflectance;part.CastShadow=info.CastShadow end
+end)
+end
+_fps.baseParts={}
+for _,v in ipairs(_fps.effectsDisabled)do
+pcall(function()if v and v.Parent then v.Enabled=true end end)
+end
+_fps.effectsDisabled={}
+pcall(function()
+local lighting=game:GetService("Lighting");if _fps.lightCache then lighting.GlobalShadows=_fps.lightCache.GlobalShadows;lighting.FogEnd=_fps.lightCache.FogEnd;lighting.Brightness=_fps.lightCache.Brightness;_fps.lightCache=nil end;local terrain=workspace:FindFirstChildOfClass("Terrain")
+if terrain and _fps.terrainCache then terrain.WaterReflectance=_fps.terrainCache.WaterReflectance;terrain.WaterTransparency=_fps.terrainCache.WaterTransparency;terrain.WaterWaveSize=_fps.terrainCache.WaterWaveSize;terrain.WaterWaveSpeed=_fps.terrainCache.WaterWaveSpeed;_fps.terrainCache=nil end
+end)
+end
+end
+_G.AceStealRadii=_G.AceStealRadii or{Normal=62,Semi=9};_G.AceStealRadii.Semi=9
+do
+_G.__AceSetupSemiAutoSteal=function()
+_G.AceSemiSteal=_G.AceSemiSteal or{};local A=_G.AceSemiSteal;if A.conn then pcall(function()A.conn:Disconnect()end);A.conn=nil end;A.enabled=false;A.holdMin=1.3;A.holdMax=2.6;A.entryDelay=0.3;A.cooldown=0.05
+A.primeRange=80;A.radius=9;A.conn=A.conn;A.scanThread=A.scanThread;A.plotSync=A.plotSync or{caches={},connections={}};A.animals=A.animals or{};A.promptCache=A.promptCache or{};A.internalCache=A.internalCache or{};A.state=A.state or{active=false,startTime=0,phase="idle",label="",lastResult="",lastResultTime=0}
+local function barSet(p,label)
+pcall(function()
+if _G.StealBar then _G.StealBar.SetState(label or"STEALING");_G.StealBar.SetProgress(_mc(tonumber(p)or 0,0,1)) end
+end)
+end
+local function barReset()
+pcall(function()
+if _G.StealBar then _G.StealBar.Reset()end
+end)
+end
+local function rootPart()
+local char=LP.Character
+return char and(char:FindFirstChild(_HR)or char:FindFirstChild("UpperTorso"))or nil
+end
+local function splitPath(path)
+if typeof(path)=="table"then return path end;local out={};for part in string.gmatch(tostring(path),"[^%.]+")do _ti(out,tonumber(part)or part) end
+return out
+end
+local function resolvePath(path,root)
+local current,parent,key=root,nil,nil;for _,part in ipairs(splitPath(path))do parent=current;key=part;current=current and current[part]or nil end
+return current,parent,key
+end
+local function applySyncDiff(_chn,packet)
+local cache=A.plotSync.caches[_chn];if typeof(cache)~="table"then return end;local path,action,a,b=packet[1],packet[2],packet[3],packet[4];local current,parent,key=resolvePath(path,cache)
+if action=="Changed"then
+if parent~=nil then parent[key]=a end
+elseif action=="ArrayInsert"then
+if current~=nil then _ti(current,b,a)end
+elseif action=="ArrayRemoved"then
+if current~=nil then _tr(current,b)end
+elseif action=="DictionaryInsert"then
+if current~=nil then current[b]=a end
+elseif action=="DictionaryRemoved"then if current~=nil then current[b]=nil end end
+end
+local function attachPlotChannel(remote,plots,requestData)
+if A.plotSync.connections[remote]then return end;local _chn=tostring(remote.Name);if not plots:FindFirstChild(_chn)then return end
+if requestData and A.plotSync.caches[_chn]==nil then
+local ok,data=pcall(function()return requestData:InvokeServer(_chn)end)
+A.plotSync.caches[_chn]=(ok and typeof(data)=="table")and data or{}
+elseif A.plotSync.caches[_chn]==nil then A.plotSync.caches[_chn]={} end
+A.plotSync.connections[remote]=remote.OnClientEvent:Connect(function(queue)
+for _,packet in ipairs(queue)do applySyncDiff(_chn,packet)end
+end)
+end
+local function ensureSync()
+if A.syncReady then return true end
+local ok=pcall(function()
+local rs=game:GetService("ReplicatedStorage");A.packages=rs:WaitForChild("Packages",10);A.datas=rs:WaitForChild("Datas",10);A.plots=workspace:WaitForChild("Plots",10);if not(A.packages and A.datas and A.plots)then return end;A.animalsData=require(A.datas:WaitForChild("Animals",10));local sync=A.packages:WaitForChild("Synchronizer",10);A.channelFolder=sync:WaitForChild("Channel",10)
+A.routeRemote=sync:WaitForChild("CommunicationRoute",10);A.requestData=sync:FindFirstChild("RequestData");for _,child in ipairs(A.channelFolder:GetChildren())do if child:IsA("RemoteEvent")then attachPlotChannel(child,A.plots,A.requestData)end end
+A.channelFolder.ChildAdded:Connect(function(child)
+if child:IsA("RemoteEvent")then attachPlotChannel(child,A.plots,A.requestData)end
+end)
+A.routeRemote.OnClientEvent:Connect(function(actions)
+for _,action in ipairs(actions)do
+local kind,_chn=action[1],tostring(action[2])
+if A.plots and A.plots:FindFirstChild(_chn)then
+if kind=="ListenerAdded"then
+local remote=A.channelFolder and A.channelFolder:FindFirstChild(_chn);if remote and remote:IsA("RemoteEvent")then attachPlotChannel(remote,A.plots,A.requestData)end
+elseif kind=="ListenerRemoved"then for remote,conn in pairs(A.plotSync.connections)do if tostring(remote.Name)==_chn then pcall(function()conn:Disconnect()end) A.plotSync.connections[remote]=nil;A.plotSync.caches[_chn]=nil;break end end end end
+end
+end)
+A.syncReady=true
+end)
+return ok and A.syncReady==true
+end
+local function getPlotOwner(plot)
+local sign=plot and plot:FindFirstChild("PlotSign");local frame=sign and sign:FindFirstChild("SurfaceGui")and sign.SurfaceGui:FindFirstChild(_FR);local label=frame and frame:FindFirstChild(_TL);if not label or label.Text=="Empty Base"then return nil end
+return label.Text:gsub("'s [Bb]ase$",""):gsub("%s+$","")
+end
+local function isMyBaseAnimal(animalData)
+if not animalData or not animalData.plot or not A.plots then return false end;local plot=A.plots:FindFirstChild(animalData.plot);if not plot then return false end;local sign=plot:FindFirstChild("PlotSign");local yourBase=sign and sign:FindFirstChild("YourBase")
+return yourBase and yourBase:IsA("BillboardGui")and yourBase.Enabled==true
+end
+local function podiumFor(animalData)
+local plot=A.plots and A.plots:FindFirstChild(animalData.plot);local podiums=plot and plot:FindFirstChild("AnimalPodiums")
+return podiums and podiums:FindFirstChild(animalData.slot)or nil
+end
+local function animalPos(animalData)
+local podium=podiumFor(animalData)
+return podium and podium:GetPivot().Position or nil
+end
+local function distToAnimal(animalData)
+local root=rootPart();local pos=animalPos(animalData)
+return root and pos and(root.Position-pos).Magnitude or _mh
+end
+local function findPromptForAnimal(animalData)
+if not animalData then return nil end;local cached=A.promptCache[animalData.uid];if cached and cached.Parent then return cached end;local podium=podiumFor(animalData);local base=podium and podium:FindFirstChild("Base");local spawn=base and base:FindFirstChild("Spawn");local attach=spawn and spawn:FindFirstChild("PromptAttachment");if not attach then return nil end
+for _,prompt in ipairs(attach:GetChildren())do
+if prompt:IsA("ProximityPrompt")then
+A.promptCache[animalData.uid]=prompt
+return prompt
+end
+end
+return nil
+end
+local function scanAllPlots()
+if not ensureSync()then return 0 end;local newCache={}
+for _,plot in ipairs(A.plots:GetChildren())do
+local cache=A.plotSync.caches[plot.Name];local animalList=cache and cache.AnimalList
+if typeof(animalList)=="table"then
+for slot,animalData in pairs(animalList)do
+if type(animalData)=="table"then
+local animalName=animalData.Index;local info=A.animalsData and A.animalsData[animalName]
+if info then
+_ti(newCache,{
+name=info.DisplayName or animalName,
+plot=plot.Name,
+slot=tostring(slot),
+uid=plot.Name.."_"..tostring(slot),
+})
+end
+end
+end
+end
+end
+A.animals=newCache
+return#newCache
+end
+local function pickClosest()
+local root=rootPart();if not root then return nil end;local best,bestDist=nil,_mh;for _,animalData in ipairs(A.animals)do if not isMyBaseAnimal(animalData)then local pos=animalPos(animalData);local dist=pos and(root.Position-pos).Magnitude or _mh;if dist<=(A.primeRange or 80)and dist<bestDist then best,bestDist=animalData,dist end end end
+return best
+end
+local function buildCallbacks(prompt)
+if A.internalCache[prompt]then return end;local data={holdCallbacks={},triggerCallbacks={},ready=true};local okHold,holds=pcall(getconnections,prompt.PromptButtonHoldBegan)
+if okHold and type(holds)=="table"then for _,conn in ipairs(holds)do if type(conn.Function)=="function"then _ti(data.holdCallbacks,conn.Function)end end end;local okTrigger,triggers=pcall(getconnections,prompt.Triggered)
+if okTrigger and type(triggers)=="table"then for _,conn in ipairs(triggers)do if type(conn.Function)=="function"then _ti(data.triggerCallbacks,conn.Function)end end end;if#data.holdCallbacks>0 or#data.triggerCallbacks>0 then A.internalCache[prompt]=data end
+end
+local function executeSemi(prompt,animalData)
+if tick()<_St.stealPausedUntil then return false end
+if not prompt or not prompt.Parent or not animalData then return false end;buildCallbacks(prompt);local data=A.internalCache[prompt];if not data or not data.ready then return false end;data.ready=false;A.state.active=true;A.state.startTime=tick();A.state.phase="holding";A.state.label=animalData.name or"Animal"
+_ts(function()
+local startTime=A.state.startTime;for _,fn in ipairs(data.holdCallbacks)do _ts(function()pcall(fn)end)end;while A.enabled and(A.run==true)and tick()>=_St.stealPausedUntil and tick()-startTime<(A.holdMin or 1.3)do barSet((tick()-startTime)/(A.holdMax or 2.6),"STEALING");_tw() end;A.state.phase="waitingRange";local alreadyInRange=distToAnimal(animalData)<=(tonumber(A.radius)or 10);local fired=false
+while A.enabled and(A.run==true)and tick()>=_St.stealPausedUntil and prompt.Parent do
+local elapsed=tick()-startTime;if elapsed>(A.holdMax or 2.6)then break end;barSet(elapsed/(A.holdMax or 2.6),"STEALING")
+if distToAnimal(animalData)<=(tonumber(A.radius)or 10)then
+if not alreadyInRange then _tw(A.entryDelay or 0.3)end
+if A.enabled and(A.run==true)then for _,fn in ipairs(data.triggerCallbacks)do _ts(function()pcall(fn)end)end;pcall(function()if _G.AutoCarrySpeed and _G.AutoCarrySpeed.WatchPickup then _G.AutoCarrySpeed.WatchPickup(1.25)end end) fired=true end;break end;_tw()
+end
+A.state.lastResult=fired and("Stole "..tostring(A.state.label))or("Missed window: "..tostring(A.state.label));A.state.active=false;A.state.phase="idle";A.state.lastResultTime=tick();if fired then barSet(1,"STEALING")end;_tw(A.cooldown or 0.05);data.ready=true;barReset()
+end)
+return true
+end
+local function ensureScanThread()
+if A.scanThread then return end
+A.scanThread=_ts(function()
+while _G.AceSemiSteal do if A.enabled or(A.run==true)then pcall(scanAllPlots)end;_tw(5) end
+end)
+end
+_G.AceSemiAutoStealSetRadius=function() A.radius=9;_G.AceStealRadii.Semi=9 end;_G.AceSemiAutoStealStop=function() A.run=false;A.enabled=false;if A.conn then A.conn:Disconnect();A.conn=nil end;A.state.active=false;A.state.phase="idle";barReset() end
+_G._VH_abortSteal=function() pcall(function()A.state.active=false;A.state.phase="idle";for _,d in pairs(A.internalCache or{})do if type(d)=="table"then d.ready=true end end;barReset()end);pcall(function()if StealState then StealState.active=false;StealState.phase="idle" end end)end
+_G.AceSemiAutoStealStart=function()
+A.run=true;_G.AceStealRadii.Semi=9;A.radius=9;A.enabled=true;ensureSync();ensureScanThread();pcall(scanAllPlots);if A.conn then A.conn:Disconnect();A.conn=nil end
+A.conn=game:GetService("RunService").Heartbeat:Connect(function()
+if not A.enabled then return end;if(A.run~=true)then _G.AceSemiAutoStealStop();return end;if A.state.active then return end;if tick()<_St.stealPausedUntil then return end;local target=pickClosest();if not target then return end;local prompt=findPromptForAnimal(target);if prompt then executeSemi(prompt,target)end
+end)
+end
+_G.AceSemiAutoStealSync=function()
+if(A.run==true)and Steal.AutoStealEnabled then
+_G.AceSemiAutoStealStart()
+else
+_G.AceSemiAutoStealStop()
+end
+end
+end
+_G.__AceSetupSemiAutoSteal()
+end
+do
+local _RS=game:GetService("ReplicatedStorage");local AnimalsData={};local _plots=workspace:FindFirstChild("Plots")or workspace:WaitForChild("Plots",10);local _syncRemotes=nil;local _plotAnimalSync={caches={},connections={}};local _syncReady=false
+pcall(function()
+local _Packages=_RS:WaitForChild("Packages",10);local _Datas=_RS:WaitForChild("Datas",10);if _Datas then local animMod=_Datas:FindFirstChild("Animals");if animMod then AnimalsData=require(animMod)end end
+if _Packages then
+local folder=_Packages:FindFirstChild("Synchronizer")
+if folder then
+_syncRemotes={
+channelFolder=folder:WaitForChild("Channel",10),
+routeRemote=folder:WaitForChild("CommunicationRoute",10),
+requestData=folder:FindFirstChild("RequestData"),
+}
+if _syncRemotes.channelFolder and _syncRemotes.routeRemote then _syncReady=true end
+end
+end
+end)
+local function _splitSyncPath(path)
+if typeof(path)=="table"then return path end;local out={};for part in string.gmatch(tostring(path),"[^%.]+")do _ti(out,tonumber(part)or part) end
+return out
+end
+local function _resolveSyncPath(path,root)
+local current,parent,key=root,nil,nil;for _,part in ipairs(_splitSyncPath(path))do parent=current;key=part;current=current and current[part]or nil end
+return current,parent,key
+end
+local function _applyPlotSyncDiff(_chn,packet)
+local cache=_plotAnimalSync.caches[_chn];if typeof(cache)~="table"then return end;local path,action,a,b=packet[1],packet[2],packet[3],packet[4];local current,parent,key=_resolveSyncPath(path,cache);if action=="Changed"then if parent~=nil then parent[key]=a end
+elseif action=="ArrayInsert"then if current~=nil then _ti(current,b,a)end
+elseif action=="ArrayRemoved"then if current~=nil then _tr(current,b)end
+elseif action=="DictionaryInsert"then if current~=nil then current[b]=a end
+elseif action=="DictionaryRemoved"then if current~=nil then current[b]=nil end end
+end
+local function _attachPlotChannel(remote)
+if _plotAnimalSync.connections[remote]then return end;local _chn=tostring(remote.Name);if not _plots:FindFirstChild(_chn)then return end
+if _syncRemotes.requestData and _plotAnimalSync.caches[_chn]==nil then
+local ok,data=pcall(function()return _syncRemotes.requestData:InvokeServer(_chn)end)
+_plotAnimalSync.caches[_chn]=(ok and typeof(data)=="table")and data or{}
+elseif _plotAnimalSync.caches[_chn]==nil then _plotAnimalSync.caches[_chn]={} end
+_plotAnimalSync.connections[remote]=remote.OnClientEvent:Connect(function(queue)
+for _,packet in ipairs(queue)do _applyPlotSyncDiff(_chn,packet)end
+end)
+end
+local function _detachPlotChannel(_chn) for remote,conn in pairs(_plotAnimalSync.connections)do if tostring(remote.Name)==tostring(_chn)then conn:Disconnect();_plotAnimalSync.connections[remote]=nil;_plotAnimalSync.caches[tostring(_chn)]=nil;break end end end
+if _syncReady then
+for _,child in ipairs(_syncRemotes.channelFolder:GetChildren())do if child:IsA("RemoteEvent")then _attachPlotChannel(child)end end
+_syncRemotes.channelFolder.ChildAdded:Connect(function(child)
+if child:IsA("RemoteEvent")then _attachPlotChannel(child)end
+end)
+_syncRemotes.routeRemote.OnClientEvent:Connect(function(actions)
+for _,action in ipairs(actions)do
+local kind,_chn=action[1],tostring(action[2]);if not _plots:FindFirstChild(_chn)then continue end
+if kind=="ListenerAdded"then
+local remote=_syncRemotes.channelFolder:FindFirstChild(_chn);if remote and remote:IsA("RemoteEvent")then _attachPlotChannel(remote)end
+elseif kind=="ListenerRemoved"then _detachPlotChannel(_chn) end
+end
+end)
+end
+local function _gpcd(plotName)return _plotAnimalSync.caches[plotName]end;local _allAnimalsCache={};local _PromptMemCache={};local _StealCallbacks={};local StealState={
+active=false,startTime=0,phase="idle",
+label="",lastResult="",lastResultTime=0,
+totalSteals=0,failedSteals=0,
+}
+local function _getPlotOwner(plot)
+local sign=plot:FindFirstChild("PlotSign");local frame=sign and sign:FindFirstChild("SurfaceGui")and sign.SurfaceGui:FindFirstChild(_FR);local label=frame and frame:FindFirstChild(_TL);if not label or label.Text=="Empty Base"then return nil end
+return label.Text:gsub("'s [Bb]ase$",""):gsub("%s+$","")
+end
+local function _imba(animalData)
+if not animalData or not animalData.plot then return false end;local plot=_plots:FindFirstChild(animalData.plot);if not plot then return false end
+return _getPlotOwner(plot)==LP.DisplayName
+end
+local function _findPromptForAnimal(animalData)
+if not animalData then return nil end;local cached=_PromptMemCache[animalData.uid];if cached and cached.Parent then return cached end;local plot=workspace.Plots:FindFirstChild(animalData.plot);if not plot then return nil end;local podiums=plot:FindFirstChild("AnimalPodiums");if not podiums then return nil end;local podium=podiums:FindFirstChild(animalData.slot);if not podium then return nil end
+local base=podium:FindFirstChild("Base");if not base then return nil end;local spawn=base:FindFirstChild("Spawn");if not spawn then return nil end;local attach=spawn:FindFirstChild("PromptAttachment");if not attach then return nil end;for _,p in ipairs(attach:GetChildren())do if p:IsA("ProximityPrompt")then _PromptMemCache[animalData.uid]=p;return p end end
+return nil
+end
+local function _gap(animalData)
+local plot=workspace.Plots:FindFirstChild(animalData.plot);if not plot then return nil end;local podiums=plot:FindFirstChild("AnimalPodiums");if not podiums then return nil end;local podium=podiums:FindFirstChild(animalData.slot);if not podium then return nil end
+return podium:GetPivot().Position
+end
+local function _distToAnimal(animalData)
+local char=LP.Character;if not char then return _mh end;local _hrp=char:FindFirstChild(_HR)or char:FindFirstChild("UpperTorso");if not _hrp then return _mh end;local pos=_gap(animalData)
+return pos and(_hrp.Position-pos).Magnitude or _mh
+end
+local function _pickClosest()
+local char=LP.Character;if not char then return nil end;local _hrp=char:FindFirstChild(_HR)or char:FindFirstChild("UpperTorso");if not _hrp then return nil end;local best,bestDist=nil,_mh
+for _,animalData in ipairs(_allAnimalsCache)do
+if _imba(animalData)then continue end;local pos=_gap(animalData);if not pos then continue end;local dist=(_hrp.Position-pos).Magnitude;if dist>Steal.StealRadius then continue end;if dist<bestDist then bestDist=dist;best=animalData end
+end
+return best
+end
+local function _buildStealCallbacks(prompt)
+if _StealCallbacks[prompt]then return end;local data={holdCallbacks={},triggerCallbacks={},ready=true};local ok1,conns1=pcall(getconnections,prompt.PromptButtonHoldBegan)
+if ok1 and type(conns1)=="table"then for _,conn in ipairs(conns1)do if type(conn.Function)=="function"then _ti(data.holdCallbacks,conn.Function)end end end;local ok2,conns2=pcall(getconnections,prompt.Triggered)
+if ok2 and type(conns2)=="table"then for _,conn in ipairs(conns2)do if type(conn.Function)=="function"then _ti(data.triggerCallbacks,conn.Function)end end end;if(#data.holdCallbacks>0)or(#data.triggerCallbacks>0)then _StealCallbacks[prompt]=data end
+end
+local STEAL_TRIGGER_RANGE=9;local STEAL_ENTRY_DELAY=0.3
+local function _executeStealAsync(prompt,animalData)
+local data=_StealCallbacks[prompt];if not data or not data.ready then return false end;data.ready=false;local label=animalData.name or"Animal";StealState.active=true;StealState.startTime=tick();StealState.phase="holding";StealState.label=label
+_ts(function()
+for _,fn in ipairs(data.holdCallbacks)do _ts(fn)end;_tw(Steal.StealDuration);StealState.phase="waitingRange";local alreadyInRange=_distToAnimal(animalData)<=STEAL_TRIGGER_RANGE;local fired=false
+while true do
+if(tick()-StealState.startTime)>(Steal.StealDuration*2)then break end;if not prompt.Parent then break end;if _distToAnimal(animalData)<=STEAL_TRIGGER_RANGE then if not alreadyInRange then _tw(STEAL_ENTRY_DELAY)end;for _,fn in ipairs(data.triggerCallbacks)do _ts(fn)end;fired=true;break end;_tw()
+end
+if fired then
+StealState.totalSteals = StealState.totalSteals + 1;StealState.lastResult="Stole "..label
+else
+StealState.failedSteals = StealState.failedSteals + 1;StealState.lastResult="Missed: "..label
+end
+StealState.active=false;StealState.phase="idle";StealState.lastResultTime=tick();_tw(0.05);data.ready=true
+end)
+return true
+end
+local function _attemptSteal(prompt,animalData)
+if not prompt or not prompt.Parent then return false end;_buildStealCallbacks(prompt);if not _StealCallbacks[prompt]then return false end
+return _executeStealAsync(prompt,animalData)
+end
+local function _scanAllPlots()
+local newCache={}
+for _,plot in ipairs(_plots:GetChildren())do
+local cache=_gpcd(plot.Name);if not cache then continue end;local animalList=cache.AnimalList;if typeof(animalList)~="table"then continue end
+for slot,animalData in pairs(animalList)do
+if type(animalData)=="table"then
+local animalInfo=AnimalsData[animalData.Index];if not animalInfo then continue end;_ti(newCache,{
+name=animalInfo.DisplayName or animalData.Index,
+plot=plot.Name,
+slot=tostring(slot),
+uid=plot.Name.."_"..tostring(slot),
+})
+end
+end
+end
+_allAnimalsCache=newCache
+end
+local _fillGrad=progressFill and progressFill:FindFirstChildOfClass("UIGradient")
+local function _setBarColor(c1,c2)
+c1=_BAR_RED1;c2=_BAR_RED2;progressFill[_BgC]=c1
+if _fillGrad then
+_fillGrad.Color=ColorSequence.new({
+_CSK(0,c1),
+_CSK(1,c2),
+})
+end
+end
+local _pbLastState=nil
+game:GetService("RunService").Heartbeat:Connect(function()
+if not progressFill or not progressPct then return end;if _St.stealMode=="semi"then return end
+if _St.stealMode=="normal"or _St.stealMode=="normalv2"then
+if _St.isStealing and _St.stealStartTime then
+local prog=_St.stealMode=="normalv2"and(_St.normalV2Progress or 0)or _mc((tick()-_St.stealStartTime)/_mx(Steal.StealDuration,0.01),0,1);progressFill.Size=_U(prog,0,1,0);progressPct.Text=_mf(prog*100).."%";_setBarColor(_C(255,80,80),_C(190,25,25));_pbLastState="active"
+elseif _pbLastState~="idle"then
+progressFill.Size=_U(0,0,1,0);progressPct.Text="";_pbLastState="idle"
+end
+return
+end
+local active=StealState.active;local justFinished=StealState.lastResultTime>0 and(tick()-StealState.lastResultTime)<1.4
+if not active and not justFinished then
+if _pbLastState~="idle"then progressFill.Size=_U(0,0,1,0);_setBarColor(_C(255,80,80),_C(190,25,25));progressPct.Text="";_pbLastState="idle"end
+return
+end
+_pbLastState="busy"
+if active then
+local rawProg=(tick()-StealState.startTime)/_mx(Steal.StealDuration,0.01);local visualFill
+if rawProg<=1 then
+visualFill=rawProg*0.5;_setBarColor(_C(255,80,80),_C(190,25,25))
+else
+visualFill=_mc(0.5+(rawProg-1)*0.5,0.5,1);_setBarColor(_C(245,220,195),_C(220,190,160))
+end
+progressFill.Size=_U(visualFill,0,1,0);progressPct.Text=_mn(_mf(rawProg*100),100).."%"
+elseif justFinished then
+progressFill.Size=_U(1,0,1,0);local ok=string.find(StealState.lastResult,"Stole")~=nil;if ok then _setBarColor(_C(245,220,195),_C(220,190,160))
+else _setBarColor(_C(255,80,80),_C(190,25,25))end
+progressPct.Text=ok and"Got it!"or"Missed"
+else
+progressFill.Size=_U(0,0,1,0);_setBarColor(_C(255,80,80),_C(190,25,25));progressPct.Text=""
+end
+end)
+_ts(function()while _tw(5)do _scanAllPlots()end end)
+_scanAllPlots()
+local function _nimp(plotName)
+local ct=tick();if Steal.plotCache[plotName]and(ct-(Steal.plotCacheTime[plotName]or 0))<PLOT_CACHE_DURATION then return Steal.plotCache[plotName]end;local _p=workspace:FindFirstChild("Plots");if not _p then Steal.plotCache[plotName]=false;Steal.plotCacheTime[plotName]=ct;return false end
+local plot=_p:FindFirstChild(plotName);if not plot then Steal.plotCache[plotName]=false;Steal.plotCacheTime[plotName]=ct;return false end;local sign=plot:FindFirstChild("PlotSign")
+if sign then local yb=sign:FindFirstChild("YourBase");if yb and yb:IsA("BillboardGui")then local r=yb.Enabled==true;Steal.plotCache[plotName]=r;Steal.plotCacheTime[plotName]=ct;return r end end;Steal.plotCache[plotName]=false;Steal.plotCacheTime[plotName]=ct;return false
+end
+local function _normFindPrompt()
+local char=LP.Character;if not char then return nil end;local _hrp2=char:FindFirstChild(_HR);if not _hrp2 then return nil end;local ct=tick()
+if ct-Steal.promptCacheTime<PROMPT_CACHE_REFRESH and#Steal.cachedPrompts>0 then
+local np,nd=nil,_mh;for _,data in ipairs(Steal.cachedPrompts)do if data.spawn then local dist=(data.spawn.Position-_hrp2.Position).Magnitude;if dist<=Steal.StealRadius and dist<nd then np=data.prompt;nd=dist end end end;if np then return np end
+end
+Steal.cachedPrompts={};Steal.promptCacheTime=ct;local plots2=workspace:FindFirstChild("Plots");if not plots2 then return nil end;local np,nd=nil,_mh
+for _,plot in ipairs(plots2:GetChildren())do
+if _nimp(plot.Name)then continue end;local pods=plot:FindFirstChild("AnimalPodiums");if not pods then continue end
+for _,pod in ipairs(pods:GetChildren())do
+pcall(function()
+local base=pod:FindFirstChild("Base");local sp=base and base:FindFirstChild("Spawn")
+if sp then
+local att=sp:FindFirstChild("PromptAttachment");if att then for _,child in ipairs(att:GetChildren())do if child:IsA("ProximityPrompt")then local dist=(sp.Position-_hrp2.Position).Magnitude;_ti(Steal.cachedPrompts,{prompt=child,spawn=sp});if dist<=Steal.StealRadius and dist<nd then np=child;nd=dist end;break end end end
+end
+end)
+end
+end
+return np
+end
+local function _normExecuteSteal(prompt)
+if tick()<_St.stealPausedUntil then return end
+local ct=tick();if ct-_St.lastStealTick<STEAL_COOLDOWN then return end;if _St.isStealing then return end
+if not Steal.Data[prompt]then
+Steal.Data[prompt]={hold={},trigger={},ready=true}
+pcall(function()
+if getconnections then
+for _,c in ipairs(getconnections(prompt.PromptButtonHoldBegan))do if c.Function then _ti(Steal.Data[prompt].hold,c.Function)end end;for _,c in ipairs(getconnections(prompt.Triggered))do if c.Function then _ti(Steal.Data[prompt].trigger,c.Function)end end
+else Steal.Data[prompt].useFallback=true end
+end)
+end
+local data=Steal.Data[prompt];if not data.ready then return end;data.ready=false;_St.isStealing=true;_St.stealStartTime=ct;_St.lastStealTick=ct;if Conns.progress then Conns.progress:Disconnect()end
+Conns.progress=game:GetService("RunService").Heartbeat:Connect(function()
+if not _St.isStealing then Conns.progress:Disconnect();return end;local prog=_mc((tick()-_St.stealStartTime)/_mx(Steal.StealDuration,0.01),0,1);if progressFill then progressFill.Size=_U(prog,0,1,0)end;if progressPct then progressPct.Text=_mf(prog*100).."%"end;_setBarColor(_C(255,80,80),_C(190,25,25))
+end)
+_ts(function()
+local ok=false
+pcall(function()
+if not data.useFallback then for _,fn in ipairs(data.hold)do _ts(fn)end;_tw(Steal.StealDuration);for _,fn in ipairs(data.trigger)do _ts(fn)end;ok=true end
+end)
+if not ok and fireproximityprompt then pcall(function()fireproximityprompt(prompt);ok=true end)end
+if not ok then pcall(function()prompt:InputHoldBegin();_tw(Steal.StealDuration);prompt:InputHoldEnd()end)end;if progressFill then progressFill.Size=_U(1,0,1,0)end;if progressPct then progressPct.Text="100%"end;_tw(_mx(Steal.StealDuration*0.08,0.08))
+if Conns.progress then Conns.progress:Disconnect()end;if progressFill then progressFill.Size=_U(0,0,1,0)end;if progressPct then progressPct.Text=""end;_tw(0.01);data.ready=true;_St.isStealing=false
+end)
+end
+local function _normalV2Distance(prompt)
+local char=LP.Character;local root=char and(char:FindFirstChild(_HR)or char:FindFirstChild("UpperTorso"));if not root or not prompt or not prompt.Parent then return _mh end
+local spawn=prompt.Parent.Parent;if spawn and spawn:IsA("BasePart")then return(root.Position-spawn.Position).Magnitude end
+return _mh
+end
+local function _normalV2ExecuteSteal(prompt)
+if tick()<_St.stealPausedUntil then return end
+local ct=tick();if ct-_St.lastStealTick<STEAL_COOLDOWN then return end;if _St.isStealing then return end
+if not Steal.Data[prompt]then
+Steal.Data[prompt]={hold={},trigger={},ready=true}
+pcall(function()
+if getconnections then
+for _,c in ipairs(getconnections(prompt.PromptButtonHoldBegan))do if c.Function then _ti(Steal.Data[prompt].hold,c.Function)end end;for _,c in ipairs(getconnections(prompt.Triggered))do if c.Function then _ti(Steal.Data[prompt].trigger,c.Function)end end
+else Steal.Data[prompt].useFallback=true end
+end)
+end
+local data=Steal.Data[prompt];if not data.ready then return end;data.ready=false;_St.isStealing=true;_St.stealStartTime=ct;_St.lastStealTick=ct;_St.normalV2Progress=0
+_ts(function()
+local ok=false;local holdStarted=false;local duration=_mx(Steal.StealDuration,0.01);local firstDuration=duration*0.75;local finalDuration=duration*0.25
+pcall(function()
+if not data.useFallback then for _,fn in ipairs(data.hold)do _ts(fn)end else prompt:InputHoldBegin()end;holdStarted=true
+end)
+local phaseStart=tick()
+while Steal.AutoStealEnabled and _St.stealMode=="normalv2"and prompt.Parent and tick()-phaseStart<firstDuration do
+_St.normalV2Progress=_mc((tick()-phaseStart)/duration,0,0.75);game:GetService("RunService").Heartbeat:Wait()
+end
+_St.normalV2Progress=0.75
+local pauseStart=tick();while Steal.AutoStealEnabled and _St.stealMode=="normalv2"and prompt.Parent and _normalV2Distance(prompt)>STEAL_TRIGGER_RANGE and tick()-pauseStart<1.5 do game:GetService("RunService").Heartbeat:Wait()end
+if Steal.AutoStealEnabled and _St.stealMode=="normalv2"and prompt.Parent then
+local resumeStart=tick()
+while Steal.AutoStealEnabled and _St.stealMode=="normalv2"and prompt.Parent and tick()-resumeStart<finalDuration do
+_St.normalV2Progress=_mc(0.75+((tick()-resumeStart)/duration),0.75,1);game:GetService("RunService").Heartbeat:Wait()
+end
+if Steal.AutoStealEnabled and _St.stealMode=="normalv2"and prompt.Parent then
+pcall(function()if not data.useFallback then for _,fn in ipairs(data.trigger)do _ts(fn)end else prompt:InputHoldEnd()end;ok=true end)
+if not ok and fireproximityprompt then pcall(function()fireproximityprompt(prompt);ok=true end)end
+end
+end
+if not ok and data.useFallback and holdStarted then pcall(function()prompt:InputHoldEnd()end)end
+if ok then _St.normalV2Progress=1;if progressFill then progressFill.Size=_U(1,0,1,0)end;if progressPct then progressPct.Text="100%"end;_tw(_mx(duration*0.08,0.08))end
+if progressFill then progressFill.Size=_U(0,0,1,0)end;if progressPct then progressPct.Text=""end;_tw(0.01);data.ready=true;_St.isStealing=false;_St.normalV2Progress=nil
+end)
 end
 
-task.spawn(function()
-    while not game:IsLoaded() do task.wait(0.1) end
-    pcall(function()
-        if getgenv then
-            if type(getgenv()._K7DuelsCfg)=="table" and getgenv()._K7DuelsCfg.introEnabled ~= nil then
-                introEnabled = getgenv()._K7DuelsCfg.introEnabled == true
-            elseif getgenv()._K7IntroEnabled ~= nil then
-                introEnabled = getgenv()._K7IntroEnabled == true
-            end
-        end
-    end)
-    if introEnabled then
-        local SoundService = game:GetService("SoundService")
-        local introSong = Instance.new("Sound", SoundService)
-        introSong.Name = "IntroSong"
-        introSong.SoundId = "rbxassetid://96888529539074"
-        introSong.Volume = 0.55
-        introSong.TimePosition = 14
-        introSong:Play()
-        task.delay(15, function()
-            if introSong then introSong:Stop(); introSong:Destroy() end
-        end)
-    end
+-- ========== UNPATCHED SEMI AUTO GRAB (visual 75%, full duration fire + retry) ==========
+local function _unpatchedFindPrompt()
+	local char=LP.Character
+	local root=char and(char:FindFirstChild(_HR)or char:FindFirstChild("UpperTorso")or char:FindFirstChild("Torso"))
+	local plots=workspace:FindFirstChild("Plots")
+	if not root or not plots then return nil end
+	local nearest,distance=nil,_mh
+	for _,plot in ipairs(plots:GetChildren())do
+		if plot:IsA("Model")and not _nimp(plot.Name)then
+			local podiums=plot:FindFirstChild("AnimalPodiums")
+			if podiums then
+				for _,podium in ipairs(podiums:GetChildren())do
+					local base=podium:FindFirstChild("Base")
+					local spawn=base and base:FindFirstChild("Spawn")
+					if spawn then
+						local d=(spawn.Position-root.Position).Magnitude
+						if d<=Steal.StealRadius and d<distance then
+							local found
+							local attachment=spawn:FindFirstChild("PromptAttachment")
+							local candidates=attachment and attachment:GetChildren()or spawn:GetDescendants()
+							for _,prompt in ipairs(candidates)do
+								if prompt:IsA("ProximityPrompt")and prompt.ActionText and tostring(prompt.ActionText):find("Steal")then
+									found=prompt;break
+								end
+							end
+							if found then nearest,distance=found,d end
+						end
+					end
+				end
+			end
+		end
+	end
+	return nearest
+end
+
+local function _unpatchedExecuteSteal(prompt)
+	if tick()<_St.stealPausedUntil then return end
+	local ct=tick()
+	if ct-_St.lastStealTick<STEAL_COOLDOWN then return end
+	if _St.isStealing then return end
+	if not Steal.Data[prompt]then
+		Steal.Data[prompt]={hold={},trigger={},ready=true}
+		pcall(function()
+			if getconnections then
+				for _,c in ipairs(getconnections(prompt.PromptButtonHoldBegan))do
+					if c.Function then _ti(Steal.Data[prompt].hold,c.Function)end
+				end
+				for _,c in ipairs(getconnections(prompt.Triggered))do
+					if c.Function then _ti(Steal.Data[prompt].trigger,c.Function)end
+				end
+			else
+				Steal.Data[prompt].useFallback=true
+			end
+		end)
+	end
+	local data=Steal.Data[prompt]
+	if not data.ready then return end
+	data.ready=false
+	_St.isStealing=true
+	_St.stealStartTime=ct
+	_St.lastStealTick=ct
+	_St.unpatchedProgress=0
+
+	if Conns.progress then Conns.progress:Disconnect()end
+	Conns.progress=_RS.Heartbeat:Connect(function()
+		if not _St.isStealing then
+			if Conns.progress then Conns.progress:Disconnect()end
+			return
+		end
+		-- Visual only goes to 75% (SemiPercent)
+		local t=_mc((tick()-_St.stealStartTime)/_mx(Steal.StealDuration,0.01),0,1)
+		local visual=t*0.75
+		_St.unpatchedProgress=visual
+		if progressFill then progressFill.Size=_U(visual,0,1,0)end
+		if progressPct then progressPct.Text=_mf(visual*100).."%"end
+		_setBarColor(_C(111,201,255),_C(73,166,255))
+	end)
+
+	_ts(function()
+		-- 1) Start hold
+		pcall(function()
+			if not data.useFallback then
+				for _,fn in ipairs(data.hold)do pcall(fn,prompt)end
+			else
+				prompt:InputHoldBegin()
+			end
+		end)
+
+		-- 2) Wait full StealDuration
+		_tw(Steal.StealDuration)
+
+		-- 3) Fire trigger + fireproximityprompt
+		pcall(function()
+			if fireproximityprompt then fireproximityprompt(prompt)end
+		end)
+		pcall(function()
+			if not data.useFallback then
+				for _,fn in ipairs(data.trigger)do pcall(fn,prompt)end
+			else
+				prompt:InputHoldEnd()
+			end
+		end)
+
+		-- 4) Retry pass
+		_tw(0.12)
+		pcall(function()
+			if fireproximityprompt then fireproximityprompt(prompt)end
+		end)
+		pcall(function()
+			if not data.useFallback then
+				for _,fn in ipairs(data.trigger)do pcall(fn,prompt)end
+			end
+		end)
+
+		-- Clear visual
+		if Conns.progress then Conns.progress:Disconnect()end
+		if progressFill then progressFill.Size=_U(0,0,1,0)end
+		if progressPct then progressPct.Text=""end
+		_St.unpatchedProgress=nil
+
+		-- Cooldown
+		_tw(0.45)
+		isStealing=false -- legacy
+		_St.isStealing=false
+		data.ready=true
+	end)
+end
+
+startAutoSteal=function()
+if Conns.autoSteal then pcall(function()Conns.autoSteal:Disconnect()end);Conns.autoSteal=nil end;Steal.AutoStealEnabled=true
+if _St.stealMode=="normal"or _St.stealMode=="normalv2"then
+Conns.autoSteal=game:GetService("RunService").Heartbeat:Connect(function()
+if not Steal.AutoStealEnabled or _St.isStealing then return end;if tick()<_St.stealPausedUntil then return end;local p=_normFindPrompt();if p then if _St.stealMode=="normalv2"then _normalV2ExecuteSteal(p)else _normExecuteSteal(p)end end
 end)
+elseif _St.stealMode=="unpatched"then
+Conns.autoSteal=_RS.Heartbeat:Connect(function()
+if not Steal.AutoStealEnabled or _St.isStealing then return end
+if tick()<_St.stealPausedUntil then return end
+local p=_unpatchedFindPrompt()
+if p then _unpatchedExecuteSteal(p)end
+end)
+else
+pcall(function()
+if _G.AceSemiAutoStealStart then _G.AceSemiAutoStealStart()end
+end)
+Conns.autoSteal=_RS.Heartbeat:Connect(function()end)
+end
+end
+stopAutoSteal=function()
+pcall(function()if _G.AceSemiAutoStealStop then _G.AceSemiAutoStealStop()end end)
+if Conns.autoSteal then Conns.autoSteal:Disconnect();Conns.autoSteal=nil end;Steal.AutoStealEnabled=false;_St.isStealing=false;_St.normalV2Progress=nil;_St.lastStealTick=0;Steal.plotCache={};Steal.plotCacheTime={};Steal.cachedPrompts={};StealState.active=false;StealState.phase="idle";_PromptMemCache={};_StealCallbacks={};if progressFill then progressFill.Size=_U(0,0,1,0)end;if progressPct then progressPct.Text=""end
+end
+end
+local _configLoadInProgress=false
+local _lastSavedConfig=nil
+_scfg=function(silent,forceWrite,previewOnly)
+if _configLoadInProgress and not forceWrite then return false end
+_St.speedChangeMethodSaved=_St.speedChangeMethod;_St.sideButtonDragModeSaved=_St.sideButtonDragMode
+_St.disablePredictionAt180=true;_St.showProgressBar=true;_St.showProgressFPS=true;_St.showProgressPing=true;_St.sideButtonType="square";_St.sideButtonLook="black"
+if pbFrame then local p=pbFrame.Position;_St.stealBarPos=string.format("%.4f,%.1f,%.4f,%.1f",p.X.Scale,p.X.Offset,p.Y.Scale,p.Y.Offset)end
+local cfg={
+normalSpeed=_St.normalSpeed,carrySpeed=_St.carrySpeed,
+burstNormalSpeed=_St.burstNormalSpeed,burstCarrySpeed=_St.burstCarrySpeed,
+bypassNormalSpeed=_St.bypassNormalSpeed,bypassCarrySpeed=_St.bypassCarrySpeed,
+laggerMode=_St.laggerMode,
+burstPreset=_St.burstPreset,
+autoBat=_St.autoBatToggled,
+autoBatVersion=_St.autoBatVersion,
+autoSwing=_St.autoSwingEnabled,
+batCounter=_St.batCounterEnabled,
+mirrorTPDownEnabled=_St.mirrorTPDownEnabled,
+instaGrab=Steal.AutoStealEnabled,
+infJump=_St.infJumpEnabled,
+holdInfJump=_St.holdInfJumpEnabled,
+infJumpMode=_St.infJumpMode,
+antiRagdollEnabled=_St.antiRagdollEnabled,
+fpsBoost=_St.fpsBoostEnabled,
+antiLag=(_G._VH_antiLag==true),
+medusaCounter=_St.medusaCounterEnabled,
+resetBeforeMed=_St.resetBeforeMedEnabled,instantResetOnDeath=_St.instantResetOnDeathEnabled,
+unwalkEnabled=_St.unwalkEnabled,
+bodyLockEnabled=_St.bodyLockEnabled,
+headlessEnabled=_St.headlessEnabled,
+korbloxEnabled=_St.korbloxEnabled,
+animEnabled=_St.animEnabled,
+autoTpDown=_St.autoTpDownEnabled,
+tpDownHeight=_St.tpDownHeight,
+desyncAimbotEnabled=_St.desyncAimbotEnabled,
+stretchFOV=_St.stretchFOV,
+activeSky=_St.activeSky,
+activeBgImg=_St.activeBgImg,
+favoriteBackgrounds=_St.bgFavorites,
+autoBatSpeed=_St.autoBatSpeed,
+fov=_St.lockedFOV,
+fovControlMode=_St.fovControlMode,
+dropType=_St.dropType,
+stealMode=_St.stealMode,
+semiVersion=_St.semiVersion,
+normalRadius=Steal.NormalRadius,normalDuration=Steal.NormalDuration,
+semiRadius=Steal.SemiRadius,semiDuration=Steal.SemiDuration,
+autoBatKey=Keys.autoBat.Name,speedKey=Keys.speed.Name,
+autoLeftKey=Keys.autoLeft.Name,autoRightKey=Keys.autoRight.Name,
+dropBrainrotKey=Keys.dropBrainrot.Name,tpDownKey=Keys.tpDown.Name,
+guiHideKey=Keys.guiHide.Name,desyncAimbotKey=Keys.desyncAimbot.Name,
+instaResetKey=Keys.instaReset.Name,
+burstKey=Keys.burst.Name,
+laggerKey=Keys.lagger.Name,
+sideButtonsVisible=_St.sideButtonsVisible,
+guiScale=_St.guiScale,
+progressBarSize=_St.progressBarSize,
+stopOnHitEnabled=_St.stopOnHitEnabled,
+sideButtonPositions=_St.sideButtonPositions,
+sideButtonLayoutVersion=SIDE_BUTTON_LAYOUT_VERSION,
+sideButtonSizes=_St.sideButtonSizes,
+sideButtonScale=_St.sideButtonScale,
+sideButtonDragMode=_St.sideButtonDragModeSaved,
+sideButtonsLocked=_St.sideButtonsLocked,
+hiddenSideButtons=_St.hiddenSideButtons,
+speedChangeMethod=_St.speedChangeMethodSaved,
+stealBarPos=_St.stealBarPos,
+safeModeEnabled=_St.safeModeEnabled,dropBrainrotMode=_St.dropBrainrotMode,
+autoPlayMode=_St.autoPlayMode,
+showIntro=_St.introEnabled,
+lineEspEnabled=_St.lineEspEnabled,
+lineEspColor=_St.lineEspColor,
+selectedAnim=_St.selectedAnim,
+}
+if _St.stealMode=="normal"or _St.stealMode=="normalv2"then
+cfg.normalRadius=Steal.StealRadius;cfg.normalDuration=Steal.StealDuration
+else
+cfg.semiRadius=Steal.StealRadius;cfg.semiDuration=Steal.StealDuration
+end
+local encoded
+local okEnc=pcall(function()encoded=_HS:JSONEncode(cfg)end)
+if not okEnc or not encoded then return previewOnly and nil or false end
+if previewOnly then return encoded end
+if not forceWrite and encoded==_lastSavedConfig then return true end
+local saved=_wfs("CrimsonHubConfig.json",encoded)
+if saved then _lastSavedConfig=encoded end
+return saved
+end
+local function _lcfg()
+if not _isFileSafe("CrimsonHubConfig.json")then return end;local raw=_rfs("CrimsonHubConfig.json");if not raw then return end
+local ok,cfg=pcall(function()return _HS:JSONDecode(raw)end)
+if not ok or type(cfg)~="table"then return end
+if type(cfg.favoriteBackgrounds)=="table"then local favs={};for k,v in pairs(cfg.favoriteBackgrounds)do local id=type(k)=="number"and v or k;local enabled=type(k)=="number"or v==true;if enabled and type(id)=="string"then favs[id]=true end end;_St.bgFavorites=favs;if _G._VH_refreshBgFavorites then _G._VH_refreshBgFavorites(false)end end
+if type(cfg.guiScale)=="number"then _St.guiScale=_mc(cfg.guiScale,0.5,1.5);if type(_G._applyGUIScale)=="function"then _G._applyGUIScale()end;if type(_G._applyGUIScaleLabel)=="function"then _G._applyGUIScaleLabel()end end
+if type(cfg.stopOnHitEnabled)=="boolean"then
+_St.stopOnHitEnabled=cfg.stopOnHitEnabled
+end
+
+if setStopOnHit then
+setStopOnHit(_St.stopOnHitEnabled)
+end
+
+_St.showProgressBar=true;_St.showProgressFPS=true;_St.showProgressPing=true;_apbl();if type(cfg.progressBarSize)=="number"then _St.progressBarSize=_mc(cfg.progressBarSize,0.6,1.4);if type(_G._applyProgressBarSize)=="function"then _G._applyProgressBarSize() end end
+_St.sideButtonType="square";_St.sideButtonLook="black";applySideButtonType();if applySideButtonLook then applySideButtonLook(true)end
+if cfg.sideButtonDragMode=="one"or cfg.sideButtonDragMode=="all"then _St.sideButtonDragModeSaved=cfg.sideButtonDragMode;_St.sideButtonDragMode=cfg.sideButtonDragMode;if setSideButtonDragModeUI then setSideButtonDragModeUI(cfg.sideButtonDragMode)end end
+if type(cfg.sideButtonScale)=="number"then _St.sideButtonScale=_mc(cfg.sideButtonScale,0.5,1.5);if type(_G._applySideButtonScale)=="function"then _G._applySideButtonScale() end end
+if type(cfg.sideButtonSizes)=="table"then
+_St.sideButtonSizes={}
+for _,def in ipairs(SIDE_DEFS)do
+local savedSize=cfg.sideButtonSizes[def.key]
+if type(savedSize)=="table"then
+local defaultWidth,defaultHeight=getSideButtonDefaultSize(def);local width=_mc(_mf((tonumber(savedSize.width)or defaultWidth)+0.5),SIDE_BUTTON_MIN_WIDTH,SIDE_BUTTON_MAX_WIDTH);local height=_mc(_mf((tonumber(savedSize.height)or defaultHeight)+0.5),SIDE_BUTTON_MIN_HEIGHT,SIDE_BUTTON_MAX_HEIGHT);_St.sideButtonSizes[def.key]={width=width,height=height}
+end
+end
+for _,def in ipairs(SIDE_DEFS)do applySideButtonSize(def.key) end;if _G._VH_refreshMobileSizeUI then pcall(_G._VH_refreshMobileSizeUI) end
+end
+if cfg.sideButtonLayoutVersion==SIDE_BUTTON_LAYOUT_VERSION and type(cfg.sideButtonPositions)=="table"then
+_St.sideButtonPositions=cfg.sideButtonPositions
+for key,posStr in pairs(_St.sideButtonPositions)do
+local ref=_sbr[key];if ref and ref.frame then local parts={};for token in string.gmatch(posStr,"[^,]+")do _ti(parts,tonumber(token)) end;if#parts==4 then ref.frame.Position=_U(parts[1],parts[2],parts[3],parts[4]) end end
+end
+else
+_St.sideButtonPositions={};for i,def in ipairs(SIDE_DEFS)do local ref=_sbr[def.key];if ref and ref.frame then ref.frame.Position=sideDefaultPos(i)end end
+end
+if cfg.sideButtonsLocked~=nil then _St.sideButtonsLocked=cfg.sideButtonsLocked;if setLockButtons then setLockButtons(cfg.sideButtonsLocked)end end;if type(cfg.hiddenSideButtons)=="table"then _St.hiddenSideButtons=cfg.hiddenSideButtons;if _G._VH_mbSetVis then for _,_hbk in ipairs(cfg.hiddenSideButtons)do if _G._VH_mbSetVis[_hbk]then _G._VH_mbSetVis[_hbk](false)end end end end
+local savedInfJumpMode=(cfg.infJumpMode=="click"and"click")or(cfg.infJumpMode=="hold"and"hold")or((cfg.infJump==true and cfg.holdInfJump~=true)and"click"or"hold");if setInfJumpMode then setInfJumpMode(savedInfJumpMode)end
+if type(cfg.normalSpeed)=="number"then _St.normalSpeed=cfg.normalSpeed;if normalBox then normalBox.Text=tostring(cfg.normalSpeed)end end;if type(cfg.carrySpeed)=="number"then _St.carrySpeed=cfg.carrySpeed;if carryBox then carryBox.Text=tostring(cfg.carrySpeed)end end
+if type(cfg.burstNormalSpeed)=="number"then _St.burstNormalSpeed=cfg.burstNormalSpeed;if burstNormalBox then burstNormalBox.Text=tostring(cfg.burstNormalSpeed)end end;if type(cfg.burstCarrySpeed)=="number"then _St.burstCarrySpeed=cfg.burstCarrySpeed;if burstCarryBox then burstCarryBox.Text=tostring(cfg.burstCarrySpeed)end end
+if type(cfg.bypassNormalSpeed)=="number"then _St.bypassNormalSpeed=cfg.bypassNormalSpeed;if bypassNormalBox then bypassNormalBox.Text=tostring(cfg.bypassNormalSpeed)end end;if type(cfg.bypassCarrySpeed)=="number"then _St.bypassCarrySpeed=cfg.bypassCarrySpeed;if bypassCarryBox then bypassCarryBox.Text=tostring(cfg.bypassCarrySpeed)end end
+if type(cfg.laggerMode)=="number"then _St.laggerMode=cfg.laggerMode;if cfg.laggerMode~=0 and setLaggerMode then setLaggerMode(cfg.laggerMode)end end;if cfg.burstPreset=="lagger"or cfg.burstPreset=="bypass"then _St.burstPreset=cfg.burstPreset;if setBurstPreset then setBurstPreset(cfg.burstPreset)end end
+if cfg.autoBatKey and Enum.KeyCode[cfg.autoBatKey]then Keys.autoBat=Enum.KeyCode[cfg.autoBatKey];if autoBatKeyBtn then autoBatKeyBtn.Text=cfg.autoBatKey end end;if cfg.speedKey and Enum.KeyCode[cfg.speedKey]then Keys.speed=Enum.KeyCode[cfg.speedKey];if speedKeyBtn then speedKeyBtn.Text=cfg.speedKey end end
+if cfg.autoLeftKey and Enum.KeyCode[cfg.autoLeftKey]then Keys.autoLeft=Enum.KeyCode[cfg.autoLeftKey];if autoLeftKeyBtn then autoLeftKeyBtn.Text=cfg.autoLeftKey end end;if cfg.autoRightKey and Enum.KeyCode[cfg.autoRightKey]then Keys.autoRight=Enum.KeyCode[cfg.autoRightKey];if autoRightKeyBtn then autoRightKeyBtn.Text=cfg.autoRightKey end end
+if cfg.dropBrainrotKey and Enum.KeyCode[cfg.dropBrainrotKey]then Keys.dropBrainrot=Enum.KeyCode[cfg.dropBrainrotKey];if dropBrainrotKeyBtn then dropBrainrotKeyBtn.Text=cfg.dropBrainrotKey end end
+if cfg.tpDownKey and Enum.KeyCode[cfg.tpDownKey]then Keys.tpDown=Enum.KeyCode[cfg.tpDownKey];if tpDownKeyBtn then tpDownKeyBtn.Text=cfg.tpDownKey end end;if cfg.guiHideKey and Enum.KeyCode[cfg.guiHideKey]then Keys.guiHide=Enum.KeyCode[cfg.guiHideKey];if guiHideKeyBtn then guiHideKeyBtn.Text=cfg.guiHideKey end end
+if cfg.desyncAimbotKey and Enum.KeyCode[cfg.desyncAimbotKey]then Keys.desyncAimbot=Enum.KeyCode[cfg.desyncAimbotKey];if desyncAimbotKeyBtn then desyncAimbotKeyBtn.Text=cfg.desyncAimbotKey end end;if cfg.instaResetKey and Enum.KeyCode[cfg.instaResetKey]then Keys.instaReset=Enum.KeyCode[cfg.instaResetKey];if instaResetKeyBtn then instaResetKeyBtn.Text=cfg.instaResetKey end end;if cfg.burstKey and Enum.KeyCode[cfg.burstKey]then Keys.burst=Enum.KeyCode[cfg.burstKey];if _bkb then _bkb.Text=cfg.burstKey end end
+if cfg.laggerKey and Enum.KeyCode[cfg.laggerKey]then Keys.lagger=Enum.KeyCode[cfg.laggerKey];Keys.burst=Enum.KeyCode[cfg.laggerKey];if _lkb then _lkb.Text=cfg.laggerKey end end
+if type(cfg.autoBatSpeed)=="number"then _St.autoBatSpeed=cfg.autoBatSpeed;if autoBatSpeedBox then autoBatSpeedBox.Text=tostring(cfg.autoBatSpeed)end end;if type(cfg.tpDownHeight)=="number"and cfg.tpDownHeight>=5 and cfg.tpDownHeight<=200 then _St.tpDownHeight=cfg.tpDownHeight;if autoTpHeightBox then autoTpHeightBox.Text=tostring(cfg.tpDownHeight)end end
+if type(cfg.fov)=="number"and cfg.fov>=70 and cfg.fov<=150 then
+_St.lockedFOV=cfg.fov;pcall(function()workspace.CurrentCamera.FieldOfView=cfg.fov end) if fovBox then fovBox.Text=tostring(_mf(cfg.fov))end;if setNormalFOVVisual then setNormalFOVVisual(cfg.fov)end end;if cfg.fovControlMode=="normal"or cfg.fovControlMode=="stretch"then if setFOVControlModeUI then setFOVControlModeUI(cfg.fovControlMode)else _St.fovControlMode=cfg.fovControlMode end end;if cfg.dropType=="Stand Drop"or cfg.dropType=="Jump Drop"then _St.dropType=cfg.dropType;if setDropType then setDropType(cfg.dropType)end end;if type(cfg.normalRadius)=="number"then Steal.NormalRadius=_mf(cfg.normalRadius)end
+if type(cfg.normalDuration)=="number"and cfg.normalDuration>=0.01 and cfg.normalDuration<=5 then Steal.NormalDuration=cfg.normalDuration end;if type(cfg.semiRadius)=="number"then Steal.SemiRadius=_mf(cfg.semiRadius)end;if type(cfg.semiDuration)=="number"and cfg.semiDuration>=0.01 and cfg.semiDuration<=5 then Steal.SemiDuration=cfg.semiDuration end
+if type(cfg.grabRadius)=="number"then Steal.NormalRadius=_mf(cfg.grabRadius);Steal.SemiRadius=_mf(cfg.grabRadius)end;if type(cfg.stealDuration)=="number"then Steal.NormalDuration=cfg.stealDuration;Steal.SemiDuration=cfg.stealDuration end;local wantMode=(cfg.stealMode=="normal"or cfg.stealMode=="normalv2"or cfg.stealMode=="semi"or cfg.stealMode=="unpatched")and cfg.stealMode or _St.stealMode
+if setStealModeUI then setStealModeUI(wantMode,true)else
+_St.stealMode=wantMode;if wantMode=="normal"or wantMode=="normalv2"then Steal.StealRadius=Steal.NormalRadius;Steal.StealDuration=Steal.NormalDuration
+else Steal.StealRadius=Steal.SemiRadius;Steal.StealDuration=Steal.SemiDuration end
+end
+_St.semiVersion="v2";if refreshStealUI then refreshStealUI()end;if cfg.antiRagdollEnabled then _St.antiRagdollEnabled=true;if antiRagToggleSet then antiRagToggleSet(true)end;startAntiRagdoll() end
+if cfg.instaGrab or cfg.autoStealEnabled then Steal.AutoStealEnabled=true;if setInstaGrab then setInstaGrab(true)end;pcall(startAutoSteal)end;if cfg.fpsBoost then _St.fpsBoostEnabled=true;if setFps then setFps(true)end;pcall(applyFPSBoost)end
+if cfg.antiLag then enableAntiLag();if setAntiLagVisual then setAntiLagVisual(true)end end;if cfg.medusaCounter then _St.medusaCounterEnabled=true;if setMedusaCounter then setMedusaCounter(true)end;setupMedusaCounter(LP.Character)end;if cfg.resetBeforeMed then _St.resetBeforeMedEnabled=true;if setResetBeforeMed then setResetBeforeMed(true)end;setupMedusaCounter(LP.Character)end
+if cfg.instantResetOnDeath then _St.instantResetOnDeathEnabled=true;if setInstantResetOnDeath then setInstantResetOnDeath(true)end end
+if type(cfg.mirrorTPDownEnabled)=="boolean"then
+_St.mirrorTPDownEnabled=cfg.mirrorTPDownEnabled
+if setMirrorTPDown then
+setMirrorTPDown(_St.mirrorTPDownEnabled)
+end
+end
+
+if cfg.autoBat then _St.autoBatToggled=true;if setAutoBat then setAutoBat(true)end;startBatAimbot()end;if cfg.autoBatVersion=="v1"or cfg.autoBatVersion=="v2"or cfg.autoBatVersion=="v3"then _St.autoBatVersion=cfg.autoBatVersion;if setAimbotVersion then setAimbotVersion(cfg.autoBatVersion)end end
+if cfg.speedChangeMethod=="v1"or cfg.speedChangeMethod=="v2"then _St.speedChangeMethodSaved=cfg.speedChangeMethod;if setSpeedChangeMethod then setSpeedChangeMethod(cfg.speedChangeMethod)else _St.speedChangeMethod=cfg.speedChangeMethod end end
+if type(cfg.stealBarPos)=="string"then _St.stealBarPos=cfg.stealBarPos;if _apbl then _apbl(true)end end
+if cfg.safeModeEnabled~=nil then _St.safeModeEnabled=(cfg.safeModeEnabled==true);if setSafeMode then setSafeMode(_St.safeModeEnabled)end end
+if cfg.dropBrainrotMode~=nil then _St.dropBrainrotMode=(cfg.dropBrainrotMode==true);if setDropBrainrotMode then setDropBrainrotMode(_St.dropBrainrotMode)end end
+if cfg.batCounter then _St.batCounterEnabled=true;if setBatCounterVisual then setBatCounterVisual(true)end;startBatCounter()end;if type(cfg.autoSwing)=="boolean"then
+_St.autoSwingEnabled=cfg.autoSwing
+if setAutoSwingVisual then
+setAutoSwingVisual(cfg.autoSwing)
+end
+end
+_St.disablePredictionAt180=true;if cfg.autoTpDown then _St.autoTpDownEnabled=true;if setAutoTpDown then setAutoTpDown(true)end;startAutoTpDown()end
+if cfg.desyncAimbotEnabled then _St.desyncAimbotEnabled=true;if setDesyncAimbot then setDesyncAimbot(true)end;startDesyncAimbot()end
+if cfg.unwalkEnabled then
+if setUnwalkToggle then setUnwalkToggle(true)end
+_ts(function()_tw(0.5);_St.unwalkEnabled=false;startUnwalk()end)
+end
+if cfg.bodyLockEnabled then
+if setBodyLockToggle then setBodyLockToggle(true)end
+_St.bodyLockEnabled=false;if startBodyLock then startBodyLock()end
+end
+if cfg.headlessEnabled then _St.headlessEnabled=true;if setHeadlessToggle then setHeadlessToggle(true)end;if applyHeadlessToChar then applyHeadlessToChar(LP.Character,true)end end
+if cfg.korbloxEnabled then _St.korbloxEnabled=true;if setKorbloxToggle then setKorbloxToggle(true)end;if applyKorbloxToChar then applyKorbloxToChar(LP.Character,true)end end
+if type(cfg.selectedAnim)=="string"and ANIM_PACKS[cfg.selectedAnim]then
+setSelectedAnim(cfg.selectedAnim);if setAnimDropdown then setAnimDropdown(cfg.selectedAnim)end
+elseif cfg.selectedAnim=="None"then _St.selectedAnim="None";if setAnimDropdown then setAnimDropdown("None")end end
+if type(cfg.stretchFOV)=="number"then setStretchFOV(cfg.stretchFOV)end
+if type(cfg.activeSky)=="string"and(cfg.activeSky=="default"or cfg.activeSky=="crimson"or cfg.activeSky=="blue"or cfg.activeSky=="night"or cfg.activeSky=="day")then if applySky then applySky(cfg.activeSky)end end
+_St.activeBgImg="original";if girlImg then girlImg.Image="rbxassetid://92955877858671"end;if setMonoTheme then setMonoTheme("original")end
+if cfg.showIntro~=nil then _St.introEnabled=cfg.showIntro;if _G._VH_setIntroToggle then _G._VH_setIntroToggle(_St.introEnabled)end end;if type(cfg.sideButtonsVisible)=="boolean"then _St.sideButtonsVisible=cfg.sideButtonsVisible;if setSideToggle then setSideToggle(cfg.sideButtonsVisible)end;if type(setSideVisible)=="function"then setSideVisible(cfg.sideButtonsVisible)end end
+if cfg.autoPlayMode=="normal"or cfg.autoPlayMode=="full"then _St.autoPlayMode=cfg.autoPlayMode;if type(setAutoPlayModeUI)=="function"then setAutoPlayModeUI(cfg.autoPlayMode)end end
+_St.lineEspColor="red";if lineEspColorBtn then lineEspColorBtn[_BgC]=_C(235,35,55);lineEspColorBtn[_TC3]=_C(5,0,1);lineEspColorBtn.Text="RED"end
+if cfg.lineEspEnabled==true then if setLineEsp then setLineEsp(true)end end
+_St.espAuraEnabled=true;_St.espLineEnabled=true
+if _seA then _seA(true)end;if _seL then _seL(true)end
+end
+local function _startConfigAutosave()
+local old=_G._CRIMSON_CONFIG_AUTOSAVE;if type(old)=="table"then old.running=false;for _,conn in ipairs(old.connections or{})do pcall(function()conn:Disconnect()end)end end
+local controller={running=true,connections={}};_G._CRIMSON_CONFIG_AUTOSAVE=controller
+_scfg(true,true)
+local observed=_scfg(true,false,true);local dirtyAt=nil
+_ts(function()
+while controller.running and _G._CRIMSON_CONFIG_AUTOSAVE==controller and gui and gui.Parent do
+_tw(0.2);local snapshot=_scfg(true,false,true)
+if snapshot and snapshot~=observed then observed=snapshot;dirtyAt=os.clock()
+elseif dirtyAt and os.clock()-dirtyAt>=0.45 then if _scfg(true)then dirtyAt=nil else dirtyAt=os.clock()end end
+end
+end)
+local function finalSave()if controller.running and _G._CRIMSON_CONFIG_AUTOSAVE==controller then _scfg(true,true)end end
+_ti(controller.connections,_PL.PlayerRemoving:Connect(function(player)if player==LP then finalSave()end end))
+pcall(function()_ti(controller.connections,LP.OnTeleport:Connect(function()finalSave()end))end)
+pcall(function()game:BindToClose(function()finalSave()end)end)
+end
+local function _loadConfigAndStartAutosave()
+_configLoadInProgress=true;local loadedOk=pcall(_lcfg);_configLoadInProgress=false;if loadedOk then _startConfigAutosave()end
+end
+function applyBillboardTheme()
+local titleCol=_C(245,35,55);local speedCol=_C(255,105,120)
+pcall(function()
+if titleLbl and titleLbl.Parent then titleLbl[_TC3]=titleCol end;if speedLbl and speedLbl.Parent then speedLbl[_TC3]=speedCol end
+end)
+end
+setupChar=function(char)
+_tw(0.1);originalAnims=nil;h=char:WaitForChild(_HM,5);hrp=char:WaitForChild(_HR,5);if not h then h=char:FindFirstChildOfClass(_HM)end;if not hrp then hrp=char:FindFirstChild(_HR)end;if h then _St.lastKnownHealth=h.Health end
+_ts(function()
+_tw(0.5);local c=LP.Character;if not c or c~=char then return end;local head=c:WaitForChild("Head",5);if not head then return end;local oldBB=head:FindFirstChild("SpeedBillboard");if oldBB then oldBB:Destroy()end;local bb=_I("BillboardGui",head);bb.Name="SpeedBillboard";bb.Size=_U(0,220,0,58);bb.StudsOffset=_V3(0,2.2,0);bb.AlwaysOnTop=true
+speedBB=bb;titleLbl=_I(_TL,bb);titleLbl.Size=_U(1,0,0.55,0);titleLbl.Position=_U(0,0,0,0);titleLbl[_BgT]=1;titleLbl.Text="discord.gg/bottegahub";titleLbl.Font=_EGBK;titleLbl.TextScaled=true;titleLbl[_TSC]=_C(0,0,0);titleLbl[_TST]=0.12;speedLbl=_I(_TL,bb);speedLbl.Size=_U(1,0,0.45,0);speedLbl.Position=_U(0,0,0.55,0)
+speedLbl[_BgT]=1;speedLbl.Font=_EGB;speedLbl.TextScaled=true;speedLbl[_TST]=0;local modeSpeed;if _St.laggerMode==1 then modeSpeed=_St.burstNormalSpeed
+elseif _St.laggerMode==2 then modeSpeed=_St.burstCarrySpeed
+else modeSpeed=_St.speedToggled and _St.carrySpeed or _St.normalSpeed end
+speedLbl.Text=string.format("%.1f",modeSpeed);applyBillboardTheme()
+end)
+if _St.antiRagdollEnabled then _tw(0.5);startAntiRagdoll()end;if _St.medusaCounterEnabled or _St.resetBeforeMedEnabled then setupMedusaCounter(char)end;if _St.unwalkEnabled then _St.unwalkEnabled=false;_tw(0.3);startUnwalk()end;if _St.selectedAnim~="None"then _St.animEnabled=false;_tw(0.3);setSelectedAnim(_St.selectedAnim)end
+if _St.autoBatToggled then local hum2=char:FindFirstChildOfClass(_HM);if hum2 then hum2.AutoRotate=false end end;if _St.holdInfJumpEnabled then stopHoldInfJump();_tw(0.2);startHoldInfJump()end;if type(setSideVisible)=="function"then setSideVisible(_St.sideButtonsVisible) end
+if _St.headlessEnabled or _St.korbloxEnabled then _tw(0.2);if applyCharterToChar then applyCharterToChar(char)end end
+end
+do
+local _raw=_rfs("CrimsonHubConfig.json")
+if _raw then
+local _ok,_cfg=pcall(function()return _HS:JSONDecode(_raw)end)
+if _ok and type(_cfg)=="table"then
+_St.activeBgImg="original";if girlImg then girlImg.Image="rbxassetid://92955877858671"end
+if type(_cfg.sideButtonsVisible)=="boolean"then _St.sideButtonsVisible=_cfg.sideButtonsVisible end
+end
+end
+end
+_St.activeBgImg="original";_St.lineEspColor="red";if girlImg then girlImg.Image="rbxassetid://92955877858671"end;if setMonoTheme then setMonoTheme("original")end
+do
+local function lockBlackOutline(obj)
+local st=obj:FindFirstChildOfClass(_USK)
+if not st then st=_I(_USK,obj);st.Thickness=1 end
+st.Color=C.border
+st:GetPropertyChangedSignal("Color"):Connect(function()if st.Parent and st.Color~=C.border then st.Color=C.border end end)
+end
+for _,obj in ipairs(root:GetDescendants())do
+if obj:IsA("GuiButton")then
+local hasText=obj:IsA(_TB)and obj.Text~=""
+local isTab=obj.Parent==tabStack;local keepTransparent=(not hasText)or obj:GetAttribute("CrimsonTransparentAction")==true
+if isTab then obj[_BgC]=C.void;obj[_BgT]=0 elseif keepTransparent then obj[_BgT]=1 else local bc=obj[_BgC];local selected=bc.R>0.45 and bc.R>bc.G*1.4 and bc.R>bc.B*1.3;obj[_BgC]=selected and C.purple or C.void;obj[_BgT]=0 end
+if hasText then obj[_TSC]=_C(0,0,0);obj[_TST]=0.48;lockBlackOutline(obj)end
+elseif obj:IsA("TextBox")then
+obj[_BgC]=C.void;obj[_BgT]=0;obj[_TSC]=_C(0,0,0);obj[_TST]=0.5;lockBlackOutline(obj)
+end
+end
+end
+gui.Enabled=true;root.Visible=true;root.Active=true;_apbl();LP.CharacterAdded:Connect(setupChar)
+if LP.Character then
+_ts(function()setupChar(LP.Character);_loadConfigAndStartAutosave()end)
+else
+_loadConfigAndStartAutosave()
+end
+print("[BOTTEGA] Loaded!")
+do
+local _respawning=false
+local function forceReset(char)
+if _respawning then return end;_respawning=true
+_ts(function()
+-- new instaReset handles retries internally; call it once
+if _St.instantResetOnDeathEnabled and LP.Character==char and char.Parent then pcall(instaReset)end
+task.delay(0.5,function()_respawning=false end)
+end)
+end
+local function hookHumanoid(char)
+local hum=char:FindFirstChildOfClass(_HM)or char:WaitForChild(_HM,5);if not hum then return end
+hum.Died:Connect(function()
+_cleanupDeadCharacterMotion(char)
+if _St.instantResetOnDeathEnabled then forceReset(char)end
+end)
+hum.HealthChanged:Connect(function(hp)
+if hp<=0 then _cleanupDeadCharacterMotion(char);if _St.instantResetOnDeathEnabled then forceReset(char)end end
+end)
+hum.StateChanged:Connect(function(_,newState)
+if newState==_HST.Dead then _cleanupDeadCharacterMotion(char);if _St.instantResetOnDeathEnabled then forceReset(char)end end
+end)
+end
+if LP.Character then hookHumanoid(LP.Character)end
+LP.CharacterAdded:Connect(function(char)
+_respawning=false;_tw(0.2);hookHumanoid(char)
+end)
+end
+do
+if _G.VX7AntiCollision and type(_G.VX7AntiCollision.Destroy)=="function"then pcall(_G.VX7AntiCollision.Destroy)end
+_G.VX7AntiCollision=nil
+if _G.VHAlwaysOnAntiCollision then pcall(function()_G.VHAlwaysOnAntiCollision:Disconnect()end)end
+
+local Players=game:GetService("Players")
+local RunService=game:GetService("RunService")
+local LP=Players.LocalPlayer
+
+-- Anti Fling / Walk Through Players by Relapse (always on)
+_G.VHAlwaysOnAntiCollision=RunService.Stepped:Connect(function()
+for _,p in ipairs(Players:GetPlayers())do
+if p~=LP and p.Character then
+for _,part in ipairs(p.Character:GetChildren())do
+if part:IsA("BasePart")then
+part.CanCollide=false
+end
+end
+end
+end
+end)
+end
+-- K7 Anti Drop is installed above; no teleporting void-recovery worker.
+UIS.JumpRequest:Connect(function()
+if not _St.infJumpEnabled or _St.holdInfJumpEnabled then return end;local char=LP.Character;if not char then return end;local root=char:FindFirstChild(_HR);local hum=char:FindFirstChildOfClass(_HM);if root and hum then _tryInfJumpPulse(root,hum,true)end
+end)
+game:GetService("RunService").Heartbeat:Connect(function()
+if not _St.infJumpEnabled or _St.holdInfJumpEnabled then return end;local char=LP.Character;if not char then return end;local root=char:FindFirstChild(_HR);local hum=char:FindFirstChildOfClass(_HM);if root and hum then if hum.FloorMaterial~=Enum.Material.Air then _jumpWasGrounded=true;_lastJumpTime=0;return end;if _jumpWasGrounded then _jumpWasGrounded=false end;local currentY=_readRootVelocity(root).Y;if currentY<-120 then _pulseNamedVerticalLinearVelocity(root,"VampireInfJump",-120,0.08)end end
+end)
+-- K7 speed logic: RenderStepped, raw MoveDirection, Y preserved, no WalkSpeed suppression.
+-- Uses this hub's existing Normal/Carry/Lagger values and ownership flags.
+if _G._VH_speedControllerCleanup then pcall(_G._VH_speedControllerCleanup)end
+local _speedControllerToken={}
+_G._VH_speedControllerToken=_speedControllerToken
+local _speedRenderConnection,_speedDestroyConnection
+local _speedCleanedRoot=nil
+local _lastDisplayedSpeed=nil
+local function _k7CleanOldSpeedMotor(root)
+ if not root or root==_speedCleanedRoot then return end
+ _speedCleanedRoot=root
+ _St.lastMoveDir=Vector3.zero
+ for _,name in ipairs({"VampireSpeedLinearVelocity","VampireSpeedAttachment"})do
+  local object=root:FindFirstChild(name)
+  if object then pcall(function()object:Destroy()end)end
+ end
+end
+local function _k7SpeedValue()
+ if _St.laggerMode==1 then return _St.burstNormalSpeed end
+ if _St.laggerMode==2 then return _St.burstCarrySpeed end
+ return _St.speedToggled and _St.carrySpeed or _St.normalSpeed
+end
+local function _k7IsRagdoll(hum)
+ local state=hum:GetState()
+ return hum.PlatformStand or state==_HST.Physics or state==_HST.Ragdoll or state==_HST.FallingDown
+end
+_speedRenderConnection=_RS.RenderStepped:Connect(function()
+ if _G._VH_speedControllerToken~=_speedControllerToken then return end
+ local char=LP.Character
+ local hum=char and char:FindFirstChildOfClass(_HM)
+ local root=char and char:FindFirstChild(_HR)
+ if not hum or not root or hum.Health<=0 or root.Anchored then return end
+ _k7CleanOldSpeedMotor(root)
+ local spd=_k7SpeedValue()
+ if speedLbl and spd~=_lastDisplayedSpeed then _lastDisplayedSpeed=spd;speedLbl.Text=string.format("%.1f",spd)end
+ if _k7IsRagdoll(hum)then _St.lastMoveDir=Vector3.zero;return end
+ if _St.autoBatToggled or _St.desyncAimbotEnabled or _St.autoLeftEnabled or _St.autoRightEnabled or _St.dropEnabled or _St._tpInProgress then return end
+ for _,name in ipairs({"VampireBrakeLinearVelocity","VampireBatLinearVelocity","VampireStandDropLinearVelocity"})do
+  local other=root:FindFirstChild(name)
+  if other and other.Enabled then return end
+ end
+ if type(spd)~="number" or spd~=spd or spd<=0 or spd==math.huge then return end
+ local md=hum.MoveDirection
+ if md.Magnitude>0 then
+  _St.lastMoveDir=md
+  root.Velocity=_V3(md.X*spd,root.Velocity.Y,md.Z*spd)
+ elseif _St.antiRagdollEnabled and _St.lastMoveDir.Magnitude>0 then
+  local held=false
+  for key in pairs(MOVE_KEYS)do if UIS:IsKeyDown(key)then held=true;break end end
+  if held then
+   local last=_St.lastMoveDir
+   root.Velocity=_V3(last.X*spd,root.Velocity.Y,last.Z*spd)
+  end
+ end
+end)
+_G._VH_speedControllerCleanup=function()
+ if _speedRenderConnection then _speedRenderConnection:Disconnect();_speedRenderConnection=nil end
+ if _speedDestroyConnection then _speedDestroyConnection:Disconnect();_speedDestroyConnection=nil end
+ if _G._VH_speedControllerToken==_speedControllerToken then _G._VH_speedControllerToken=nil end
+ _speedCleanedRoot=nil
+end
+_speedDestroyConnection=gui.Destroying:Connect(function()
+ if _G._VH_speedControllerToken~=_speedControllerToken then return end
+ _G._VH_speedControllerCleanup()
+ if _G._VH_AntiDropCleanup then pcall(_G._VH_AntiDropCleanup)end
+end)
+
+_RS.RenderStepped:Connect(function()
+if _St.stretchedResEnabled then return end;local cam=workspace.CurrentCamera;if cam and _ma(cam.FieldOfView-_St.lockedFOV)>0.01 then cam.FieldOfView=_St.lockedFOV end
+end)
+local _BB_BASE_H=58;local _BB_BASE_OFFSET=2.2;local _BB_STRETCH_FACTOR=1/0.7;local _bbStretched=false
+_RS.RenderStepped:Connect(function()
+if not(speedBB and speedBB.Parent)then return end
+if _St.stretchedResEnabled then
+if not _bbStretched then speedBB.Size=_U(0,220,0,_mf(_BB_BASE_H*_BB_STRETCH_FACTOR));speedBB.StudsOffset=_V3(0,_BB_BASE_OFFSET*_BB_STRETCH_FACTOR,0);_bbStretched=true end
+elseif _bbStretched then speedBB.Size=_U(0,220,0,_BB_BASE_H);speedBB.StudsOffset=_V3(0,_BB_BASE_OFFSET,0);_bbStretched=false end
+end)
+local burstActive=false;local savedNormalSpeed=nil;local savedCarrySpeed=nil;if _St.laggerMode~=0 and setLaggerMode then setLaggerMode(_St.laggerMode)end;if setBurstPreset then setBurstPreset(_St.burstPreset)end;if setStretchFOVVisual then setStretchFOVVisual(_St.stretchFOV)end;if _ssv then _ssv(_St.activeSky)end
+_St.activeBgImg="original";_St.lineEspColor="red";if girlImg then girlImg.Image="rbxassetid://92955877858671"end;if setMonoTheme then setMonoTheme("original")end
+UIS.InputBegan:Connect(function(inp,gp)
+if gp and inp.UserInputType==Enum.UserInputType.Keyboard then return end;if not _isTriggerInput(inp)then return end;local kc=inp.KeyCode;if kc==Keys.tpDown then doTpDown()
+elseif kc==Keys.speed then
+if _St.laggerMode~=0 then
+setLaggerMode(0);_St.speedToggled=false;if _sbr and _sbr.carrySpeed then _sbr.carrySpeed.setOn(false)end;if modeValLbl then modeValLbl.Text="Normal"end
+else
+_St.speedToggled=not _St.speedToggled;if _sbr and _sbr.carrySpeed then _sbr.carrySpeed.setOn(_St.speedToggled)end;modeValLbl.Text=_St.speedToggled and"Carry"or"Normal"
+end
+elseif kc==Keys.autoBat then
+_St.autoBatToggled=not _St.autoBatToggled;setAutoBat(_St.autoBatToggled);if _St.autoBatToggled then _VH_forceDesyncOff();startBatAimbot()else stopBatAimbot()end
+elseif kc==Keys.autoLeft then
+_St.autoLeftEnabled=not _St.autoLeftEnabled;if setAutoLeft then setAutoLeft(_St.autoLeftEnabled)end;if _St.autoLeftEnabled then _VH_forceAimbotOff();_VH_forceDesyncOff();startAutoLeft()else stopAutoLeft()end
+elseif kc==Keys.autoRight then
+_St.autoRightEnabled=not _St.autoRightEnabled;if setAutoRight then setAutoRight(_St.autoRightEnabled)end;if _St.autoRightEnabled then _VH_forceAimbotOff();_VH_forceDesyncOff();startAutoRight()else stopAutoRight()end
+elseif kc==Keys.dropBrainrot then if not _St.dropEnabled then runDropBrainrot()end
+elseif kc==Keys.desyncAimbot then
+_St.desyncAimbotEnabled=not _St.desyncAimbotEnabled;if setDesyncAimbot then setDesyncAimbot(_St.desyncAimbotEnabled)end;if _St.desyncAimbotEnabled then _VH_forceAimbotOff();startDesyncAimbot()else stopDesyncAimbot()end;if _sbr and _sbr.tpDesync then _sbr.tpDesync.setOn(_St.desyncAimbotEnabled)end
+elseif kc==Keys.instaReset then instaReset()
+elseif kc==Keys.guiHide then toggleGuiVis()
+elseif kc==Keys.lagger then
+if _St.speedChangeMethod=="v2"then
+if burstActive then _St.normalSpeed=savedNormalSpeed or _St.normalSpeed;_St.carrySpeed=savedCarrySpeed or _St.carrySpeed;if normalBox then normalBox.Text=tostring(_St.normalSpeed)end;if carryBox then carryBox.Text=tostring(_St.carrySpeed)end;burstActive=false;_G._VH_burstActive=false end;toggleLaggerMode()
+else
+if _St.laggerMode~=0 then setLaggerMode(0)end
+if not burstActive then
+savedNormalSpeed=_St.normalSpeed;savedCarrySpeed=_St.carrySpeed;_St.normalSpeed=_St.burstNormalSpeed;_St.carrySpeed=_St.burstCarrySpeed;if normalBox then normalBox.Text=tostring(savedNormalSpeed)end;if carryBox then carryBox.Text=tostring(savedCarrySpeed)end;burstActive=true;_G._VH_burstActive=true
+else
+_St.normalSpeed=savedNormalSpeed;_St.carrySpeed=savedCarrySpeed;if normalBox then normalBox.Text=tostring(savedNormalSpeed)end;if carryBox then carryBox.Text=tostring(savedCarrySpeed)end;burstActive=false;_G._VH_burstActive=false
+end
+end
+end
+end)
+do
+local CARRY_HOLD=0.3;local FLICKER_GRACE=0.12;local SCAN_EVERY=0.1;local lastCarryTrue=-_mh;local lastCdSeen=-_mh;local _accum=0;local SAFE_WEAPON_WORDS={"bat","slap","medusa","head","stone"}
+local function safeIsWeaponName(n)
+n=tostring(n):lower();for _,w in ipairs(SAFE_WEAPON_WORDS)do if n:find(w)then return true end end
+return false
+end
+local SAFE_IGNORE_NAMES={
+["animate"]=true,["animsaves"]=true,["health"]=true,["rig"]=true,
+["body colors"]=true,["bodycolors"]=true,["humanoid"]=true,
+["head"]=true,["torso"]=true,["uppertorso"]=true,["lowertorso"]=true,
+["humanoidrootpart"]=true,
+}
+local function safeIsIgnoredModel(m)
+local n=m.Name:lower();if SAFE_IGNORE_NAMES[n]then return true end;if safeIsWeaponName(n)then return true end;if m:FindFirstChildOfClass(_HM)then return true end;if m:FindFirstChildWhichIsA("Accoutrement",true)then return true end
+return false
+end
+isHoldingBrainrot=function()
+local char=LP.Character;if not char then return false end
+for _,obj in ipairs(char:GetChildren())do
+if obj:IsA("Tool")and not safeIsWeaponName(obj.Name)then
+return true,"tool",obj.Name
+end
+end
+for _,obj in ipairs(char:GetChildren())do
+if obj:IsA("Model")and not safeIsIgnoredModel(obj)and obj:FindFirstChildWhichIsA("BasePart")then
+return true,"model",obj.Name
+end
+end
+local hum=char:FindFirstChildOfClass(_HM);local seated=hum and(hum.Sit or hum.SeatPart~=nil);local root=char:FindFirstChild(_HR)or char.PrimaryPart
+if root and not seated then
+local ok,parts=pcall(function()return root:GetConnectedParts(true)end)
+if ok and parts then
+for _,p in ipairs(parts)do
+if not p:IsDescendantOf(char)and not p:IsA("Seat")and not p:IsA("VehicleSeat")then
+local tool=p:FindFirstAncestorWhichIsA("Tool");local nameForFilter=(tool and tool.Name)or p.Name
+if not safeIsWeaponName(nameForFilter)then
+local om=p:FindFirstAncestorOfClass("Model")
+if not(om and _PL:GetPlayerFromCharacter(om))then
+local label=(om and om.Name)or(tool and tool.Name)or p.Name
+return true,"weld",label
+end
+end
+end
+end
+end
+end
+return false
+end
+local function safeIsTimer()
+local pg=LP:FindFirstChild("PlayerGui");if not pg then return false end;local cam=workspace.CurrentCamera;local vp=(cam and cam.ViewportSize)or Vector2.new(1280,720)
+for _,sg in ipairs(pg:GetChildren())do
+if sg:IsA("ScreenGui")and sg.Enabled then
+for _,d in ipairs(sg:GetDescendants())do
+if(d:IsA(_TL)or d:IsA(_TB))and d.Visible and d.TextTransparency<0.5 then
+local t=(d.Text or""):gsub("%s","")
+if#t>=1 and#t<=5 then
+local isClock=t:match("^0?0:%d%d$")~=nil;local digit=tonumber(t);local isDigit=digit~=nil and digit>=1 and digit<=9
+if isClock or isDigit then
+local sz=d[_AbS];local pos=d.AbsolutePosition;local cx=pos.X+sz.X/2;local cy=pos.Y+sz.Y/2;local centeredX=cx>vp.X*0.20 and cx<vp.X*0.80;local inBandY=cy>vp.Y*0.03 and cy<vp.Y*0.90;local bigEnough=(isClock and sz.Y>=20)or(sz.Y>=50)
+if centeredX and inBandY and bigEnough then
+return true,t
+end
+end
+end
+end
+end
+end
+end
+return false
+end
+_RS.Heartbeat:Connect(function(dt)
+_accum = _accum + dt;if _accum<SCAN_EVERY then return end;_accum=0;local now=os.clock();local needSafety=_St.autoLeftEnabled or _St.autoRightEnabled or _St.autoBatToggled or _St.desyncAimbotEnabled;local holding,source,detail=false,nil,nil
+if needSafety then
+pcall(function()holding,source,detail=isHoldingBrainrot()end) if holding then lastCarryTrue=now end end;local carrying=needSafety and(now-lastCarryTrue)<CARRY_HOLD;local timerOn,timerText=false,nil
+if needSafety then
+pcall(function()timerOn,timerText=safeIsTimer()end) if timerOn then lastCdSeen=now end end;local countdownActive=needSafety and(now-lastCdSeen)<FLICKER_GRACE
+_St.safetyLocked=needSafety and(countdownActive or carrying)
+end)
+end
+_ts(function()
+local joinSound=_I("Sound");joinSound.SoundId=_RBX.."77011934666860";joinSound.Volume=1;joinSound.Parent=game:GetService("SoundService");joinSound:Play();game:GetService("Debris"):AddItem(joinSound,30)
+end)
+local Stats=game:GetService("Stats");local _fpsData={lastTick=tick(),frameCount=0,fps=0,ping=0}
+_RS.RenderStepped:Connect(function()
+_fpsData.frameCount=_fpsData.frameCount+1
+end)
+_ts(function()
+while _tw(0.5)do
+local now=tick();local elapsed=now-_fpsData.lastTick
+if elapsed>0 then
+_fpsData.fps=_mf(_fpsData.frameCount/elapsed);_fpsData.frameCount=0;_fpsData.lastTick=now
+pcall(function()
+_fpsData.ping=_mf(Stats.Network.ServerStatsItem["Data Ping"]:GetValue())
+end)
+if statsLbl and statsLbl.Parent then
+statsLbl.Text=string.format("FPS: %d  |  PING: %d",_fpsData.fps,_fpsData.ping);if _fpsData.fps>=55 then statsLbl[_TC3]=_C(200,60,60)
+elseif _fpsData.fps>=35 then statsLbl[_TC3]=_C(170,40,40)
+else statsLbl[_TC3]=_C(140,25,25)end
+end
+if _prl then _St.showProgressFPS=true;_St.showProgressPing=true;_prl.Visible=true;_prl.Text=string.format("FPS %d  |  PING %d ms",_fpsData.fps,_fpsData.ping)end
+end
+end
+end)
+if _G._VH_ESP and _G._VH_ESP.cleanup then pcall(_G._VH_ESP.cleanup)end;_G._VH_ESP={conns={},lineFrames={},profileImages={}};local _cam=workspace.CurrentCamera;local espConns=_G._VH_ESP.conns
+local function _track(c)_ti(espConns,c);return c end;local espGui=_I("ScreenGui")
+espGui.Name="VH_ESP_Layer";espGui.ResetOnSpawn=false;espGui.IgnoreGuiInset=true;espGui.DisplayOrder=999
+pcall(function()espGui.ZIndexBehavior=Enum.ZIndexBehavior.Global end)
+local espParent=(gethui and gethui())or(CoreGui)or game:GetService("CoreGui")
+pcall(function()
+local old=espParent:FindFirstChild("VH_ESP_Layer");if old then old:Destroy()end
+end)
+espGui.Parent=espParent;_G._VH_ESP.gui=espGui
+local function createPlayerAura(player)
+if player==LP then return end;local char=player.Character;if not char then return end;local oldHL=char:FindFirstChild("VampireHighlight")
+if not _St.espAuraEnabled then
+if oldHL then oldHL:Destroy()end
+return
+end
+if oldHL then oldHL.FillColor=C.purple;oldHL.OutlineColor=C.purple;return end;local hl=_I("Highlight");hl.Name="VampireHighlight";hl.FillColor=C.purple;hl.FillTransparency=0.7;hl.OutlineColor=C.purple;hl.OutlineTransparency=0.3;hl.Parent=char
+end
+local function removePlayerAura(player) local char=player and player.Character;if not char then return end;local hl=char:FindFirstChild("VampireHighlight");if hl then hl:Destroy()end end;_seA=function(_) _St.espAuraEnabled=true;for _,pl in ipairs(_PL:GetPlayers())do if pl~=LP then createPlayerAura(pl)end end end
+local profileImages=_G._VH_ESP.profileImages
+local function createPlayerProfile(player)
+if player==LP then return end;_St.espProfileEnabled=true;local char=player.Character;if not char then return end;local head=char:FindFirstChild("Head")or char:FindFirstChild(_HR);if not head then return end;local old=head:FindFirstChild("CrimsonProfileESP");if old then local oldStroke=old:FindFirstChild("CrimsonProfileStroke",true);if oldStroke then oldStroke.Color=C.purple end;return end
+local bb=_I("BillboardGui",head);bb.Name="CrimsonProfileESP";bb.Size=_U(0,35,0,35);bb.StudsOffset=_V3(0,3.65,0);bb.AlwaysOnTop=true;bb.LightInfluence=0;bb.MaxDistance=1200;bb.Enabled=true
+local card=_I(_FR,bb);card.Name="ProfileCard";card.Size=_Us(1,1);card[_BgC]=_C(0,0,0);card[_BgT]=0.08;card[_BSP]=0;card[_ZI]=3;_I(_UCR,card)[_CRad]=_UD(1,0);local profileStroke=_I(_USK,card);profileStroke.Name="CrimsonProfileStroke";profileStroke.ApplyStrokeMode=Enum.ApplyStrokeMode.Border;profileStroke.Color=C.purple;profileStroke.Thickness=1.5;profileStroke.Transparency=0.04
+local portrait=_I(_IL,card);portrait.Name="EnemyProfilePicture";portrait.Size=_U(1,-4,1,-4);portrait.Position=_U(0,2,0,2);portrait[_BgT]=1;portrait[_BSP]=0;portrait.ScaleType=Enum.ScaleType.Crop;portrait[_ZI]=4;_I(_UCR,portrait)[_CRad]=_UD(1,0);local fallback="rbxthumb://type=AvatarHeadShot&id="..tostring(player.UserId).."&w=150&h=150";portrait.Image=profileImages[player.UserId]or fallback
+if not profileImages[player.UserId]then _ts(function()local ok,img=pcall(function()return _PL:GetUserThumbnailAsync(player.UserId,Enum.ThumbnailType.HeadShot,Enum.ThumbnailSize.Size150x150)end);if ok and img and img~=""then profileImages[player.UserId]=img;if portrait and portrait.Parent then portrait.Image=img end end end)end
+end
+local function removePlayerProfile(player)local char=player and player.Character;if not char then return end;local head=char:FindFirstChild("Head")or char:FindFirstChild(_HR);local profile=head and head:FindFirstChild("CrimsonProfileESP");if profile then profile:Destroy()end end
+local function setupAura(player)
+if player==LP then return end;if player.Character then _ts(function()createPlayerAura(player);createPlayerProfile(player)end)end
+_track(player.CharacterAdded:Connect(function()_tw(0.3);createPlayerAura(player);createPlayerProfile(player)end))
+end
+for _,pl in ipairs(_PL:GetPlayers())do setupAura(pl)end;_track(_PL.PlayerAdded:Connect(setupAura))
+_track(_PL.PlayerRemoving:Connect(function(pl)removePlayerAura(pl);removePlayerProfile(pl);profileImages[pl.UserId]=nil end))
+_ts(function()
+while _G._VH_ESP and _G._VH_ESP.gui==espGui and _tw(2)do
+_St.espAuraEnabled=true
+_St.espProfileEnabled=true;for _,pl in ipairs(_PL:GetPlayers())do if pl~=LP and pl.Character then if not pl.Character:FindFirstChild("VampireHighlight")then createPlayerAura(pl)end;local head=pl.Character:FindFirstChild("Head")or pl.Character:FindFirstChild(_HR);if head and not head:FindFirstChild("CrimsonProfileESP")then createPlayerProfile(pl)end end end
+end
+end)
+local lineFrames=_G._VH_ESP.lineFrames
+local function _mlf()
+local f=_I(_FR);f.Name="ln";f[_BSP]=0;f.AnchorPoint=Vector2.new(0.5,0.5);f[_BgC]=_C(235,35,55);f.Visible=false;f[_ZI]=1;f.Parent=espGui;_ti(lineFrames,f)
+return f
+end
+local function _hf(pool,n)for i=n+1,#pool do local fr=pool[i];if fr then fr.Visible=false end end end;_seL=function(_) _St.espLineEnabled=true end
+_track(_RS.RenderStepped:Connect(function()
+_St.espLineEnabled=true;_cam=workspace.CurrentCamera or _cam;if not _cam then _hf(lineFrames,0);return end
+local myChar=LP.Character;local myRoot=myChar and myChar:FindFirstChild(_HR);if not myRoot then _hf(lineFrames,0);return end;local vp=_cam.ViewportSize;local mysp=_cam:WorldToViewportPoint(myRoot.Position);local fromX,fromY;if mysp.Z>0 then fromX,fromY=mysp.X,mysp.Y else fromX,fromY=vp.X/2,vp.Y end
+local lineColor=_St.lineEspColor=="white"and _C(235,235,235)or C.purple;local lineIndex=0
+for _,p in ipairs(_PL:GetPlayers())do
+if p~=LP and p.Character then local hrp=p.Character:FindFirstChild(_HR)
+if hrp then
+local sp=_cam:WorldToViewportPoint(hrp.Position);local tx,ty=sp.X,sp.Y;if sp.Z<0 then tx=vp.X-tx;ty=vp.Y-ty end;lineIndex=lineIndex+1;local f=lineFrames[lineIndex]or _mlf();local dx,dy=tx-fromX,ty-fromY;local dist=_msq(dx*dx+dy*dy);if dist==dist and dist>0 then f.Size=_U(0,dist,0,2);f.Position=_U(0,(fromX+tx)/2,0,(fromY+ty)/2);f.Rotation=math.deg(_mat(dy,dx));f[_BgC]=lineColor;f[_BgT]=0;f.Visible=true else f.Visible=false end
+end end end
+_hf(lineFrames,lineIndex)
+end))
+_G._VH_ESP.cleanup=function()
+for _,c in ipairs(_G._VH_ESP.conns or{})do pcall(function()c:Disconnect()end)end;if _G._VH_ESP.gui then pcall(function()_G._VH_ESP.gui:Destroy()end)end;for _,pl in ipairs(_PL:GetPlayers())do local ch=pl.Character;if ch then local hl=ch:FindFirstChild("VampireHighlight");if hl then hl:Destroy()end;local head=ch:FindFirstChild("Head")or ch:FindFirstChild(_HR);local profile=head and head:FindFirstChild("CrimsonProfileESP");if profile then profile:Destroy()end end end;_G._VH_ESP.conns={};_G._VH_ESP.lineFrames={};_G._VH_ESP.profileImages={}
+end
+_ts(function()
+_tw(0.2);if _seA then _seA(true)end;if _seL then _seL(true)end
+end)
+end))
