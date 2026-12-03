@@ -15,59 +15,59 @@ local Lighting         = game:GetService("Lighting")
 local HttpService      = game:GetService("HttpService")
 local LocalPlayer      = Players.LocalPlayer
 
-_G._VioletteccGen = (_G._VioletteccGen or 0) + 1
-local HUB_GEN = _G._VioletteccGen
-local function hubStale() return _G._VioletteccGen ~= HUB_GEN end
+_G._TweakHubccGen = (_G._TweakHubccGen or 0) + 1
+local HUB_GEN = _G._TweakHubccGen
+local function hubStale() return _G._TweakHubccGen ~= HUB_GEN end
 do
     for _, name in ipairs({
-        "_VioletteccAutoSpeedRuntime", "_VioletteccAntiRagdollRuntime", "_VioletteccAutoStealRuntime",
-        "_VioletteccAnimPackRuntime", "_VioletteccBatAimbotRuntime",
-        "_VioletteccDropRuntime", "_VioletteccTPDownRuntime", "_VioletteccCountersRuntime",
-        "_VioletteccGuardsRuntime", "_VioletteccAutoPathRuntime", "_VioletteccVisualRuntime",
-        "_VioletteccBodyLockRuntime", "_VioletteccAvatarESPRuntime", "_VioletteccRagdollCDRuntime",
-        "_VioletteccKickWarningRuntime", "_VioletteccPingLaggerUIRuntime", "_VioletteccAntiBatUIRuntime", "_VioletteccBypassUIRuntime", "_VioletteccSpinBotRuntime",
-        "_VioletteccAutoSaveRuntime", "_VioletteccCosmeticsRuntime", "_VioletteccSkinGalleryRuntime",
+        "_TweakHubccAutoSpeedRuntime", "_TweakHubccAntiRagdollRuntime", "_TweakHubccAutoStealRuntime",
+        "_TweakHubccAnimPackRuntime", "_TweakHubccBatAimbotRuntime",
+        "_TweakHubccDropRuntime", "_TweakHubccTPDownRuntime", "_TweakHubccCountersRuntime",
+        "_TweakHubccGuardsRuntime", "_TweakHubccAutoPathRuntime", "_TweakHubccVisualRuntime",
+        "_TweakHubccBodyLockRuntime", "_TweakHubccAvatarESPRuntime", "_TweakHubccRagdollCDRuntime",
+        "_TweakHubccKickWarningRuntime", "_TweakHubccPingLaggerUIRuntime", "_TweakHubccAntiBatUIRuntime", "_TweakHubccBypassUIRuntime", "_TweakHubccSpinBotRuntime",
+        "_TweakHubccAutoSaveRuntime", "_TweakHubccCosmeticsRuntime", "_TweakHubccSkinGalleryRuntime",
     }) do
         local rt = _G[name]
         if type(rt) == "table" and type(rt.Destroy) == "function" then pcall(rt.Destroy) end
     end
-    if _G._VioletteccResetPanels then pcall(_G._VioletteccResetPanels) end
+    if _G._TweakHubccResetPanels then pcall(_G._TweakHubccResetPanels) end
 
     local parents = {}
     pcall(function() if type(gethui) == "function" then parents[#parents + 1] = gethui() end end)
     pcall(function() parents[#parents + 1] = game:GetService("CoreGui") end)
     pcall(function() parents[#parents + 1] = LocalPlayer:FindFirstChild("PlayerGui") end)
     local EXACT = {
-        KrixHubGUI = true, VioletteLoadIntro = true, VioletteAvatarESP = true,
-        ViolettePanel_duelLagger = true, ViolettePanel_pingLagger = true,
-        ViolettePanel_speedBypass = true,
-        VezyMobileButtons = true, VioletteWordmarkBanner = true,
+        TweakHubHubGUI = true, TweakHubLoadIntro = true, TweakHubAvatarESP = true,
+        TweakHubPanel_duelLagger = true, TweakHubPanel_pingLagger = true,
+        TweakHubPanel_speedBypass = true,
+        TweakHubMobileButtons = true, TweakHubWordmarkBanner = true,
         KawatanAvatarCatalog = true,
     }
     for _, parent in ipairs(parents) do
         if parent then
             for _, ch in ipairs(parent:GetChildren()) do
-                if EXACT[ch.Name] or ch.Name:sub(1, 13) == "ViolettePanel" then
+                if EXACT[ch.Name] or ch.Name:sub(1, 13) == "TweakHubPanel" then
                     pcall(function() ch:Destroy() end)
                 end
             end
         end
     end
     pcall(function()
-        local b = Lighting:FindFirstChild("VioletteLoadIntroBlur")
+        local b = Lighting:FindFirstChild("TweakHubLoadIntroBlur")
         if b then b:Destroy() end
     end)
 end
 
 pcall(function()
-    if isfile and readfile and isfile("VioletteHub_Auto.json") then
-        local cfg = HttpService:JSONDecode(readfile("VioletteHub_Auto.json"))
+    if isfile and readfile and isfile("TweakHubHub_Auto.json") then
+        local cfg = HttpService:JSONDecode(readfile("TweakHubHub_Auto.json"))
         if type(cfg) == "table" and type(cfg.globals) == "table" then
-            if type(cfg.globals._VioletteccIntroSong) == "string" then
-                _G._VioletteccIntroSong = cfg.globals._VioletteccIntroSong
+            if type(cfg.globals._TweakHubccIntroSong) == "string" then
+                _G._TweakHubccIntroSong = cfg.globals._TweakHubccIntroSong
             end
-            if type(cfg.globals._VioletteccSkipIntro) == "boolean" then
-                _G._VioletteccSkipIntro = cfg.globals._VioletteccSkipIntro
+            if type(cfg.globals._TweakHubccSkipIntro) == "boolean" then
+                _G._TweakHubccSkipIntro = cfg.globals._TweakHubccSkipIntro
             end
         end
     end
@@ -90,7 +90,7 @@ local isTablet = isMobile and (_shortSide >= 700 or _longSide >= 1100)
 
 local DEVICE_UI_SCALE = 1.0
 if isMobile then DEVICE_UI_SCALE = isTablet and 0.9 or 0.8 end
-_G._VioletteccDeviceScale = DEVICE_UI_SCALE
+_G._TweakHubccDeviceScale = DEVICE_UI_SCALE
 local function getMobileOptimized(pc, mobile)
     if isMobile and not isTablet then return mobile end
     return pc
@@ -142,7 +142,7 @@ local function _kbConflict(kc, selfKey)
             if k ~= selfKey and v == kc then return _kbActionName(k) end
         end
     end
-    if selfKey ~= "InstaReset" and _G._VynxInstaResetKey == kc.Name then
+    if selfKey ~= "InstaReset" and _G._TweakHubInstaResetKey == kc.Name then
         return _kbActionName("InstaReset")
     end
     return nil
@@ -162,8 +162,8 @@ local function _isBindableInput(input)
     if input == nil then return false end
     return input.UserInputType == Enum.UserInputType.Keyboard or _isGamepadInput(input)
 end
-_G._VioletteccIsGamepadInput = _isGamepadInput
-_G._VioletteccIsBindableInput = _isBindableInput
+_G._TweakHubccIsGamepadInput = _isGamepadInput
+_G._TweakHubccIsBindableInput = _isBindableInput
 
 local GAMEPAD_LABELS = {
     ButtonA = "A (X)",       ButtonB = "B (O)",
@@ -182,8 +182,8 @@ local function _keyName(kc)
     if typeof(kc) ~= "EnumItem" or kc == Enum.KeyCode.Unknown then return "None" end
     return GAMEPAD_LABELS[kc.Name] or kc.Name
 end
-_G._VioletteccKeyName = _keyName
-_G._VioletteccGamepadLabels = GAMEPAD_LABELS
+_G._TweakHubccKeyName = _keyName
+_G._TweakHubccGamepadLabels = GAMEPAD_LABELS
 
 local STEAL_DURATION_FIXED = 1.30
 local Settings = {
@@ -204,22 +204,22 @@ local BC = { enabled = false, followMode = false }
 local KB = {}
 local waitingForKey = nil
 
-_G._VioletteccKeyCaptureUntil = 0
-_G._VioletteccBeginKeyCapture = function()
-    _G._VioletteccKeyCapture = true
-    _G._VioletteccKeyCaptureUntil = tick() + 0.35
+_G._TweakHubccKeyCaptureUntil = 0
+_G._TweakHubccBeginKeyCapture = function()
+    _G._TweakHubccKeyCapture = true
+    _G._TweakHubccKeyCaptureUntil = tick() + 0.35
 end
-_G._VioletteccEndKeyCapture = function()
-    _G._VioletteccKeyCapture = false
-    _G._VioletteccKeyCaptureUntil = tick() + 0.25
+_G._TweakHubccEndKeyCapture = function()
+    _G._TweakHubccKeyCapture = false
+    _G._TweakHubccKeyCaptureUntil = tick() + 0.25
 end
-_G._VioletteccKeyCaptureActive = function()
-    return _G._VioletteccKeyCapture == true
-        or (tonumber(_G._VioletteccKeyCaptureUntil) or 0) > tick()
+_G._TweakHubccKeyCaptureActive = function()
+    return _G._TweakHubccKeyCapture == true
+        or (tonumber(_G._TweakHubccKeyCaptureUntil) or 0) > tick()
 end
 
 local Spd = { family = "normal", carry = false }
-_G._VioletteccSpd = Spd
+_G._TweakHubccSpd = Spd
 
 Spd.Refresh = function() end
 
@@ -247,7 +247,7 @@ function Spd.Method()
 end
 
 function Spd.Carry()
-    _G._VynxCarryUserOverride = true
+    _G._TweakHubCarryUserOverride = true
     if Spd.Method() == "V2" then
         return Spd.SetProfile(Spd.family, not Spd.carry)
     end
@@ -258,7 +258,7 @@ function Spd.Carry()
 end
 
 function Spd.Family(fam)
-    _G._VynxCarryUserOverride = true
+    _G._TweakHubCarryUserOverride = true
     if Spd.Method() == "V2" then
         if Spd.family == fam then
             return Spd.SetProfile("normal", false)
@@ -273,7 +273,7 @@ end
 function Spd.Lagger() return Spd.Family("lagger") end
 
 function Spd.Normal()
-    _G._VynxCarryUserOverride = true
+    _G._TweakHubCarryUserOverride = true
     if Spd.Method() == "V2" then
         return Spd.SetProfile(Spd.family, not Spd.carry)
     end
@@ -284,7 +284,7 @@ function Spd.Normal()
 end
 
 function Spd.Button(fam, wantCarry)
-    _G._VynxCarryUserOverride = true
+    _G._TweakHubCarryUserOverride = true
     if fam == "desync" or fam == "custom" then fam = "normal" end
     wantCarry = wantCarry and true or false
     if Spd.family == fam and Spd.carry == wantCarry
@@ -294,11 +294,11 @@ function Spd.Button(fam, wantCarry)
     return Spd.SetProfile(fam, wantCarry)
 end
 
-_G._VioletteccSetSpeedProfile = Spd.SetProfile
-_G._VioletteccToggleCarry     = Spd.Carry
-_G._VioletteccToggleLagger    = Spd.Lagger
-_G._VioletteccToggleNormal    = Spd.Normal
-_G._VioletteccSpeedButton     = Spd.Button
+_G._TweakHubccSetSpeedProfile = Spd.SetProfile
+_G._TweakHubccToggleCarry     = Spd.Carry
+_G._TweakHubccToggleLagger    = Spd.Lagger
+_G._TweakHubccToggleNormal    = Spd.Normal
+_G._TweakHubccSpeedButton     = Spd.Button
 local autoBatToggled, autoSwingEnabled = false, false
 local harderHitAnimEnabled, medusaCounterEnabled = false, false
 local desyncEnabled, stretchRezEnabled = false, false
@@ -306,13 +306,13 @@ local noCamCollisionEnabled, ultraModeEnabled = false, false
 local fastestStealEnabled = false
 local brainrotReturnLeftEnabled, brainrotReturnRightEnabled = false, false
 
-_G._VioletteccGetSpeed = function()
-    local aimbot = _G._VioletteccGetAimbotSpeed and _G._VioletteccGetAimbotSpeed()
+_G._TweakHubccGetSpeed = function()
+    local aimbot = _G._TweakHubccGetAimbotSpeed and _G._TweakHubccGetAimbotSpeed()
     if aimbot then return aimbot end
     local n, c = Spd.Values()
     return Spd.carry and c or n
 end
-_G._VioletteccAutoPathActive = function() return false end
+_G._TweakHubccAutoPathActive = function() return false end
 local G_tpAutoEnabled, G_autoPlayAfterTP = false, false
 local tpMode = "Manuel"
 local TP_DOWN_OFFSET = 0.1
@@ -336,44 +336,44 @@ local startHarderHitAnim, stopHarderHitAnim    = _noop, _noop
 local runDropBrainrot, refreshMyPlotSide       = _noop, _noop
 local saveOriginalAnims, applyAnimPack         = _noop, _noop
 
-_G.VezyStartBatAimbot        = _noop
-_G.VezyStopBatAimbot         = _noop
-_G.VezyStartBatAimbotDispatch= _noop
-_G.VezyStartBatCounter       = _noop
-_G.VezyStopBatCounter        = _noop
-_G.VezyEnableInfJump         = _noop
-_G.VezyDisableInfJump        = _noop
-_G.VezyEnableFOV             = _noop
-_G.VezyDisableFOV            = _noop
-_G.VezyEnableCustomFont      = _noop
-_G.VezyDisableCustomFont     = _noop
-_G.VezyApplyCustomSky        = _noop
-_G._VynxEnableStretchRez     = _noop
-_G._VynxDisableStretchRez    = _noop
-_G._VynxApplyDesync          = _noop
-_G._VynxRunTPDown            = _noop
-_G.VynxEmergencyUnlock       = _noop
-_G.VezySetupRagdollTimer     = _noop
+_G.TweakHubStartBatAimbot        = _noop
+_G.TweakHubStopBatAimbot         = _noop
+_G.TweakHubStartBatAimbotDispatch= _noop
+_G.TweakHubStartBatCounter       = _noop
+_G.TweakHubStopBatCounter        = _noop
+_G.TweakHubEnableInfJump         = _noop
+_G.TweakHubDisableInfJump        = _noop
+_G.TweakHubEnableFOV             = _noop
+_G.TweakHubDisableFOV            = _noop
+_G.TweakHubEnableCustomFont      = _noop
+_G.TweakHubDisableCustomFont     = _noop
+_G.TweakHubApplyCustomSky        = _noop
+_G._TweakHubEnableStretchRez     = _noop
+_G._TweakHubDisableStretchRez    = _noop
+_G._TweakHubApplyDesync          = _noop
+_G._TweakHubRunTPDown            = _noop
+_G.TweakHubEmergencyUnlock       = _noop
+_G.TweakHubSetupRagdollTimer     = _noop
 
-_G._VezyBatAimbotSpeed       = 58
-_G._VezyBatAimbotSpeedLagger = 40
-_G._VezyBatAimbotMode        = "new"
-_G._VezyBatAimbotOn          = false
-_G._VezyCustomFOV            = 120
-_G._VezyStretchFOV           = 120
-_G._VezyCustomSkyMode        = "Off"
-_G._VezyJumpMode             = "Manual"
-_G._VezyRotateLockRange      = 50
-_G._VynxDropType             = "Jump Drop"
-_G._VynxRagdollMode          = nil
-_G._VynxAutoStealMode        = "Normal"
-_G._VynxAutoGrabPause        = 75
-_G._VynxSpeedMethod          = "V2"
-_G._VynxMirrorTPDown         = true
-_G._VynxAutoTPDownEnabled    = false
-_G._VynxAutoTPDownHeightTrigger = 20
-_G._VynxMobileBtnScale       = 1.20
-_G._VynxInstaResetKey        = nil
+_G._TweakHubBatAimbotSpeed       = 58
+_G._TweakHubBatAimbotSpeedLagger = 40
+_G._TweakHubBatAimbotMode        = "new"
+_G._TweakHubBatAimbotOn          = false
+_G._TweakHubCustomFOV            = 120
+_G._TweakHubStretchFOV           = 120
+_G._TweakHubCustomSkyMode        = "Off"
+_G._TweakHubJumpMode             = "Manual"
+_G._TweakHubRotateLockRange      = 50
+_G._TweakHubDropType             = "Jump Drop"
+_G._TweakHubRagdollMode          = nil
+_G._TweakHubAutoStealMode        = "Normal"
+_G._TweakHubAutoGrabPause        = 75
+_G._TweakHubSpeedMethod          = "V2"
+_G._TweakHubMirrorTPDown         = true
+_G._TweakHubAutoTPDownEnabled    = false
+_G._TweakHubAutoTPDownHeightTrigger = 20
+_G._TweakHubMobileBtnScale       = 1.20
+_G._TweakHubInstaResetKey        = nil
 _G.NormalSpeed_Normal = 60
 _G.NormalSpeed_Carry  = 29
 _G.LaggerSpeed_Normal = 50
@@ -384,15 +384,15 @@ _G.LaggerSpeedActive = false
 local function saveConfig() end
 _G.KRIXSaveNow        = _noop
 _G.KRIXSaveNowInstant = _noop
-_G.VezyResetAllToDefaults = _noop
-_G.VezySaveUserConfigs    = _noop
-_G.VezyLoadUserConfigs    = _noop
+_G.TweakHubResetAllToDefaults = _noop
+_G.TweakHubSaveUserConfigs    = _noop
+_G.TweakHubLoadUserConfigs    = _noop
 
 local function _formatSpeed(v)
     if type(v) ~= "number" then return tostring(v) end
     return (v == math.floor(v)) and tostring(math.floor(v)) or string.format("%.1f", v)
 end
-local ACC = Color3.fromRGB(175, 95, 255)
+local ACC = Color3.fromRGB(255, 255, 255)
 
 
 ;(function()
@@ -401,7 +401,7 @@ local BG      = Color3.fromRGB(8, 8, 8)
 local BG_DARK = Color3.fromRGB(0, 0, 0)
 local CARD    = Color3.fromRGB(18, 18, 18)
 local CARD2   = Color3.fromRGB(32, 32, 32)
-ACC           = Color3.fromRGB(175, 95, 255)
+ACC           = Color3.fromRGB(255, 255, 255)
 local SW_OFF  = Color3.fromRGB(40, 40, 40)
 local WHITE   = Color3.fromRGB(255,255,255)
 local DIM     = Color3.fromRGB(150, 150, 155)
@@ -424,10 +424,10 @@ local function mountOnTop(sg, order)
     end
     return sg
 end
-_G._VioletteccMountOnTop = mountOnTop
+_G._TweakHubccMountOnTop = mountOnTop
 
 local gui = Instance.new("ScreenGui")
-gui.Name = "KrixHubGUI"
+gui.Name = "TweakHubHubGUI"
 mountOnTop(gui, 1000000)
 -- Keep every child (hub, steal bar and mobile buttons) hidden from the very
 -- first frame.  revealHub enables this only after the intro finishes.
@@ -446,7 +446,7 @@ outer.Active = true
 outer.ClipsDescendants = false
 
 outer.Visible = false
-_G.VynxOuterRef = outer
+_G.TweakHubOuterRef = outer
 
 local innerPanel = Instance.new("Frame", outer)
 innerPanel.Name = "Inner"
@@ -474,7 +474,7 @@ local function setHubVisible(v, fromUser)
     -- Only mark "user hid hub" when the player toggles/closes it themselves.
     -- Intro/config/system reveals must not sticky-hide the next session.
     if fromUser == true then
-        _G._VioletteccUserHidHub = (not v)
+        _G._TweakHubccUserHidHub = (not v)
     end
     if reopenBtn and reopenBtn.Parent then reopenBtn.Visible = not v end
     if v then
@@ -493,13 +493,13 @@ local function setHubVisible(v, fromUser)
         end)
     end
 end
-_G._VioletteccSetHubVisible = setHubVisible
-_G._VioletteccHubShown = function() return _hubShown end
-_G._VioletteccUserHidHub = _G._VioletteccUserHidHub == true
+_G._TweakHubccSetHubVisible = setHubVisible
+_G._TweakHubccHubShown = function() return _hubShown end
+_G._TweakHubccUserHidHub = _G._TweakHubccUserHidHub == true
 -- Independent intro-completion reveal.  It lives next to the real GUI
 -- objects, so an error in intro audio/animation cannot leave the whole hub
 -- disabled forever.
-local function forceVioletteHudReveal(soft)
+local function forceTweakHubHudReveal(soft)
     if not (gui and gui.Parent) then return end
     -- Always enable ScreenGui + steal bar (+ mobile policy).
     gui.Enabled = true
@@ -510,10 +510,10 @@ local function forceVioletteHudReveal(soft)
             d.Visible = true
         end
     end
-    if _G._VynxApplyHideMobile then
-        pcall(_G._VynxApplyHideMobile, _G._VezyHideSideBtns == true)
-    elseif _G._VezyMobileButtonsFrame then
-        _G._VezyMobileButtonsFrame.Visible = (_G._VezyHideSideBtns ~= true)
+    if _G._TweakHubApplyHideMobile then
+        pcall(_G._TweakHubApplyHideMobile, _G._TweakHubHideSideBtns == true)
+    elseif _G._TweakHubMobileButtonsFrame then
+        _G._TweakHubMobileButtonsFrame.Visible = (_G._TweakHubHideSideBtns ~= true)
     end
 
     -- Soft refreshes (delayed safety nets) must NEVER reopen the hub panel.
@@ -521,7 +521,7 @@ local function forceVioletteHudReveal(soft)
         return
     end
 
-    if _G._VioletteccUserHidHub == true then
+    if _G._TweakHubccUserHidHub == true then
         if outer and outer.Parent then
             outer.Visible = false
             _hubShown = false
@@ -536,11 +536,11 @@ local function forceVioletteHudReveal(soft)
         if reopenBtn and reopenBtn.Parent then reopenBtn.Visible = false end
     end
 end
-_G._VioletteccForceHudReveal = forceVioletteHudReveal
+_G._TweakHubccForceHudReveal = forceTweakHubHudReveal
 
-_G._VezyBgOpacity  = _G._VezyBgOpacity  or 1
-_G._VezyBtnOpacity = _G._VezyBtnOpacity or 0.5
-_G._VezyBgImageId  = _G._VezyBgImageId  or "71792293290595"
+_G._TweakHubBgOpacity  = _G._TweakHubBgOpacity  or 1
+_G._TweakHubBtnOpacity = _G._TweakHubBtnOpacity or 0.5
+_G._TweakHubBgImageId  = _G._TweakHubBgImageId  or "71792293290595"
 
 local bgGrad = Instance.new("Frame", innerPanel)
 bgGrad.Name = "BgGradient"
@@ -560,8 +560,8 @@ grad.Rotation = 135
 -- Background art is black + the original purple accent. Multiplying it by a
 -- tint of (theme / purple), normalised so the brightest channel is 1, keeps
 -- black as black and shifts the purple to the chosen theme color.
-_G._VezyBgTintFor = function(accent)
-    local ref = Color3.fromRGB(175, 95, 255)
+_G._TweakHubBgTintFor = function(accent)
+    local ref = Color3.fromRGB(255, 255, 255)
     local r = accent.R / ref.R
     local g = accent.G / ref.G
     local b = accent.B / ref.B
@@ -571,44 +571,22 @@ end
 
 -- Logo tint: same hue mapping as the backgrounds, lifted toward white so the
 -- header stays vivid instead of dull (multiplying only ever darkens art).
-_G._VezyLogoTintFor = function(accent)
+_G._TweakHubLogoTintFor = function(accent)
     local h, sat = accent:ToHSV()
     return Color3.fromHSV(h, math.clamp(sat, 0.35, 0.7), 1)
 end
 
 -- Per-theme logo artwork. Paste the Roblox asset ID of each uploaded logo here.
 -- A theme with an empty ID falls back to the Purple art tinted to that theme.
-_G._VioletteccLogoIds = _G._VioletteccLogoIds or {
-    Purple = "82846243064309",
-    Red    = "90646849587381",
-    Blue   = "71244408066405",
-    Pink   = "135972675965246",
-}
-_G._VioletteccLogoThemeColors = {
-    Purple = Color3.fromRGB(175, 95, 255),
-    Red    = Color3.fromRGB(255, 72, 88),
-    Blue   = Color3.fromRGB(55, 145, 255),
-    Pink   = Color3.fromRGB(255, 110, 185),
+_G._TweakHubccLogoIds = { White = "" }
+_G._TweakHubccLogoThemeColors = {
+    White = Color3.fromRGB(255, 255, 255),
 }
 
--- Applies the right logo art (or tint fallback) for the accent to one ImageLabel
-_G._VioletteccApplyLogoTheme = function(img, accent, instant)
+_G._TweakHubccApplyLogoTheme = function(img, accent, instant)
     if not (img and img.Parent) then return end
-    local ids = _G._VioletteccLogoIds
-    local best, bestD = "Purple", math.huge
-    for name, col in pairs(_G._VioletteccLogoThemeColors) do
-        local d = (col.R - accent.R) ^ 2 + (col.G - accent.G) ^ 2 + (col.B - accent.B) ^ 2
-        if d < bestD then best, bestD = name, d end
-    end
-    local id = ids[best]
-    local hasArt = type(id) == "string" and id ~= ""
-    img.Image = "rbxassetid://" .. (hasArt and id or ids.Purple)
-    local color = hasArt and Color3.new(1, 1, 1) or _G._VezyLogoTintFor(accent)
-    if instant then
-        img.ImageColor3 = color
-    else
-        TweenService:Create(img, TweenInfo.new(0.25, Enum.EasingStyle.Quad), {ImageColor3 = color}):Play()
-    end
+    img.Image = ""
+    img.ImageColor3 = Color3.fromRGB(255, 255, 255)
 end
 
 local bgImg = Instance.new("ImageLabel", innerPanel)
@@ -618,33 +596,33 @@ bgImg.Position = UDim2.new(0, 0, 0, 0)
 bgImg.BackgroundColor3 = Color3.fromRGB(15, 10, 18)
 bgImg.BackgroundTransparency = 1
 bgImg.Image = ""
-bgImg.ImageColor3 = _G._VezyBgTintFor(ACC)
+bgImg.ImageColor3 = _G._TweakHubBgTintFor(ACC)
 bgImg.ScaleType = Enum.ScaleType.Stretch
-bgImg.ImageTransparency = 1 - _G._VezyBgOpacity
+bgImg.ImageTransparency = 1 - _G._TweakHubBgOpacity
 bgImg.Visible = false
 bgImg.ZIndex = 2
 Instance.new("UICorner", bgImg).CornerRadius = UDim.new(0, 24)
-_G._VezyBgImageRef = bgImg
-if _G._VezyBgImageId and _G._VezyBgImageId ~= "" then
-    bgImg.Image = "rbxassetid://" .. tostring(_G._VezyBgImageId)
+_G._TweakHubBgImageRef = bgImg
+if _G._TweakHubBgImageId and _G._TweakHubBgImageId ~= "" then
+    bgImg.Image = "rbxassetid://" .. tostring(_G._TweakHubBgImageId)
     bgImg.Visible = true
-    bgImg.ImageTransparency = 1 - (_G._VezyBgOpacity or 1)
+    bgImg.ImageTransparency = 1 - (_G._TweakHubBgOpacity or 1)
 end
 
-_G.VezySetBgOpacity = function(v)
+_G.TweakHubSetBgOpacity = function(v)
     v = math.clamp(v, 0, 1)
-    _G._VezyBgOpacity = v
-    if _G._VezyBgImageRef then _G._VezyBgImageRef.ImageTransparency = 1 - v end
+    _G._TweakHubBgOpacity = v
+    if _G._TweakHubBgImageRef then _G._TweakHubBgImageRef.ImageTransparency = 1 - v end
 end
 
-_G.VezySetBgImage = function(id)
-    if not _G._VezyBgImageRef then
+_G.TweakHubSetBgImage = function(id)
+    if not _G._TweakHubBgImageRef then
         return
     end
     if id == nil or id == "" then
-        _G._VezyBgImageRef.Visible = false
-        _G._VezyBgImageRef.Image   = ""
-        _G._VezyBgImageId = ""
+        _G._TweakHubBgImageRef.Visible = false
+        _G._TweakHubBgImageRef.Image   = ""
+        _G._TweakHubBgImageId = ""
         return
     end
     local s = tostring(id)
@@ -652,14 +630,14 @@ _G.VezySetBgImage = function(id)
     s = s:gsub("rbxasset://", "")
     s = s:gsub("%s+", "")
     if s == "" or not tonumber(s) then
-        _G._VezyBgImageRef.Visible = false
+        _G._TweakHubBgImageRef.Visible = false
         return
     end
-    _G._VezyBgImageId = s
-    _G._VezyBgImageRef.Image    = "rbxassetid://" .. s
-    _G._VezyBgImageRef.Visible  = true
+    _G._TweakHubBgImageId = s
+    _G._TweakHubBgImageRef.Image    = "rbxassetid://" .. s
+    _G._TweakHubBgImageRef.Visible  = true
 
-    _G._VezyBgImageRef.ImageTransparency = 0
+    _G._TweakHubBgImageRef.ImageTransparency = 0
 end
 
 local _originalBgTrans = {}
@@ -671,11 +649,11 @@ local _skipNames = {
     SliderKnob      = true,
 }
 local _originalBgColor = {}
-_G._VezyBtnColor = _G._VezyBtnColor or Color3.fromRGB(20, 20, 26)
+_G._TweakHubBtnColor = _G._TweakHubBtnColor or Color3.fromRGB(20, 20, 26)
 
-_G.VezySetBtnOpacity = function(v)
+_G.TweakHubSetBtnOpacity = function(v)
     v = math.clamp(v or 1, 0, 1)
-    _G._VezyBtnOpacity = v
+    _G._TweakHubBtnOpacity = v
     if not innerPanel then return end
     for _, d in ipairs(innerPanel:GetDescendants()) do
         if not _skipNames[d.Name]
@@ -692,8 +670,8 @@ _G.VezySetBtnOpacity = function(v)
     end
 end
 
-_G.VezySetBtnColor = function(color)
-    _G._VezyBtnColor = color
+_G.TweakHubSetBtnColor = function(color)
+    _G._TweakHubBtnColor = color
     if not innerPanel then return end
     for _, d in ipairs(innerPanel:GetDescendants()) do
         if not _skipNames[d.Name]
@@ -717,7 +695,7 @@ end
 
 do local drag,ds,sp=false
     outer.InputBegan:Connect(function(i)
-        if _G._VynxUILocked then
+        if _G._TweakHubUILocked then
             drag = false
             return
         end
@@ -727,7 +705,7 @@ do local drag,ds,sp=false
         end
     end)
     UserInputService.InputChanged:Connect(function(i)
-        if _G._VynxUILocked then
+        if _G._TweakHubUILocked then
             drag = false
             return
         end
@@ -767,7 +745,7 @@ sepGrad.Transparency = NumberSequence.new({
 })
 
 local hdrBanner = Instance.new("Frame", hdr)
-hdrBanner.Name = "VioletteWordmarkBanner"
+hdrBanner.Name = "TweakHubWordmarkBanner"
 hdrBanner.BackgroundTransparency = 1
 hdrBanner.BorderSizePixel = 0
 hdrBanner.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -779,10 +757,10 @@ hdrBanner.ClipsDescendants = false
 local hdrWordmark = {}
 do
     local logo = Instance.new("ImageLabel", hdrBanner)
-    logo.Name = "VioletteHeaderLogo"
+    logo.Name = "TweakHubHeaderLogo"
     logo.BackgroundTransparency = 1
     logo.BorderSizePixel = 0
-    logo.Image = "rbxassetid://82846243064309"
+    logo.Image = ""
     logo.ImageColor3 = Color3.new(1, 1, 1)
     logo.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
     logo.BackgroundTransparency = 1
@@ -795,7 +773,7 @@ do
     logo.ZIndex = 7
     hdrWordmark[1] = logo
 
-    _G._VioletteccApplyLogoTheme(logo, ACC, true)
+    _G._TweakHubccApplyLogoTheme(logo, ACC, true)
 end
 
 
@@ -811,7 +789,7 @@ xb.TextSize = 24
 xb.ZIndex = 8
 
 -- Kept as a no-op so older saved settings can still call the former lock refresher.
-_G._VynxRefreshHdrLockIcon = function() end
+_G._TweakHubRefreshHdrLockIcon = function() end
 
 local hdrLine = Instance.new("Frame", hdr)
 hdrLine.Size = UDim2.new(0,0,0,0); hdrLine.Position = UDim2.new(0,0,0,0)
@@ -944,8 +922,8 @@ local function makeTab(name, order)
 end
 
 
-_G._VioletteccRepaintTabs = function()
-    local accent = _G._VioletteccAccent or ACC
+_G._TweakHubccRepaintTabs = function()
+    local accent = _G._TweakHubccAccent or ACC
     for tn, btn in pairs(tabButtons) do
         if tn == currentTab then
             btn.TextColor3 = accent
@@ -1007,7 +985,7 @@ local function switchTab(name)
     for tn, pg in pairs(tabPages) do
         pg.Visible = (tn == name)
     end
-    local accent = _G._VioletteccAccent or ACC
+    local accent = _G._TweakHubccAccent or ACC
     for tn, btn in pairs(tabButtons) do
         local active = (tn == name)
         local st = btn:FindFirstChildOfClass("UIStroke")
@@ -1612,15 +1590,15 @@ local function _kbSteal(kc, selfKey)
             end
         end
     end
-    if selfKey ~= "InstaReset" and _G._VynxInstaResetKey == kc.Name then
-        _G._VynxInstaResetKey = nil
-        if _G._VynxRefreshInstaResetKey then pcall(_G._VynxRefreshInstaResetKey) end
+    if selfKey ~= "InstaReset" and _G._TweakHubInstaResetKey == kc.Name then
+        _G._TweakHubInstaResetKey = nil
+        if _G._TweakHubRefreshInstaResetKey then pcall(_G._TweakHubRefreshInstaResetKey) end
         stole = true
     end
     local panelStates = {
-        ["panel:duelLagger"]  = _G._VioletteccDuelLagger,
-        ["panel:pingLagger"]  = _G._VioletteccPingLagger,
-        ["panel:speedBypass"] = _G._VioletteccSpeedBypass,
+        ["panel:duelLagger"]  = _G._TweakHubccDuelLagger,
+        ["panel:pingLagger"]  = _G._TweakHubccPingLagger,
+        ["panel:speedBypass"] = _G._TweakHubccSpeedBypass,
     }
     for tag, st in pairs(panelStates) do
         if tag ~= selfKey and type(st) == "table" and st.key == kc.Name then
@@ -1628,8 +1606,8 @@ local function _kbSteal(kc, selfKey)
             stole = true
         end
     end
-    if _G._VioletteccRefreshAllPanelKeys then pcall(_G._VioletteccRefreshAllPanelKeys) end
-    if _G._VynxRefreshDuelLaggerKey then pcall(_G._VynxRefreshDuelLaggerKey) end
+    if _G._TweakHubccRefreshAllPanelKeys then pcall(_G._TweakHubccRefreshAllPanelKeys) end
+    if _G._TweakHubRefreshDuelLaggerKey then pcall(_G._TweakHubRefreshDuelLaggerKey) end
     return stole
 end
 _G._AdaptKeybindSteal = _kbSteal
@@ -1675,7 +1653,7 @@ local function TR(page, order, name, kbKey, enabledKey, defOn, onToggle, noSwitc
         Instance.new("UICorner",bd).CornerRadius = UDim.new(0, noSwitch and 8 or 6)
         kbLbl = Instance.new("TextLabel", bd)
         kbLbl.Size = UDim2.new(1,0,1,0); kbLbl.BackgroundTransparency = 1
-        kbLbl.Text = (Keybinds[kbKey] and Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._VioletteccKeyName(Keybinds[kbKey]) or "None"
+        kbLbl.Text = (Keybinds[kbKey] and Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._TweakHubccKeyName(Keybinds[kbKey]) or "None"
         _bdRef = bd
         if noSwitch then bd.BackgroundTransparency = defOn and 0 or 0.65 end
         kbLbl.TextColor3 = WHITE; kbLbl.Font = Enum.Font.GothamBold
@@ -1689,7 +1667,7 @@ local function TR(page, order, name, kbKey, enabledKey, defOn, onToggle, noSwitc
 
     local function startKB()
         if not kbKey or not kbLbl then return end
-        waitingForKey = kbKey; kbLbl.Text = "..."; _G._VioletteccBeginKeyCapture()
+        waitingForKey = kbKey; kbLbl.Text = "..."; _G._TweakHubccBeginKeyCapture()
         local conn; conn = UserInputService.InputBegan:Connect(function(i, g)
             if waitingForKey ~= kbKey then conn:Disconnect(); return end
 
@@ -1697,19 +1675,19 @@ local function TR(page, order, name, kbKey, enabledKey, defOn, onToggle, noSwitc
                and true
                and not _isGamepadInput(i) then return end
             local kc = i.KeyCode
-            if kc == Enum.KeyCode.Escape then kbLbl.Text = (Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._VioletteccKeyName(Keybinds[kbKey]) or "None"; waitingForKey = nil; _G._VioletteccEndKeyCapture(); conn:Disconnect(); return end
+            if kc == Enum.KeyCode.Escape then kbLbl.Text = (Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._TweakHubccKeyName(Keybinds[kbKey]) or "None"; waitingForKey = nil; _G._TweakHubccEndKeyCapture(); conn:Disconnect(); return end
             if kc == Enum.KeyCode.Backspace then
                 Keybinds[kbKey] = Enum.KeyCode.Unknown; kbLbl.Text = "None"
-                waitingForKey = nil; _G._VioletteccEndKeyCapture(); conn:Disconnect()
+                waitingForKey = nil; _G._TweakHubccEndKeyCapture(); conn:Disconnect()
                 if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
                 if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
                 return
             end
             if kc == Enum.KeyCode.Unknown then return end
             _kbSteal(kc, kbKey)
-            Keybinds[kbKey] = kc; kbLbl.Text = _G._VioletteccKeyName(kc)
-            if _G._VynxRefreshAPKeys then pcall(_G._VynxRefreshAPKeys) end
-            waitingForKey = nil; _G._VioletteccEndKeyCapture(); conn:Disconnect()
+            Keybinds[kbKey] = kc; kbLbl.Text = _G._TweakHubccKeyName(kc)
+            if _G._TweakHubRefreshAPKeys then pcall(_G._TweakHubRefreshAPKeys) end
+            waitingForKey = nil; _G._TweakHubccEndKeyCapture(); conn:Disconnect()
 
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow        then pcall(_G.KRIXSaveNow) end
@@ -1777,7 +1755,7 @@ local function KR(page, order, name, kbKey, width)
     local kbLbl = Instance.new("TextLabel", bd)
     kbLbl.Size = UDim2.new(1, 0, 1, 0)
     kbLbl.BackgroundTransparency = 1
-    kbLbl.Text = (Keybinds[kbKey] and Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._VioletteccKeyName(Keybinds[kbKey]) or "None"
+    kbLbl.Text = (Keybinds[kbKey] and Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._TweakHubccKeyName(Keybinds[kbKey]) or "None"
     kbLbl.TextColor3 = WHITE
     kbLbl.Font = Enum.Font.GothamBold
     kbLbl.TextSize = getMobileOptimized(11, 10)
@@ -1788,7 +1766,7 @@ local function KR(page, order, name, kbKey, width)
     KB[kbKey] = kbLbl
 
     local function startKB()
-        waitingForKey = kbKey; kbLbl.Text = "..."; _G._VioletteccBeginKeyCapture()
+        waitingForKey = kbKey; kbLbl.Text = "..."; _G._TweakHubccBeginKeyCapture()
         local conn; conn = UserInputService.InputBegan:Connect(function(i, g)
             if waitingForKey ~= kbKey then conn:Disconnect(); return end
             if i.UserInputType ~= Enum.UserInputType.Keyboard
@@ -1796,22 +1774,22 @@ local function KR(page, order, name, kbKey, width)
                and not _isGamepadInput(i) then return end
             local kc = i.KeyCode
             if kc == Enum.KeyCode.Escape then
-                kbLbl.Text = (Keybinds[kbKey] and Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._VioletteccKeyName(Keybinds[kbKey]) or "None"
-                waitingForKey = nil; _G._VioletteccEndKeyCapture(); conn:Disconnect(); return
+                kbLbl.Text = (Keybinds[kbKey] and Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._TweakHubccKeyName(Keybinds[kbKey]) or "None"
+                waitingForKey = nil; _G._TweakHubccEndKeyCapture(); conn:Disconnect(); return
             end
             if kc == Enum.KeyCode.Backspace then
                 Keybinds[kbKey] = Enum.KeyCode.Unknown; kbLbl.Text = "None"
-                waitingForKey = nil; _G._VioletteccEndKeyCapture(); conn:Disconnect()
-                if _G._VynxRefreshAPKeys then pcall(_G._VynxRefreshAPKeys) end
+                waitingForKey = nil; _G._TweakHubccEndKeyCapture(); conn:Disconnect()
+                if _G._TweakHubRefreshAPKeys then pcall(_G._TweakHubRefreshAPKeys) end
                 if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
                 if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
                 return
             end
             if kc == Enum.KeyCode.Unknown then return end
             _kbSteal(kc, kbKey)
-            Keybinds[kbKey] = kc; kbLbl.Text = _G._VioletteccKeyName(kc)
-            if _G._VynxRefreshAPKeys then pcall(_G._VynxRefreshAPKeys) end
-            waitingForKey = nil; _G._VioletteccEndKeyCapture(); conn:Disconnect()
+            Keybinds[kbKey] = kc; kbLbl.Text = _G._TweakHubccKeyName(kc)
+            if _G._TweakHubRefreshAPKeys then pcall(_G._TweakHubRefreshAPKeys) end
+            waitingForKey = nil; _G._TweakHubccEndKeyCapture(); conn:Disconnect()
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end)
@@ -1962,12 +1940,12 @@ end
 local function applyLaggerSpeedPreset(on)
     Spd.Lagger()
 end
-_G._VynxApplyLaggerSpeed = applyLaggerSpeedPreset
+_G._TweakHubApplyLaggerSpeed = applyLaggerSpeedPreset
 
 local function applyNormalSpeedPreset(on)
     Spd.Normal()
 end
-_G._VynxApplyNormalSpeed = applyNormalSpeedPreset
+_G._TweakHubApplyNormalSpeed = applyNormalSpeedPreset
 
 local function makePresetCard(parent, order, title, subtitle, kbKey, getNorm, setNorm, getCarry, setCarry, isActive, onToggle)
     local f = Instance.new("Frame", parent)
@@ -2093,7 +2071,7 @@ local function makePresetCard(parent, order, title, subtitle, kbKey, getNorm, se
     local kbLbl = Instance.new("TextLabel", kbWrap)
     kbLbl.Size = UDim2.new(1, 0, 1, 0)
     kbLbl.BackgroundTransparency = 1
-    kbLbl.Text = (Keybinds[kbKey] and Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._VioletteccKeyName(Keybinds[kbKey]) or "None"
+    kbLbl.Text = (Keybinds[kbKey] and Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._TweakHubccKeyName(Keybinds[kbKey]) or "None"
     kbLbl.TextColor3 = WHITE
     kbLbl.Font = Enum.Font.GothamBold
     kbLbl.TextSize = 12
@@ -2112,7 +2090,7 @@ local function makePresetCard(parent, order, title, subtitle, kbKey, getNorm, se
     kbClick.AutoButtonColor = false
 
     local function startKB()
-        waitingForKey = kbKey; _G._VioletteccBeginKeyCapture()
+        waitingForKey = kbKey; _G._TweakHubccBeginKeyCapture()
         kbLbl.Text = "..."
 
         local conn; conn = UserInputService.InputBegan:Connect(function(i)
@@ -2123,15 +2101,15 @@ local function makePresetCard(parent, order, title, subtitle, kbKey, getNorm, se
                and not _isGamepadInput(i) then return end
             local kc = i.KeyCode
             if kc == Enum.KeyCode.Escape then
-                kbLbl.Text = (Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._VioletteccKeyName(Keybinds[kbKey]) or "None"
-                waitingForKey = nil; _G._VioletteccEndKeyCapture()
+                kbLbl.Text = (Keybinds[kbKey] ~= Enum.KeyCode.Unknown) and _G._TweakHubccKeyName(Keybinds[kbKey]) or "None"
+                waitingForKey = nil; _G._TweakHubccEndKeyCapture()
                 conn:Disconnect()
                 return
             end
             if kc == Enum.KeyCode.Backspace then
                 Keybinds[kbKey] = Enum.KeyCode.Unknown; kbLbl.Text = "None"
-                waitingForKey = nil; _G._VioletteccEndKeyCapture(); conn:Disconnect()
-                if _G._VynxRefreshAPKeys then pcall(_G._VynxRefreshAPKeys) end
+                waitingForKey = nil; _G._TweakHubccEndKeyCapture(); conn:Disconnect()
+                if _G._TweakHubRefreshAPKeys then pcall(_G._TweakHubRefreshAPKeys) end
                 if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
                 if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
                 if saveConfig then pcall(saveConfig) end
@@ -2140,9 +2118,9 @@ local function makePresetCard(parent, order, title, subtitle, kbKey, getNorm, se
             if kc == Enum.KeyCode.Unknown then return end
             _kbSteal(kc, kbKey)
             Keybinds[kbKey] = kc
-            kbLbl.Text = _G._VioletteccKeyName(kc)
-            if _G._VynxRefreshAPKeys then pcall(_G._VynxRefreshAPKeys) end
-            waitingForKey = nil; _G._VioletteccEndKeyCapture()
+            kbLbl.Text = _G._TweakHubccKeyName(kc)
+            if _G._TweakHubRefreshAPKeys then pcall(_G._TweakHubRefreshAPKeys) end
+            waitingForKey = nil; _G._TweakHubccEndKeyCapture()
             conn:Disconnect()
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow        then pcall(_G.KRIXSaveNow) end
@@ -2230,12 +2208,12 @@ Spd.Refresh = function()
                  or "Normal"
         modeSR.Text = Spd.carry and (fam .. " Carry") or fam
     end
-    if _G._VioletteccSyncMobileSpeedBtns then pcall(_G._VioletteccSyncMobileSpeedBtns) end
+    if _G._TweakHubccSyncMobileSpeedBtns then pcall(_G._TweakHubccSyncMobileSpeedBtns) end
 end
-_G._VioletteccRefreshSpeedModes = Spd.Refresh
-_G._VynxRefreshSpeedModes  = Spd.Refresh
+_G._TweakHubccRefreshSpeedModes = Spd.Refresh
+_G._TweakHubRefreshSpeedModes  = Spd.Refresh
 
-_G._VynxRefreshSpeedInputs = function()
+_G._TweakHubRefreshSpeedInputs = function()
     local function _fmt(v)
         if type(v) ~= "number" then return "" end
         return (v == math.floor(v)) and tostring(math.floor(v)) or string.format("%.1f", v)
@@ -2248,7 +2226,7 @@ end
 
 Spd.Refresh()
 
-_G._VynxSpeedMethod = "V2"
+_G._TweakHubSpeedMethod = "V2"
 do
     local r = makeModeRow(pSpeed, 9, "Speed Change Method")
     r.Visible = false
@@ -2265,7 +2243,7 @@ do
     end
     local function refreshSM()
         for k, b in pairs(btns) do
-            local on = (k == _G._VynxSpeedMethod)
+            local on = (k == _G._TweakHubSpeedMethod)
             TweenService:Create(b, TweenInfo.new(0.15), {
                 BackgroundColor3 = on and ACC or Color3.fromRGB(30, 30, 30),
                 TextColor3 = on and Color3.fromRGB(0, 0, 0) or Color3.fromRGB(165, 165, 170),
@@ -2287,34 +2265,34 @@ do
         Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
         btns[v] = b
         b.MouseButton1Click:Connect(function()
-            _G._VynxSpeedMethod = v
+            _G._TweakHubSpeedMethod = v
             Spd.Refresh()
             refreshSM()
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end)
     end
-    _G._VynxRefreshSpeedMethod = refreshSM
+    _G._TweakHubRefreshSpeedMethod = refreshSM
     refreshSM()
 end
 VisualSetters.NormalSpeed = normalSpeedV
 
 do
-if _G._VynxAutoSpeedMode == "On Carry" then _G._VynxAutoSpeedMode = "On Pick Up" end
-_G._VynxAutoSpeedMode = _G._VynxAutoSpeedMode or "On Pick Up"
-_G._VynxAutoSpeedOn = _G._VynxAutoSpeedOn or false
-local sAutoSpd, _autoSpdRow = TR(pSpeed, 16, "Auto Carry", "", nil, _G._VynxAutoSpeedOn, function(on)
-    _G._VynxAutoSpeedOn = on
+if _G._TweakHubAutoSpeedMode == "On Carry" then _G._TweakHubAutoSpeedMode = "On Pick Up" end
+_G._TweakHubAutoSpeedMode = _G._TweakHubAutoSpeedMode or "On Pick Up"
+_G._TweakHubAutoSpeedOn = _G._TweakHubAutoSpeedOn or false
+local sAutoSpd, _autoSpdRow = TR(pSpeed, 16, "Auto Carry", "", nil, _G._TweakHubAutoSpeedOn, function(on)
+    _G._TweakHubAutoSpeedOn = on
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.AutoSpeed = sAutoSpd
-_G._VynxRefreshAutoSpeedMode = makeDropdown(_autoSpdRow, {"On Pick Up", "Soft Steal"},
+_G._TweakHubRefreshAutoSpeedMode = makeDropdown(_autoSpdRow, {"On Pick Up", "Soft Steal"},
     function()
-        if _G._VynxAutoSpeedMode == "On Carry" then _G._VynxAutoSpeedMode = "On Pick Up" end
-        return _G._VynxAutoSpeedMode or "On Pick Up"
+        if _G._TweakHubAutoSpeedMode == "On Carry" then _G._TweakHubAutoSpeedMode = "On Pick Up" end
+        return _G._TweakHubAutoSpeedMode or "On Pick Up"
     end,
     function(v)
-        _G._VynxAutoSpeedMode = v
+        _G._TweakHubAutoSpeedMode = v
         if _G.KRIXSaveNow then _G.KRIXSaveNow() end
     end, nil, SW_W + 20, "Auto Carry")
 end
@@ -2334,28 +2312,28 @@ batClk = function(on)
     if applied == on then return end
     applied = on
     autoBatToggled = on
-    _G._VezyBatAimbotOn = on
+    _G._TweakHubBatAimbotOn = on
     if on then
         -- Pause Auto TP Down while bat aimbot is active; restore on disable
-        _G._VioletteccAutoTPSavedForAimbot = (_G._VynxAutoTPDownEnabled == true)
-        if _G._VynxAutoTPDownEnabled == true then
-            _G._VynxAutoTPDownEnabled = false
+        _G._TweakHubccAutoTPSavedForAimbot = (_G._TweakHubAutoTPDownEnabled == true)
+        if _G._TweakHubAutoTPDownEnabled == true then
+            _G._TweakHubAutoTPDownEnabled = false
             if VisualSetters.AutoTPDown then pcall(VisualSetters.AutoTPDown, false) end
         end
 
-        if _G.VezyStartBatAimbotDispatch then
-            _G.VezyStartBatAimbotDispatch()
+        if _G.TweakHubStartBatAimbotDispatch then
+            _G.TweakHubStartBatAimbotDispatch()
         else
-            _G.VezyStartBatAimbot()
+            _G.TweakHubStartBatAimbot()
         end
 
     else
-        _G.VezyStopBatAimbot()
-        if _G._VioletteccAutoTPSavedForAimbot == true then
-            _G._VynxAutoTPDownEnabled = true
+        _G.TweakHubStopBatAimbot()
+        if _G._TweakHubccAutoTPSavedForAimbot == true then
+            _G._TweakHubAutoTPDownEnabled = true
             if VisualSetters.AutoTPDown then pcall(VisualSetters.AutoTPDown, true) end
         end
-        _G._VioletteccAutoTPSavedForAimbot = nil
+        _G._TweakHubccAutoTPSavedForAimbot = nil
     end
 end
 end
@@ -2421,41 +2399,41 @@ do
         return input
     end
 
-    _G._VezyAimbotSpeedInputRef = makeAimSpeedRow(24, "Aimbot Normal Speed",
-        function() return _G._VezyBatAimbotSpeed or 58 end,
-        function(v) _G._VezyBatAimbotSpeed = v end)
+    _G._TweakHubAimbotSpeedInputRef = makeAimSpeedRow(24, "Aimbot Normal Speed",
+        function() return _G._TweakHubBatAimbotSpeed or 58 end,
+        function(v) _G._TweakHubBatAimbotSpeed = v end)
 
-    _G._VezyAimbotSpeedLaggerInputRef = makeAimSpeedRow(26, "Aimbot Lagger Speed",
-        function() return _G._VezyBatAimbotSpeedLagger or 40 end,
-        function(v) _G._VezyBatAimbotSpeedLagger = v end)
+    _G._TweakHubAimbotSpeedLaggerInputRef = makeAimSpeedRow(26, "Aimbot Lagger Speed",
+        function() return _G._TweakHubBatAimbotSpeedLagger or 40 end,
+        function(v) _G._TweakHubBatAimbotSpeedLagger = v end)
 
-    _G._VynxRefreshAimbotSpeedInputs = function()
-        if _G._VezyAimbotSpeedInputRef then
+    _G._TweakHubRefreshAimbotSpeedInputs = function()
+        if _G._TweakHubAimbotSpeedInputRef then
             pcall(function()
-                _G._VezyAimbotSpeedInputRef.Text = tostring(_G._VezyBatAimbotSpeed or 58)
+                _G._TweakHubAimbotSpeedInputRef.Text = tostring(_G._TweakHubBatAimbotSpeed or 58)
             end)
         end
-        if _G._VezyAimbotSpeedLaggerInputRef then
+        if _G._TweakHubAimbotSpeedLaggerInputRef then
             pcall(function()
-                _G._VezyAimbotSpeedLaggerInputRef.Text = tostring(_G._VezyBatAimbotSpeedLagger or 40)
+                _G._TweakHubAimbotSpeedLaggerInputRef.Text = tostring(_G._TweakHubBatAimbotSpeedLagger or 40)
             end)
         end
     end
 
-    if _G._VioletteccAimbotAutoSwing == nil then _G._VioletteccAimbotAutoSwing = true end
+    if _G._TweakHubccAimbotAutoSwing == nil then _G._TweakHubccAimbotAutoSwing = true end
     local sAimSwing, _aimSwingRow = TR(pMovement, 29, "Auto Swing", "", nil,
-        _G._VioletteccAimbotAutoSwing == true, function(on)
-            _G._VioletteccAimbotAutoSwing = on and true or false
+        _G._TweakHubccAimbotAutoSwing == true, function(on)
+            _G._TweakHubccAimbotAutoSwing = on and true or false
             if _G.KRIXSaveNow then _G.KRIXSaveNow() end
         end)
     VisualSetters.AimbotAutoSwing = sAimSwing
     _aimSwingRow.Visible = false
     table.insert(_aimRows, _aimSwingRow)
 
-    if _G._VioletteccAutoMedusa == nil then _G._VioletteccAutoMedusa = true end
+    if _G._TweakHubccAutoMedusa == nil then _G._TweakHubccAutoMedusa = true end
     local sAimMedusa, _aimMedusaRow = TR(pMovement, 28, "Auto Medusa", "", nil,
-        _G._VioletteccAutoMedusa ~= false, function(on)
-            _G._VioletteccAutoMedusa = on and true or false
+        _G._TweakHubccAutoMedusa ~= false, function(on)
+            _G._TweakHubccAutoMedusa = on and true or false
             if _G.KRIXSaveNow then _G.KRIXSaveNow() end
         end)
     VisualSetters.AimbotAutoMedusa = sAimMedusa
@@ -2466,9 +2444,9 @@ end
 
 _tpRows = {}
 _tpPanels = {}
-_G._VynxRemoveCamShake = _G._VynxRemoveCamShake or false
-sCamShake, _camShakeRow = TR(pMovement, 38, "Remove Camera Shake", "", nil, _G._VynxRemoveCamShake, function(on)
-    _G._VynxRemoveCamShake = on
+_G._TweakHubRemoveCamShake = _G._TweakHubRemoveCamShake or false
+sCamShake, _camShakeRow = TR(pMovement, 38, "Remove Camera Shake", "", nil, _G._TweakHubRemoveCamShake, function(on)
+    _G._TweakHubRemoveCamShake = on
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.RemoveCamShake = sCamShake
@@ -2511,16 +2489,16 @@ end
 
 sAS, _asRow = TR(pMovement, 36, "Auto Swing", "", nil, false, function(on)
     autoSwingEnabled = on
-    _G._VezyAutoSwingEnabled = on
+    _G._TweakHubAutoSwingEnabled = on
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.AutoSwing = sAS
 _asRow.Visible = false
 table.insert(_tpRows, _asRow)
 
-_G._VynxMirrorTPDown = _G._VynxMirrorTPDown or false
-sMTP, _mtpRow = TR(pMovement, 30, "Mirror TP Down", "", nil, _G._VynxMirrorTPDown, function(on)
-    _G._VynxMirrorTPDown = on
+_G._TweakHubMirrorTPDown = _G._TweakHubMirrorTPDown or false
+sMTP, _mtpRow = TR(pMovement, 30, "Mirror TP Down", "", nil, _G._TweakHubMirrorTPDown, function(on)
+    _G._TweakHubMirrorTPDown = on
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.MirrorTPDown = sMTP
@@ -2533,38 +2511,38 @@ sMV = TR(pMovement, 56, "Medusa Counter", "", nil, false, function(on)
 end); VisualSetters.MedusaCounter = sMV
 sBC = TR(pMovement, 57, "Bat Counter", "", nil, false, function(on)
 
-    _G._VezyBatCounterOn = on
-    if on then _G.VezyStartBatCounter() else _G.VezyStopBatCounter() end
+    _G._TweakHubBatCounterOn = on
+    if on then _G.TweakHubStartBatCounter() else _G.TweakHubStopBatCounter() end
 
     if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
     if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
 end); VisualSetters.BatCounter = sBC
 
-_G._VynxBodyLockOn = _G._VynxBodyLockOn or false
-_G._VynxBodyLockRange = tonumber(_G._VynxBodyLockRange) or 15
-sBL, _blRow = TR(pMovement, 58, "Body Lock", "", nil, _G._VynxBodyLockOn, function(on)
-    _G._VynxBodyLockOn = on
+_G._TweakHubBodyLockOn = _G._TweakHubBodyLockOn or false
+_G._TweakHubBodyLockRange = tonumber(_G._TweakHubBodyLockRange) or 15
+sBL, _blRow = TR(pMovement, 58, "Body Lock", "", nil, _G._TweakHubBodyLockOn, function(on)
+    _G._TweakHubBodyLockOn = on
     if on then
-        if _G._VioletteccStartBodyLock then _G._VioletteccStartBodyLock() end
+        if _G._TweakHubccStartBodyLock then _G._TweakHubccStartBodyLock() end
     else
-        if _G._VioletteccStopBodyLock then _G._VioletteccStopBodyLock() end
+        if _G._TweakHubccStopBodyLock then _G._TweakHubccStopBodyLock() end
     end
     if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
 end); VisualSetters.BodyLock = sBL
 
-_blRangeBox, _blRangeRow = NR(pMovement, 59, "Lock Range", _G._VynxBodyLockRange, function(txt, b)
+_blRangeBox, _blRangeRow = NR(pMovement, 59, "Lock Range", _G._TweakHubBodyLockRange, function(txt, b)
     local n = tonumber(txt)
     if n and n > 0 then
         n = math.clamp(math.floor(n * 10 + 0.5) / 10, 1, 9999)
-        _G._VynxBodyLockRange = n
+        _G._TweakHubBodyLockRange = n
         b.Text = tostring(n)
     else
-        b.Text = tostring(_G._VynxBodyLockRange or 15)
+        b.Text = tostring(_G._TweakHubBodyLockRange or 15)
     end
 end)
 _blRangeRow.Visible = false
-_G._VynxRefreshBodyLockRange = function()
-    if _blRangeBox then _blRangeBox.Text = tostring(_G._VynxBodyLockRange or 15) end
+_G._TweakHubRefreshBodyLockRange = function()
+    if _blRangeBox then _blRangeBox.Text = tostring(_G._TweakHubBodyLockRange or 15) end
 end
 do
     local BS, H = 32, 22
@@ -2601,10 +2579,10 @@ end
 
 local LP = LocalPlayer
 -- ══ Spin Bot (ported from Glass Duels Hub) ══
-_G._VioletteccSpinBotOn     = _G._VioletteccSpinBotOn == true
-_G._VioletteccSpinBotSpeed  = tonumber(_G._VioletteccSpinBotSpeed)  or 360   -- deg/sec
-_G._VioletteccSpinBotRadius = tonumber(_G._VioletteccSpinBotRadius) or 0     -- studs, 0 = spin in place
-_G._VioletteccSpinBotAutoOnSteal = _G._VioletteccSpinBotAutoOnSteal == true
+_G._TweakHubccSpinBotOn     = _G._TweakHubccSpinBotOn == true
+_G._TweakHubccSpinBotSpeed  = tonumber(_G._TweakHubccSpinBotSpeed)  or 360   -- deg/sec
+_G._TweakHubccSpinBotRadius = tonumber(_G._TweakHubccSpinBotRadius) or 0     -- studs, 0 = spin in place
+_G._TweakHubccSpinBotAutoOnSteal = _G._TweakHubccSpinBotAutoOnSteal == true
 do
     local SPIN = { angle = 0, center = nil, conn = nil, prevAutoRotate = nil }
 
@@ -2636,13 +2614,13 @@ do
         end
         SPIN.conn = RunService.RenderStepped:Connect(function(dt)
             if hubStale() then stopLoop(); return end
-            if _G._VioletteccSpinBotOn ~= true then return end
+            if _G._TweakHubccSpinBotOn ~= true then return end
             local c = LP.Character
             local root = c and c:FindFirstChild("HumanoidRootPart")
             local hum  = c and c:FindFirstChildOfClass("Humanoid")
             if not root or not hum or hum.Health <= 0 then return end
             pcall(function() hum.AutoRotate = false end)
-            local spd = math.clamp(tonumber(_G._VioletteccSpinBotSpeed) or 360, 0, 2000)
+            local spd = math.clamp(tonumber(_G._TweakHubccSpinBotSpeed) or 360, 0, 2000)
             local rad = 0  -- radius option removed: always spin in place
             SPIN.angle = SPIN.angle + math.rad(spd) * dt
             if not SPIN.center then SPIN.center = root.Position end
@@ -2695,7 +2673,7 @@ do
         if VisualSetters.SpinBot then
             pcall(VisualSetters.SpinBot, on)   -- updates the switch and runs its toggle callback
         end
-        _G._VioletteccSpinBotOn = on and true or false
+        _G._TweakHubccSpinBotOn = on and true or false
         if on then startLoop() else stopLoop() end
     end
 
@@ -2703,7 +2681,7 @@ do
         local wasHolding, autoWasOn = false, false
         while not hubStale() do
             task.wait(0.08)
-            if _G._VioletteccSpinBotAutoOnSteal ~= true then
+            if _G._TweakHubccSpinBotAutoOnSteal ~= true then
                 wasHolding = false
                 autoWasOn = false
             else
@@ -2711,7 +2689,7 @@ do
                 local stop = isRoundCountdown()
                 if holding and not stop and not wasHolding then
                     wasHolding = true
-                    if _G._VioletteccSpinBotOn ~= true then
+                    if _G._TweakHubccSpinBotOn ~= true then
                         autoWasOn = true
                         setSpin(true)
                     else
@@ -2730,44 +2708,44 @@ do
 
     local charConn = LP.CharacterAdded:Connect(function()
         SPIN.center = nil
-        if _G._VioletteccSpinBotOn == true then
+        if _G._TweakHubccSpinBotOn == true then
             task.defer(function()
                 task.wait(0.3)
-                if _G._VioletteccSpinBotOn == true and not hubStale() then
+                if _G._TweakHubccSpinBotOn == true and not hubStale() then
                     stopLoop(); startLoop()
                 end
             end)
         end
     end)
 
-    _G._VioletteccStartSpinBot = startLoop
-    _G._VioletteccStopSpinBot  = stopLoop
-    _G._VioletteccSpinBotRuntime = {
+    _G._TweakHubccStartSpinBot = startLoop
+    _G._TweakHubccStopSpinBot  = stopLoop
+    _G._TweakHubccSpinBotRuntime = {
         Destroy = function()
-            _G._VioletteccSpinBotOn = false
+            _G._TweakHubccSpinBotOn = false
             pcall(function() charConn:Disconnect() end)
             stopLoop()
         end,
     }
-    _G._VioletteccSpinBotResetCenter = function()
+    _G._TweakHubccSpinBotResetCenter = function()
         local r = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
         if r then SPIN.center = r.Position end
     end
 end
 
 do
-    local sSpin = TR(pMovement, 70, "Spin Bot", "", nil, _G._VioletteccSpinBotOn, function(on)
-        _G._VioletteccSpinBotOn = on and true or false
+    local sSpin = TR(pMovement, 70, "Spin Bot", "", nil, _G._TweakHubccSpinBotOn, function(on)
+        _G._TweakHubccSpinBotOn = on and true or false
         if on then
-            if _G._VioletteccStartSpinBot then _G._VioletteccStartSpinBot() end
+            if _G._TweakHubccStartSpinBot then _G._TweakHubccStartSpinBot() end
         else
-            if _G._VioletteccStopSpinBot then _G._VioletteccStopSpinBot() end
+            if _G._TweakHubccStopSpinBot then _G._TweakHubccStopSpinBot() end
         end
         -- Anti Die follows Spin Bot (on with it, off with it)
         if VisualSetters.AntiDie then
             pcall(VisualSetters.AntiDie, on and true or false)
         else
-            _G._VynxAntiDie = on and true or false
+            _G._TweakHubAntiDie = on and true or false
         end
         if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
     end)
@@ -2775,43 +2753,43 @@ do
 end
 
 do
-    local sSpinAuto = TR(pMovement, 71, "Auto Spin on Steal", "", nil, _G._VioletteccSpinBotAutoOnSteal, function(on)
-        _G._VioletteccSpinBotAutoOnSteal = on and true or false
+    local sSpinAuto = TR(pMovement, 71, "Auto Spin on Steal", "", nil, _G._TweakHubccSpinBotAutoOnSteal, function(on)
+        _G._TweakHubccSpinBotAutoOnSteal = on and true or false
         if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
     end)
     VisualSetters.SpinBotAuto = sSpinAuto
 end
 
-_G._VioletteccSpinBotSpeedBox = NR(pMovement, 72, "Spin Speed (deg/s)", _G._VioletteccSpinBotSpeed, function(txt, b)
+_G._TweakHubccSpinBotSpeedBox = NR(pMovement, 72, "Spin Speed (deg/s)", _G._TweakHubccSpinBotSpeed, function(txt, b)
     local n = tonumber(txt)
     if n and n >= 0 and n <= 2000 then
-        _G._VioletteccSpinBotSpeed = n
+        _G._TweakHubccSpinBotSpeed = n
         b.Text = tostring(n)
     else
-        b.Text = tostring(_G._VioletteccSpinBotSpeed or 360)
+        b.Text = tostring(_G._TweakHubccSpinBotSpeed or 360)
     end
 end)
-_G._VioletteccRefreshSpinBotBoxes = function()
-    if _G._VioletteccSpinBotSpeedBox  then _G._VioletteccSpinBotSpeedBox.Text  = tostring(_G._VioletteccSpinBotSpeed  or 360) end
-    if _G._VioletteccSpinBotRadiusBox then _G._VioletteccSpinBotRadiusBox.Text = tostring(_G._VioletteccSpinBotRadius or 0) end
+_G._TweakHubccRefreshSpinBotBoxes = function()
+    if _G._TweakHubccSpinBotSpeedBox  then _G._TweakHubccSpinBotSpeedBox.Text  = tostring(_G._TweakHubccSpinBotSpeed  or 360) end
+    if _G._TweakHubccSpinBotRadiusBox then _G._TweakHubccSpinBotRadiusBox.Text = tostring(_G._TweakHubccSpinBotRadius or 0) end
 end
 
-_G._VezyRotateLockOn    = false
-_G._VezyRotateLockRange = 50
-_G._VezyRotateLockConn  = nil
+_G._TweakHubRotateLockOn    = false
+_G._TweakHubRotateLockRange = 50
+_G._TweakHubRotateLockConn  = nil
 
-_G.VezyStartRotateLock = function() end
+_G.TweakHubStartRotateLock = function() end
 
-_G.VezyStopRotateLock = function()
-    if _G._VezyRotateLockConn then
-        _G._VezyRotateLockConn:Disconnect()
-        _G._VezyRotateLockConn = nil
+_G.TweakHubStopRotateLock = function()
+    if _G._TweakHubRotateLockConn then
+        _G._TweakHubRotateLockConn:Disconnect()
+        _G._TweakHubRotateLockConn = nil
     end
 end
 
 sRL = TR(pMovement, 58, "Rotate Lock", "", nil, false, function(on)
-    _G._VezyRotateLockOn = on
-    if on then _G.VezyStartRotateLock() else _G.VezyStopRotateLock() end
+    _G._TweakHubRotateLockOn = on
+    if on then _G.TweakHubStartRotateLock() else _G.TweakHubStopRotateLock() end
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end); VisualSetters.RotateLock = sRL
 
@@ -2869,7 +2847,7 @@ do
     local mTotal = MGAP * (#AM_OPTIONS - 1)
     for _, o in ipairs(AM_OPTIONS) do mTotal = mTotal + o[3] end
     local function aimModeLabel()
-        local m = _G._VezyBatAimbotMode
+        local m = _G._TweakHubBatAimbotMode
         return (m == "old" and "Bypass") or (m == "v3" and "Bypass V2") or "Normal"
     end
     local function refreshAimMode()
@@ -2897,18 +2875,18 @@ do
         Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
         amBtns[v] = b
         b.MouseButton1Click:Connect(function()
-            _G._VezyBatAimbotMode = modeKey
+            _G._TweakHubBatAimbotMode = modeKey
             refreshAimMode()
-            if _G._VezyBatAimbotOn then
-                if _G.VezyStopBatAimbot then pcall(_G.VezyStopBatAimbot) end
+            if _G._TweakHubBatAimbotOn then
+                if _G.TweakHubStopBatAimbot then pcall(_G.TweakHubStopBatAimbot) end
                 task.wait(0.05)
-                if _G.VezyStartBatAimbotDispatch then pcall(_G.VezyStartBatAimbotDispatch) end
+                if _G.TweakHubStartBatAimbotDispatch then pcall(_G.TweakHubStartBatAimbotDispatch) end
             end
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end)
     end
-    _G._VynxRefreshAimbotModeBtns = refreshAimMode
+    _G._TweakHubRefreshAimbotModeBtns = refreshAimMode
     refreshAimMode()
 end
 
@@ -2940,7 +2918,7 @@ do
     rlInput.Position = UDim2.new(1, -82, 0.5, -12)
     rlInput.BackgroundColor3 = BG_DARK
     rlInput.BorderSizePixel = 0
-    rlInput.Text = tostring(_G._VezyRotateLockRange or 50)
+    rlInput.Text = tostring(_G._TweakHubRotateLockRange or 50)
     rlInput.TextColor3 = WHITE
     rlInput.Font = Enum.Font.GothamBold
     rlInput.TextSize = 12
@@ -2952,10 +2930,10 @@ do
     rlInput.FocusLost:Connect(function()
         local n = tonumber(rlInput.Text)
         if n and n > 0 and n <= 500 then
-            _G._VezyRotateLockRange = n
+            _G._TweakHubRotateLockRange = n
             rlInput.Text = tostring(n)
         else
-            rlInput.Text = tostring(_G._VezyRotateLockRange or 50)
+            rlInput.Text = tostring(_G._TweakHubRotateLockRange or 50)
         end
         if _G.KRIXSaveNow then _G.KRIXSaveNow() end
     end)
@@ -2974,33 +2952,33 @@ _G.V7BRSetters = {left=bLV, right=bRV}
 
 sectionHeader(pSteal, "STEAL CONFIGURATION", 31)
 
-_G._VynxStealRadiusNormal = tonumber(_G._VynxStealRadiusNormal) or tonumber(Settings.StealRadius) or 62
-_G._VynxStealRadiusSemi   = tonumber(_G._VynxStealRadiusSemi)   or 8.7
-_G._VynxAutoGrabPause = tonumber(_G._VynxAutoGrabPause) or 75
+_G._TweakHubStealRadiusNormal = tonumber(_G._TweakHubStealRadiusNormal) or tonumber(Settings.StealRadius) or 62
+_G._TweakHubStealRadiusSemi   = tonumber(_G._TweakHubStealRadiusSemi)   or 8.7
+_G._TweakHubAutoGrabPause = tonumber(_G._TweakHubAutoGrabPause) or 75
 
-_G._VynxNormalizeStealMode = function()
-    local mode = tostring(_G._VynxAutoStealMode or "Normal")
+_G._TweakHubNormalizeStealMode = function()
+    local mode = tostring(_G._TweakHubAutoStealMode or "Normal")
     -- Semi removed — always Normal
     if mode == "75" or mode == "80" or mode == "85" or mode == "90" then
-        _G._VynxAutoGrabPause = tonumber(mode)
+        _G._TweakHubAutoGrabPause = tonumber(mode)
     end
     mode = "Normal"
-    _G._VynxAutoStealMode = mode
-    local pause = tonumber(_G._VynxAutoGrabPause) or 75
+    _G._TweakHubAutoStealMode = mode
+    local pause = tonumber(_G._TweakHubAutoGrabPause) or 75
     pause = math.clamp(math.floor(pause + 0.5), 73, 90)
-    _G._VynxAutoGrabPause = pause
+    _G._TweakHubAutoGrabPause = pause
     return mode
 end
-_G._VynxNormalizeStealMode()
+_G._TweakHubNormalizeStealMode()
 
 local function _curStealMode()
     return "Normal"
 end
 local function _curStealRadius()
-    return _G._VynxStealRadiusNormal or tonumber(Settings.StealRadius) or 62
+    return _G._TweakHubStealRadiusNormal or tonumber(Settings.StealRadius) or 62
 end
 local function _applyStealRadius(n)
-    _G._VynxStealRadiusNormal = n
+    _G._TweakHubStealRadiusNormal = n
     Settings.StealRadius = n; Values.STEAL_RADIUS = n
     if _G.CandyNormalAutoStealSetRadius then pcall(_G.CandyNormalAutoStealSetRadius, n) end
 end
@@ -3013,25 +2991,25 @@ RadiusInput = NR(pSteal, 34, "Radius", _curStealRadius(), function(v,b)
         if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
     else b.Text = tostring(_curStealRadius()) end
 end)
-_G._VynxStealDelayRadius = tonumber(_G._VynxStealDelayRadius) or 9
+_G._TweakHubStealDelayRadius = tonumber(_G._TweakHubStealDelayRadius) or 9
 -- Delay Radius: Auto Steal pauses at the Grab Pause %; while you are inside this
 -- many studs of the brainrot it continues on to 100%.
-_G._VynxDelayRadiusBox = NR(pSteal, 35, "Delay Radius", _G._VynxStealDelayRadius, function(v, b)
+_G._TweakHubDelayRadiusBox = NR(pSteal, 35, "Delay Radius", _G._TweakHubStealDelayRadius, function(v, b)
     local n = tonumber(v)
     if n then
         n = math.clamp(n, 0.5, 500); n = math.floor(n * 10 + 0.5) / 10
-        _G._VynxStealDelayRadius = n
+        _G._TweakHubStealDelayRadius = n
         _G.K7NormalSteal = _G.K7NormalSteal or {}
         _G.K7NormalSteal.delayRadius = n
         b.Text = tostring(n)
         if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
     else
-        b.Text = tostring(_G._VynxStealDelayRadius or 9)
+        b.Text = tostring(_G._TweakHubStealDelayRadius or 9)
     end
 end)
-_G._VynxRefreshStealRadius = function()
+_G._TweakHubRefreshStealRadius = function()
     if RadiusInput then RadiusInput.Text = tostring(_curStealRadius()) end
-    if _G._VynxDelayRadiusBox then _G._VynxDelayRadiusBox.Text = tostring(tonumber(_G._VynxStealDelayRadius) or 9) end
+    if _G._TweakHubDelayRadiusBox then _G._TweakHubDelayRadiusBox.Text = tostring(tonumber(_G._TweakHubStealDelayRadius) or 9) end
 end
 Settings.StealDuration = STEAL_DURATION_FIXED
 Values.STEAL_DURATION  = STEAL_DURATION_FIXED
@@ -3042,7 +3020,7 @@ do
     local setV = mkSwitch(f, Enabled.AutoSteal)
     _G._KRIXAutoStealSet = function(on) setV(on) end
     VisualSetters.AutoSteal = function(on) setV(on == true) end
-    _G._VynxRefreshAutoSteal = function() setV(Enabled.AutoSteal == true) end
+    _G._TweakHubRefreshAutoSteal = function() setV(Enabled.AutoSteal == true) end
     local btn = Instance.new("TextButton", f)
     btn.Size = UDim2.new(1,0,1,0); btn.BackgroundTransparency = 1
     btn.Text = ""; btn.ZIndex = 8
@@ -3053,14 +3031,14 @@ do
         if Enabled.AutoSteal then startAutoSteal() else stopAutoSteal() end
         if _G.KRIXSaveNow then _G.KRIXSaveNow() end
     end)
-    _G._VynxNormalizeStealMode()
+    _G._TweakHubNormalizeStealMode()
     -- Steal Mode dropdown removed (Semi disabled; Normal only)
     local _setModeDrop, _modePanel = nil, nil
 
     local function _applyGrabPausePct(raw)
-        local pause = tonumber((tostring(raw or ""):gsub("%%", ""))) or tonumber(_G._VynxAutoGrabPause) or 75
+        local pause = tonumber((tostring(raw or ""):gsub("%%", ""))) or tonumber(_G._TweakHubAutoGrabPause) or 75
         pause = math.clamp(math.floor(pause + 0.5), 73, 90)
-        _G._VynxAutoGrabPause = pause
+        _G._TweakHubAutoGrabPause = pause
         local dur = tonumber(STEAL_DURATION_FIXED) or 1.30
         _G.K7NormalSteal = _G.K7NormalSteal or {}
         _G.K7NormalSteal.stopTime = dur * (pause / 100)
@@ -3075,13 +3053,13 @@ do
     local _pauseCustomTb
     local function _syncPauseCustomBox()
         if _pauseCustomTb then
-            _pauseCustomTb.Text = tostring(tonumber(_G._VynxAutoGrabPause) or 75)
+            _pauseCustomTb.Text = tostring(tonumber(_G._TweakHubAutoGrabPause) or 75)
         end
     end
 
     local _setPauseDrop, _pausePanel = makeDropdown(_pauseRow, {"75%", "80%", "85%"},
         function()
-            local p = tonumber(_G._VynxAutoGrabPause) or 75
+            local p = tonumber(_G._TweakHubAutoGrabPause) or 75
             if p == 75 or p == 80 or p == 85 then return tostring(p) .. "%" end
             return tostring(p) .. "%"
         end,
@@ -3112,7 +3090,7 @@ do
         _pauseCustomTb = Instance.new("TextBox", customBx)
         _pauseCustomTb.Size = UDim2.new(1, 0, 1, 0)
         _pauseCustomTb.BackgroundTransparency = 1
-        _pauseCustomTb.Text = tostring(tonumber(_G._VynxAutoGrabPause) or 75)
+        _pauseCustomTb.Text = tostring(tonumber(_G._TweakHubAutoGrabPause) or 75)
         _pauseCustomTb.TextColor3 = WHITE
         _pauseCustomTb.Font = Enum.Font.GothamBold
         _pauseCustomTb.TextSize = getMobileOptimized(11, 10)
@@ -3146,27 +3124,27 @@ do
         if _pausePanel and not isNormal then _pausePanel.Visible = false end
     end
 
-    _G._VynxRefreshAutoGrabPause = function()
-        _G._VynxNormalizeStealMode()
-        local pause = _applyGrabPausePct(_G._VynxAutoGrabPause)
+    _G._TweakHubRefreshAutoGrabPause = function()
+        _G._TweakHubNormalizeStealMode()
+        local pause = _applyGrabPausePct(_G._TweakHubAutoGrabPause)
         _syncPauseCustomBox()
         if _setPauseDrop then pcall(_setPauseDrop) end
         _syncPauseRow()
     end
 
-    _G._VynxRefreshAutoStealMode = function()
-        _G._VynxNormalizeStealMode()
+    _G._TweakHubRefreshAutoStealMode = function()
+        _G._TweakHubNormalizeStealMode()
         if _setModeDrop then pcall(_setModeDrop) end
-        if _G._VynxRefreshStealRadius then pcall(_G._VynxRefreshStealRadius) end
-        if _G._VynxRefreshAutoGrabPause then pcall(_G._VynxRefreshAutoGrabPause) end
+        if _G._TweakHubRefreshStealRadius then pcall(_G._TweakHubRefreshStealRadius) end
+        if _G._TweakHubRefreshAutoGrabPause then pcall(_G._TweakHubRefreshAutoGrabPause) end
     end
-    _G._VynxRefreshAutoGrabPause()
+    _G._TweakHubRefreshAutoGrabPause()
 end
 
 do
-_G._VynxRagdollSteal = _G._VynxRagdollSteal or false
-local sRagSteal = TR(pSteal, 36, "Ragdoll Steal", "", nil, _G._VynxRagdollSteal, function(on)
-    _G._VynxRagdollSteal = on
+_G._TweakHubRagdollSteal = _G._TweakHubRagdollSteal or false
+local sRagSteal = TR(pSteal, 36, "Ragdoll Steal", "", nil, _G._TweakHubRagdollSteal, function(on)
+    _G._TweakHubRagdollSteal = on
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.RagdollSteal = sRagSteal
@@ -3177,21 +3155,21 @@ sectionHeader(pMovement, "MOVEMENT CONFIGURATION", 1)
 
 _ijSet, _ijRow = TR(pMovement, 10, "Infinite Jump", "", "InfiniteJump", Enabled.InfiniteJump, function(s)
     Enabled.InfiniteJump = s
-    if s then _G.VezyEnableInfJump() else _G.VezyDisableInfJump() end
+    if s then _G.TweakHubEnableInfJump() else _G.TweakHubDisableInfJump() end
 end)
-_G._VezyRefreshJumpModeBtns = makeDropdown(_ijRow, {"Manual", "Hold"},
+_G._TweakHubRefreshJumpModeBtns = makeDropdown(_ijRow, {"Manual", "Hold"},
     function()
-        if _G._VezyJumpMode == "Single" then _G._VezyJumpMode = "Manual" end
-        return _G._VezyJumpMode or "Manual"
+        if _G._TweakHubJumpMode == "Single" then _G._TweakHubJumpMode = "Manual" end
+        return _G._TweakHubJumpMode or "Manual"
     end,
-    function(v) _G._VezyJumpMode = v end, nil, SW_W + 20, "Jump Mode")
+    function(v) _G._TweakHubJumpMode = v end, nil, SW_W + 20, "Jump Mode")
 
 _arSet, _arRow = TR(pMovement, 12, "Anti Ragdoll", "", "AntiRagdoll", Enabled.AntiRagdoll, function(s)
     if s then startAntiRagdoll() else stopAntiRagdoll() end
 end)
-_G._VynxRefreshRagdollMode = function() end -- mode dropdown removed (Hyeju single anti-ragdoll)
+_G._TweakHubRefreshRagdollMode = function() end -- mode dropdown removed (Hyeju single anti-ragdoll)
 
-if _G._VynxAnimPack == "None" or _G._VynxAnimPack == nil then _G._VynxAnimPack = "Off" end
+if _G._TweakHubAnimPack == "None" or _G._TweakHubAnimPack == nil then _G._TweakHubAnimPack = "Off" end
 local ANIM_PACK_NAMES = {
     "Off", "Unwalk", "Try Hard",
     "Adidas Sports", "Adidas Community", "Adidas Aura", "Amazon Unboxed", "Astronaut",
@@ -3199,15 +3177,15 @@ local ANIM_PACK_NAMES = {
     "Levitate", "Mage", "NFL", "Ninja", "No Boundaries", "Pirate", "Robot", "Rthro",
     "Stylish", "Superhero", "Toy", "Vampire", "Werewolf", "Wicked Popular", "Zombie",
 }
-_G._VynxAnimPackList = ANIM_PACK_NAMES
-local _animPackLbl = CR(pMovement, 14, "Anim Pack", _G._VynxAnimPack,
+_G._TweakHubAnimPackList = ANIM_PACK_NAMES
+local _animPackLbl = CR(pMovement, 14, "Anim Pack", _G._TweakHubAnimPack,
    ANIM_PACK_NAMES,
    function(nv)
-       _G._VynxAnimPack = nv
+       _G._TweakHubAnimPack = nv
        if _G._RaVeApplySelectedAnimation then pcall(_G._RaVeApplySelectedAnimation, nv) end
    end)
-_G._VynxRefreshAnimPack = function()
-    if _animPackLbl then _animPackLbl.Text = tostring(_G._VynxAnimPack or "Off"):upper() end
+_G._TweakHubRefreshAnimPack = function()
+    if _animPackLbl then _animPackLbl.Text = tostring(_G._TweakHubAnimPack or "Off"):upper() end
 end
 
 sectionHeader(pMovement, "UTILITIES CONFIGURATION", 40)
@@ -3215,15 +3193,15 @@ sectionHeader(pMovement, "UTILITIES CONFIGURATION", 40)
 
 do
     local r = KR(pMovement, 42, "Drop Brainrot", "DropBrainrot", SW_W)
-    _G._VynxRefreshDropType = makeDropdown(r, {"Stand Drop", "Jump Drop"},
-        function() return _G._VynxDropType or "Jump Drop" end,
+    _G._TweakHubRefreshDropType = makeDropdown(r, {"Stand Drop", "Jump Drop"},
+        function() return _G._TweakHubDropType or "Jump Drop" end,
         function(v)
-            _G._VynxDropType = v
+            _G._TweakHubDropType = v
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end, nil, SW_W + 20, "Drop Type")
 end
 setDropBrainrotVisual = function(_) end
-_G.VynxEmergencyUnlock = function() end
+_G.TweakHubEmergencyUnlock = function() end
 
 KR(pMovement, 44, "TP Down", "TPDown", SW_W + 38)
 VisualSetters.TPDown = function(_) end
@@ -3231,13 +3209,13 @@ VisualSetters.TPDownReset = function() end
 
 KR(pMovement, 45, "Insta Reset", "InstaReset", SW_W)
 
-sAutoTPD, _atpRow = TR(pMovement, 46, "Auto TP Down", "", nil, _G._VynxAutoTPDownEnabled, function(on)
-    _G._VynxAutoTPDownEnabled = on
+sAutoTPD, _atpRow = TR(pMovement, 46, "Auto TP Down", "", nil, _G._TweakHubAutoTPDownEnabled, function(on)
+    _G._TweakHubAutoTPDownEnabled = on
     if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
 end); VisualSetters.AutoTPDown = sAutoTPD
-_atpBox, _atpThRow = NR(pMovement, 47, "Trigger Height", _G._VynxAutoTPDownHeightTrigger or 20, function(txt)
+_atpBox, _atpThRow = NR(pMovement, 47, "Trigger Height", _G._TweakHubAutoTPDownHeightTrigger or 20, function(txt)
     local n = tonumber(txt)
-    if n and n > 0 then _G._VynxAutoTPDownHeightTrigger = n end
+    if n and n > 0 then _G._TweakHubAutoTPDownHeightTrigger = n end
 end)
 _atpThRow.Visible = false
 do
@@ -3274,37 +3252,37 @@ do
 end
 VisualSetters.AutoTPDownY = function(v)
     if _atpBox then _atpBox.Text = tostring(v) end
-    _G._VynxAutoTPDownHeightTrigger = tonumber(v) or _G._VynxAutoTPDownHeightTrigger
+    _G._TweakHubAutoTPDownHeightTrigger = tonumber(v) or _G._TweakHubAutoTPDownHeightTrigger
 end
 
 
 do
 
-_G._VynxAntiDie = _G._VynxAntiDie or false
-local sAntiDie = TR(pMovement, 62, "Anti Die", "", nil, _G._VynxAntiDie, function(on)
-    _G._VynxAntiDie = on
+_G._TweakHubAntiDie = _G._TweakHubAntiDie or false
+local sAntiDie = TR(pMovement, 62, "Anti Die", "", nil, _G._TweakHubAntiDie, function(on)
+    _G._TweakHubAntiDie = on
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.AntiDie = sAntiDie
 
-_G._VynxAntiFling = _G._VynxAntiFling or false
-local sAntiFling = TR(pMovement, 64, "Anti Fling", "", nil, _G._VynxAntiFling, function(on)
-    _G._VynxAntiFling = on
+_G._TweakHubAntiFling = _G._TweakHubAntiFling or false
+local sAntiFling = TR(pMovement, 64, "Anti Fling", "", nil, _G._TweakHubAntiFling, function(on)
+    _G._TweakHubAntiFling = on
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.AntiFling = sAntiFling
 
-_G._VynxSafeMode = _G._VynxSafeMode or false
-local sSafeMode = TR(pMovement, 66, "Safe Mode", "", nil, _G._VynxSafeMode, function(on)
-    _G._VynxSafeMode = on
+_G._TweakHubSafeMode = _G._TweakHubSafeMode or false
+local sSafeMode = TR(pMovement, 66, "Safe Mode", "", nil, _G._TweakHubSafeMode, function(on)
+    _G._TweakHubSafeMode = on
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.SafeMode = sSafeMode
 
-_G._VynxKickWarning = _G._VynxKickWarning or false
-local sKickWarning = TR(pMovement, 67, "Kick Warning", "", nil, _G._VynxKickWarning, function(on)
-    _G._VynxKickWarning = on == true
-    if _G._VioletteccKickWarningSet then pcall(_G._VioletteccKickWarningSet, _G._VynxKickWarning) end
+_G._TweakHubKickWarning = _G._TweakHubKickWarning or false
+local sKickWarning = TR(pMovement, 67, "Kick Warning", "", nil, _G._TweakHubKickWarning, function(on)
+    _G._TweakHubKickWarning = on == true
+    if _G._TweakHubccKickWarningSet then pcall(_G._TweakHubccKickWarningSet, _G._TweakHubKickWarning) end
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.KickWarning = sKickWarning
@@ -3325,38 +3303,38 @@ local BG_OPTIONS = {
 }
 
 local BG_ACCENTS = {
-    off  = Color3.fromRGB(175, 95, 255),
-    bg1  = Color3.fromRGB(175, 95, 255),
-    bg2  = Color3.fromRGB(175, 95, 255),
-    bg3  = Color3.fromRGB(175, 95, 255),
-    bg4  = Color3.fromRGB(175, 95, 255),
-    bg5  = Color3.fromRGB(175, 95, 255),
-    bg6  = Color3.fromRGB(175, 95, 255),
-    bg7  = Color3.fromRGB(175, 95, 255),
-    bg8  = Color3.fromRGB(175, 95, 255),
-    bg9  = Color3.fromRGB(175, 95, 255),
-    bg10 = Color3.fromRGB(175, 95, 255),
+    off  = Color3.fromRGB(255, 255, 255),
+    bg1  = Color3.fromRGB(255, 255, 255),
+    bg2  = Color3.fromRGB(255, 255, 255),
+    bg3  = Color3.fromRGB(255, 255, 255),
+    bg4  = Color3.fromRGB(255, 255, 255),
+    bg5  = Color3.fromRGB(255, 255, 255),
+    bg6  = Color3.fromRGB(255, 255, 255),
+    bg7  = Color3.fromRGB(255, 255, 255),
+    bg8  = Color3.fromRGB(255, 255, 255),
+    bg9  = Color3.fromRGB(255, 255, 255),
+    bg10 = Color3.fromRGB(255, 255, 255),
 }
 
-_G._VioletteccAccent = ACC
+_G._TweakHubccAccent = ACC
 
 -- ===== Theme color mapping =====
 local ThemeMap = (function()
     local M = {}
-    M.PURPLE = Color3.fromRGB(175, 95, 255)
+    M.PURPLE = Color3.fromRGB(255, 255, 255)
     local TP_H, TP_S, TP_V = M.PURPLE:ToHSV()
     M.reg = setmetatable({}, {__mode = "k"})
     M.scanned = false
     -- Images/logos have their own tint logic and must not be hue-shifted here
     M.SKIP = {
-        VioletteHeaderLogo = true, VioletteHeaderLogoGlow = true,
-        VioletteHeaderLogoBoost = true, VioletteTitleImage = true,
+        TweakHubHeaderLogo = true, TweakHubHeaderLogoGlow = true,
+        TweakHubHeaderLogoBoost = true, TweakHubTitleImage = true,
         BackgroundImage = true,
     }
 
     function M.isPurpleish(c)
         local h, s, v = c:ToHSV()
-        return h >= 0.68 and h <= 0.86 and s >= 0.2 and v >= 0.25
+        return s >= 0.2 and v >= 0.25
     end
 
     -- Moves a purple shade to the theme hue, keeping its lightness/saturation feel
@@ -3409,7 +3387,7 @@ end)()
 
 local function applyAccent(newColor)
     if typeof(newColor) ~= "Color3" then return end
-    local old = _G._VioletteccAccent or ACC
+    local old = _G._TweakHubccAccent or ACC
     if newColor == old then return end
 
     -- Every purple-toned color in the menu (accent, light text, dark panels)
@@ -3464,45 +3442,42 @@ local function applyAccent(newColor)
     end
 
     ACC = newColor
-    _G._VioletteccAccent = newColor
+    _G._TweakHubccAccent = newColor
     -- Header logo + reopen-button logo follow the selected theme color
     local logoTween = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
     local function tintLogo(img)
         if img and img.Parent then
             img.BackgroundTransparency = 1
-            _G._VioletteccApplyLogoTheme(img, newColor, false)
+            _G._TweakHubccApplyLogoTheme(img, newColor, false)
         end
     end
     for _, letter in ipairs(hdrWordmark) do tintLogo(letter) end
-    tintLogo(gui:FindFirstChild("VioletteTitleImage", true))
-    if _G._VezyRefreshBgTint then pcall(_G._VezyRefreshBgTint, newColor) end
-    if _G._VynxRefreshMobileBtnColors then pcall(_G._VynxRefreshMobileBtnColors) end
-    if _G._VioletteccRepaintTabs then pcall(_G._VioletteccRepaintTabs) end
-    if _G._VioletteccSetTagColor then pcall(_G._VioletteccSetTagColor, newColor) end
-    if _G._VioletteccRefreshAvatarESPColor then pcall(_G._VioletteccRefreshAvatarESPColor) end
-    if _G._VioletteccRefreshRagdollCDColor then pcall(_G._VioletteccRefreshRagdollCDColor) end
+    tintLogo(gui:FindFirstChild("TweakHubTitleImage", true))
+    if _G._TweakHubRefreshBgTint then pcall(_G._TweakHubRefreshBgTint, newColor) end
+    if _G._TweakHubRefreshMobileBtnColors then pcall(_G._TweakHubRefreshMobileBtnColors) end
+    if _G._TweakHubccRepaintTabs then pcall(_G._TweakHubccRepaintTabs) end
+    if _G._TweakHubccSetTagColor then pcall(_G._TweakHubccSetTagColor, newColor) end
+    if _G._TweakHubccRefreshAvatarESPColor then pcall(_G._TweakHubccRefreshAvatarESPColor) end
+    if _G._TweakHubccRefreshRagdollCDColor then pcall(_G._TweakHubccRefreshRagdollCDColor) end
     if _G._AdaptRefreshESPColor then pcall(_G._AdaptRefreshESPColor, newColor) end
-    if _G._VioletteccRefreshPanels then pcall(_G._VioletteccRefreshPanels) end
+    if _G._TweakHubccRefreshPanels then pcall(_G._TweakHubccRefreshPanels) end
 end
 
-_G._VioletteccApplyAccent = applyAccent
+_G._TweakHubccApplyAccent = applyAccent
 -- Maps any original purple shade to the active theme (used by buttons, billboards)
-_G._VioletteccThemeColor = function(c)
-    return ThemeMap.target(c, _G._VioletteccAccent or ACC)
+_G._TweakHubccThemeColor = function(c)
+    return ThemeMap.target(c, _G._TweakHubccAccent or ACC)
 end
-_G._VioletteccAccentForBg = function(key)
+_G._TweakHubccAccentForBg = function(key)
     return BG_ACCENTS[key or "off"] or BG_ACCENTS.off
 end
 
--- Theme palette (Purple is the original Violette accent)
+-- Theme palette (Purple is the original TweakHub accent)
 local THEME_COLORS = {
-    Purple = Color3.fromRGB(175, 95, 255),
-    Red    = Color3.fromRGB(255, 72, 88),
-    Blue   = Color3.fromRGB(55, 145, 255),
-    Pink   = Color3.fromRGB(255, 110, 185),
+    White = Color3.fromRGB(255, 255, 255),
 }
-local THEME_ORDER = { "Purple", "Red", "Blue", "Pink" }
-_G._VioletteccThemeName = _G._VioletteccThemeName or "Purple"
+local THEME_ORDER = { "White" }
+_G._TweakHubccThemeName = "White"
 
 do
     local themeRow = Instance.new("Frame", pSettings)
@@ -3543,7 +3518,7 @@ do
 
     local themeChips = {}
     local function refreshThemeChips()
-        local cur = tostring(_G._VioletteccThemeName or "Purple")
+        local cur = "White"
         for name, btn in pairs(themeChips) do
             local on = (name == cur)
             local col = THEME_COLORS[name]
@@ -3558,11 +3533,11 @@ do
     end
 
     local function setTheme(name)
-        name = THEME_COLORS[name] and name or "Purple"
-        _G._VioletteccThemeName = name
+        name = THEME_COLORS[name] and name or "White"
+        _G._TweakHubccThemeName = name
         local col = THEME_COLORS[name]
-        if col and _G._VioletteccApplyAccent then
-            pcall(_G._VioletteccApplyAccent, col)
+        if col and _G._TweakHubccApplyAccent then
+            pcall(_G._TweakHubccApplyAccent, col)
         elseif col then
             applyAccent(col)
         end
@@ -3594,14 +3569,14 @@ do
         themeChips[name] = b
     end
 
-    _G._VioletteccSetTheme = setTheme
-    _G._VioletteccRefreshThemeChips = refreshThemeChips
+    _G._TweakHubccSetTheme = setTheme
+    _G._TweakHubccRefreshThemeChips = refreshThemeChips
     task.defer(function()
         -- Sync chips to current accent/theme without forcing a color if config will load
-        local cur = tostring(_G._VioletteccThemeName or "Purple")
+        local cur = "White"
         if not THEME_COLORS[cur] then
-            _G._VioletteccThemeName = "Purple"
-            cur = "Purple"
+            _G._TweakHubccThemeName = "White"
+            cur = "White"
         end
         refreshThemeChips()
     end)
@@ -3698,13 +3673,13 @@ do
 
     local function getCurrentKey()
         for _, opt in ipairs(BG_OPTIONS) do
-            if (_G._VezyBgImageId or "") == opt.id and opt.id ~= "" then return opt.key end
+            if (_G._TweakHubBgImageId or "") == opt.id and opt.id ~= "" then return opt.key end
         end
         return "off"
     end
 
     local function setActiveBtn(activeKey)
-        local accent = _G._VioletteccAccent or ACC
+        local accent = _G._TweakHubccAccent or ACC
         for k, btn in pairs(bgPickerBtns) do
             local isActive = (k == activeKey)
             local s = btn:FindFirstChildOfClass("UIStroke")
@@ -3733,7 +3708,7 @@ do
         b.BorderSizePixel = 0
         b.AutoButtonColor = false
         b.Image = (opt.id ~= "") and ("rbxassetid://" .. opt.id) or ""
-        b.ImageColor3 = _G._VezyBgTintFor(_G._VioletteccAccent or ACC)
+        b.ImageColor3 = _G._TweakHubBgTintFor(_G._TweakHubccAccent or ACC)
         b.ScaleType = Enum.ScaleType.Crop
         b.LayoutOrder = i
         b.ZIndex = 6
@@ -3767,7 +3742,7 @@ do
         tick.ZIndex = 8
 
         b.MouseButton1Click:Connect(function()
-            _G.VezySetBgImage(opt.id)
+            _G.TweakHubSetBgImage(opt.id)
             -- Keep the selected Theme color; backgrounds no longer force purple
             setActiveBtn(opt.key)
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
@@ -3776,12 +3751,12 @@ do
     end
 
     -- Re-tint the menu background and the picker previews to the active theme
-    _G._VezyRefreshBgTint = function(accent)
-        accent = accent or _G._VioletteccAccent or ACC
-        local tint = _G._VezyBgTintFor(accent)
+    _G._TweakHubRefreshBgTint = function(accent)
+        accent = accent or _G._TweakHubccAccent or ACC
+        local tint = _G._TweakHubBgTintFor(accent)
         local info = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-        if _G._VezyBgImageRef and _G._VezyBgImageRef.Parent then
-            TweenService:Create(_G._VezyBgImageRef, info, {ImageColor3 = tint}):Play()
+        if _G._TweakHubBgImageRef and _G._TweakHubBgImageRef.Parent then
+            TweenService:Create(_G._TweakHubBgImageRef, info, {ImageColor3 = tint}):Play()
         end
         for _, btn in pairs(bgPickerBtns) do
             if btn and btn.Parent then
@@ -3798,21 +3773,21 @@ do
     VisualSetters.BgImage = function(on)
 
         if type(on) == "boolean" then
-            _G.VezySetBgImage(on and BG_OPTIONS[2].id or "")
+            _G.TweakHubSetBgImage(on and BG_OPTIONS[2].id or "")
             setActiveBtn(on and "bg7" or "off")
         end
     end
 
-    _G.VezySyncBgPicker = function()
+    _G.TweakHubSyncBgPicker = function()
         setActiveBtn(getCurrentKey())
-        if _G._VioletteccRefreshThemeChips then pcall(_G._VioletteccRefreshThemeChips) end
+        if _G._TweakHubccRefreshThemeChips then pcall(_G._TweakHubccRefreshThemeChips) end
     end
 end
 
 
-_G._VezyCustomSkyMode = _G._VezyCustomSkyMode or "Off"
+_G._TweakHubCustomSkyMode = _G._TweakHubCustomSkyMode or "Off"
 
-_G.VezyApplyCustomSky = function(mode) _G._VezyCustomSkyMode = mode end
+_G.TweakHubApplyCustomSky = function(mode) _G._TweakHubCustomSkyMode = mode end
 
 
 
@@ -3823,24 +3798,24 @@ local SKY_THEME_NAMES = {
     "Midnight Ocean","Vaporwave","Toxic","Solar Eclipse","Hellscape","Heaven",
     "Storm","Sunrise","Deep Space","Lavender Dream","Inferno","Mint Sky",
 }
-_G._VezySkyThemeNames = SKY_THEME_NAMES
-local _skyLbl = CR(pVisual, 2, "Custom Sky", _G._VezyCustomSkyMode,
+_G._TweakHubSkyThemeNames = SKY_THEME_NAMES
+local _skyLbl = CR(pVisual, 2, "Custom Sky", _G._TweakHubCustomSkyMode,
    SKY_THEME_NAMES,
    function(nv)
-       _G._VezyCustomSkyMode = nv
-       pcall(_G.VezyApplyCustomSky, nv)
+       _G._TweakHubCustomSkyMode = nv
+       pcall(_G.TweakHubApplyCustomSky, nv)
 
        if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
        if _G.KRIXSaveNow        then pcall(_G.KRIXSaveNow)        end
    end)
-_G._VezyRefreshSkyTheme = function()
-    if _skyLbl then _skyLbl.Text = tostring(_G._VezyCustomSkyMode or "Off"):upper() end
+_G._TweakHubRefreshSkyTheme = function()
+    if _skyLbl then _skyLbl.Text = tostring(_G._TweakHubCustomSkyMode or "Off"):upper() end
 end
 
 
 do
-    _G._VezyStretchFOV = _G._VezyStretchFOV or 120
-    _G._VezyDisplayMode = _G._VezyDisplayMode or "DEFAULT"
+    _G._TweakHubStretchFOV = _G._TweakHubStretchFOV or 120
+    _G._TweakHubDisplayMode = _G._TweakHubDisplayMode or "DEFAULT"
 
     local dRow = Instance.new("Frame", pVisual)
     dRow.Size = UDim2.new(1, 0, 0, getMobileOptimized(42, 38))
@@ -3958,12 +3933,12 @@ do
     end
 
     local fovValRow = mkValueRow(23, "Normal FOV")
-    _G._VezyCustomFOV = clampFov(_G._VezyCustomFOV)
-    _G._VezyRefreshCustomFOV = makeStepper(fovValRow,
-        function() return clampFov(_G._VezyCustomFOV) end,
+    _G._TweakHubCustomFOV = clampFov(_G._TweakHubCustomFOV)
+    _G._TweakHubRefreshCustomFOV = makeStepper(fovValRow,
+        function() return clampFov(_G._TweakHubCustomFOV) end,
         function(v)
             v = clampFov(v)
-            if _G.VezySetCustomFOV then _G.VezySetCustomFOV(v) else _G._VezyCustomFOV = v end
+            if _G.TweakHubSetCustomFOV then _G.TweakHubSetCustomFOV(v) else _G._TweakHubCustomFOV = v end
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end, FOV_MIN, FOV_MAX, 10, "%d")
@@ -3974,20 +3949,20 @@ do
         if not v then return STRETCH_DEFAULT end
         return math.clamp(v, STRETCH_MIN, STRETCH_MAX)
     end
-    _G._VynxStretchValue = clampStretch(_G._VynxStretchValue or STRETCH_DEFAULT)
+    _G._TweakHubStretchValue = clampStretch(_G._TweakHubStretchValue or STRETCH_DEFAULT)
     local stretchValRow
-    _G._VezyRefreshStretchFOV, stretchValRow = makeSliderRow(pVisual, 24, "Stretch Rez",
+    _G._TweakHubRefreshStretchFOV, stretchValRow = makeSliderRow(pVisual, 24, "Stretch Rez",
         STRETCH_MIN, STRETCH_MAX,
-        function() return clampStretch(_G._VynxStretchValue) end,
+        function() return clampStretch(_G._TweakHubStretchValue) end,
         function(v)
-            _G._VynxStretchValue = clampStretch(v)
+            _G._TweakHubStretchValue = clampStretch(v)
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end, 0.05)
     stretchValRow.Visible = false
 
     local function refreshMode()
-        local mode = _G._VezyDisplayMode
+        local mode = _G._TweakHubDisplayMode
         for k, b in pairs(modeBtns) do
             local on = (k == mode)
             TweenService:Create(b, TweenInfo.new(0.15), {
@@ -4000,17 +3975,17 @@ do
     end
 
     local function applyMode(mode)
-        _G._VezyDisplayMode = mode
+        _G._TweakHubDisplayMode = mode
         stretchRezEnabled = (mode == "STRETCH")
         if mode == "STRETCH" then
-            if _G._VynxEnableStretchRez then pcall(_G._VynxEnableStretchRez) end
+            if _G._TweakHubEnableStretchRez then pcall(_G._TweakHubEnableStretchRez) end
         else
-            if _G._VynxDisableStretchRez then pcall(_G._VynxDisableStretchRez) end
+            if _G._TweakHubDisableStretchRez then pcall(_G._TweakHubDisableStretchRez) end
         end
         if mode == "FOV" then
-            if _G.VezyEnableFOV then pcall(_G.VezyEnableFOV) end
+            if _G.TweakHubEnableFOV then pcall(_G.TweakHubEnableFOV) end
         else
-            if _G.VezyDisableFOV then pcall(_G.VezyDisableFOV) end
+            if _G.TweakHubDisableFOV then pcall(_G.TweakHubDisableFOV) end
         end
         refreshMode()
         if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
@@ -4027,7 +4002,7 @@ do
     VisualSetters.CustomFOV = function(on)
         applyMode(on and "FOV" or "DEFAULT")
     end
-    _G._VezyRefreshDisplayMode = refreshMode
+    _G._TweakHubRefreshDisplayMode = refreshMode
 
     refreshMode()
 end
@@ -4041,20 +4016,20 @@ end); VisualSetters.NoCam = sNC
 do
 sectionHeader(pVisual, "ESP CONFIGURATION", 27)
 
-_G._VynxAuraESP        = _G._VynxAuraESP or false
-_G._VynxBoxedESP       = _G._VynxBoxedESP or false
-_G._VynxShowTracker    = _G._VynxShowTracker or false
-_G._VynxAvatarESP      = _G._VynxAvatarESP or false
-_G._VynxRagdollCountdown = _G._VynxRagdollCountdown or false
+_G._TweakHubAuraESP        = _G._TweakHubAuraESP or false
+_G._TweakHubBoxedESP       = _G._TweakHubBoxedESP or false
+_G._TweakHubShowTracker    = _G._TweakHubShowTracker or false
+_G._TweakHubAvatarESP      = _G._TweakHubAvatarESP or false
+_G._TweakHubRagdollCountdown = _G._TweakHubRagdollCountdown or false
 
 local ESP_KINDS = { "Aura", "Box", "Tracer", "Avatar", "Timer" }
 
 local ESP_BINDINGS = {
-    ["Aura"]   = { key = "_VynxAuraESP",          setter = "AuraESP" },
-    ["Box"]    = { key = "_VynxBoxedESP",         setter = "BoxedESP" },
-    ["Tracer"] = { key = "_VynxShowTracker",      setter = "ShowTracker" },
-    ["Avatar"] = { key = "_VynxAvatarESP",        setter = "AvatarESP" },
-    ["Timer"]  = { key = "_VynxRagdollCountdown", setter = "RagdollCountdown" },
+    ["Aura"]   = { key = "_TweakHubAuraESP",          setter = "AuraESP" },
+    ["Box"]    = { key = "_TweakHubBoxedESP",         setter = "BoxedESP" },
+    ["Tracer"] = { key = "_TweakHubShowTracker",      setter = "ShowTracker" },
+    ["Avatar"] = { key = "_TweakHubAvatarESP",        setter = "AvatarESP" },
+    ["Timer"]  = { key = "_TweakHubRagdollCountdown", setter = "RagdollCountdown" },
 }
 
 local function espKindOn(kind)
@@ -4066,8 +4041,8 @@ local function setESPKind(kind, on)
     local b = ESP_BINDINGS[kind]
     if not b then return end
     _G[b.key] = on and true or false
-    if kind == "Avatar" and _G._VioletteccSetAvatarESP then
-        pcall(_G._VioletteccSetAvatarESP, _G[b.key])
+    if kind == "Avatar" and _G._TweakHubccSetAvatarESP then
+        pcall(_G._TweakHubccSetAvatarESP, _G[b.key])
     end
     if kind == "Aura" and _G._AdaptESPSetEnabled then
         pcall(_G._AdaptESPSetEnabled, _G[b.key])
@@ -4097,12 +4072,12 @@ local function espSelSave()
     for _, kind in ipairs(ESP_KINDS) do
         if espSel[kind] then list[#list + 1] = kind end
     end
-    _G._VynxESPSelection = table.concat(list, ",")
+    _G._TweakHubESPSelection = table.concat(list, ",")
 end
 
 local function espSelLoad()
     for _, kind in ipairs(ESP_KINDS) do espSel[kind] = nil end
-    local raw = _G._VynxESPSelection
+    local raw = _G._TweakHubESPSelection
     if type(raw) == "string" and raw ~= "" then
         for kind in string.gmatch(raw, "[^,]+") do
             if ESP_BINDINGS[kind] then espSel[kind] = true end
@@ -4115,7 +4090,7 @@ local function espSelLoad()
     end
 end
 espSelLoad()
-if _G._VynxESPOn == nil then _G._VynxESPOn = anyESPOn() end
+if _G._TweakHubESPOn == nil then _G._TweakHubESPOn = anyESPOn() end
 
 local sESP, _espRow
 local refreshESPOptions = function() end
@@ -4125,35 +4100,35 @@ local applyingESP = false
 local function applyESP()
     applyingESP = true
     for _, kind in ipairs(ESP_KINDS) do
-        setESPKind(kind, _G._VynxESPOn and espSel[kind] or false)
+        setESPKind(kind, _G._TweakHubESPOn and espSel[kind] or false)
     end
     applyingESP = false
     espSelSave()
     refreshESPOptions()
 end
 
-sESP, _espRow = TR(pVisual, 28, "ESP", "", nil, _G._VynxESPOn, function(on)
-    _G._VynxESPOn = on and true or false
-    if _G._VynxESPOn and not anySelected() then espSel["Aura"] = true end
+sESP, _espRow = TR(pVisual, 28, "ESP", "", nil, _G._TweakHubESPOn, function(on)
+    _G._TweakHubESPOn = on and true or false
+    if _G._TweakHubESPOn and not anySelected() then espSel["Aura"] = true end
     applyESP()
     if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
     if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
 end)
 VisualSetters.ESPMain = sESP
 
-_G._VynxRefreshESPKind = makeDropdown(_espRow, ESP_KINDS,
+_G._TweakHubRefreshESPKind = makeDropdown(_espRow, ESP_KINDS,
     function(kind) return espSel[kind] == true end,
     function(kind)
         espSel[kind] = not espSel[kind] or nil
-        if espSel[kind] and not _G._VynxESPOn then
-            _G._VynxESPOn = true
+        if espSel[kind] and not _G._TweakHubESPOn then
+            _G._TweakHubESPOn = true
             pcall(sESP, true)
         end
         applyESP()
         if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
         if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
     end, 52, SW_W + 20, "ESP Type", true)
-refreshESPOptions = _G._VynxRefreshESPKind
+refreshESPOptions = _G._TweakHubRefreshESPKind
 
 for _, kind in ipairs(ESP_KINDS) do
     local b = ESP_BINDINGS[kind]
@@ -4161,37 +4136,37 @@ for _, kind in ipairs(ESP_KINDS) do
         if applyingESP then return end
         if on ~= nil then
             espSel[kind] = on and true or nil
-            if on then _G._VynxESPOn = true end
+            if on then _G._TweakHubESPOn = true end
             espSelSave()
         end
         refreshESPOptions()
-        pcall(sESP, _G._VynxESPOn)
+        pcall(sESP, _G._TweakHubESPOn)
     end
 end
 
-_G._VynxSyncESPRow = function()
+_G._TweakHubSyncESPRow = function()
     espSelLoad()
-    if _G._VynxESPOn == nil then _G._VynxESPOn = anyESPOn() end
+    if _G._TweakHubESPOn == nil then _G._TweakHubESPOn = anyESPOn() end
     applyESP()
-    pcall(sESP, _G._VynxESPOn)
+    pcall(sESP, _G._TweakHubESPOn)
 end
 end
 
 do
-_G._VynxKorblox = _G._VynxKorblox or "Off"
-local _korbloxLbl = CR(pVisual, 39, "Korblox", _G._VynxKorblox,
+_G._TweakHubKorblox = _G._TweakHubKorblox or "Off"
+local _korbloxLbl = CR(pVisual, 39, "Korblox", _G._TweakHubKorblox,
    {"Off", "Left Leg", "Right Leg", "Both"},
    function(nv)
-       _G._VynxKorblox = nv
+       _G._TweakHubKorblox = nv
        if _G.KRIXSaveNow then _G.KRIXSaveNow() end
    end)
-_G._VynxRefreshKorblox = function()
-    if _korbloxLbl then _korbloxLbl.Text = tostring(_G._VynxKorblox or "Off"):upper() end
+_G._TweakHubRefreshKorblox = function()
+    if _korbloxLbl then _korbloxLbl.Text = tostring(_G._TweakHubKorblox or "Off"):upper() end
 end
 
-_G._VynxHeadless = _G._VynxHeadless or false
-local sHeadless = TR(pVisual, 38, "Headless", "", nil, _G._VynxHeadless, function(on)
-    _G._VynxHeadless = on
+_G._TweakHubHeadless = _G._TweakHubHeadless or false
+local sHeadless = TR(pVisual, 38, "Headless", "", nil, _G._TweakHubHeadless, function(on)
+    _G._TweakHubHeadless = on
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.Headless = sHeadless
@@ -4210,26 +4185,26 @@ TR(pVisual, 46, "Shiny Mode", "", "RemoveAccessories", Enabled.RemoveAccessories
 end)
 
 
-_G._VezyNukeOn = false
-_G._VezyNukeThreads = _G._VezyNukeThreads or {}
-_G._VezyNukeConns = _G._VezyNukeConns or {}
+_G._TweakHubNukeOn = false
+_G._TweakHubNukeThreads = _G._TweakHubNukeThreads or {}
+_G._TweakHubNukeConns = _G._TweakHubNukeConns or {}
 
 local function _vezyNukeStart() end
 local function _vezyNukeStop() end
 
 
 do
-_G._VynxDarkness = _G._VynxDarkness or 2
+_G._TweakHubDarkness = _G._TweakHubDarkness or 2
 local _dmSet, _dmRow = TR(pVisual, 48, "Dark Mode", "", nil, false, function(on)
-    _G._VynxDarkModeOn = on
+    _G._TweakHubDarkModeOn = on
     if on then _vezyNukeStart() else _vezyNukeStop() end
 end)
 VisualSetters.DarkMode = _dmSet
 
 local _dmRefresh, _dmSliderRow = makeSliderRow(pVisual, 49, "Darkness", 0, 10,
-    function() return _G._VynxDarkness or 2 end,
-    function(v) _G._VynxDarkness = v end, 0.1)
-_G._VynxRefreshDarkness = _dmRefresh
+    function() return _G._TweakHubDarkness or 2 end,
+    function(v) _G._TweakHubDarkness = v end, 0.1)
+_G._TweakHubRefreshDarkness = _dmRefresh
 _dmSliderRow.Visible = false
 
 sectionHeader(pVisual, "COSMETICS", 60)
@@ -4263,15 +4238,15 @@ do
     end)
 end
 
-_G._VynxCustomSkin = _G._VynxCustomSkin or false
-local _skinSet = TR(pVisual, 62, "Custom Skin", "", nil, _G._VynxCustomSkin, function(on)
-    _G._VynxCustomSkin = on
-    if _G._VioletteccSetCustomSkin then pcall(_G._VioletteccSetCustomSkin, on) end
+_G._TweakHubCustomSkin = _G._TweakHubCustomSkin or false
+local _skinSet = TR(pVisual, 62, "Custom Skin", "", nil, _G._TweakHubCustomSkin, function(on)
+    _G._TweakHubCustomSkin = on
+    if _G._TweakHubccSetCustomSkin then pcall(_G._TweakHubccSetCustomSkin, on) end
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end)
 VisualSetters.CustomSkin = _skinSet
-_G._VynxRefreshCustomSkin = function()
-    if _skinSet then pcall(_skinSet, _G._VynxCustomSkin == true) end
+_G._TweakHubRefreshCustomSkin = function()
+    if _skinSet then pcall(_skinSet, _G._TweakHubCustomSkin == true) end
 end
 
 _G._VlonEBodyType = _G._VlonEBodyType or "OFF"
@@ -4279,18 +4254,18 @@ local _bodyTypeLbl = CR(pVisual, 63, "Body Type", _G._VlonEBodyType,
     {"OFF", "WOMAN", "CLASSIC"},
     function(nv)
         _G._VlonEBodyType = nv
-        if _G._VioletteccSetBodyType then pcall(_G._VioletteccSetBodyType, nv) end
+        if _G._TweakHubccSetBodyType then pcall(_G._TweakHubccSetBodyType, nv) end
         if _G.KRIXSaveNow then _G.KRIXSaveNow() end
     end)
-_G._VynxRefreshBodyType = function()
+_G._TweakHubRefreshBodyType = function()
     if _bodyTypeLbl then _bodyTypeLbl.Text = tostring(_G._VlonEBodyType or "OFF"):upper() end
 end
 
 -- Picking a card in the gallery swaps the active set; re-apply if the skin is on.
 _G._KawatanOnSetPicked = function(name)
     _G._KawatanSkinColor = name
-    if _G._VynxCustomSkin == true and _G._VioletteccSetCustomSkin then
-        task.spawn(function() pcall(_G._VioletteccSetCustomSkin, true) end)
+    if _G._TweakHubCustomSkin == true and _G._TweakHubccSetCustomSkin then
+        task.spawn(function() pcall(_G._TweakHubccSetCustomSkin, true) end)
     end
     if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
 end
@@ -4348,8 +4323,8 @@ end
 
 -- ══ Ping Lagger (opened from Settings > Ping Lagger button) ══
 pcall(function()
-_G._VioletteccPingLaggerUI = (function()
--- Violette Ping Lagger + Auto Brainrot
+_G._TweakHubccPingLaggerUI = (function()
+-- TweakHub Ping Lagger + Auto Brainrot
 -- PC + Controller keybind | Customizable | Auto-save | Background picker | Strength presets | V1/V2 modes
 
 local UserInputService = game:GetService("UserInputService")
@@ -4364,7 +4339,7 @@ local plrGui = plr:WaitForChild("PlayerGui")
 -- ══════════════════════════════════════════════════════════════════════
 -- CONFIG & SAVE
 -- ══════════════════════════════════════════════════════════════════════
-local CONFIG_FILE = "ViolettePingLagger_Config.json"
+local CONFIG_FILE = "TweakHubPingLagger_Config.json"
 
 local BG_OPTIONS = {
 	{ key = "off", label = "None", id = "" },
@@ -4467,14 +4442,14 @@ local lastBrainrotState = false
 local manualOverride    = false
 
 -- ══════════════════════════════════════════════════════════════════════
--- COLOURS — Violette
+-- COLOURS — TweakHub
 -- ══════════════════════════════════════════════════════════════════════
 local C = {
 	bg      = Color3.fromRGB(8, 8, 8),
 	panel   = Color3.fromRGB(14, 12, 18),
 	card    = Color3.fromRGB(18, 18, 18),
 	card2   = Color3.fromRGB(28, 28, 34),
-	accent  = Color3.fromRGB(175, 95, 255),
+	accent  = Color3.fromRGB(255, 255, 255),
 	accent2 = Color3.fromRGB(140, 70, 220),
 	white   = Color3.fromRGB(255, 255, 255),
 	dim     = Color3.fromRGB(150, 150, 155),
@@ -4489,13 +4464,13 @@ local C = {
 -- DESTROY OLD
 -- ══════════════════════════════════════════════════════════════════════
 -- Only remove our own previous window; never touch another hub's (e.g. Galaxy's) GUI.
-for _, name in ipairs({ "ViolettePingLaggerGui" }) do
+for _, name in ipairs({ "TweakHubPingLaggerGui" }) do
 	local old = plrGui:FindFirstChild(name)
 	if old then old:Destroy() end
 end
 
 local screen = Instance.new("ScreenGui")
-screen.Name           = "ViolettePingLaggerGui"
+screen.Name           = "TweakHubPingLaggerGui"
 screen.ResetOnSpawn   = false
 screen.DisplayOrder   = 15
 screen.IgnoreGuiInset = true
@@ -4626,7 +4601,7 @@ local titleLbl = Instance.new("TextLabel", header)
 titleLbl.Size = UDim2.new(1, -122, 1, 0)
 titleLbl.Position = UDim2.new(0, 12, 0, 0)
 titleLbl.BackgroundTransparency = 1
-titleLbl.Text = "VIOLETTE  ·  PING"
+titleLbl.Text = "TWEAKHUB  ·  PING"
 titleLbl.TextColor3 = C.white
 titleLbl.Font = Enum.Font.GothamBlack
 titleLbl.TextSize = 11
@@ -5712,22 +5687,22 @@ return {
 	end,
 }
 end)()
-_G._VioletteccPingLaggerUIRuntime = _G._VioletteccPingLaggerUI
+_G._TweakHubccPingLaggerUIRuntime = _G._TweakHubccPingLaggerUI
 end)
 
 -- ══ Anti Bat (opened from Settings > Anti Bat button) ══
 pcall(function()
-_G._VioletteccAntiBatUI = (function()
+_G._TweakHubccAntiBatUI = (function()
 --[[
-	violette anti bat
-	Clean anti-bat utility styled for Violette.
+	tweakhub anti bat
+	Clean anti-bat utility styled for TweakHub.
 
 	Features:
 	- Anti Bat (velocity desync)
 	- Infinite Jump
 	- Draggable GUI with toggles + keybind
-	- Background picker (Violette hub backgrounds)
-	- Config save/load (violette_antiBat_config.json)
+	- Background picker (TweakHub hub backgrounds)
+	- Config save/load (tweakhub_antiBat_config.json)
 ]]
 
 local Players = game:GetService("Players")
@@ -5742,7 +5717,7 @@ local LocalPlayer = Players.LocalPlayer
 local panelOpen = false   -- window visibility (anti bat itself keeps running when hidden)
 local _conns = {}
 
--- Violette hub backgrounds (same set as Violette duels / hub visual picker)
+-- TweakHub hub backgrounds (same set as TweakHub duels / hub visual picker)
 local BG_OPTIONS = {
 	{ key = "off", label = "None", id = "" },
 	{ key = "bg1", label = "BG 1", id = "71792293290595" },
@@ -5761,15 +5736,15 @@ local config = {
 local function saveConfig()
 	if writefile then
 		pcall(function()
-			writefile("violette_antiBat_config.json", HttpService:JSONEncode(config))
+			writefile("tweakhub_antiBat_config.json", HttpService:JSONEncode(config))
 		end)
 	end
 end
 
 local function loadConfig()
-	if isfile and isfile("violette_antiBat_config.json") then
+	if isfile and isfile("tweakhub_antiBat_config.json") then
 		local ok, data = pcall(function()
-			return HttpService:JSONDecode(readfile("violette_antiBat_config.json"))
+			return HttpService:JSONDecode(readfile("tweakhub_antiBat_config.json"))
 		end)
 		if ok and type(data) == "table" then
 			if type(data.Keybind) == "string" then config.Keybind = data.Keybind end
@@ -5870,12 +5845,12 @@ if LocalPlayer.Character then
 	end
 end
 
--- Colors (Violette accent)
+-- Colors (TweakHub accent)
 local colors = {
 	bg = Color3.fromRGB(8, 8, 8),
 	dark = Color3.fromRGB(18, 18, 18),
 	panel = Color3.fromRGB(25, 25, 25),
-	accent = Color3.fromRGB(175, 95, 255),
+	accent = Color3.fromRGB(255, 255, 255),
 	red = Color3.fromRGB(255, 80, 80),
 	green = Color3.fromRGB(80, 255, 100),
 	white = Color3.fromRGB(255, 255, 255),
@@ -5889,15 +5864,15 @@ local guiW = isMobile and 230 or 290
 local guiH = isMobile and 280 or 310
 
 do
-	local old = CoreGui:FindFirstChild("violette anti bat")
+	local old = CoreGui:FindFirstChild("tweakhub anti bat")
 	if old then old:Destroy() end
 	local pg = LocalPlayer:FindFirstChild("PlayerGui")
-	local old2 = pg and pg:FindFirstChild("violette anti bat")
+	local old2 = pg and pg:FindFirstChild("tweakhub anti bat")
 	if old2 then old2:Destroy() end
 end
 
 local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "violette anti bat"
+screenGui.Name = "tweakhub anti bat"
 if not pcall(function() screenGui.Parent = CoreGui end) then
 	screenGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
 end
@@ -5920,7 +5895,7 @@ main.Visible = false   -- opened from the Settings tab button
 Instance.new("UICorner", main).CornerRadius = UDim.new(0, 16)
 
 local bg = Instance.new("ImageLabel")
-bg.Name = "VioletteBackground"
+bg.Name = "TweakHubBackground"
 bg.Size = UDim2.new(1, 0, 1, 0)
 bg.ScaleType = Enum.ScaleType.Crop
 bg.BackgroundTransparency = 1
@@ -5954,7 +5929,7 @@ title.BackgroundTransparency = 1
 title.Position = UDim2.new(0, 16, 0, 6)
 title.Size = UDim2.new(1, -130, 0, 18)
 title.Font = Enum.Font.GothamBlack
-title.Text = "violette anti bat"
+title.Text = "tweakhub anti bat"
 title.TextColor3 = colors.white
 title.TextSize = isMobile and 13 or 15
 title.TextXAlignment = Enum.TextXAlignment.Left
@@ -5966,7 +5941,7 @@ sub.BackgroundTransparency = 1
 sub.Position = UDim2.new(0, 16, 0, 26)
 sub.Size = UDim2.new(1, -130, 0, 14)
 sub.Font = Enum.Font.Gotham
-sub.Text = "Anti Bat · Violette"
+sub.Text = "Anti Bat · TweakHub"
 sub.TextColor3 = colors.accent
 sub.TextSize = isMobile and 10 or 11
 sub.TextXAlignment = Enum.TextXAlignment.Left
@@ -6423,13 +6398,13 @@ return {
 	end,
 }
 end)()
-_G._VioletteccAntiBatUIRuntime = _G._VioletteccAntiBatUI
+_G._TweakHubccAntiBatUIRuntime = _G._TweakHubccAntiBatUI
 end)
 
 
--- ══ Violette Bypass (opened from Settings > Violette Bypass button) ══
+-- ══ TweakHub Bypass (opened from Settings > TweakHub Bypass button) ══
 pcall(function()
-_G._VioletteccBypassUI = (function()
+_G._TweakHubccBypassUI = (function()
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -6440,15 +6415,15 @@ local panelOpen = false   -- window visibility (the bypass itself keeps running 
 local _conns = {}
 local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
 
-if PlayerGui:FindFirstChild("violetteBypass") then
-    PlayerGui.violetteBypass:Destroy()
+if PlayerGui:FindFirstChild("tweakhubBypass") then
+    PlayerGui.tweakhubBypass:Destroy()
 end
 
 local MIN_POWER = 60000
 local MAX_POWER = 150000
 local DEFAULT_POWER = 100000
 local STEP = 5000
-local SAVE_FILE = "violetteBypass.json"
+local SAVE_FILE = "tweakhubBypass.json"
 local MIN_GUI = 0.6
 local MAX_GUI = 1.6
 local DEFAULT_GUI = 0.7
@@ -6456,11 +6431,11 @@ local GUI_STEP = 0.1
 local AUTO_MIN_WS = 10
 local AUTO_MAX_WS = 25
 
-local BG_ID = "rbxassetid://71792293290595"   -- Violette BG 1
+local BG_ID = "rbxassetid://71792293290595"   -- TweakHub BG 1
 
 local PALETTE = {
-    Accent = Color3.fromRGB(175, 95, 255),      -- Violette purple
-    AccentDim = Color3.fromRGB(88, 48, 128),
+    Accent = Color3.fromRGB(255, 255, 255),      -- TweakHub purple
+    AccentDim = Color3.fromRGB(90, 90, 90),
     Text = Color3.fromRGB(240, 240, 240),
     PanelLight = Color3.fromRGB(12, 12, 12),
     Track = Color3.fromRGB(30, 30, 30),
@@ -6665,7 +6640,7 @@ local function stopBypass()
 end
 
 local ScreenGui = Instance.new("ScreenGui")
-ScreenGui.Name = "violetteBypass"
+ScreenGui.Name = "tweakhubBypass"
 ScreenGui.ResetOnSpawn = false
 ScreenGui.IgnoreGuiInset = true
 ScreenGui.DisplayOrder = 999
@@ -6719,10 +6694,10 @@ corner(14, BGTransition)
 
 local BGTransitionTween
 local BackgroundIds = {
-    "rbxassetid://71792293290595",   -- Violette BG 1
-    "rbxassetid://125423918880160",  -- Violette BG 4
-    "rbxassetid://119934726907659",  -- Violette BG 6
-    "rbxassetid://121229055542067"   -- Violette BG 8
+    "rbxassetid://71792293290595",   -- TweakHub BG 1
+    "rbxassetid://125423918880160",  -- TweakHub BG 4
+    "rbxassetid://119934726907659",  -- TweakHub BG 6
+    "rbxassetid://121229055542067"   -- TweakHub BG 8
 }
 
 local BackgroundPicker = Instance.new("Frame")
@@ -6850,7 +6825,7 @@ local TitleLabel = Instance.new("TextLabel")
 TitleLabel.Size = UDim2.new(1, -215, 0, 22)
 TitleLabel.Position = UDim2.new(0, 22, 0.5, -11)
 TitleLabel.BackgroundTransparency = 1
-TitleLabel.Text = "violette bypass"
+TitleLabel.Text = "tweakhub bypass"
 TitleLabel.Font = Enum.Font.GothamBold
 TitleLabel.TextSize = 17
 TitleLabel.TextColor3 = Theme.Accent
@@ -7590,7 +7565,7 @@ return {
     end,
 }
 end)()
-_G._VioletteccBypassUIRuntime = _G._VioletteccBypassUI
+_G._TweakHubccBypassUIRuntime = _G._TweakHubccBypassUI
 end)
 
 -- Settings launchers (top of Settings): press to open a tool window, press again to close.
@@ -7637,47 +7612,47 @@ do
     end
 
     -- negative orders keep these above every other Settings row, in this order
-    addLauncher(-4, "Ping Lagger", "_VioletteccPingLaggerUI")
-    addLauncher(-3, "Anti Bat", "_VioletteccAntiBatUI")
-    addLauncher(-1, "Violette Bypass", "_VioletteccBypassUI")
+    addLauncher(-4, "Ping Lagger", "_TweakHubccPingLaggerUI")
+    addLauncher(-3, "Anti Bat", "_TweakHubccAntiBatUI")
+    addLauncher(-1, "TweakHub Bypass", "_TweakHubccBypassUI")
 end
 
 sectionHeader(pSettings, "INTERFACE", 2)
 
-_G._VynxUILocked = _G._VynxUILocked or false
-local sLockUI = TR(pSettings, 5, "Lock UI", "", nil, _G._VynxUILocked, function(on)
-    _G._VynxUILocked = on
+_G._TweakHubUILocked = _G._TweakHubUILocked or false
+local sLockUI = TR(pSettings, 5, "Lock UI", "", nil, _G._TweakHubUILocked, function(on)
+    _G._TweakHubUILocked = on
 
-    if _G._VynxRefreshHdrLockIcon then pcall(_G._VynxRefreshHdrLockIcon) end
+    if _G._TweakHubRefreshHdrLockIcon then pcall(_G._TweakHubRefreshHdrLockIcon) end
     if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end); VisualSetters.LockUI = sLockUI
 
-_G._VioletteccIntroSong = _G._VioletteccIntroSong or "Song 1"
-if _G._VioletteccIntroSong ~= "Off" and _G._VioletteccIntroSong ~= "Song 1" then
-    _G._VioletteccIntroSong = "Song 1"
+_G._TweakHubccIntroSong = _G._TweakHubccIntroSong or "Song 1"
+if _G._TweakHubccIntroSong ~= "Off" and _G._TweakHubccIntroSong ~= "Song 1" then
+    _G._TweakHubccIntroSong = "Song 1"
 end
 local INTRO_SONG_NAMES = {
     "Off",
     "Song 1",
 }
-local _introSongLbl = CR(pSettings, 6, "Intro Song", _G._VioletteccIntroSong,
+local _introSongLbl = CR(pSettings, 6, "Intro Song", _G._TweakHubccIntroSong,
     INTRO_SONG_NAMES,
     function(nv)
-        _G._VioletteccIntroSong = nv
+        _G._TweakHubccIntroSong = nv
         _G._RaVeIntroSong  = nv
-        if _G._VioletteccPlayIntroSong then pcall(_G._VioletteccPlayIntroSong, nv, true) end
+        if _G._TweakHubccPlayIntroSong then pcall(_G._TweakHubccPlayIntroSong, nv, true) end
         if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
     end)
-_G._VynxRefreshIntroSong = function()
+_G._TweakHubRefreshIntroSong = function()
     if _introSongLbl then
-        _introSongLbl.Text = tostring(_G._VioletteccIntroSong or "Song 1"):upper()
+        _introSongLbl.Text = tostring(_G._TweakHubccIntroSong or "Song 1"):upper()
     end
 end
 
-_G._VioletteccSkipIntro = _G._VioletteccSkipIntro == true
-local sSkipIntro = TR(pSettings, 7, "Skip Intro", "", nil, _G._VioletteccSkipIntro, function(on)
-    _G._VioletteccSkipIntro = on and true or false
+_G._TweakHubccSkipIntro = _G._TweakHubccSkipIntro == true
+local sSkipIntro = TR(pSettings, 7, "Skip Intro", "", nil, _G._TweakHubccSkipIntro, function(on)
+    _G._TweakHubccSkipIntro = on and true or false
     if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
     if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
 end); VisualSetters.SkipIntro = sSkipIntro
@@ -7692,7 +7667,7 @@ do
     Instance.new("UICorner",bx).CornerRadius = UDim.new(0,10)
     local kt = Instance.new("TextLabel", bx)
     kt.Size = UDim2.new(1,0,1,0); kt.BackgroundTransparency = 1
-    kt.Text = (Keybinds.UIToggle ~= Enum.KeyCode.Unknown) and _G._VioletteccKeyName(Keybinds.UIToggle) or "None"; kt.TextColor3 = ACC
+    kt.Text = (Keybinds.UIToggle ~= Enum.KeyCode.Unknown) and _G._TweakHubccKeyName(Keybinds.UIToggle) or "None"; kt.TextColor3 = ACC
     kt.Font = Enum.Font.GothamBold; kt.TextSize = getMobileOptimized(11,10); kt.ZIndex = 7
     kt.TextScaled = true
     do local c = Instance.new("UITextSizeConstraint", kt); c.MaxTextSize = getMobileOptimized(11,10); c.MinTextSize = 6 end
@@ -7702,32 +7677,32 @@ do
     btn.Text = ""; btn.ZIndex = 8
     btn.MouseButton1Click:Connect(function()
         kt.Text = "..."
-        _G._VioletteccBeginKeyCapture()
+        _G._TweakHubccBeginKeyCapture()
         local conn; conn = UserInputService.InputBegan:Connect(function(i, g)
 
             if i.UserInputType ~= Enum.UserInputType.Keyboard
                and true
                and not _isGamepadInput(i) then return end
             local kc = i.KeyCode
-            if kc == Enum.KeyCode.Escape then kt.Text = (Keybinds.UIToggle ~= Enum.KeyCode.Unknown) and _G._VioletteccKeyName(Keybinds.UIToggle) or "None"; _G._VioletteccEndKeyCapture(); conn:Disconnect(); return end
+            if kc == Enum.KeyCode.Escape then kt.Text = (Keybinds.UIToggle ~= Enum.KeyCode.Unknown) and _G._TweakHubccKeyName(Keybinds.UIToggle) or "None"; _G._TweakHubccEndKeyCapture(); conn:Disconnect(); return end
             if kc == Enum.KeyCode.Backspace then
                 Keybinds.UIToggle = Enum.KeyCode.Unknown; kt.Text = "None"
-                _G._VioletteccEndKeyCapture(); conn:Disconnect()
+                _G._TweakHubccEndKeyCapture(); conn:Disconnect()
                 if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
                 if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
                 return
             end
             if kc == Enum.KeyCode.Unknown then return end
             if _G._AdaptKeybindSteal then _G._AdaptKeybindSteal(kc, "UIToggle") end
-            Keybinds.UIToggle = kc; kt.Text = _G._VioletteccKeyName(kc)
-            _G._VioletteccEndKeyCapture()
+            Keybinds.UIToggle = kc; kt.Text = _G._TweakHubccKeyName(kc)
+            _G._TweakHubccEndKeyCapture()
             conn:Disconnect()
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow        then pcall(_G.KRIXSaveNow) end
         end)
     end)
-    _G._VynxRefreshUIToggleKey = function()
-        kt.Text = (Keybinds.UIToggle ~= Enum.KeyCode.Unknown) and _G._VioletteccKeyName(Keybinds.UIToggle) or "None"
+    _G._TweakHubRefreshUIToggleKey = function()
+        kt.Text = (Keybinds.UIToggle ~= Enum.KeyCode.Unknown) and _G._TweakHubccKeyName(Keybinds.UIToggle) or "None"
     end
 end
 
@@ -7741,19 +7716,19 @@ do
         function() return UI_SCALE or 1 end,
         function(v)
             UI_SCALE = v
-            if _G._VynxApplyUIScale then pcall(_G._VynxApplyUIScale, v) end
+            if _G._TweakHubApplyUIScale then pcall(_G._TweakHubApplyUIScale, v) end
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end, 0.5, 2.0, 0.05)
 
-    _G._VynxRefreshUISizeButtons = refreshActive
+    _G._TweakHubRefreshUISizeButtons = refreshActive
 end
 
 do
     _G._AdaptStealBarScale = _G._AdaptStealBarScale or 1.0
     local f = makeRowBase(pSettings, 13)
     nameWithUnderline(f, "Steal Bar Scale")
-    _G._VynxRefreshStealBarScale = makeStepper(f,
+    _G._TweakHubRefreshStealBarScale = makeStepper(f,
         function() return _G._AdaptStealBarScale or 1.0 end,
         function(v)
             _G._AdaptStealBarScale = v
@@ -7767,29 +7742,29 @@ do
     local f = makeRowBase(pSettings, 14)
     nameWithUnderline(f, "Mobile Btn Size")
     local refreshActive = makeStepper(f,
-        function() return _G._VynxMobileBtnScale or 1.20 end,
+        function() return _G._TweakHubMobileBtnScale or 1.20 end,
         function(v)
-            _G._VynxMobileBtnScale = v
-            if _G._VynxApplyMobileBtnScale then pcall(_G._VynxApplyMobileBtnScale, v) end
+            _G._TweakHubMobileBtnScale = v
+            if _G._TweakHubApplyMobileBtnScale then pcall(_G._TweakHubApplyMobileBtnScale, v) end
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end, 0.7, 2.0, 0.05)
 
-    _G._VynxRefreshMobileBtnSizeButtons = refreshActive
+    _G._TweakHubRefreshMobileBtnSizeButtons = refreshActive
 end
 
 do
-    _G._VynxMobileCircle = _G._VynxMobileCircle or false
-    _G._VynxMobileShown  = _G._VynxMobileShown or {}
+    _G._TweakHubMobileCircle = _G._TweakHubMobileCircle or false
+    _G._TweakHubMobileShown  = _G._TweakHubMobileShown or {}
 
-    if _G._VezyHideSideBtns == nil then
-        _G._VezyHideSideBtns = not isMobile
+    if _G._TweakHubHideSideBtns == nil then
+        _G._TweakHubHideSideBtns = not isMobile
     end
 
     local function applyHideMobile(on)
-        _G._VezyHideSideBtns = on and true or false
-        if _G._VynxRefreshMobileButtons then
-            pcall(_G._VynxRefreshMobileButtons)
+        _G._TweakHubHideSideBtns = on and true or false
+        if _G._TweakHubRefreshMobileButtons then
+            pcall(_G._TweakHubRefreshMobileButtons)
         else
             for _, child in ipairs(gui:GetChildren()) do
                 if child:IsA("TextButton") and child.Name:sub(1, 3) == "MB_" then
@@ -7797,33 +7772,33 @@ do
                 end
             end
         end
-        local frame = _G._VezyMobileButtonsFrame or gui:FindFirstChild("VezyMobileButtons")
+        local frame = _G._TweakHubMobileButtonsFrame or gui:FindFirstChild("TweakHubMobileButtons")
         if frame then frame.Visible = not on end
     end
-    _G._VynxApplyHideMobile = applyHideMobile
+    _G._TweakHubApplyHideMobile = applyHideMobile
 
     local sHideSide, _hideRow = TR(pSettings, 15, "Hide Mobile Buttons", "", nil,
-        _G._VezyHideSideBtns, function(on)
+        _G._TweakHubHideSideBtns, function(on)
             applyHideMobile(on)
             if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
             if _G.KRIXSaveNow then _G.KRIXSaveNow() end
         end)
     VisualSetters.HideSideBtns = sHideSide
 
-    task.defer(function() applyHideMobile(_G._VezyHideSideBtns) end)
+    task.defer(function() applyHideMobile(_G._TweakHubHideSideBtns) end)
 
     local pickRows = {}
     local picksOpen = false
     task.defer(function()
         local order = 16
-        for _, entry in ipairs(_G._VynxMobileButtonList or {}) do
+        for _, entry in ipairs(_G._TweakHubMobileButtonList or {}) do
             local key, label = entry.key, entry.label
             local setter, row = TR(pSettings, order, label, "", nil,
-                _G._VynxMobileShown[key] ~= false, function(on)
-                    if _G._VynxSetMobileButtonShown then
-                        pcall(_G._VynxSetMobileButtonShown, key, on)
+                _G._TweakHubMobileShown[key] ~= false, function(on)
+                    if _G._TweakHubSetMobileButtonShown then
+                        pcall(_G._TweakHubSetMobileButtonShown, key, on)
                     else
-                        _G._VynxMobileShown[key] = on and true or false
+                        _G._TweakHubMobileShown[key] = on and true or false
                     end
                     if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
                 end)
@@ -7833,16 +7808,16 @@ do
         end
     end)
 
-    _G._VynxRefreshMobilePickRows = function()
+    _G._TweakHubRefreshMobilePickRows = function()
         for _, p in ipairs(pickRows) do
-            pcall(p.setter, _G._VynxMobileShown[p.key] ~= false)
+            pcall(p.setter, _G._TweakHubMobileShown[p.key] ~= false)
         end
-        if _G._VynxRefreshMobileButtons then pcall(_G._VynxRefreshMobileButtons) end
+        if _G._TweakHubRefreshMobileButtons then pcall(_G._TweakHubRefreshMobileButtons) end
     end
 
-    local sCircle = TR(pSettings, 28, "Circle Buttons", "", nil, _G._VynxMobileCircle, function(on)
-        _G._VynxMobileCircle = on
-        if _G._VynxSetMobileCircle then pcall(_G._VynxSetMobileCircle, on) end
+    local sCircle = TR(pSettings, 28, "Circle Buttons", "", nil, _G._TweakHubMobileCircle, function(on)
+        _G._TweakHubMobileCircle = on
+        if _G._TweakHubSetMobileCircle then pcall(_G._TweakHubSetMobileCircle, on) end
         if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
         if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
     end)
@@ -7923,10 +7898,10 @@ do
     end)
 
     btn.MouseButton1Click:Connect(function()
-        if _G._VynxResetMobileBtnPos then pcall(_G._VynxResetMobileBtnPos) end
-        _G._VynxMobileBtnScale = 1.20
-        if _G._VynxApplyMobileBtnScale then pcall(_G._VynxApplyMobileBtnScale, 1.20) end
-        if _G._VynxRefreshMobileBtnSizeButtons then pcall(_G._VynxRefreshMobileBtnSizeButtons) end
+        if _G._TweakHubResetMobileBtnPos then pcall(_G._TweakHubResetMobileBtnPos) end
+        _G._TweakHubMobileBtnScale = 1.20
+        if _G._TweakHubApplyMobileBtnScale then pcall(_G._TweakHubApplyMobileBtnScale, 1.20) end
+        if _G._TweakHubRefreshMobileBtnSizeButtons then pcall(_G._TweakHubRefreshMobileBtnSizeButtons) end
         lbl.Text = "DONE"
         task.delay(1.2, function()
             if lbl.Parent then lbl.Text = "RESET MOBILE BUTTONS" end
@@ -8068,13 +8043,13 @@ do
         pcall(function()
             local files = {
                 "Velt7Config.json",
-                "KrixBtnPosV2.json",
+                "TweakHubBtnPosV2.json",
                 "AutoPlayConfig.json",
-                "KrixDesync_settings.json",
+                "TweakHubDesync_settings.json",
                 "HazeHub.json",
-                "VynxHub.json",
-                "VynxHubConfig.json",
-                "VezyUserConfigs.json",
+                "TweakHubHub.json",
+                "TweakHubHubConfig.json",
+                "TweakHubUserConfigs.json",
             }
             for _, fname in ipairs(files) do
                 pcall(function()
@@ -8086,7 +8061,7 @@ do
         end)
 
         pcall(function()
-            if _G.VezyResetAllToDefaults then _G.VezyResetAllToDefaults() end
+            if _G.TweakHubResetAllToDefaults then _G.TweakHubResetAllToDefaults() end
         end)
 
         task.wait(0.4)
@@ -8116,13 +8091,13 @@ sectionHeader(pSettings, "CONFIGS", 30)
 
 
 
-_G._VezyUserConfigs = _G._VezyUserConfigs or {}
-_G._VezyUserConfigButtons = _G._VezyUserConfigButtons or {}
-_G._VezyUserConfigOrder = _G._VezyUserConfigOrder or 40
+_G._TweakHubUserConfigs = _G._TweakHubUserConfigs or {}
+_G._TweakHubUserConfigButtons = _G._TweakHubUserConfigButtons or {}
+_G._TweakHubUserConfigOrder = _G._TweakHubUserConfigOrder or 40
 
-_G.VezyBuildConfigSnapshot = function()
-    if type(_G._VioletteccCollectConfig) == "function" then
-        local ok, full = pcall(_G._VioletteccCollectConfig)
+_G.TweakHubBuildConfigSnapshot = function()
+    if type(_G._TweakHubccCollectConfig) == "function" then
+        local ok, full = pcall(_G._TweakHubccCollectConfig)
         if ok and type(full) == "table" then return full end
     end
     local snap = {}
@@ -8132,7 +8107,7 @@ _G.VezyBuildConfigSnapshot = function()
         snap.LAGGER_SPEED = LAGGER_SPEED
         snap.SpeedFamily  = Spd.family
         snap.SpeedCarry   = Spd.carry
-        snap.SpeedMethod  = _G._VynxSpeedMethod
+        snap.SpeedMethod  = _G._TweakHubSpeedMethod
         snap.LaggerSpeed_Normal = _G.LaggerSpeed_Normal
         snap.LaggerSpeed_Carry = _G.LaggerSpeed_Carry
         snap.NormalSpeed_Normal = _G.NormalSpeed_Normal
@@ -8144,7 +8119,7 @@ _G.VezyBuildConfigSnapshot = function()
         snap.TPDownKey = Keybinds.TPDown.Name
         snap.LaggerSpeedKey = Keybinds.LaggerSpeed and Keybinds.LaggerSpeed.Name or "B"
         snap.NormalSpeedKey = Keybinds.NormalSpeed and Keybinds.NormalSpeed.Name or "K"
-        snap.InstaResetKey = _G._VynxInstaResetKey
+        snap.InstaResetKey = _G._TweakHubInstaResetKey
         snap.MedusaCounter = medusaCounterEnabled
         snap.BatCounter = BC and BC.enabled
         snap.AntiRagdoll = Enabled.AntiRagdoll
@@ -8154,16 +8129,16 @@ _G.VezyBuildConfigSnapshot = function()
     return snap
 end
 
-_G.VezyApplyConfig = function(snap)
+_G.TweakHubApplyConfig = function(snap)
     if not snap then return end
 
-    if type(snap.globals) == "table" and type(_G._VioletteccApplyConfig) == "function" then
-        pcall(_G._VioletteccApplyConfig, snap)
+    if type(snap.globals) == "table" and type(_G._TweakHubccApplyConfig) == "function" then
+        pcall(_G._TweakHubccApplyConfig, snap)
         if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         return
     end
 
-    if _G.VezyResetAllToDefaults then pcall(_G.VezyResetAllToDefaults) end
+    if _G.TweakHubResetAllToDefaults then pcall(_G.TweakHubResetAllToDefaults) end
     task.wait(0.05)
     pcall(function()
         if snap.StealRadius then
@@ -8181,8 +8156,8 @@ _G.VezyApplyConfig = function(snap)
         if snap.LaggerSpeed_Carry then _G.LaggerSpeed_Carry = snap.LaggerSpeed_Carry end
         if snap.NormalSpeed_Normal then _G.NormalSpeed_Normal = snap.NormalSpeed_Normal end
         if snap.NormalSpeed_Carry then _G.NormalSpeed_Carry = snap.NormalSpeed_Carry end
-        _G._VynxSpeedMethod = "V2"
-        if _G._VynxRefreshSpeedMethod then pcall(_G._VynxRefreshSpeedMethod) end
+        _G._TweakHubSpeedMethod = "V2"
+        if _G._TweakHubRefreshSpeedMethod then pcall(_G._TweakHubRefreshSpeedMethod) end
         Spd.SetProfile(snap.SpeedFamily or "normal", snap.SpeedCarry == true)
         local function _f(v) return (v == math.floor(v)) and tostring(math.floor(v)) or string.format("%.1f", v) end
         if lagNormalInput then lagNormalInput.Text = _f(_G.LaggerSpeed_Normal) end
@@ -8196,7 +8171,7 @@ _G.VezyApplyConfig = function(snap)
         if snap.TPDownKey and Enum.KeyCode[snap.TPDownKey] then Keybinds.TPDown = Enum.KeyCode[snap.TPDownKey] end
         if snap.LaggerSpeedKey and Enum.KeyCode[snap.LaggerSpeedKey] then Keybinds.LaggerSpeed = Enum.KeyCode[snap.LaggerSpeedKey] end
         if snap.NormalSpeedKey and Enum.KeyCode[snap.NormalSpeedKey] then Keybinds.NormalSpeed = Enum.KeyCode[snap.NormalSpeedKey] end
-        if snap.InstaResetKey then _G._VynxInstaResetKey = snap.InstaResetKey end
+        if snap.InstaResetKey then _G._TweakHubInstaResetKey = snap.InstaResetKey end
         if snap.MedusaCounter ~= nil then
             medusaCounterEnabled = snap.MedusaCounter
             if VisualSetters.MedusaCounter then VisualSetters.MedusaCounter(snap.MedusaCounter) end
@@ -8207,14 +8182,14 @@ _G.VezyApplyConfig = function(snap)
         end
 
         for kName, lbl in pairs(KB) do
-            if Keybinds[kName] and lbl and lbl.Parent then lbl.Text = _G._VioletteccKeyName(Keybinds[kName]) end
+            if Keybinds[kName] and lbl and lbl.Parent then lbl.Text = _G._TweakHubccKeyName(Keybinds[kName]) end
         end
     end)
     if _G.KRIXSaveNow then _G.KRIXSaveNow() end
 end
 
-_G.VezyResetAllToDefaults = function()
-    _G._VioletteccSettingsReset = true
+_G.TweakHubResetAllToDefaults = function()
+    _G._TweakHubccSettingsReset = true
     pcall(function()
 
         for k in pairs(Keybinds) do
@@ -8225,7 +8200,7 @@ _G.VezyResetAllToDefaults = function()
                 _G._AdaptAPKeybinds[k] = Enum.KeyCode.Unknown
             end
         end
-        _G._VynxInstaResetKey = nil
+        _G._TweakHubInstaResetKey = nil
         for _, lbl in pairs(KB) do
             if typeof(lbl) == "Instance" and lbl:IsA("TextLabel") then lbl.Text = "..." end
         end
@@ -8239,8 +8214,8 @@ _G.VezyResetAllToDefaults = function()
         _G.NormalSpeed_Carry  = 29
         _G.LaggerSpeed_Normal = 50
         _G.LaggerSpeed_Carry  = 25
-        _G._VynxSpeedMethod = "V2"
-        if _G._VynxRefreshSpeedMethod then pcall(_G._VynxRefreshSpeedMethod) end
+        _G._TweakHubSpeedMethod = "V2"
+        if _G._TweakHubRefreshSpeedMethod then pcall(_G._TweakHubRefreshSpeedMethod) end
         Spd.SetProfile("normal", false)
 
         Settings.StealRadius   = 62
@@ -8292,20 +8267,20 @@ _G.VezyResetAllToDefaults = function()
         if VisualSetters.RemoveAccessories then pcall(VisualSetters.RemoveAccessories, false) end
         Enabled.Optimizer = false
 
-        _G._VezyJumpMode = "Manual"
-        if _G._VezyCustomFontOn then
-            _G._VezyCustomFontOn = false
-            if _G.VezyDisableCustomFont then pcall(_G.VezyDisableCustomFont) end
+        _G._TweakHubJumpMode = "Manual"
+        if _G._TweakHubCustomFontOn then
+            _G._TweakHubCustomFontOn = false
+            if _G.TweakHubDisableCustomFont then pcall(_G.TweakHubDisableCustomFont) end
         end
 
-        _G._VezyStretchFOV = 120
+        _G._TweakHubStretchFOV = 120
 
-        _G._VezyBatAimbotSpeed = 58
-        _G._VezyBatAimbotSpeedLagger = 40
-        _G._VezyBatAimbotOn = false
-        if _G.VezyStopBatAimbot then pcall(_G.VezyStopBatAimbot) end
-        _G._VezyBatCounterOn = false
-        if _G.VezyStopBatCounter then pcall(_G.VezyStopBatCounter) end
+        _G._TweakHubBatAimbotSpeed = 58
+        _G._TweakHubBatAimbotSpeedLagger = 40
+        _G._TweakHubBatAimbotOn = false
+        if _G.TweakHubStopBatAimbot then pcall(_G.TweakHubStopBatAimbot) end
+        _G._TweakHubBatCounterOn = false
+        if _G.TweakHubStopBatCounter then pcall(_G.TweakHubStopBatCounter) end
 
         for _, setter in pairs(VisualSetters) do pcall(setter, false) end
         for eName in pairs(Enabled) do Enabled[eName] = false end
@@ -8313,63 +8288,63 @@ _G.VezyResetAllToDefaults = function()
         for kName, lbl in pairs(KB) do
             if lbl and lbl.Parent then
                 local kc = Keybinds[kName]
-                lbl.Text = _G._VioletteccKeyName(kc)
+                lbl.Text = _G._TweakHubccKeyName(kc)
             end
         end
-        if _G._VynxRefreshDuelLaggerKey then pcall(_G._VynxRefreshDuelLaggerKey) end
-        if _G._VynxRefreshInstaResetKey then pcall(_G._VynxRefreshInstaResetKey) end
+        if _G._TweakHubRefreshDuelLaggerKey then pcall(_G._TweakHubRefreshDuelLaggerKey) end
+        if _G._TweakHubRefreshInstaResetKey then pcall(_G._TweakHubRefreshInstaResetKey) end
 
         pcall(function()
-            _G._VezyMobileBtnPos = {}
-            _G._VynxMobileBtnScale = 1.20
-            if _G._VynxResetMobileBtnPos then _G._VynxResetMobileBtnPos() end
-            if _G._VynxApplyMobileBtnScale then _G._VynxApplyMobileBtnScale(1.20) end
-            if _G._VynxRefreshMobileBtnSizeButtons then _G._VynxRefreshMobileBtnSizeButtons() end
+            _G._TweakHubMobileBtnPos = {}
+            _G._TweakHubMobileBtnScale = 1.20
+            if _G._TweakHubResetMobileBtnPos then _G._TweakHubResetMobileBtnPos() end
+            if _G._TweakHubApplyMobileBtnScale then _G._TweakHubApplyMobileBtnScale(1.20) end
+            if _G._TweakHubRefreshMobileBtnSizeButtons then _G._TweakHubRefreshMobileBtnSizeButtons() end
         end)
         pcall(function()
             _G._AdaptStealBarScale = 1.0
-            if _G._VynxResetStealBarPos then _G._VynxResetStealBarPos() end
-            if _G._RaVeSetStealBarScale then _G._RaVeSetStealBarScale(100 * (_G._VioletteccDeviceScale or 1)) end
-            if _G._VynxRefreshStealBarScale then pcall(_G._VynxRefreshStealBarScale) end
+            if _G._TweakHubResetStealBarPos then _G._TweakHubResetStealBarPos() end
+            if _G._RaVeSetStealBarScale then _G._RaVeSetStealBarScale(100 * (_G._TweakHubccDeviceScale or 1)) end
+            if _G._TweakHubRefreshStealBarScale then pcall(_G._TweakHubRefreshStealBarScale) end
         end)
         pcall(function()
-            if _G._VioletteccResetPanels then _G._VioletteccResetPanels() end
-            for _, st in ipairs({ _G._VioletteccDuelLagger, _G._VioletteccPingLagger, _G._VioletteccSpeedBypass }) do
+            if _G._TweakHubccResetPanels then _G._TweakHubccResetPanels() end
+            for _, st in ipairs({ _G._TweakHubccDuelLagger, _G._TweakHubccPingLagger, _G._TweakHubccSpeedBypass }) do
                 if type(st) == "table" then st.key = nil end
             end
-            if _G._VioletteccRefreshAllPanelKeys then pcall(_G._VioletteccRefreshAllPanelKeys) end
+            if _G._TweakHubccRefreshAllPanelKeys then pcall(_G._TweakHubccRefreshAllPanelKeys) end
         end)
         pcall(function()
-            local outer = _G.VynxOuterRef
+            local outer = _G.TweakHubOuterRef
             if outer and outer.Parent then
                 outer.Position = UDim2.new(0, 20, 0, 110)
                 outer.Size = UDim2.new(0, 330, 0, 470)
             end
             UI_SCALE = 1.0
-            if _G._VynxApplyUIScale then _G._VynxApplyUIScale(1.0) end
-            if _G._VynxRefreshUISizeButtons then pcall(_G._VynxRefreshUISizeButtons) end
+            if _G._TweakHubApplyUIScale then _G._TweakHubApplyUIScale(1.0) end
+            if _G._TweakHubRefreshUISizeButtons then pcall(_G._TweakHubRefreshUISizeButtons) end
         end)
     end)
-    _G._VioletteccSettingsReset = false
+    _G._TweakHubccSettingsReset = false
     if _G.KRIXSaveNowInstant then pcall(_G.KRIXSaveNowInstant) end
 end
 
-_G.VezySaveUserConfigs = function()
+_G.TweakHubSaveUserConfigs = function()
     if not writefile then return end
     pcall(function()
-        local json = HttpService:JSONEncode(_G._VezyUserConfigs)
-        writefile("VezyUserConfigs.json", json)
+        local json = HttpService:JSONEncode(_G._TweakHubUserConfigs)
+        writefile("TweakHubUserConfigs.json", json)
     end)
 end
 
-_G.VezyLoadUserConfigs = function()
+_G.TweakHubLoadUserConfigs = function()
     if not readfile then return end
     pcall(function()
-        if isfile and isfile("VezyUserConfigs.json") then
-            local data = readfile("VezyUserConfigs.json")
+        if isfile and isfile("TweakHubUserConfigs.json") then
+            local data = readfile("TweakHubUserConfigs.json")
             local ok, decoded = pcall(function() return HttpService:JSONDecode(data) end)
             if ok and type(decoded) == "table" then
-                _G._VezyUserConfigs = decoded
+                _G._TweakHubUserConfigs = decoded
             end
         end
     end)
@@ -8381,8 +8356,8 @@ local function makeUserConfigRow(name)
     row.Size = UDim2.new(1, 0, 0, getMobileOptimized(38, 34))
     row.BackgroundColor3 = CARD
     row.BorderSizePixel = 0
-    _G._VezyUserConfigOrder = _G._VezyUserConfigOrder + 1
-    row.LayoutOrder = _G._VezyUserConfigOrder
+    _G._TweakHubUserConfigOrder = _G._TweakHubUserConfigOrder + 1
+    row.LayoutOrder = _G._TweakHubUserConfigOrder
     row.ZIndex = 4
     Instance.new("UICorner", row).CornerRadius = UDim.new(0, 12)
     local rSt = Instance.new("UIStroke", row)
@@ -8422,8 +8397,8 @@ local function makeUserConfigRow(name)
     end)
 
     loadBtn.MouseButton1Click:Connect(function()
-        if _G._VezyUserConfigs[name] then
-            _G.VezyApplyConfig(_G._VezyUserConfigs[name])
+        if _G._TweakHubUserConfigs[name] then
+            _G.TweakHubApplyConfig(_G._TweakHubUserConfigs[name])
             TweenService:Create(row, TweenInfo.new(0.1), {BackgroundColor3 = ACC}):Play()
             loadBtn.Text = "LOADED!"
             loadBtn.TextColor3 = Color3.fromRGB(0, 0, 0)
@@ -8444,15 +8419,15 @@ local function makeUserConfigRow(name)
         TweenService:Create(delBtn, TweenInfo.new(0.15), {BackgroundColor3 = Color3.fromRGB(35, 22, 22)}):Play()
     end)
     delBtn.MouseButton1Click:Connect(function()
-        _G._VezyUserConfigs[name] = nil
-        _G._VezyUserConfigButtons[name] = nil
-        if _G.VezySaveUserConfigs then _G.VezySaveUserConfigs() end
+        _G._TweakHubUserConfigs[name] = nil
+        _G._TweakHubUserConfigButtons[name] = nil
+        if _G.TweakHubSaveUserConfigs then _G.TweakHubSaveUserConfigs() end
 
         TweenService:Create(row, TweenInfo.new(0.2), {Size = UDim2.new(1, 0, 0, 0)}):Play()
         task.delay(0.25, function() if row and row.Parent then row:Destroy() end end)
     end)
 
-    _G._VezyUserConfigButtons[name] = row
+    _G._TweakHubUserConfigButtons[name] = row
     return row
 end
 
@@ -8531,10 +8506,10 @@ do
 
         if #name > 20 then name = name:sub(1, 20) end
 
-        _G._VezyUserConfigs[name] = _G.VezyBuildConfigSnapshot()
-        if _G.VezySaveUserConfigs then _G.VezySaveUserConfigs() end
+        _G._TweakHubUserConfigs[name] = _G.TweakHubBuildConfigSnapshot()
+        if _G.TweakHubSaveUserConfigs then _G.TweakHubSaveUserConfigs() end
 
-        if not _G._VezyUserConfigButtons[name] then
+        if not _G._TweakHubUserConfigButtons[name] then
             makeUserConfigRow(name)
         end
         nameBox.Text = ""
@@ -8552,10 +8527,10 @@ end
 
 task.spawn(function()
     task.wait(0.5)
-    pcall(function() _G.VezyLoadUserConfigs() end)
-    if _G._VezyUserConfigs then
-        for name, _ in pairs(_G._VezyUserConfigs) do
-            if not _G._VezyUserConfigButtons[name] then
+    pcall(function() _G.TweakHubLoadUserConfigs() end)
+    if _G._TweakHubUserConfigs then
+        for name, _ in pairs(_G._TweakHubUserConfigs) do
+            if not _G._TweakHubUserConfigButtons[name] then
                 pcall(function() makeUserConfigRow(name) end)
             end
         end
@@ -8567,7 +8542,7 @@ local RE_W = getMobileOptimized(112, 100)
 local RE_H = getMobileOptimized(32, 28)
 
 reopenBtn = Instance.new("TextButton", gui)
-reopenBtn.Name = "VioletteReopen"
+reopenBtn.Name = "TweakHubReopen"
 reopenBtn.Size = UDim2.new(0, RE_W, 0, RE_H)
 reopenBtn.AnchorPoint = Vector2.new(0.5, 0)
 reopenBtn.Position = UDim2.new(0, 144, 0, 0)
@@ -8584,20 +8559,20 @@ local reopenStroke = Instance.new("UIStroke", reopenBtn)
 reopenStroke.Transparency = 1
 reopenStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 local reopenLogo = Instance.new("ImageLabel", reopenBtn)
-reopenLogo.Name = "VioletteTitleImage"
+reopenLogo.Name = "TweakHubTitleImage"
 reopenLogo.Size = UDim2.new(1, -8, 1, -4)
 reopenLogo.Position = UDim2.new(0, 4, 0, 2)
 reopenLogo.BackgroundTransparency = 1
 reopenLogo.Image = "rbxassetid://82846243064309"
 reopenLogo.ImageColor3 = Color3.new(1, 1, 1)
-_G._VioletteccApplyLogoTheme(reopenLogo, ACC, true)
+_G._TweakHubccApplyLogoTheme(reopenLogo, ACC, true)
 reopenLogo.ScaleType = Enum.ScaleType.Fit
 reopenLogo.ZIndex = 41
 
 do
     local dragging, dragStart, startPos, moved, activeInput
     reopenBtn.InputBegan:Connect(function(input)
-        if _G._VynxUILocked then return end
+        if _G._TweakHubUILocked then return end
         if input.UserInputType == Enum.UserInputType.MouseButton1
            or input.UserInputType == Enum.UserInputType.Touch then
             dragging, dragStart, startPos = true, input.Position, reopenBtn.Position
@@ -8632,9 +8607,9 @@ end
 
 do
 
-    _G._VynxMobileBtnScale = _G._VynxMobileBtnScale or 1.20
-    local function _bsize() return math.clamp(_G._VynxMobileBtnScale or 1.0, 0.7, 2.0) * DEVICE_UI_SCALE end
-    -- Violette Better Steal-style tiles: tall rounded cards with a violet gradient.
+    _G._TweakHubMobileBtnScale = _G._TweakHubMobileBtnScale or 1.20
+    local function _bsize() return math.clamp(_G._TweakHubMobileBtnScale or 1.0, 0.7, 2.0) * DEVICE_UI_SCALE end
+    -- TweakHub Better Steal-style tiles: tall rounded cards with a violet gradient.
     local MB_BASE_W, MB_BASE_H = 54, 46
     local MB_BASE_GX, MB_BASE_GY = 60, 52
     local MB_W = math.floor(MB_BASE_W * _bsize() + 0.5)
@@ -8650,14 +8625,14 @@ do
     local MB_TXT_ON    = Color3.fromRGB(255, 255, 255)
     -- Theme-aware lookup: the constants above are the original purple shades
     local function MBc(c)
-        return _G._VioletteccThemeColor and _G._VioletteccThemeColor(c) or c
+        return _G._TweakHubccThemeColor and _G._TweakHubccThemeColor(c) or c
     end
 
     local MB_FULL_W = MB_GX * 2 + MB_W
     local MB_FULL_H = MB_GY * 3 + MB_H
 
     local mobileFrame = Instance.new("Frame", gui)
-    mobileFrame.Name = "VezyMobileButtons"
+    mobileFrame.Name = "TweakHubMobileButtons"
     mobileFrame.Size = UDim2.new(0, MB_FULL_W, 0, MB_FULL_H)
     mobileFrame.Position = UDim2.new(1, -(MB_FULL_W + 18), 0.5, -MB_FULL_H / 2)
     mobileFrame.BackgroundTransparency = 1
@@ -8665,15 +8640,15 @@ do
     mobileFrame.Active = false
     mobileFrame.Selectable = false
     mobileFrame.ZIndex = 100
-    _G._VezyMobileButtonsFrame = mobileFrame
+    _G._TweakHubMobileButtonsFrame = mobileFrame
 
     -- Staggered three/two/three/two layout, matching the reference control pad.
     local MOBILE_LAYOUT_VERSION = 10
-    if _G._VynxMobileAppliedLayoutVersion ~= MOBILE_LAYOUT_VERSION then
-        _G._VezyMobileBtnPos = nil
-        _G._VynxMobileAppliedLayoutVersion = MOBILE_LAYOUT_VERSION
+    if _G._TweakHubMobileAppliedLayoutVersion ~= MOBILE_LAYOUT_VERSION then
+        _G._TweakHubMobileBtnPos = nil
+        _G._TweakHubMobileAppliedLayoutVersion = MOBILE_LAYOUT_VERSION
     end
-    _G._VynxMobileLayoutVersion = MOBILE_LAYOUT_VERSION
+    _G._TweakHubMobileLayoutVersion = MOBILE_LAYOUT_VERSION
 
     local mobileBtnDefs = {
         -- Top row: 3 tiles.
@@ -8710,7 +8685,7 @@ do
         local baseX = -((def.col + 1) * MB_W + def.col * MB_CELL_GAP + MB_EDGE_PAD)
         local baseY = (def.row - (MB_ROWS - 1) / 2) * (MB_H + MB_CELL_GAP) - MB_H / 2
 
-        local savedPos = _G._VezyMobileBtnPos and _G._VezyMobileBtnPos[def.key]
+        local savedPos = _G._TweakHubMobileBtnPos and _G._TweakHubMobileBtnPos[def.key]
         if savedPos then
             btn.Position = UDim2.new(savedPos.xs, savedPos.xo, savedPos.ys, savedPos.yo)
         else
@@ -8755,7 +8730,7 @@ do
             local DRAG_THRESHOLD = 6
 
             btn.InputBegan:Connect(function(input)
-                if _G._VynxUILocked then return end
+                if _G._TweakHubUILocked then return end
                 if input.UserInputType == Enum.UserInputType.MouseButton1
                    or input.UserInputType == Enum.UserInputType.Touch then
                     pressing = true
@@ -8772,8 +8747,8 @@ do
                 pressing = false
                 if dragging then
                     dragging = false
-                    _G._VezyMobileBtnPos = _G._VezyMobileBtnPos or {}
-                    _G._VezyMobileBtnPos[def.key] = {
+                    _G._TweakHubMobileBtnPos = _G._TweakHubMobileBtnPos or {}
+                    _G._TweakHubMobileBtnPos[def.key] = {
                         xs = btn.Position.X.Scale, xo = btn.Position.X.Offset,
                         ys = btn.Position.Y.Scale, yo = btn.Position.Y.Offset,
                     }
@@ -8824,9 +8799,9 @@ do
             Thickness = on and 2.5 or 1,
         }):Play()
     end
-    _G._VynxSetMobileBtnState = setMobileBtnState
+    _G._TweakHubSetMobileBtnState = setMobileBtnState
     -- Re-applies each button's colors after a theme change
-    _G._VynxRefreshMobileBtnColors = function()
+    _G._TweakHubRefreshMobileBtnColors = function()
         for key, ref in pairs(mobileButtonRefs) do
             pcall(setMobileBtnState, key, ref.active == true)
             if ref.stroke and ref.stroke.Parent and ref.active ~= true then
@@ -8835,7 +8810,7 @@ do
         end
     end
 
-    _G._VynxMobileDropBR = function()
+    _G._TweakHubMobileDropBR = function()
         if runDropBrainrot then task.spawn(runDropBrainrot) end
         setMobileBtnState("drop", true)
         task.delay(0.15, function() setMobileBtnState("drop", false) end)
@@ -8846,67 +8821,67 @@ do
         return (ap and ap.L) == true, (ap and ap.R) == true
     end
 
-    _G._VynxMobileAutoLeft = function()
+    _G._TweakHubMobileAutoLeft = function()
         local l = apState()
-        if _G._VynxToggleAutoLeft then pcall(_G._VynxToggleAutoLeft) end
+        if _G._TweakHubToggleAutoLeft then pcall(_G._TweakHubToggleAutoLeft) end
         local nl, nr = apState()
         setMobileBtnState("autoLeft", nl)
         setMobileBtnState("autoRight", nr)
     end
 
-    _G._VynxMobileAutoRight = function()
+    _G._TweakHubMobileAutoRight = function()
         local _, r = apState()
-        if _G._VynxToggleAutoRight then pcall(_G._VynxToggleAutoRight) end
+        if _G._TweakHubToggleAutoRight then pcall(_G._TweakHubToggleAutoRight) end
         local nl, nr = apState()
         setMobileBtnState("autoLeft", nl)
         setMobileBtnState("autoRight", nr)
     end
 
-    _G._VynxMobileTPDown = function()
-        if _G._VynxRunTPDown then _G._VynxRunTPDown() end
+    _G._TweakHubMobileTPDown = function()
+        if _G._TweakHubRunTPDown then _G._TweakHubRunTPDown() end
         setMobileBtnState("tpDown", true)
         task.delay(0.15, function() setMobileBtnState("tpDown", false) end)
     end
 
-    _G._VynxMobileCarry = function()
+    _G._TweakHubMobileCarry = function()
         Spd.Button("normal", true)
     end
 
-    _G._VynxMobileBatBot = function()
-        local newOn = not (_G._VezyBatAimbotOn or false)
+    _G._TweakHubMobileBatBot = function()
+        local newOn = not (_G._TweakHubBatAimbotOn or false)
         local setter = VisualSetters.AutoBat
         if setter then pcall(setter, newOn) end
-        setMobileBtnState("batLock", _G._VezyBatAimbotOn == true)
+        setMobileBtnState("batLock", _G._TweakHubBatAimbotOn == true)
         if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
     end
 
-    _G._VynxMobileBatCtr = function()
-        _G._VynxBatCounterActive = not (_G._VynxBatCounterActive or false)
-        setMobileBtnState("batCounter", _G._VynxBatCounterActive)
-        _G._VezyBatCounterOn = _G._VynxBatCounterActive
-        if _G._VynxBatCounterActive then
-            if _G.VezyStartBatCounter then _G.VezyStartBatCounter() end
+    _G._TweakHubMobileBatCtr = function()
+        _G._TweakHubBatCounterActive = not (_G._TweakHubBatCounterActive or false)
+        setMobileBtnState("batCounter", _G._TweakHubBatCounterActive)
+        _G._TweakHubBatCounterOn = _G._TweakHubBatCounterActive
+        if _G._TweakHubBatCounterActive then
+            if _G.TweakHubStartBatCounter then _G.TweakHubStartBatCounter() end
         else
-            if _G.VezyStopBatCounter then _G.VezyStopBatCounter() end
+            if _G.TweakHubStopBatCounter then _G.TweakHubStopBatCounter() end
         end
-        if VisualSetters.BatCounter then pcall(VisualSetters.BatCounter, _G._VynxBatCounterActive) end
+        if VisualSetters.BatCounter then pcall(VisualSetters.BatCounter, _G._TweakHubBatCounterActive) end
     end
 
-    _G._VynxMobileLagger = function()
+    _G._TweakHubMobileLagger = function()
         Spd.Button("lagger", true)
     end
 
-    _G._VynxMobileReset = function()
-        if _G.VynxDoInstaReset then pcall(_G.VynxDoInstaReset) end
+    _G._TweakHubMobileReset = function()
+        if _G.TweakHubDoInstaReset then pcall(_G.TweakHubDoInstaReset) end
         setMobileBtnState("reset", true)
         task.delay(0.15, function() setMobileBtnState("reset", false) end)
     end
 
-    _G._VynxMobileLaggerSpeed = function()
+    _G._TweakHubMobileLaggerSpeed = function()
         Spd.Button("lagger", false)
     end
 
-    _G._VioletteccSyncMobileSpeedBtns = function()
+    _G._TweakHubccSyncMobileSpeedBtns = function()
         local want = {
             carry       = (Spd.family == "normal") and Spd.carry,
             laggerCarry = (Spd.family == "lagger") and Spd.carry,
@@ -8921,15 +8896,15 @@ do
     end
 
     local mobileActions = {
-        drop        = function() _G._VynxMobileDropBR() end,
-        autoLeft    = function() _G._VynxMobileAutoLeft() end,
-        reset       = function() _G._VynxMobileReset() end,
-        batLock     = function() _G._VynxMobileBatBot() end,
-        autoRight   = function() _G._VynxMobileAutoRight() end,
-        tpDown      = function() _G._VynxMobileTPDown() end,
-        carry       = function() _G._VynxMobileCarry() end,
-        laggerCarry = function() _G._VynxMobileLagger() end,
-        laggerSpeed = function() _G._VynxMobileLaggerSpeed() end,
+        drop        = function() _G._TweakHubMobileDropBR() end,
+        autoLeft    = function() _G._TweakHubMobileAutoLeft() end,
+        reset       = function() _G._TweakHubMobileReset() end,
+        batLock     = function() _G._TweakHubMobileBatBot() end,
+        autoRight   = function() _G._TweakHubMobileAutoRight() end,
+        tpDown      = function() _G._TweakHubMobileTPDown() end,
+        carry       = function() _G._TweakHubMobileCarry() end,
+        laggerCarry = function() _G._TweakHubMobileLagger() end,
+        laggerSpeed = function() _G._TweakHubMobileLaggerSpeed() end,
     }
     for key, fn in pairs(mobileActions) do
         local ref = mobileButtonRefs[key]
@@ -8952,16 +8927,16 @@ do
             if mobileButtonRefs["autoRight"] and mobileButtonRefs["autoRight"].active ~= apR then
                 setMobileBtnState("autoRight", apR)
             end
-            _G._VioletteccSyncMobileSpeedBtns()
-            if mobileButtonRefs["batLock"] and mobileButtonRefs["batLock"].active ~= (_G._VezyBatAimbotOn or false) then
-                setMobileBtnState("batLock", _G._VezyBatAimbotOn or false)
+            _G._TweakHubccSyncMobileSpeedBtns()
+            if mobileButtonRefs["batLock"] and mobileButtonRefs["batLock"].active ~= (_G._TweakHubBatAimbotOn or false) then
+                setMobileBtnState("batLock", _G._TweakHubBatAimbotOn or false)
             end
         end
     end)
 
     local MB_GAP = MB_BASE_GX - MB_BASE_W
     local function mbMetrics(s)
-        local circle = _G._VynxMobileCircle == true
+        local circle = _G._TweakHubMobileCircle == true
         local w   = math.floor(MB_BASE_W * s + 0.5)
         local h   = circle and w or math.floor(MB_BASE_H * s + 0.5)
         local gap = math.floor(MB_GAP * s + 0.5)
@@ -8977,9 +8952,9 @@ do
         return UDim2.new(1, xOffset, 0.5, yOffset)
     end
 
-    _G._VynxResetMobileBtnPos = function()
-        _G._VezyMobileBtnPos = {}
-        local s = math.clamp(_G._VynxMobileBtnScale or 1.0, 0.7, 2.0)
+    _G._TweakHubResetMobileBtnPos = function()
+        _G._TweakHubMobileBtnPos = {}
+        local s = math.clamp(_G._TweakHubMobileBtnScale or 1.0, 0.7, 2.0)
         for _, def in ipairs(mobileBtnDefs) do
             local ref = mobileButtonRefs[def.key]
             if ref and ref.btn then
@@ -8990,26 +8965,26 @@ do
         if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
     end
 
-    _G._VynxMobileCircle = _G._VynxMobileCircle or false
-    _G._VynxMobileShown  = _G._VynxMobileShown or {}
+    _G._TweakHubMobileCircle = _G._TweakHubMobileCircle or false
+    _G._TweakHubMobileShown  = _G._TweakHubMobileShown or {}
 
-    _G._VynxMobileButtonList = {}
+    _G._TweakHubMobileButtonList = {}
     for _, def in ipairs(mobileBtnDefs) do
-        table.insert(_G._VynxMobileButtonList, {
+        table.insert(_G._TweakHubMobileButtonList, {
             key = def.key,
             label = (def.name:gsub("\n", " ")),
         })
     end
 
     local function mbShown(key)
-        if _G._VezyHideSideBtns == true then return false end
-        return _G._VynxMobileShown[key] ~= false
+        if _G._TweakHubHideSideBtns == true then return false end
+        return _G._TweakHubMobileShown[key] ~= false
     end
 
-    _G._VynxApplyMobileBtnScale = function(newScale)
-        _G._VynxMobileBtnScale = math.clamp(newScale or 1.0, 0.7, 2.0)
-        local s = _G._VynxMobileBtnScale * DEVICE_UI_SCALE
-        local circle = _G._VynxMobileCircle == true
+    _G._TweakHubApplyMobileBtnScale = function(newScale)
+        _G._TweakHubMobileBtnScale = math.clamp(newScale or 1.0, 0.7, 2.0)
+        local s = _G._TweakHubMobileBtnScale * DEVICE_UI_SCALE
+        local circle = _G._TweakHubMobileCircle == true
         local nw, nh = mbMetrics(s)
         local newTextSize = math.floor((circle and 11 or 11) * s + 0.5)
         for _, def in ipairs(mobileBtnDefs) do
@@ -9021,29 +8996,29 @@ do
                 if ref.corner then
                     ref.corner.CornerRadius = circle and UDim.new(1, 0) or UDim.new(0, 14)
                 end
-                if not (_G._VezyMobileBtnPos and _G._VezyMobileBtnPos[def.key]) then
+                if not (_G._TweakHubMobileBtnPos and _G._TweakHubMobileBtnPos[def.key]) then
                     ref.btn.Position = mbDefaultPos(def, s)
                 end
             end
         end
     end
 
-    _G._VynxSetMobileCircle = function(on)
-        _G._VynxMobileCircle = on and true or false
-        _G._VynxApplyMobileBtnScale(_G._VynxMobileBtnScale)
+    _G._TweakHubSetMobileCircle = function(on)
+        _G._TweakHubMobileCircle = on and true or false
+        _G._TweakHubApplyMobileBtnScale(_G._TweakHubMobileBtnScale)
     end
 
-    _G._VynxSetMobileButtonShown = function(key, on)
-        _G._VynxMobileShown[key] = (on ~= false) and true or false
+    _G._TweakHubSetMobileButtonShown = function(key, on)
+        _G._TweakHubMobileShown[key] = (on ~= false) and true or false
         local ref = mobileButtonRefs[key]
         if ref and ref.btn then ref.btn.Visible = mbShown(key) end
     end
 
-    _G._VynxRefreshMobileButtons = function()
-        _G._VynxApplyMobileBtnScale(_G._VynxMobileBtnScale)
+    _G._TweakHubRefreshMobileButtons = function()
+        _G._TweakHubApplyMobileBtnScale(_G._TweakHubMobileBtnScale)
     end
 
-    _G._VynxApplyMobileBtnScale(_G._VynxMobileBtnScale)
+    _G._TweakHubApplyMobileBtnScale(_G._TweakHubMobileBtnScale)
 end
 
 reopenBtn.MouseButton1Click:Connect(function()
@@ -9057,13 +9032,13 @@ xb.MouseButton1Click:Connect(function()
     if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
 end)
 
-_G._VioletteccSetMinimized = function(mini)
+_G._TweakHubccSetMinimized = function(mini)
     -- System minimize (config) — not a user gesture
     setHubVisible(not mini, false)
 end
 UserInputService.InputBegan:Connect(function(i, g)
     if hubStale() then return end
-    if _G._VioletteccKeyCaptureActive and _G._VioletteccKeyCaptureActive() then return end
+    if _G._TweakHubccKeyCaptureActive and _G._TweakHubccKeyCaptureActive() then return end
     local isKey = i.UserInputType == Enum.UserInputType.Keyboard
     local isPad = _isGamepadInput(i)
     if not isKey and not isPad then return end
@@ -9119,7 +9094,7 @@ _G._RaVeSetStealBarScale = function(percent)
     pbScale.Scale = p / 100
 end
 
-_G._VynxResetStealBarPos = function()
+_G._TweakHubResetStealBarPos = function()
     pb.Position = UDim2.new(0.5, 0, 1, -24)
     _G._VlPbPos = nil
     if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
@@ -9205,14 +9180,14 @@ fillGrad.Color = ColorSequence.new({
 ProgressPercentLabel = pctMiniLbl
 ProgressLabel = sbMode
 
-_G._VynxApplyStealBarPos = function()
+_G._TweakHubApplyStealBarPos = function()
     local saved = _G._VlPbPos
     if type(saved) ~= "table" or #saved ~= 4 then return end
     pcall(function()
         pb.Position = UDim2.new(saved[1], saved[2], saved[3], saved[4])
     end)
 end
-_G._VynxApplyStealBarPos()
+_G._TweakHubApplyStealBarPos()
 
 local function sbRadiusText(value)
     local text = string.format("%.1f", tonumber(value) or 0)
@@ -9220,19 +9195,19 @@ local function sbRadiusText(value)
 end
 local function sbAimbotSpeed()
     local fam = Spd and Spd.family
-    if fam == "lagger" then return tonumber(_G._VezyBatAimbotSpeedLagger) or 40 end
-    return tonumber(_G._VezyBatAimbotSpeed) or 58
+    if fam == "lagger" then return tonumber(_G._TweakHubBatAimbotSpeedLagger) or 40 end
+    return tonumber(_G._TweakHubBatAimbotSpeed) or 58
 end
 local function sbModeText()
-    if _G._VezyBatAimbotOn == true then
+    if _G._TweakHubBatAimbotOn == true then
         return "AIMBOT " .. sbRadiusText(sbAimbotSpeed()) .. " SPEED"
     end
     local mode = "Normal"
     if false then
-        local radius = tonumber(_G._VynxStealRadiusSemi) or 8.7
+        local radius = tonumber(_G._TweakHubStealRadiusSemi) or 8.7
         return "SEMI " .. sbRadiusText(radius) .. " RADIUS"
     end
-    local radius = tonumber(_G._VynxStealRadiusNormal) or tonumber(Settings.StealRadius) or 62
+    local radius = tonumber(_G._TweakHubStealRadiusNormal) or tonumber(Settings.StealRadius) or 62
     return "NORMAL " .. sbRadiusText(radius) .. " RADIUS"
 end
 
@@ -9295,7 +9270,7 @@ end)
 do
     local dragging, dStart, sPos, activeInp
     pb.InputBegan:Connect(function(input)
-        if _G._VynxUILocked then return end
+        if _G._TweakHubUILocked then return end
         if input.UserInputType == Enum.UserInputType.MouseButton1
             or input.UserInputType == Enum.UserInputType.Touch then
             dragging = true; dStart = input.Position; sPos = pb.Position; activeInp = input
@@ -9336,7 +9311,7 @@ _G.StealBar = {
         v = math.clamp(tonumber(v) or 0, 0, 1)
         if sbFillTween then pcall(function() sbFillTween:Cancel() end); sbFillTween = nil end
         ProgressBarFill.Size = UDim2.fromScale(v, 1)
-        ProgressBarFill.BackgroundColor3 = _G._VioletteccAccent or ACC
+        ProgressBarFill.BackgroundColor3 = _G._TweakHubccAccent or ACC
         pctMiniLbl.Text = math.floor(v * 100 + 0.5) .. "%"
     end,
     SetState = function() end,
@@ -9345,17 +9320,17 @@ _G.StealBar = {
 
 
 local function hkb(kc)
-    if _G._VioletteccKeyCaptureActive and _G._VioletteccKeyCaptureActive() then return end
+    if _G._TweakHubccKeyCaptureActive and _G._TweakHubccKeyCaptureActive() then return end
     if waitingForKey then return end
 
     if kc == Enum.KeyCode.Unknown then return end
 
     do
-        local irKeyName = _G._VynxInstaResetKey
+        local irKeyName = _G._TweakHubInstaResetKey
         if (Keybinds.InstaReset and Keybinds.InstaReset ~= Enum.KeyCode.Unknown
                 and kc == Keybinds.InstaReset)
             or (irKeyName and kc.Name == irKeyName) then
-            if _G.VynxDoInstaReset then _G.VynxDoInstaReset() end
+            if _G.TweakHubDoInstaReset then _G.TweakHubDoInstaReset() end
             return
         end
     end
@@ -9369,7 +9344,7 @@ local function hkb(kc)
     end
     if kc == Keybinds.AutoBat then
 
-        if batClk then batClk(not (_G._VezyBatAimbotOn or false)) end
+        if batClk then batClk(not (_G._TweakHubBatAimbotOn or false)) end
         if _G.KRIXSaveNow then _G.KRIXSaveNow() end
     end
     if kc == Keybinds.InfiniteJump then
@@ -9383,7 +9358,7 @@ local function hkb(kc)
         task.spawn(runDropBrainrot)
     end
 
-    if kc == Keybinds.TPDown then if _G._VynxRunTPDown then pcall(_G._VynxRunTPDown) end end
+    if kc == Keybinds.TPDown then if _G._TweakHubRunTPDown then pcall(_G._TweakHubRunTPDown) end end
 
 end
 UserInputService.InputBegan:Connect(function(i,g)
@@ -9442,14 +9417,14 @@ local function applyUIScale(val)
     else task.spawn(function() repeat task.wait(0.05) until outer and apMain; doApply() end) end
 end
 
-_G._VynxApplyUIScale = applyUIScale
+_G._TweakHubApplyUIScale = applyUIScale
 
 if UI_SCALE then pcall(applyUIScale, UI_SCALE) end
 local function loadConfig()
 
     local fname = nil
-    if isfile and isfile("VynxHubConfig.json") then
-        fname = "VynxHubConfig.json"
+    if isfile and isfile("TweakHubHubConfig.json") then
+        fname = "TweakHubHubConfig.json"
     elseif isfile and isfile("Velt7Config.json") then
         fname = "Velt7Config.json"
     end
@@ -9472,14 +9447,14 @@ local function loadConfig()
     end
 
     if cfg.mobileBtnScale and type(cfg.mobileBtnScale) == "number" then
-        _G._VynxMobileBtnScale = math.clamp(cfg.mobileBtnScale, 0.7, 2.0)
-        if _G._VynxApplyMobileBtnScale then pcall(_G._VynxApplyMobileBtnScale, _G._VynxMobileBtnScale) end
-        if _G._VynxRefreshMobileBtnSizeButtons then pcall(_G._VynxRefreshMobileBtnSizeButtons) end
+        _G._TweakHubMobileBtnScale = math.clamp(cfg.mobileBtnScale, 0.7, 2.0)
+        if _G._TweakHubApplyMobileBtnScale then pcall(_G._TweakHubApplyMobileBtnScale, _G._TweakHubMobileBtnScale) end
+        if _G._TweakHubRefreshMobileBtnSizeButtons then pcall(_G._TweakHubRefreshMobileBtnSizeButtons) end
     end
 
     if cfg.batAimbotMode and (cfg.batAimbotMode == "old" or cfg.batAimbotMode == "new") then
-        _G._VezyBatAimbotMode = cfg.batAimbotMode
-        if _G._VynxRefreshAimbotModeBtns then pcall(_G._VynxRefreshAimbotModeBtns) end
+        _G._TweakHubBatAimbotMode = cfg.batAimbotMode
+        if _G._TweakHubRefreshAimbotModeBtns then pcall(_G._TweakHubRefreshAimbotModeBtns) end
     end
 
     if cfg.customFOVOn ~= nil then
@@ -9487,9 +9462,9 @@ local function loadConfig()
             pcall(VisualSetters.CustomFOV, cfg.customFOVOn, true)
         end
         if cfg.customFOVOn then
-            if _G.VezyEnableFOV then pcall(_G.VezyEnableFOV) end
+            if _G.TweakHubEnableFOV then pcall(_G.TweakHubEnableFOV) end
         else
-            if _G.VezyDisableFOV then pcall(_G.VezyDisableFOV) end
+            if _G.TweakHubDisableFOV then pcall(_G.TweakHubDisableFOV) end
         end
     end
     if cfg.autoBatKey and Enum.KeyCode[cfg.autoBatKey] then Keybinds.AutoBat = Enum.KeyCode[cfg.autoBatKey] end
@@ -9534,11 +9509,11 @@ local function loadConfig()
     if cfg.normalSpeedPresetCarry then _G.NormalSpeed_Carry = cfg.normalSpeedPresetCarry end
     if cfg.tpDownOffset then TP_DOWN_OFFSET = cfg.tpDownOffset end
         if cfg.autoTpDown ~= nil then
-            _G._VynxAutoTPDownEnabled = cfg.autoTpDown
+            _G._TweakHubAutoTPDownEnabled = cfg.autoTpDown
             if VisualSetters.AutoTPDown then pcall(VisualSetters.AutoTPDown, cfg.autoTpDown) end
         end
         if cfg.autoTpDownY and type(cfg.autoTpDownY) == "number" then
-            _G._VynxAutoTPDownHeightTrigger = cfg.autoTpDownY
+            _G._TweakHubAutoTPDownHeightTrigger = cfg.autoTpDownY
             if VisualSetters.AutoTPDownY then pcall(VisualSetters.AutoTPDownY, cfg.autoTpDownY) end
         end
     Spd.Refresh()
@@ -9604,12 +9579,12 @@ local function loadConfig()
         end
         if cfg.batCounter ~= nil then
 
-            _G._VezyBatCounterOn = cfg.batCounter
+            _G._TweakHubBatCounterOn = cfg.batCounter
             if VisualSetters.BatCounter then VisualSetters.BatCounter(cfg.batCounter, true) end
             if cfg.batCounter then
-                if _G.VezyStartBatCounter then pcall(_G.VezyStartBatCounter) end
+                if _G.TweakHubStartBatCounter then pcall(_G.TweakHubStartBatCounter) end
             else
-                if _G.VezyStopBatCounter then pcall(_G.VezyStopBatCounter) end
+                if _G.TweakHubStopBatCounter then pcall(_G.TweakHubStopBatCounter) end
             end
         end
         if cfg.fastestSteal ~= nil then
@@ -9618,7 +9593,7 @@ local function loadConfig()
         end
         if cfg.autoSwing ~= nil then
             autoSwingEnabled = cfg.autoSwing
-            _G._VezyAutoSwingEnabled = cfg.autoSwing
+            _G._TweakHubAutoSwingEnabled = cfg.autoSwing
             if VisualSetters.AutoSwing then VisualSetters.AutoSwing(cfg.autoSwing) end
         end
         if cfg.noCamCollision ~= nil then
@@ -9650,83 +9625,83 @@ local function loadConfig()
         if cfg.stretchRez ~= nil then
             stretchRezEnabled = cfg.stretchRez
             if VisualSetters.StretchRez then VisualSetters.StretchRez(cfg.stretchRez) end
-            if cfg.stretchRez then if _G._VynxEnableStretchRez then _G._VynxEnableStretchRez() end end
+            if cfg.stretchRez then if _G._TweakHubEnableStretchRez then _G._TweakHubEnableStretchRez() end end
         end
         if cfg.desyncEnabled ~= nil then
             desyncEnabled = cfg.desyncEnabled
             if VisualSetters.Desync then VisualSetters.Desync(cfg.desyncEnabled) end
-            if _G._VynxApplyDesync then _G._VynxApplyDesync(cfg.desyncEnabled) end
+            if _G._TweakHubApplyDesync then _G._TweakHubApplyDesync(cfg.desyncEnabled) end
         end
         if cfg.autoBatEnabled ~= nil then
             autoBatToggled = cfg.autoBatEnabled
             if VisualSetters.AutoBat then VisualSetters.AutoBat(cfg.autoBatEnabled) end
         end
 
-        if cfg.instaResetKey then _G._VynxInstaResetKey = cfg.instaResetKey end
+        if cfg.instaResetKey then _G._TweakHubInstaResetKey = cfg.instaResetKey end
 
         if cfg.jumpMode then
-            _G._VezyJumpMode = (cfg.jumpMode == "Single") and "Manual" or cfg.jumpMode
+            _G._TweakHubJumpMode = (cfg.jumpMode == "Single") and "Manual" or cfg.jumpMode
         end
-        if cfg.dropType then _G._VynxDropType = cfg.dropType; if _G._VynxRefreshDropType then pcall(_G._VynxRefreshDropType) end end
-        _G._VezyCustomFontOn = false
+        if cfg.dropType then _G._TweakHubDropType = cfg.dropType; if _G._TweakHubRefreshDropType then pcall(_G._TweakHubRefreshDropType) end end
+        _G._TweakHubCustomFontOn = false
 
-        if cfg.stretchFOV then _G._VezyStretchFOV = cfg.stretchFOV end
+        if cfg.stretchFOV then _G._TweakHubStretchFOV = cfg.stretchFOV end
 
         if cfg.hitDist and type(cfg.hitDist) == "number" then
-            _G._VezyHitDist = cfg.hitDist
+            _G._TweakHubHitDist = cfg.hitDist
         end
         if cfg.batAimbotOn ~= nil then
-            _G._VezyBatAimbotOn = cfg.batAimbotOn
+            _G._TweakHubBatAimbotOn = cfg.batAimbotOn
 
             if cfg.batAimbotOn then
                 task.delay(0.5, function()
-                    if _G.VezyStartBatAimbotDispatch then
-                        pcall(_G.VezyStartBatAimbotDispatch)
-                    elseif _G.VezyStartBatAimbot then
-                        pcall(_G.VezyStartBatAimbot)
+                    if _G.TweakHubStartBatAimbotDispatch then
+                        pcall(_G.TweakHubStartBatAimbotDispatch)
+                    elseif _G.TweakHubStartBatAimbot then
+                        pcall(_G.TweakHubStartBatAimbot)
                     end
                 end)
             end
         end
         if cfg.aimbotSpeed and type(cfg.aimbotSpeed) == "number" then
-            _G._VezyBatAimbotSpeed = cfg.aimbotSpeed
+            _G._TweakHubBatAimbotSpeed = cfg.aimbotSpeed
 
-            if _G._VezyAimbotSpeedInputRef then
-                pcall(function() _G._VezyAimbotSpeedInputRef.Text = tostring(cfg.aimbotSpeed) end)
+            if _G._TweakHubAimbotSpeedInputRef then
+                pcall(function() _G._TweakHubAimbotSpeedInputRef.Text = tostring(cfg.aimbotSpeed) end)
             end
         end
 
         if cfg.btnOpacity and type(cfg.btnOpacity) == "number" then
-            _G._VezyBtnOpacity = cfg.btnOpacity
+            _G._TweakHubBtnOpacity = cfg.btnOpacity
         end
         if cfg.bgOpacity and type(cfg.bgOpacity) == "number" then
-            _G._VezyBgOpacity = cfg.bgOpacity
-            if _G._VezyBgImageRef then
-                _G._VezyBgImageRef.ImageTransparency = 1 - cfg.bgOpacity
+            _G._TweakHubBgOpacity = cfg.bgOpacity
+            if _G._TweakHubBgImageRef then
+                _G._TweakHubBgImageRef.ImageTransparency = 1 - cfg.bgOpacity
             end
         end
 
         if cfg.bgImageId and type(cfg.bgImageId) == "string" then
-            _G._VezyBgImageId = cfg.bgImageId
+            _G._TweakHubBgImageId = cfg.bgImageId
             task.delay(0.3, function()
-                if _G.VezySetBgImage then pcall(_G.VezySetBgImage, cfg.bgImageId) end
+                if _G.TweakHubSetBgImage then pcall(_G.TweakHubSetBgImage, cfg.bgImageId) end
 
-                if _G.VezySyncBgPicker then pcall(_G.VezySyncBgPicker) end
+                if _G.TweakHubSyncBgPicker then pcall(_G.TweakHubSyncBgPicker) end
 
             end)
         end
 
         if cfg.uiLocked ~= nil then
-            _G._VynxUILocked = cfg.uiLocked
+            _G._TweakHubUILocked = cfg.uiLocked
             task.delay(0.5, function()
                 if VisualSetters.LockUI then pcall(VisualSetters.LockUI, cfg.uiLocked) end
             end)
         end
         if cfg.hideSideBtns ~= nil then
-            _G._VezyHideSideBtns = cfg.hideSideBtns
+            _G._TweakHubHideSideBtns = cfg.hideSideBtns
             task.delay(0.5, function()
 
-                local gui = _G._VezyMobileButtonsFrame and _G._VezyMobileButtonsFrame.Parent
+                local gui = _G._TweakHubMobileButtonsFrame and _G._TweakHubMobileButtonsFrame.Parent
                 if gui then
                     for _, child in ipairs(gui:GetChildren()) do
                         if child:IsA("TextButton") and child.Name:sub(1, 3) == "MB_" then
@@ -9734,35 +9709,35 @@ local function loadConfig()
                         end
                     end
                 end
-                if _G._VezyMobileButtonsFrame then
-                    _G._VezyMobileButtonsFrame.Visible = not cfg.hideSideBtns
+                if _G._TweakHubMobileButtonsFrame then
+                    _G._TweakHubMobileButtonsFrame.Visible = not cfg.hideSideBtns
                 end
                 if VisualSetters.HideSideBtns then pcall(VisualSetters.HideSideBtns, cfg.hideSideBtns) end
             end)
         end
 
         if cfg.customSky and type(cfg.customSky) == "string" then
-            _G._VezyCustomSkyMode = cfg.customSky
+            _G._TweakHubCustomSkyMode = cfg.customSky
             task.delay(0.5, function()
-                if _G.VezyApplyCustomSky then pcall(_G.VezyApplyCustomSky, cfg.customSky) end
+                if _G.TweakHubApplyCustomSky then pcall(_G.TweakHubApplyCustomSky, cfg.customSky) end
             end)
         end
 
         if cfg.controllerBinds and type(cfg.controllerBinds) == "table" then
-            _G._VynxControllerBinds = _G._VynxControllerBinds or {}
+            _G._TweakHubControllerBinds = _G._TweakHubControllerBinds or {}
             for k, name in pairs(cfg.controllerBinds) do
                 if type(name) == "string" and Enum.KeyCode[name] then
-                    _G._VynxControllerBinds[k] = Enum.KeyCode[name]
+                    _G._TweakHubControllerBinds[k] = Enum.KeyCode[name]
                 end
             end
         end
 
         if cfg.mobileBtnPos and type(cfg.mobileBtnPos) == "table"
-            and cfg.mobileBtnLayout == _G._VynxMobileLayoutVersion then
-            _G._VezyMobileBtnPos = cfg.mobileBtnPos
+            and cfg.mobileBtnLayout == _G._TweakHubMobileLayoutVersion then
+            _G._TweakHubMobileBtnPos = cfg.mobileBtnPos
 
             task.delay(0.3, function()
-                local gui = _G._VezyMobileButtonsFrame and _G._VezyMobileButtonsFrame.Parent
+                local gui = _G._TweakHubMobileButtonsFrame and _G._TweakHubMobileButtonsFrame.Parent
                 if gui then
                     for key, pos in pairs(cfg.mobileBtnPos) do
                         local btn = gui:FindFirstChild("MB_" .. key)
@@ -9775,13 +9750,13 @@ local function loadConfig()
         end
 
         task.delay(0.5, function()
-            if _G.VezySetBtnOpacity and _G._VezyBtnOpacity then
-                pcall(_G.VezySetBtnOpacity, _G._VezyBtnOpacity)
+            if _G.TweakHubSetBtnOpacity and _G._TweakHubBtnOpacity then
+                pcall(_G.TweakHubSetBtnOpacity, _G._TweakHubBtnOpacity)
             end
         end)
 
-        if _G._VynxRefreshDuelLaggerKey then pcall(_G._VynxRefreshDuelLaggerKey) end
-        if _G._VynxRefreshInstaResetKey then pcall(_G._VynxRefreshInstaResetKey) end
+        if _G._TweakHubRefreshDuelLaggerKey then pcall(_G._TweakHubRefreshDuelLaggerKey) end
+        if _G._TweakHubRefreshInstaResetKey then pcall(_G._TweakHubRefreshInstaResetKey) end
         if RadiusInput then RadiusInput.Text = tostring(Settings.StealRadius) end
         if DurationInput then DurationInput.Text = string.format("%.2f", Settings.StealDuration) end
         if nsb then nsb.Text = tostring(NORMAL_SPEED) end
@@ -9796,7 +9771,7 @@ local function loadConfig()
         if normNormalInput then normNormalInput.Text = _fmtV(_G.NormalSpeed_Normal) end
         if normCarryInput  then normCarryInput.Text  = _fmtV(_G.NormalSpeed_Carry)  end
         for kName, lbl in pairs(KB) do
-            if Keybinds[kName] and lbl and lbl.Parent then lbl.Text = _G._VioletteccKeyName(Keybinds[kName]) end
+            if Keybinds[kName] and lbl and lbl.Parent then lbl.Text = _G._TweakHubccKeyName(Keybinds[kName]) end
         end
 
     end)
@@ -9809,11 +9784,11 @@ task.spawn(function()
         pcall(function()
             for kName, lbl in pairs(KB) do
                 if Keybinds[kName] and lbl and lbl.Parent then
-                    lbl.Text = _G._VioletteccKeyName(Keybinds[kName])
+                    lbl.Text = _G._TweakHubccKeyName(Keybinds[kName])
                 end
             end
-            if _G._VynxRefreshDuelLaggerKey then pcall(_G._VynxRefreshDuelLaggerKey) end
-            if _G._VynxRefreshInstaResetKey then pcall(_G._VynxRefreshInstaResetKey) end
+            if _G._TweakHubRefreshDuelLaggerKey then pcall(_G._TweakHubRefreshDuelLaggerKey) end
+            if _G._TweakHubRefreshInstaResetKey then pcall(_G._TweakHubRefreshInstaResetKey) end
         end)
     end
 end)
@@ -9821,15 +9796,15 @@ end)
 task.spawn(function()
     for _, t in ipairs({0.3, 0.8, 1.5, 3, 5}) do
         task.wait(t)
-        if _G.VezySetBtnOpacity then
-            pcall(_G.VezySetBtnOpacity, _G._VezyBtnOpacity or 0.5)
+        if _G.TweakHubSetBtnOpacity then
+            pcall(_G.TweakHubSetBtnOpacity, _G._TweakHubBtnOpacity or 0.5)
         end
-        if _G.VezySetBgOpacity then
-            pcall(_G.VezySetBgOpacity, _G._VezyBgOpacity or 1)
+        if _G.TweakHubSetBgOpacity then
+            pcall(_G.TweakHubSetBgOpacity, _G._TweakHubBgOpacity or 1)
         end
 
-        if _G._VezyBgImageId and _G._VezyBgImageId ~= "" and _G.VezySetBgImage then
-            pcall(_G.VezySetBgImage, _G._VezyBgImageId)
+        if _G._TweakHubBgImageId and _G._TweakHubBgImageId ~= "" and _G.TweakHubSetBgImage then
+            pcall(_G.TweakHubSetBgImage, _G._TweakHubBgImageId)
         end
     end
 end)
@@ -9898,7 +9873,7 @@ do
     local function refreshApMode()
         for k, b in pairs(apModeBtns) do
             local on = (k == _G._AdaptAutoPlayMode)
-            b.BackgroundColor3 = on and (_G._VioletteccAccent or AP_C_ACC) or Color3.fromRGB(30, 30, 30)
+            b.BackgroundColor3 = on and (_G._TweakHubccAccent or AP_C_ACC) or Color3.fromRGB(30, 30, 30)
             b.TextColor3 = on and Color3.fromRGB(0, 0, 0) or Color3.fromRGB(165, 165, 170)
         end
     end
@@ -9919,7 +9894,7 @@ do
         b.MouseButton1Click:Connect(function()
             _G._AdaptAutoPlayMode = v
             _G._KawatanPathMode = (v == "Auto Play") and "AUTO PLAY" or "NORMAL"
-            if _G._VynxOnPathModeChanged then pcall(_G._VynxOnPathModeChanged) end
+            if _G._TweakHubOnPathModeChanged then pcall(_G._TweakHubOnPathModeChanged) end
             refreshApMode()
             apSaveConfig()
             if _G.KRIXSaveNow then _G.KRIXSaveNow() end
@@ -9940,7 +9915,7 @@ local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
 local LocalPlayer = Players.LocalPlayer
 
-local SETTINGS_FILE = "KrixDesync_settings.json"
+local SETTINGS_FILE = "TweakHubDesync_settings.json"
 
 local desyncActive = false
 local function setDesync(state) desyncActive = state and true or false end
@@ -10027,14 +10002,14 @@ end
 local updateVisual
 
 local function buildUI()
-    local old = CoreGui:FindFirstChild("KrixDesyncUI")
+    local old = CoreGui:FindFirstChild("TweakHubDesyncUI")
     if old then old:Destroy() end
 
     local ScreenGui = Instance.new("ScreenGui")
-    ScreenGui.Name = "KrixDesyncUI"
+    ScreenGui.Name = "TweakHubDesyncUI"
     ScreenGui.IgnoreGuiInset = true
-    if _G._VioletteccMountOnTop then
-        _G._VioletteccMountOnTop(ScreenGui, 1000002)
+    if _G._TweakHubccMountOnTop then
+        _G._TweakHubccMountOnTop(ScreenGui, 1000002)
     else
         ScreenGui.ResetOnSpawn = false
         ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
@@ -10399,20 +10374,20 @@ UIS.InputBegan:Connect(function(input, gpe)
     end
 
     if gpe then return end
-    if _G._VioletteccKeyCaptureActive and _G._VioletteccKeyCaptureActive() then return end
+    if _G._TweakHubccKeyCaptureActive and _G._TweakHubccKeyCaptureActive() then return end
     if input.KeyCode == toggleKey then
         setDesync(not desyncActive)
         if updateVisual then updateVisual() end
     end
 end)
 
-_G.KrixDesyncToggle = function(on)
+_G.TweakHubDesyncToggle = function(on)
     setDesync(on and true or false)
     if updateVisual then updateVisual() end
 end
 
 
-_G.KrixDesyncShowPanel = function()
+_G.TweakHubDesyncShowPanel = function()
     Panel.Visible = true
     Panel.Size = UDim2.new(0, PANEL_W, 0, 0)
     Panel.Position = UDim2.new(winPos.X.Scale, winPos.X.Offset, winPos.Y.Scale, winPos.Y.Offset + (PANEL_H / 2))
@@ -10422,41 +10397,41 @@ _G.KrixDesyncShowPanel = function()
     }):Play()
 end
 
-_G.KrixDesyncHidePanel = function()
+_G.TweakHubDesyncHidePanel = function()
     TS:Create(Panel, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.In), {
         Size = UDim2.new(0, PANEL_W, 0, 0)
     }):Play()
     task.delay(0.27, function() Panel.Visible = false end)
 end
 
-_G.KrixDesyncTogglePanel = function()
+_G.TweakHubDesyncTogglePanel = function()
     if Panel.Visible then
-        _G.KrixDesyncHidePanel()
+        _G.TweakHubDesyncHidePanel()
     else
-        _G.KrixDesyncShowPanel()
+        _G.TweakHubDesyncShowPanel()
     end
 end
 
 end)()
 
-local function playVioletteLoadIntro(onFinished)
-    if _G._VioletteccLoadIntroCleanup then pcall(_G._VioletteccLoadIntroCleanup) end
+local function playTweakHubLoadIntro(onFinished)
+    if _G._TweakHubccLoadIntroCleanup then pcall(_G._TweakHubccLoadIntroCleanup) end
 
-    if _G._VioletteccPlayIntroSong then
-        pcall(_G._VioletteccPlayIntroSong, _G._VioletteccIntroSong or "Song 1", false)
+    if _G._TweakHubccPlayIntroSong then
+        pcall(_G._TweakHubccPlayIntroSong, _G._TweakHubccIntroSong or "Song 1", false)
     end
 
     local introIsMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
     local playerGui = LocalPlayer:WaitForChild("PlayerGui")
-    local oldIntro = playerGui:FindFirstChild("VioletteLoadIntro")
+    local oldIntro = playerGui:FindFirstChild("TweakHubLoadIntro")
     if oldIntro then oldIntro:Destroy() end
-    local oldBlur = Lighting:FindFirstChild("VioletteLoadIntroBlur")
+    local oldBlur = Lighting:FindFirstChild("TweakHubLoadIntroBlur")
     if oldBlur then oldBlur:Destroy() end
 
     local introGui = Instance.new("ScreenGui")
-    introGui.Name = "VioletteLoadIntro"
-    if _G._VioletteccMountOnTop then
-        _G._VioletteccMountOnTop(introGui, 1000005)
+    introGui.Name = "TweakHubLoadIntro"
+    if _G._TweakHubccMountOnTop then
+        _G._TweakHubccMountOnTop(introGui, 1000005)
     else
         introGui.ResetOnSpawn = false
         introGui.DisplayOrder = 1000005
@@ -10575,7 +10550,7 @@ local function playVioletteLoadIntro(onFinished)
     title.Size = UDim2.new(1, 0, 0, introIsMobile and 54 or 78)
     title.Position = UDim2.new(0, 0, 0, 0)
     title.Font = Enum.Font.GothamBlack
-    title.Text = "VIOLETTE"
+    title.Text = "TWEAKHUB"
     title.TextColor3 = ACCENT
     title.TextSize = introIsMobile and 42 or 68
     title.TextTransparency = 1
@@ -10646,7 +10621,7 @@ local function playVioletteLoadIntro(onFinished)
     -- discord
     local discord = Instance.new("TextLabel")
     discord.BackgroundTransparency = 1
-    discord.Text = "discord.gg/VIOLETTEHUB"
+    discord.Text = "https://discord.gg/Rze72REnd"
     discord.TextColor3 = Color3.fromRGB(150, 150, 160)
     discord.TextTransparency = 1
     discord.TextSize = introIsMobile and 10 or 13
@@ -10679,7 +10654,7 @@ local function playVioletteLoadIntro(onFinished)
     skipBtn.Parent = intro
 
     local blur = Instance.new("BlurEffect")
-    blur.Name = "VioletteLoadIntroBlur"
+    blur.Name = "TweakHubLoadIntroBlur"
     blur.Size = 0
     blur.Parent = Lighting
 
@@ -10691,7 +10666,7 @@ local function playVioletteLoadIntro(onFinished)
         finished = true
         animToken = animToken + 1
 
-        if _G._VioletteccFadeIntroSong then pcall(_G._VioletteccFadeIntroSong, 0.8) end
+        if _G._TweakHubccFadeIntroSong then pcall(_G._TweakHubccFadeIntroSong, 0.8) end
 
         local fade = TweenInfo.new(0.38, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
         TweenService:Create(intro, fade, {BackgroundTransparency = 1}):Play()
@@ -10709,18 +10684,18 @@ local function playVioletteLoadIntro(onFinished)
         task.delay(0.42, function()
             if introGui.Parent then introGui:Destroy() end
             if blur.Parent then blur:Destroy() end
-            _G._VioletteccLoadIntroCleanup = nil
+            _G._TweakHubccLoadIntroCleanup = nil
             if onFinished then pcall(onFinished) end
         end)
     end
 
-    _G._VioletteccLoadIntroCleanup = function()
+    _G._TweakHubccLoadIntroCleanup = function()
         finished = true
         animToken = animToken + 1
-        if _G._VioletteccStopIntroSong then pcall(_G._VioletteccStopIntroSong) end
+        if _G._TweakHubccStopIntroSong then pcall(_G._TweakHubccStopIntroSong) end
         if introGui.Parent then introGui:Destroy() end
         if blur.Parent then blur:Destroy() end
-        _G._VioletteccLoadIntroCleanup = nil
+        _G._TweakHubccLoadIntroCleanup = nil
     end
 
     -- entrance
@@ -10822,26 +10797,26 @@ local function playVioletteLoadIntro(onFinished)
 end
 
 -- Replace the legacy text intro with the BOOTS WARE-style floating-image intro.
--- Each asset is a single letter, spelling VIOLETTE from left to right.
-playVioletteLoadIntro = function(onFinished)
-    if _G._VioletteccLoadIntroCleanup then pcall(_G._VioletteccLoadIntroCleanup) end
-    if _G._VioletteccPlayIntroSong then
-        pcall(_G._VioletteccPlayIntroSong, _G._VioletteccIntroSong or "Song 1", false)
+-- Each asset is a single letter, spelling TWEAKHUB from left to right.
+playTweakHubLoadIntro = function(onFinished)
+    if _G._TweakHubccLoadIntroCleanup then pcall(_G._TweakHubccLoadIntroCleanup) end
+    if _G._TweakHubccPlayIntroSong then
+        pcall(_G._TweakHubccPlayIntroSong, _G._TweakHubccIntroSong or "Song 1", false)
     end
 
     local playerGui=LocalPlayer:WaitForChild("PlayerGui")
-    local old=playerGui:FindFirstChild("VioletteLoadIntro")
+    local old=playerGui:FindFirstChild("TweakHubLoadIntro")
     if old then old:Destroy() end
-    local oldBlur=Lighting:FindFirstChild("VioletteLoadIntroBlur")
+    local oldBlur=Lighting:FindFirstChild("TweakHubLoadIntroBlur")
     if oldBlur then oldBlur:Destroy() end
 
     local introGui=Instance.new("ScreenGui")
-    introGui.Name="VioletteLoadIntro"
+    introGui.Name="TweakHubLoadIntro"
     introGui.IgnoreGuiInset=true
     introGui.ResetOnSpawn=false
     introGui.DisplayOrder=1000005
     introGui.ZIndexBehavior=Enum.ZIndexBehavior.Global
-    if _G._VioletteccMountOnTop then _G._VioletteccMountOnTop(introGui,1000005) else introGui.Parent=playerGui end
+    if _G._TweakHubccMountOnTop then _G._TweakHubccMountOnTop(introGui,1000005) else introGui.Parent=playerGui end
 
     local backdrop=Instance.new("Frame")
     backdrop.Size=UDim2.fromScale(1,1)
@@ -10867,7 +10842,7 @@ playVioletteLoadIntro = function(onFinished)
     local spacing=isMobile and 57 or 122
     for index,assetId in ipairs(assets) do
         local image=Instance.new("ImageLabel")
-        image.Name="VioletteLetter"..index
+        image.Name="TweakHubLetter"..index
         image.AnchorPoint=Vector2.new(.5,.5)
         image.Size=UDim2.fromOffset(size,size)
         image.Position=UDim2.new(.5,(index-(#assets+1)/2)*spacing,.5,0)
@@ -10887,7 +10862,7 @@ playVioletteLoadIntro = function(onFinished)
     end
 
     local blur=Instance.new("BlurEffect")
-    blur.Name="VioletteLoadIntroBlur"
+    blur.Name="TweakHubLoadIntroBlur"
     blur.Size=0
     blur.Parent=Lighting
     local finished=false
@@ -10896,7 +10871,7 @@ playVioletteLoadIntro = function(onFinished)
         if finished then return end
         finished=true
         if floatConn then floatConn:Disconnect(); floatConn=nil end
-        if _G._VioletteccFadeIntroSong then pcall(_G._VioletteccFadeIntroSong,.45) end
+        if _G._TweakHubccFadeIntroSong then pcall(_G._TweakHubccFadeIntroSong,.45) end
         for _,entry in ipairs(letters) do
             if entry.image.Parent then TweenService:Create(entry.image,TweenInfo.new(.28),{ImageTransparency=1}):Play() end
         end
@@ -10905,24 +10880,24 @@ playVioletteLoadIntro = function(onFinished)
         task.delay(.36,function()
             if introGui.Parent then introGui:Destroy() end
             if blur.Parent then blur:Destroy() end
-            _G._VioletteccLoadIntroCleanup=nil
+            _G._TweakHubccLoadIntroCleanup=nil
             -- The main ScreenGui was disabled before construction, so turn it
             -- on here as well as in revealHub.  This keeps the reveal robust
             -- even if an optional callback has an error.
             if gui and gui.Parent then gui.Enabled=true end
-            if _G._VioletteccForceHudReveal then pcall(_G._VioletteccForceHudReveal, true) end
+            if _G._TweakHubccForceHudReveal then pcall(_G._TweakHubccForceHudReveal, true) end
             if onFinished then pcall(onFinished) end
         end)
     end
 
-    _G._VioletteccLoadIntroCleanup=function()
+    _G._TweakHubccLoadIntroCleanup=function()
         if finished then return end
         finished=true
         if floatConn then floatConn:Disconnect() end
-        if _G._VioletteccStopIntroSong then pcall(_G._VioletteccStopIntroSong) end
+        if _G._TweakHubccStopIntroSong then pcall(_G._TweakHubccStopIntroSong) end
         if introGui.Parent then introGui:Destroy() end
         if blur.Parent then blur:Destroy() end
-        _G._VioletteccLoadIntroCleanup=nil
+        _G._TweakHubccLoadIntroCleanup=nil
     end
 
     -- BOOTS-style intro: letters float directly over the game, with no dark
@@ -10958,55 +10933,55 @@ task.defer(function()
     local function revealHub()
         if hubRevealed then return end
         hubRevealed = true
-        _G._VioletteccIntroActive = false
+        _G._TweakHubccIntroActive = false
         -- Never inherit a stale "hidden while intro was running" save.
         -- Only an explicit user hide keeps the hub closed after intro.
-        _G._VioletteccWantMinimized = (_G._VioletteccUserHidHub == true)
+        _G._TweakHubccWantMinimized = (_G._TweakHubccUserHidHub == true)
         if hubGui then hubGui.Enabled = true end
-        if _G._VioletteccForceHudReveal then
-            pcall(_G._VioletteccForceHudReveal)
+        if _G._TweakHubccForceHudReveal then
+            pcall(_G._TweakHubccForceHudReveal)
         else
             local stealBar = hubGui and hubGui:FindFirstChild("StealBar")
             if stealBar then stealBar.Visible = true end
-            if _G._VynxApplyHideMobile then
-                pcall(_G._VynxApplyHideMobile, _G._VezyHideSideBtns == true)
-            elseif _G._VezyMobileButtonsFrame then
-                _G._VezyMobileButtonsFrame.Visible = _G._VezyHideSideBtns ~= true
+            if _G._TweakHubApplyHideMobile then
+                pcall(_G._TweakHubApplyHideMobile, _G._TweakHubHideSideBtns == true)
+            elseif _G._TweakHubMobileButtonsFrame then
+                _G._TweakHubMobileButtonsFrame.Visible = _G._TweakHubHideSideBtns ~= true
             end
-            if _G._VioletteccUserHidHub ~= true then
-                local outerRef = _G.VynxOuterRef
+            if _G._TweakHubccUserHidHub ~= true then
+                local outerRef = _G.TweakHubOuterRef
                 if outerRef and outerRef.Parent then
-                    if _G._VioletteccSetHubVisible then pcall(_G._VioletteccSetHubVisible, true, false)
+                    if _G._TweakHubccSetHubVisible then pcall(_G._TweakHubccSetHubVisible, true, false)
                     else outerRef.Visible = true end
                 end
             end
         end
-        if _G._VioletteccRevealPanels then pcall(_G._VioletteccRevealPanels) end
+        if _G._TweakHubccRevealPanels then pcall(_G._TweakHubccRevealPanels) end
         -- Extra safety nets for executors (e.g. Delta) that delay ScreenGui parenting
         task.delay(0.35, function()
-            if _G._VioletteccForceHudReveal then pcall(_G._VioletteccForceHudReveal, true) end
+            if _G._TweakHubccForceHudReveal then pcall(_G._TweakHubccForceHudReveal, true) end
         end)
         task.delay(1.0, function()
-            if _G._VioletteccForceHudReveal then pcall(_G._VioletteccForceHudReveal, true) end
+            if _G._TweakHubccForceHudReveal then pcall(_G._TweakHubccForceHudReveal, true) end
         end)
     end
 
-    if _G._VioletteccSkipIntro == true then
+    if _G._TweakHubccSkipIntro == true then
         revealHub()
         return
     end
 
-    _G._VioletteccIntroActive = true
+    _G._TweakHubccIntroActive = true
     if hubGui then hubGui.Enabled = false end
     for _, key in ipairs({ "duelLagger", "pingLagger", "speedBypass" }) do
-        if _G._VioletteccShowPanel then pcall(_G._VioletteccShowPanel, key, false) end
+        if _G._TweakHubccShowPanel then pcall(_G._TweakHubccShowPanel, key, false) end
     end
-    playVioletteLoadIntro(revealHub)
+    playTweakHubLoadIntro(revealHub)
     -- Same completion safety net used by the reference script's intro waiters:
     -- a failed optional audio/tween callback can never leave the HUD hidden.
     task.delay(8, revealHub)
     task.delay(8.1, function()
-        if _G._VioletteccForceHudReveal then pcall(_G._VioletteccForceHudReveal, true) end
+        if _G._TweakHubccForceHudReveal then pcall(_G._TweakHubccForceHudReveal, true) end
     end)
 end)
 
@@ -11018,8 +10993,8 @@ end)
     local RunService  = game:GetService("RunService")
     local LP          = Players.LocalPlayer
 
-    local VIOLETTE_COLOR   = Color3.fromRGB(255, 255, 255)
-    local DISCORD_TEXT  = "discord.gg/violettehub"
+    local TWEAKHUB_COLOR   = Color3.fromRGB(255, 255, 255)
+    local DISCORD_TEXT  = "https://discord.gg/Rze72REnd"
 
     local selfSpeedLabel = nil
     local otherLabels = {}
@@ -11028,11 +11003,11 @@ end)
         if not char then return end
         local head = char:FindFirstChild("Head") or char:WaitForChild("Head", 5)
         if not head then return end
-        local old = head:FindFirstChild("VioletteHeadBB")
+        local old = head:FindFirstChild("TweakHubHeadBB")
         if old then old:Destroy() end
 
         local bb = Instance.new("BillboardGui", head)
-        bb.Name = "VioletteHeadBB"
+        bb.Name = "TweakHubHeadBB"
         bb.Size = UDim2.fromScale(3.2, 1.48)
         bb.StudsOffset = Vector3.new(0, 2.45, 0)
         bb.AlwaysOnTop = true
@@ -11041,7 +11016,7 @@ end)
         bb.MaxDistance = 150
 
         local card = Instance.new("Frame", bb)
-        card.Name = "VioletteCard"
+        card.Name = "TweakHubCard"
         card.Size = UDim2.new(1, 0, 1, 0)
         card.BackgroundColor3 = Color3.fromRGB(12, 6, 25)
         card.BackgroundTransparency = 0.12
@@ -11080,7 +11055,7 @@ end)
         slogan.Size = UDim2.new(1, -12, 0.34, 0)
         slogan.Position = UDim2.new(0, 6, 0.59, 0)
         slogan.BackgroundTransparency = 1
-        slogan.Text = "i love /violettecc"
+        slogan.Text = "i love /tweakhubcc"
         slogan.Font = Enum.Font.GothamBold
         slogan.TextScaled = true
         slogan.TextColor3 = Color3.fromRGB(178, 122, 255)
@@ -11092,8 +11067,8 @@ end)
 
         selfSpeedLabel = val
         -- Respawned tags pick up the current theme immediately
-        if _G._VioletteccSetTagColor and _G._VioletteccAccent then
-            pcall(_G._VioletteccSetTagColor, _G._VioletteccAccent)
+        if _G._TweakHubccSetTagColor and _G._TweakHubccAccent then
+            pcall(_G._TweakHubccSetTagColor, _G._TweakHubccAccent)
         end
     end
 
@@ -11102,7 +11077,7 @@ end)
         if not char then return end
         local head = char:FindFirstChild("Head")
         if not head then return end
-        local old = head:FindFirstChild("VioletteSpeedBB")
+        local old = head:FindFirstChild("TweakHubSpeedBB")
         if old then old:Destroy() end
 
         local hum = char:FindFirstChildOfClass("Humanoid")
@@ -11115,7 +11090,7 @@ end)
         end
 
         local bb = Instance.new("BillboardGui", head)
-        bb.Name = "VioletteSpeedBB"
+        bb.Name = "TweakHubSpeedBB"
         bb.Size = UDim2.fromScale(2.5, 1.02)
         bb.StudsOffset = Vector3.new(0, 2.6, 0)
         bb.AlwaysOnTop = true
@@ -11130,7 +11105,7 @@ end)
         val.Text = "0"
         val.Font = Enum.Font.GothamBlack
         val.TextScaled = true
-        val.TextColor3 = VIOLETTE_COLOR
+        val.TextColor3 = TWEAKHUB_COLOR
         val.TextStrokeTransparency = 0
         val.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
         local con = Instance.new("UITextSizeConstraint", val)
@@ -11165,14 +11140,14 @@ end)
         while task.wait(1) do
             local char = LP.Character
             local head = char and char:FindFirstChild("Head")
-            if head and not head:FindFirstChild("VioletteHeadBB") then
+            if head and not head:FindFirstChild("TweakHubHeadBB") then
                 pcall(buildSelfTag, char)
             end
             for _, player in ipairs(Players:GetPlayers()) do
                 if player ~= LP then
                     local pc = player.Character
                     local ph = pc and pc:FindFirstChild("Head")
-                    if ph and not ph:FindFirstChild("VioletteSpeedBB") then
+                    if ph and not ph:FindFirstChild("TweakHubSpeedBB") then
                         pcall(buildOtherTag, player)
                     elseif pc then
                         local phum = pc:FindFirstChildOfClass("Humanoid")
@@ -11195,8 +11170,8 @@ end)
             local hrp = char and char:FindFirstChild("HumanoidRootPart")
             local humanoid = char and char:FindFirstChildOfClass("Humanoid")
             if hrp then
-                local routing = (_G._VioletteccAutoPathActive and _G._VioletteccAutoPathActive()) or false
-                local aimbotting = (_G._VioletteccGetAimbotSpeed and _G._VioletteccGetAimbotSpeed()) ~= nil
+                local routing = (_G._TweakHubccAutoPathActive and _G._TweakHubccAutoPathActive()) or false
+                local aimbotting = (_G._TweakHubccGetAimbotSpeed and _G._TweakHubccGetAimbotSpeed()) ~= nil
                 if humanoid and not routing and not aimbotting
                     and humanoid.MoveDirection.Magnitude == 0 then
                     if selfSpeedLabel.Text ~= "0.0" then selfSpeedLabel.Text = "0.0" end
@@ -11206,7 +11181,7 @@ end)
 
                     local ceiling = 0
                     if not routing then
-                        ceiling = tonumber(_G._VioletteccGetSpeed and _G._VioletteccGetSpeed()) or 0
+                        ceiling = tonumber(_G._TweakHubccGetSpeed and _G._TweakHubccGetSpeed()) or 0
                         if ceiling > 0 then
                             horizontal = (horizontal > 0.15) and ceiling or 0
                         end
@@ -11249,20 +11224,20 @@ end)
         end
     end))
 
-    _G._VioletteccHeadTagColor = VIOLETTE_COLOR
-    _G._VioletteccDiscordText = DISCORD_TEXT
+    _G._TweakHubccHeadTagColor = TWEAKHUB_COLOR
+    _G._TweakHubccDiscordText = DISCORD_TEXT
 
-    _G._VioletteccSetTagColor = function(c)
+    _G._TweakHubccSetTagColor = function(c)
         if typeof(c) ~= "Color3" then return end
-        VIOLETTE_COLOR = c
-        _G._VioletteccHeadTagColor = c
+        TWEAKHUB_COLOR = c
+        _G._TweakHubccHeadTagColor = c
         if selfSpeedLabel and selfSpeedLabel.Parent then
             selfSpeedLabel.TextColor3 = c
             local card = selfSpeedLabel.Parent
             local disc = card:FindFirstChild("Discord")
             if disc then disc.TextColor3 = c end
             -- Billboard card: panel, outline, divider, slogan follow the theme
-            local T = _G._VioletteccThemeColor
+            local T = _G._TweakHubccThemeColor
             if T then
                 card.BackgroundColor3 = T(Color3.fromRGB(12, 6, 25))
                 local st = card:FindFirstChildOfClass("UIStroke")
@@ -11281,12 +11256,12 @@ end)
             if label and label.Parent then label.TextColor3 = c end
         end
     end
-    if _G._VioletteccAccent then pcall(_G._VioletteccSetTagColor, _G._VioletteccAccent) end
+    if _G._TweakHubccAccent then pcall(_G._TweakHubccSetTagColor, _G._TweakHubccAccent) end
 end)()
 
 ;(function()
 
-    _G._VioletteccFakeSpeed = tonumber(_G._VioletteccFakeSpeed) or 16
+    _G._TweakHubccFakeSpeed = tonumber(_G._TweakHubccFakeSpeed) or 16
 
     local HIJACK = _G._VelHijackStore
     if type(HIJACK) ~= "table" then
@@ -11375,8 +11350,8 @@ end)()
             end)
 
             local u    = m.Unit
-            local fake = tonumber(_G._VioletteccFakeSpeed) or 16
-            local real = math.clamp(tonumber(_G._VioletteccGetSpeed and _G._VioletteccGetSpeed()) or 0, 0, 10000)
+            local fake = tonumber(_G._TweakHubccFakeSpeed) or 16
+            local real = math.clamp(tonumber(_G._TweakHubccGetSpeed and _G._TweakHubccGetSpeed()) or 0, 0, 10000)
             local jx   = _r:NextNumber(-0.003, 0.003)
             local jz   = _r:NextNumber(-0.003, 0.003)
             local y    = r.AssemblyLinearVelocity.Y
@@ -11427,7 +11402,7 @@ end)()
     local _pulseTokens     = setmetatable({}, {__mode = "k"})
 
     local function holdModeOn()
-        return _G._VezyJumpMode == "Hold" or _G._AdaptInfJumpMode == "HOLD"
+        return _G._TweakHubJumpMode == "Hold" or _G._AdaptInfJumpMode == "HOLD"
     end
 
     local function isAliveRoot(root)
@@ -11673,11 +11648,11 @@ end)()
 
     startInfiniteJump     = function() setInfJumpEnabled(true)  end
     stopInfiniteJump      = function() setInfJumpEnabled(false) end
-    _G.VezyEnableInfJump  = startInfiniteJump
-    _G.VezyDisableInfJump = stopInfiniteJump
+    _G.TweakHubEnableInfJump  = startInfiniteJump
+    _G.TweakHubDisableInfJump = stopInfiniteJump
 
-    if _G._VezyJumpMode == "Single" then _G._VezyJumpMode = "Manual" end
-    _G._VezyJumpMode      = _G._VezyJumpMode or "Manual"
+    if _G._TweakHubJumpMode == "Single" then _G._TweakHubJumpMode = "Manual" end
+    _G._TweakHubJumpMode      = _G._TweakHubJumpMode or "Manual"
     _G._AdaptInfJumpMode  = _G._AdaptInfJumpMode or "MANUAL"
 
     setInfJumpEnabled(Enabled.InfiniteJump == true)
@@ -11687,8 +11662,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccNoPlayerCollision and _G._VioletteccNoPlayerCollision.Destroy then
-        pcall(_G._VioletteccNoPlayerCollision.Destroy)
+    if _G._TweakHubccNoPlayerCollision and _G._TweakHubccNoPlayerCollision.Destroy then
+        pcall(_G._TweakHubccNoPlayerCollision.Destroy)
     end
 
     local _wfConns = {}
@@ -11743,12 +11718,12 @@ end)()
         pcall(disableOtherCollisions)
     end)))
 
-    _G._VioletteccNoPlayerCollision = {
+    _G._TweakHubccNoPlayerCollision = {
         Refresh = disableOtherCollisions,
         Destroy = function()
             for _, c in ipairs(_wfConns) do pcall(function() c:Disconnect() end) end
             _wfConns = {}
-            if _G._VioletteccNoPlayerCollision then _G._VioletteccNoPlayerCollision = nil end
+            if _G._TweakHubccNoPlayerCollision then _G._TweakHubccNoPlayerCollision = nil end
         end,
     }
 end)()
@@ -11757,8 +11732,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccAutoSpeedRuntime and _G._VioletteccAutoSpeedRuntime.Destroy then
-        pcall(_G._VioletteccAutoSpeedRuntime.Destroy)
+    if _G._TweakHubccAutoSpeedRuntime and _G._TweakHubccAutoSpeedRuntime.Destroy then
+        pcall(_G._TweakHubccAutoSpeedRuntime.Destroy)
     end
 
     local _conns = {}
@@ -11768,13 +11743,13 @@ end)()
         return c
     end
 
-    _G._VynxAutoSpeedRange = tonumber(_G._VynxAutoSpeedRange) or 15
+    _G._TweakHubAutoSpeedRange = tonumber(_G._TweakHubAutoSpeedRange) or 15
 
     local RT = { active = false, previous = nil, graceUntil = 0, conn = nil }
 
     local function paintCarryModes()
         pcall(Spd.Refresh)
-        if _G._VioletteccSyncMobileSpeedBtns then pcall(_G._VioletteccSyncMobileSpeedBtns) end
+        if _G._TweakHubccSyncMobileSpeedBtns then pcall(_G._TweakHubccSyncMobileSpeedBtns) end
     end
 
     local function isIgnoredCarryTool(name)
@@ -11857,8 +11832,8 @@ end)()
     local function softStealInRange(char)
         local root = char and char:FindFirstChild("HumanoidRootPart")
         if not root then return false end
-        local range = tonumber(_G._VynxAutoSpeedRange) or 15
-        local target = _G._VioletteccStealTargetPos or _G._RaVeStealTargetPos
+        local range = tonumber(_G._TweakHubAutoSpeedRange) or 15
+        local target = _G._TweakHubccStealTargetPos or _G._RaVeStealTargetPos
         if typeof(target) == "Vector3" and (root.Position - target).Magnitude <= range then
             return true
         end
@@ -11876,12 +11851,12 @@ end)()
     local function startAutoSpeed()
         if RT.conn then RT.conn:Disconnect() end
         RT.conn = hubConnect(RunService.RenderStepped, LPH_NO_VIRTUALIZE(function()
-            if not _G._VynxAutoSpeedOn then disableAutoCarrySpeed(); return end
+            if not _G._TweakHubAutoSpeedOn then disableAutoCarrySpeed(); return end
             local char = LP.Character
             local hum = char and char:FindFirstChildOfClass("Humanoid")
             if not char or not hum or hum.Health <= 0 then disableAutoCarrySpeed(); return end
 
-            if _G._VynxAutoSpeedMode == "Soft Steal" then
+            if _G._TweakHubAutoSpeedMode == "Soft Steal" then
                 local inRange = softStealInRange(char)
                 local carrying = isCarryingBrainrot(char)
                 if not inRange then softSteal.armed = true end
@@ -11926,8 +11901,8 @@ end)()
         softSteal.latched, softSteal.held, softSteal.armed = false, false, true
     end)
 
-    _G._VioletteccStartAutoSpeed = startAutoSpeed
-    _G._VioletteccStopAutoSpeed  = stopAutoSpeed
+    _G._TweakHubccStartAutoSpeed = startAutoSpeed
+    _G._TweakHubccStopAutoSpeed  = stopAutoSpeed
 
     _G._AdaptStartAutoCarry = startAutoSpeed
     _G._AdaptStopAutoCarry  = stopAutoSpeed
@@ -11938,12 +11913,12 @@ end)()
         Disable = disableAutoCarrySpeed,
     }
 
-    _G._VioletteccAutoSpeedRuntime = {
+    _G._TweakHubccAutoSpeedRuntime = {
         Destroy = function()
             stopAutoSpeed()
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccAutoSpeedRuntime = nil
+            _G._TweakHubccAutoSpeedRuntime = nil
         end,
     }
 
@@ -11954,8 +11929,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccAntiRagdollRuntime and _G._VioletteccAntiRagdollRuntime.Destroy then
-        pcall(_G._VioletteccAntiRagdollRuntime.Destroy)
+    if _G._TweakHubccAntiRagdollRuntime and _G._TweakHubccAntiRagdollRuntime.Destroy then
+        pcall(_G._TweakHubccAntiRagdollRuntime.Destroy)
     end
 
     -- Anti Ragdoll ported from Bubble Hub: recover from Physics/Ragdoll/FallingDown
@@ -12041,15 +12016,15 @@ end)()
 
     startAntiRagdoll = arStart
     stopAntiRagdoll  = arStop
-    _G._VioletteccStartAntiRagdoll = arStart
-    _G._VioletteccStopAntiRagdoll  = arStop
+    _G._TweakHubccStartAntiRagdoll = arStart
+    _G._TweakHubccStopAntiRagdoll  = arStop
 
-    _G._VioletteccAntiRagdollRuntime = {
+    _G._TweakHubccAntiRagdollRuntime = {
         IsRagdolled = arIsRagdolled,
         Destroy = function()
             arStop()
             pcall(function() _rebindConn:Disconnect() end)
-            _G._VioletteccAntiRagdollRuntime = nil
+            _G._TweakHubccAntiRagdollRuntime = nil
         end,
     }
 
@@ -12060,8 +12035,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccAutoStealRuntime and _G._VioletteccAutoStealRuntime.Destroy then
-        pcall(_G._VioletteccAutoStealRuntime.Destroy)
+    if _G._TweakHubccAutoStealRuntime and _G._TweakHubccAutoStealRuntime.Destroy then
+        pcall(_G._TweakHubccAutoStealRuntime.Destroy)
     end
 
     local _conns = {}
@@ -12073,8 +12048,8 @@ end)()
 
     _G._KawatanStealRadii = _G._KawatanStealRadii or {}
     local StealRadii = _G._KawatanStealRadii
-    StealRadii.Normal = tonumber(_G._VynxStealRadiusNormal) or tonumber(Settings.StealRadius) or 62
-    StealRadii.Semi   = tonumber(_G._VynxStealRadiusSemi) or 8.7
+    StealRadii.Normal = tonumber(_G._TweakHubStealRadiusNormal) or tonumber(Settings.StealRadius) or 62
+    StealRadii.Semi   = tonumber(_G._TweakHubStealRadiusSemi) or 8.7
 
     local function stealMode()
         return "Normal"
@@ -12091,9 +12066,9 @@ end)()
     NormalSteal.enabled = false
     NormalSteal.radius = StealRadii.Normal
     NormalSteal.duration = STEAL_DURATION_FIXED
-    NormalSteal.delayRadius = tonumber(_G._VynxStealDelayRadius) or tonumber(NormalSteal.delayRadius) or 9
+    NormalSteal.delayRadius = tonumber(_G._TweakHubStealDelayRadius) or tonumber(NormalSteal.delayRadius) or 9
     do
-        local pause = tonumber(_G._VynxAutoGrabPause) or 75
+        local pause = tonumber(_G._TweakHubAutoGrabPause) or 75
         local dur = tonumber(STEAL_DURATION_FIXED) or 1.30
         NormalSteal.stopTime = tonumber(NormalSteal.stopTime) or (dur * (pause / 100))
     end
@@ -12267,7 +12242,7 @@ end)()
                     local hrp = char and char:FindFirstChild("HumanoidRootPart")
                     if hrp then
                         local dist = (hrp.Position - prompt.Parent.Parent.Position).Magnitude
-                        if dist <= (tonumber(_G._VynxStealDelayRadius) or tonumber(A.delayRadius) or 9) then
+                        if dist <= (tonumber(_G._TweakHubStealDelayRadius) or tonumber(A.delayRadius) or 9) then
                             break
                         elseif dist > (tonumber(A.radius) or 62) then
                             A.isStealing = false
@@ -12688,7 +12663,7 @@ end)()
         RS.autoStealPaused = false
 
         local function ragdollStealOn()
-            return _G._VynxRagdollSteal == true
+            return _G._TweakHubRagdollSteal == true
         end
         local function syncStealRow()
             if _G._KRIXAutoStealSet then pcall(_G._KRIXAutoStealSet, true) end
@@ -12772,15 +12747,15 @@ end)()
         Settings.AutoStealEnabled = false
         stopAllAutoSteal()
     end
-    _G._VioletteccStartAutoSteal = startAutoSteal
-    _G._VioletteccStopAutoSteal  = stopAutoSteal
+    _G._TweakHubccStartAutoSteal = startAutoSteal
+    _G._TweakHubccStopAutoSteal  = stopAutoSteal
 
-    _G._VioletteccAutoStealRuntime = {
+    _G._TweakHubccAutoStealRuntime = {
         Destroy = function()
             stopAllAutoSteal()
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccAutoStealRuntime = nil
+            _G._TweakHubccAutoStealRuntime = nil
         end,
     }
 
@@ -12791,8 +12766,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccAnimPackRuntime and _G._VioletteccAnimPackRuntime.Destroy then
-        pcall(_G._VioletteccAnimPackRuntime.Destroy)
+    if _G._TweakHubccAnimPackRuntime and _G._TweakHubccAnimPackRuntime.Destroy then
+        pcall(_G._TweakHubccAnimPackRuntime.Destroy)
     end
 
     local _conns = {}
@@ -12802,8 +12777,8 @@ end)()
         return c
     end
 
-    _G._VynxAnimPack  = _G._VynxAnimPack or "Off"
-    _G._AdaptAnimPack = _G._VynxAnimPack
+    _G._TweakHubAnimPack  = _G._TweakHubAnimPack or "Off"
+    _G._AdaptAnimPack = _G._TweakHubAnimPack
 
     _G._AdaptUnwalk = _G._AdaptUnwalk or { enabled = false, savedAnimate = nil }
     _G._AdaptStartUnwalk = function()
@@ -12909,7 +12884,7 @@ end)()
         if hum then for _, t in ipairs(hum:GetPlayingAnimationTracks()) do pcall(function() t:Stop(0) end) end end
     end
 
-    _G._RaVeAnimationPackList = _G._VynxAnimPackList or {
+    _G._RaVeAnimationPackList = _G._TweakHubAnimPackList or {
         "Off", "Unwalk", "Try Hard",
         "Adidas Sports", "Adidas Community", "Adidas Aura", "Amazon Unboxed", "Astronaut",
         "Bubbly", "Cartoon", "Catwalk Glam", "Dancing Through Life", "Elder", "Knight",
@@ -12949,7 +12924,7 @@ end)()
     _G._RaVeApplyAnimationPack = function(name)
         name = name or "Off"
         _G._AdaptAnimPack = name
-        _G._VynxAnimPack  = name
+        _G._TweakHubAnimPack  = name
         local char = LP.Character
         local animate = char and char:FindFirstChild("Animate")
         if not animate then return end
@@ -12980,7 +12955,7 @@ end)()
             pcall(_G._AdaptStopTryHard)
         end
         if name == "Unwalk" then
-            _G._AdaptAnimPack = "Unwalk"; _G._VynxAnimPack = "Unwalk"
+            _G._AdaptAnimPack = "Unwalk"; _G._TweakHubAnimPack = "Unwalk"
             Enabled.Unwalk = true
             if _G._AdaptUnwalk then _G._AdaptUnwalk.enabled = true end
             task.spawn(function() pcall(_G._AdaptStartUnwalk) end)
@@ -12988,7 +12963,7 @@ end)()
         end
         Enabled.Unwalk = false
         if name == "Try Hard" then
-            _G._AdaptAnimPack = "Try Hard"; _G._VynxAnimPack = "Try Hard"
+            _G._AdaptAnimPack = "Try Hard"; _G._TweakHubAnimPack = "Try Hard"
             if _G._AdaptTryHard then _G._AdaptTryHard.enabled = true end
             task.spawn(function() pcall(_G._AdaptApplyTryHard) end)
             return
@@ -13003,7 +12978,7 @@ end)()
             if _G._AdaptTryHardSave then pcall(_G._AdaptTryHardSave, char) end
             if _G._AdaptTryHardApplyPack then pcall(_G._AdaptTryHardApplyPack, char) end
         end
-        local sel = _G._VynxAnimPack
+        local sel = _G._TweakHubAnimPack
         if sel and sel ~= "Off" and sel ~= "Unwalk" and sel ~= "Try Hard" then
             task.wait(0.2); pcall(_G._RaVeApplyAnimationPack, sel)
         end
@@ -13012,30 +12987,30 @@ end)()
     startUnwalk = function()
         Enabled.Unwalk = true
         _G._AdaptUnwalk.enabled = true
-        _G._VynxAnimPack = "Unwalk"; _G._AdaptAnimPack = "Unwalk"
-        if _G._VynxRefreshAnimPack then pcall(_G._VynxRefreshAnimPack) end
+        _G._TweakHubAnimPack = "Unwalk"; _G._AdaptAnimPack = "Unwalk"
+        if _G._TweakHubRefreshAnimPack then pcall(_G._TweakHubRefreshAnimPack) end
         pcall(_G._AdaptStartUnwalk)
     end
     stopUnwalk = function()
         Enabled.Unwalk = false
         pcall(_G._AdaptStopUnwalk)
-        if _G._VynxAnimPack == "Unwalk" then
-            _G._VynxAnimPack = "Off"; _G._AdaptAnimPack = "Off"
-            if _G._VynxRefreshAnimPack then pcall(_G._VynxRefreshAnimPack) end
+        if _G._TweakHubAnimPack == "Unwalk" then
+            _G._TweakHubAnimPack = "Off"; _G._AdaptAnimPack = "Off"
+            if _G._TweakHubRefreshAnimPack then pcall(_G._TweakHubRefreshAnimPack) end
         end
     end
 
-    _G._VioletteccAnimPackRuntime = {
+    _G._TweakHubccAnimPackRuntime = {
         Destroy = function()
             pcall(_G._AdaptStopTryHard)
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccAnimPackRuntime = nil
+            _G._TweakHubccAnimPackRuntime = nil
         end,
     }
 
-    if _G._VynxAnimPack and _G._VynxAnimPack ~= "Off" then
-        task.spawn(function() pcall(_G._RaVeApplySelectedAnimation, _G._VynxAnimPack) end)
+    if _G._TweakHubAnimPack and _G._TweakHubAnimPack ~= "Off" then
+        task.spawn(function() pcall(_G._RaVeApplySelectedAnimation, _G._TweakHubAnimPack) end)
     end
 end)()
 
@@ -13043,8 +13018,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccBatAimbotRuntime and _G._VioletteccBatAimbotRuntime.Destroy then
-        pcall(_G._VioletteccBatAimbotRuntime.Destroy)
+    if _G._TweakHubccBatAimbotRuntime and _G._TweakHubccBatAimbotRuntime.Destroy then
+        pcall(_G._TweakHubccBatAimbotRuntime.Destroy)
     end
 
     local _conns = {}
@@ -13081,7 +13056,7 @@ end)()
     -- Returns true when `tool` is Medusa and Auto Medusa is on (the caller then
     -- must not treat it as a bat). Activates it if the target is in range.
     local function tryMedusa(tool, targetRoot)
-        if _G._VioletteccAutoMedusa == false or not isMedusaTool(tool) then return false end
+        if _G._TweakHubccAutoMedusa == false or not isMedusaTool(tool) then return false end
         local char = LP.Character
         local root = char and char:FindFirstChild("HumanoidRootPart")
         if tool.Parent == char and root and targetRoot
@@ -13135,9 +13110,9 @@ end)()
 
     local function bypassSwing()
         -- Holding Medusa: the aimbot loop uses it, never swap it for the bat.
-        if _G._VioletteccAutoMedusa ~= false and heldMedusa() then return end
+        if _G._TweakHubccAutoMedusa ~= false and heldMedusa() then return end
         -- Bypass mode must obey the same Auto Swing toggle as normal mode.
-        if _G._VioletteccAimbotAutoSwing ~= true then return end
+        if _G._TweakHubccAimbotAutoSwing ~= true then return end
         if bypassHitCD then return end
         bypassHitCD = true
         pcall(function()
@@ -13210,8 +13185,8 @@ end)()
 
     local AIMBOT_ATTACHMENT_NAME = "AceAimbotMoveAttachment"
     local AIMBOT_MOVER_NAME = "AceAimbotMoveVelocity"
-    local BYPASS_ATTACHMENT_NAME = "VioletteBypassV3Attachment"
-    local BYPASS_MOVER_NAME = "VioletteBypassV3Velocity"
+    local BYPASS_ATTACHMENT_NAME = "TweakHubBypassV3Attachment"
+    local BYPASS_MOVER_NAME = "TweakHubBypassV3Velocity"
     local function clearAimbotMoverOn(root)
         local mover = root and root:FindFirstChild(AIMBOT_MOVER_NAME)
         if mover and mover:IsA("LinearVelocity") then mover:Destroy() end
@@ -13230,12 +13205,12 @@ end)()
 
     local function aimbotSpeed()
         if Spd.family == "lagger" then
-            return tonumber(_G._VezyBatAimbotSpeedLagger) or 56.5
+            return tonumber(_G._TweakHubBatAimbotSpeedLagger) or 56.5
         end
-        return tonumber(_G._VezyBatAimbotSpeed) or 56.5
+        return tonumber(_G._TweakHubBatAimbotSpeed) or 56.5
     end
     local function aimbotGateBlocked()
-        if _G._VynxSafeMode ~= true then return false end
+        if _G._TweakHubSafeMode ~= true then return false end
         if _G._RaVeSafeMode and _G._RaVeSafeMode.IsLocked then
             local ok, locked = pcall(_G._RaVeSafeMode.IsLocked)
             if ok then return locked == true end
@@ -13243,26 +13218,26 @@ end)()
         return false
     end
     local function aimbotOn()
-        return autoBatToggled == true or _G._VezyBatAimbotOn == true
+        return autoBatToggled == true or _G._TweakHubBatAimbotOn == true
     end
     local function swingOn()
-        return autoSwingEnabled == true or _G._VezyAutoSwingEnabled == true
+        return autoSwingEnabled == true or _G._TweakHubAutoSwingEnabled == true
     end
     local function usesBypassLoop()
-        return _G._VezyBatAimbotMode == "old"
+        return _G._TweakHubBatAimbotMode == "old"
     end
     local function usesV3Loop()
-        return _G._VezyBatAimbotMode == "v3"
+        return _G._TweakHubBatAimbotMode == "v3"
     end
 
     -- The speed engine and the speed ESP both drive off the walk/carry profile.
     -- While the aimbot is flying the character they must use the aimbot speed
     -- for the current speed family instead, or the carry speed clamps it.
-    _G._VioletteccGetAimbotSpeed = function()
+    _G._TweakHubccGetAimbotSpeed = function()
         if not aimbotOn() or aimbotGateBlocked() then return nil end
         local spd
         if usesBypassLoop() then
-            spd = tonumber(_G._VezyBypassChaseSpeed) or aimbotSpeed()
+            spd = tonumber(_G._TweakHubBypassChaseSpeed) or aimbotSpeed()
         else
             spd = aimbotSpeed()
         end
@@ -13271,9 +13246,9 @@ end)()
         return nil
     end
 
-    -- Violettecc Normal V2 uses the supplied Normal engine unchanged, with
-    -- only its surrounding Violettecc controls adapted.
-    local function stepVioletteccNormalV2(root, hum, target, distance)
+    -- TweakHubcc Normal V2 uses the supplied Normal engine unchanged, with
+    -- only its surrounding TweakHubcc controls adapted.
+    local function stepTweakHubccNormalV2(root, hum, target, distance)
         local targetVelocity = target.AssemblyLinearVelocity
         local targetPosition = target.Position
         local aimPosition = targetPosition + targetVelocity * .14 + target.CFrame.LookVector * .3
@@ -13359,7 +13334,7 @@ end)()
     local function stepVisibleBypass(root, hum, target)
         local me = root.Position
         local them = target.Position
-        local spd = tonumber(_G._VezyBypassChaseSpeed) or aimbotSpeed()
+        local spd = tonumber(_G._TweakHubBypassChaseSpeed) or aimbotSpeed()
         local now = os.clock()
 
         -- drop records of players that left
@@ -13548,7 +13523,7 @@ end)()
     end
 
     local function startBatAimbot()
-        _G._AdaptTPMirrorEnabled = (_G._VynxMirrorTPDown == true) or (desyncEnabled == true)
+        _G._AdaptTPMirrorEnabled = (_G._TweakHubMirrorTPDown == true) or (desyncEnabled == true)
         if Conns.aimbot then Conns.aimbot:Disconnect(); Conns.aimbot = nil end
         if Conns.aimbotNew then Conns.aimbotNew:Disconnect(); Conns.aimbotNew = nil end
         if Conns.aimbotV3 then Conns.aimbotV3:Disconnect(); Conns.aimbotV3 = nil end
@@ -13583,19 +13558,19 @@ end)()
             aimbotState.target = target
             if not target then
                 local idleBat = char:FindFirstChildOfClass("Tool") or findBat()
-                if _G._VioletteccAutoMedusa ~= false and isMedusaTool(idleBat) then return end
-                if _G._VioletteccAimbotAutoSwing == true and idleBat and idleBat.Parent == char then
+                if _G._TweakHubccAutoMedusa ~= false and isMedusaTool(idleBat) then return end
+                if _G._TweakHubccAimbotAutoSwing == true and idleBat and idleBat.Parent == char then
                     pcall(function() idleBat:Activate() end)
                 end
                 return
             end
             hum.AutoRotate = false
-            stepVioletteccNormalV2(root, hum, target)
+            stepTweakHubccNormalV2(root, hum, target)
 
             local bat = char:FindFirstChildOfClass("Tool") or findBat()
             if tryMedusa(bat, target) then
                 -- Medusa handled (fires when the target is in range)
-            elseif _G._VioletteccAimbotAutoSwing == true and bat and bat.Parent == char then
+            elseif _G._TweakHubccAimbotAutoSwing == true and bat and bat.Parent == char then
                 pcall(function() bat:Activate() end)
             end
         end))
@@ -13633,7 +13608,7 @@ end)()
 
             if tryMedusa(bat, target) then
                 -- Medusa handled (fires when the target is in range)
-            elseif inRange and _G._VioletteccAimbotAutoSwing == true and bat and bat.Parent == char then
+            elseif inRange and _G._TweakHubccAimbotAutoSwing == true and bat and bat.Parent == char then
                 local tnow = os.clock()
                 if tnow >= VIS.nextSwingAt then
                     VIS.nextSwingAt = tnow + 0.08
@@ -13671,7 +13646,7 @@ end)()
 
             if tryMedusa(bat, target) then
                 -- Medusa handled (fires when the target is in range)
-            elseif _G._VioletteccAimbotAutoSwing == true and bat and bat.Parent == char
+            elseif _G._TweakHubccAimbotAutoSwing == true and bat and bat.Parent == char
                 and targetDist <= EXO.cfg.ACTIVATE_DISTANCE
                 and os.clock() - EXO.st.lastSwing >= 0.3 then
                 EXO.st.lastSwing = os.clock()
@@ -13776,7 +13751,7 @@ end)()
         local now = tick()
         if now < mirrorTPNextCheck then return end
         mirrorTPNextCheck = now + 0.10
-        if _G._VynxMirrorTPDown ~= true or not mirrorTPAimbotActive() then
+        if _G._TweakHubMirrorTPDown ~= true or not mirrorTPAimbotActive() then
             table.clear(mirrorTPPreviousY)
             return
         end
@@ -13806,21 +13781,21 @@ end)()
         end
     end))
 
-    _G.VezyStartBatAimbot         = startBatAimbot
-    _G.VezyStopBatAimbot          = stopBatAimbot
-    _G.VezyStartBatAimbotDispatch = startBatAimbot
+    _G.TweakHubStartBatAimbot         = startBatAimbot
+    _G.TweakHubStopBatAimbot          = stopBatAimbot
+    _G.TweakHubStartBatAimbotDispatch = startBatAimbot
     _G._AdaptStartBatAimbot       = startBatAimbot
     _G._AdaptStopBatAimbot        = stopBatAimbot
     _G._AdaptTryHitBat            = tryHitBat
-    _G._VioletteccFindBat              = findBat
+    _G._TweakHubccFindBat              = findBat
 
-    _G._VioletteccBatAimbotRuntime = {
+    _G._TweakHubccBatAimbotRuntime = {
         Destroy = function()
             pcall(stopBatAimbot)
-            _G._VioletteccBypassPingLoopStarted = false
+            _G._TweakHubccBypassPingLoopStarted = false
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccBatAimbotRuntime = nil
+            _G._TweakHubccBatAimbotRuntime = nil
         end,
     }
 
@@ -13831,8 +13806,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccDropRuntime and _G._VioletteccDropRuntime.Destroy then
-        pcall(_G._VioletteccDropRuntime.Destroy)
+    if _G._TweakHubccDropRuntime and _G._TweakHubccDropRuntime.Destroy then
+        pcall(_G._TweakHubccDropRuntime.Destroy)
     end
 
     local _conns = {}
@@ -13846,14 +13821,14 @@ end)()
     _G._AdaptDrop = Drop
 
     local function dropMode()
-        return (_G._VynxDropType == "Stand Drop") and "STAND" or "JUMP"
+        return (_G._TweakHubDropType == "Stand Drop") and "STAND" or "JUMP"
     end
     local function combatLive()
-        return autoBatToggled == true or _G._VezyBatAimbotOn == true
+        return autoBatToggled == true or _G._TweakHubBatAimbotOn == true
             or desyncEnabled == true
     end
 
-    local findBat = _G._VioletteccFindBat or function()
+    local findBat = _G._TweakHubccFindBat or function()
         local char = LP.Character; if not char then return nil end
         for _, t in ipairs(char:GetChildren()) do
             if t:IsA("Tool") and (t.Name:lower():find("bat") or t.Name:lower():find("slap")) then return t end
@@ -13989,13 +13964,13 @@ end)()
     end
 
     local function runDrop()
-        local autoTPWasOn = (_G._VynxAutoTPDownEnabled == true)
-        local savedAutoTPHeight = tonumber(_G._VynxAutoTPDownHeightTrigger) or 20
-        if autoTPWasOn then _G._VynxAutoTPDownEnabled = false end
+        local autoTPWasOn = (_G._TweakHubAutoTPDownEnabled == true)
+        local savedAutoTPHeight = tonumber(_G._TweakHubAutoTPDownHeightTrigger) or 20
+        if autoTPWasOn then _G._TweakHubAutoTPDownEnabled = false end
         local function restoreAutoTPState()
-            _G._VynxAutoTPDownHeightTrigger = savedAutoTPHeight
+            _G._TweakHubAutoTPDownHeightTrigger = savedAutoTPHeight
             if _atpBox then _atpBox.Text = tostring(savedAutoTPHeight) end
-            if autoTPWasOn then _G._VynxAutoTPDownEnabled = true end
+            if autoTPWasOn then _G._TweakHubAutoTPDownEnabled = true end
         end
         task.delay(0.75, restoreAutoTPState)
 
@@ -14020,18 +13995,18 @@ end)()
 
     runDropBrainrot      = runDrop
     _G._AdaptRunDrop     = runDrop
-    _G._VynxRunDrop      = runDrop
+    _G._TweakHubRunDrop      = runDrop
     _G._AdaptSetDropMode = function(m)
-        _G._VynxDropType = (m == "STAND" or m == "Stand Drop") and "Stand Drop" or "Jump Drop"
-        if _G._VynxRefreshDropType then pcall(_G._VynxRefreshDropType) end
+        _G._TweakHubDropType = (m == "STAND" or m == "Stand Drop") and "Stand Drop" or "Jump Drop"
+        if _G._TweakHubRefreshDropType then pcall(_G._TweakHubRefreshDropType) end
     end
 
-    _G._VioletteccDropRuntime = {
+    _G._TweakHubccDropRuntime = {
         Destroy = function()
             Drop.active = false
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccDropRuntime = nil
+            _G._TweakHubccDropRuntime = nil
         end,
     }
 end)()
@@ -14040,8 +14015,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccTPDownRuntime and _G._VioletteccTPDownRuntime.Destroy then
-        pcall(_G._VioletteccTPDownRuntime.Destroy)
+    if _G._TweakHubccTPDownRuntime and _G._TweakHubccTPDownRuntime.Destroy then
+        pcall(_G._TweakHubccTPDownRuntime.Destroy)
     end
 
     local _conns = {}
@@ -14051,7 +14026,7 @@ end)()
         return c
     end
 
-    _G._VynxTPDownMode = (_G._VynxTPDownMode == "half") and "half" or "full"
+    _G._TweakHubTPDownMode = (_G._TweakHubTPDownMode == "half") and "half" or "full"
 
     local function isCarrying(char)
         if _G._CandyIsCarrying then
@@ -14100,11 +14075,11 @@ end)()
     end
 
     local function runTPDown()
-        if _G._VynxTPDownMode == "half" then _runTPDownHalf() else _runTPDownFull() end
+        if _G._TweakHubTPDownMode == "half" then _runTPDownHalf() else _runTPDownFull() end
     end
 
     hubConnect(RunService.Heartbeat, LPH_NO_VIRTUALIZE(function()
-        if _G._VynxAutoTPDownEnabled ~= true then return end
+        if _G._TweakHubAutoTPDownEnabled ~= true then return end
         local char = LP.Character; if not char then return end
         if not isCarrying(char) then return end
         local root = char:FindFirstChild("HumanoidRootPart"); if not root then return end
@@ -14113,37 +14088,37 @@ end)()
         rp.FilterType = Enum.RaycastFilterType.Exclude
         local hit = workspace:Raycast(root.Position, Vector3.new(0, -2000, 0), rp)
         if not hit then return end
-        local trigger = tonumber(_G._VynxAutoTPDownHeightTrigger) or 20
+        local trigger = tonumber(_G._TweakHubAutoTPDownHeightTrigger) or 20
         if root.Position.Y - hit.Position.Y > trigger then runTPDown() end
     end))
 
-    _G._VynxRunTPDown    = runTPDown
+    _G._TweakHubRunTPDown    = runTPDown
     _G._AdaptRunTPDown   = runTPDown
-    _G._VynxSetTPDownMode = function(m)
-        _G._VynxTPDownMode = (m == "half") and "half" or "full"
-        return _G._VynxTPDownMode
+    _G._TweakHubSetTPDownMode = function(m)
+        _G._TweakHubTPDownMode = (m == "half") and "half" or "full"
+        return _G._TweakHubTPDownMode
     end
-    _G._AdaptSetTpMode   = _G._VynxSetTPDownMode
+    _G._AdaptSetTpMode   = _G._TweakHubSetTPDownMode
 
     _G._AdaptAutoTP = setmetatable({}, {
         __index = function(_, k)
-            if k == "enabled" then return _G._VynxAutoTPDownEnabled == true end
-            if k == "height" then return tonumber(_G._VynxAutoTPDownHeightTrigger) or 20 end
+            if k == "enabled" then return _G._TweakHubAutoTPDownEnabled == true end
+            if k == "height" then return tonumber(_G._TweakHubAutoTPDownHeightTrigger) or 20 end
             return nil
         end,
         __newindex = function(_, k, v)
-            if k == "enabled" then _G._VynxAutoTPDownEnabled = (v == true)
-            elseif k == "height" then _G._VynxAutoTPDownHeightTrigger = tonumber(v) or 20 end
+            if k == "enabled" then _G._TweakHubAutoTPDownEnabled = (v == true)
+            elseif k == "height" then _G._TweakHubAutoTPDownHeightTrigger = tonumber(v) or 20 end
         end,
     })
-    _G._AdaptStartAutoTP = function() _G._VynxAutoTPDownEnabled = true end
-    _G._AdaptStopAutoTP  = function() _G._VynxAutoTPDownEnabled = false end
+    _G._AdaptStartAutoTP = function() _G._TweakHubAutoTPDownEnabled = true end
+    _G._AdaptStopAutoTP  = function() _G._TweakHubAutoTPDownEnabled = false end
 
-    _G._VioletteccTPDownRuntime = {
+    _G._TweakHubccTPDownRuntime = {
         Destroy = function()
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccTPDownRuntime = nil
+            _G._TweakHubccTPDownRuntime = nil
         end,
     }
 end)()
@@ -14189,7 +14164,7 @@ end)()
     end
     local function aceResetSyncGuardVisuals()
         if VisualSetters and VisualSetters.AntiDie then
-            pcall(VisualSetters.AntiDie, _G._VynxAntiDie == true)
+            pcall(VisualSetters.AntiDie, _G._TweakHubAntiDie == true)
         end
         local AG = _G._AceGuards or _G._CandyGuards
         if not AG then return end
@@ -14202,9 +14177,9 @@ end)()
     end
 
     local function aceResetSuspendGuards()
-        if _G._VynxAntiDie == true then
+        if _G._TweakHubAntiDie == true then
             aceInstaResetState.wantDie = true
-            _G._VynxAntiDie = false
+            _G._TweakHubAntiDie = false
         end
 
         local antiDie = _G._CandyAntiDie
@@ -14239,7 +14214,7 @@ end)()
         local flingApi = aceResetFlingApi()
         if wantFling and flingApi and type(flingApi.SetEnabled) == "function" then pcall(flingApi.SetEnabled, true) end
         if wantDie then
-            _G._VynxAntiDie = true
+            _G._TweakHubAntiDie = true
             if type(_G.startAntiDie) == "function" then pcall(_G.startAntiDie)
             elseif _G._CandyAntiDie then _G._CandyAntiDie.enabled = true end
         end
@@ -14402,7 +14377,7 @@ end)()
 
     _G._AceInstaReset   = aceInstaReset
     _G._CandyInstaReset = aceInstaReset
-    _G.VynxDoInstaReset = aceInstaReset
+    _G.TweakHubDoInstaReset = aceInstaReset
 
     _G._AceInstaResetTune = function(speed)
         local parsed = tonumber(speed)
@@ -14416,8 +14391,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccCountersRuntime and _G._VioletteccCountersRuntime.Destroy then
-        pcall(_G._VioletteccCountersRuntime.Destroy)
+    if _G._TweakHubccCountersRuntime and _G._TweakHubccCountersRuntime.Destroy then
+        pcall(_G._TweakHubccCountersRuntime.Destroy)
     end
 
     local _conns = {}
@@ -14431,7 +14406,7 @@ end)()
     if _G.VX7BatCounter and type(_G.VX7BatCounter.Stop) == "function" then
         pcall(_G.VX7BatCounter.Stop)
     end
-    _G._VezyBatCounterOn = false
+    _G._TweakHubBatCounterOn = false
     local batDebounce = false
     local batLastTrigger = 0
     local BAT_TRIGGER_COOLDOWN = 0.1
@@ -14528,7 +14503,7 @@ end)()
                 root.RotVelocity = Vector3.zero
                 root.AssemblyAngularVelocity = Vector3.zero
             end
-            if hum and hum.Parent and not (autoBatToggled == true or _G._VezyBatAimbotOn == true) then
+            if hum and hum.Parent and not (autoBatToggled == true or _G._TweakHubBatAimbotOn == true) then
                 hum.AutoRotate = true
             end
             batDebounce = false
@@ -14561,13 +14536,13 @@ end)()
         if on then batApi.Start() else batApi.Stop() end
     end
 
-    _G.VezyStartBatCounter = function()
-        _G._VezyBatCounterOn = true
+    _G.TweakHubStartBatCounter = function()
+        _G._TweakHubBatCounterOn = true
         if BC then BC.enabled = true end
         batApi.Start()
     end
-    _G.VezyStopBatCounter = function()
-        _G._VezyBatCounterOn = false
+    _G.TweakHubStopBatCounter = function()
+        _G._TweakHubBatCounterOn = false
         if BC then BC.enabled = false end
         batApi.Stop()
     end
@@ -14652,29 +14627,29 @@ end)()
         _stopMedusaCounter()
     end
     _G._AdaptMedusaCounterOn = function() return medusaCounterEnabled end
-    _G._AdaptStartBatCounter = _G.VezyStartBatCounter
-    _G._AdaptStopBatCounter  = _G.VezyStopBatCounter
+    _G._AdaptStartBatCounter = _G.TweakHubStartBatCounter
+    _G._AdaptStopBatCounter  = _G.TweakHubStopBatCounter
 
-    _G._VioletteccCountersRuntime = {
+    _G._TweakHubccCountersRuntime = {
         Destroy = function()
             batApi.Stop()
             _stopMedusaCounter()
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccCountersRuntime = nil
+            _G._TweakHubccCountersRuntime = nil
         end,
     }
 
     if medusaCounterEnabled then _setupMedusaCounter(LP.Character) end
-    if _G._VezyBatCounterOn or (BC and BC.enabled) then _G.VezyStartBatCounter() end
+    if _G._TweakHubBatCounterOn or (BC and BC.enabled) then _G.TweakHubStartBatCounter() end
 end)()
 
 ;(function()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccGuardsRuntime and _G._VioletteccGuardsRuntime.Destroy then
-        pcall(_G._VioletteccGuardsRuntime.Destroy)
+    if _G._TweakHubccGuardsRuntime and _G._TweakHubccGuardsRuntime.Destroy then
+        pcall(_G._TweakHubccGuardsRuntime.Destroy)
     end
 
     local _conns = {}
@@ -14689,12 +14664,12 @@ end)()
         return (d and d.active == true) or false
     end
     local function aimActive()
-        return autoBatToggled == true or _G._VezyBatAimbotOn == true
+        return autoBatToggled == true or _G._TweakHubBatAimbotOn == true
             or desyncEnabled == true
     end
     local function autoPlayActive()
-        if _G._VioletteccAutoPathActive then
-            local ok, active = pcall(_G._VioletteccAutoPathActive)
+        if _G._TweakHubccAutoPathActive then
+            local ok, active = pcall(_G._TweakHubccAutoPathActive)
             if ok then return active == true end
         end
         return false
@@ -14751,7 +14726,7 @@ end)()
         end
 
         st.connection = hubConnect(RunService.Heartbeat, LPH_NO_VIRTUALIZE(function()
-            if _G._VynxAntiFling ~= true then return end
+            if _G._TweakHubAntiFling ~= true then return end
             local character = LP.Character
             local root = character and character:FindFirstChild("HumanoidRootPart")
             if not root then return end
@@ -14793,7 +14768,7 @@ end)()
             return list
         end
         st.collideConn = hubConnect(RunService.Stepped, LPH_NO_VIRTUALIZE(function()
-            if _G._VynxAntiFling ~= true then return end
+            if _G._TweakHubAntiFling ~= true then return end
             local myRoot = LP.Character and LP.Character:FindFirstChild("HumanoidRootPart")
             if not myRoot then return end
             local myPos = myRoot.Position
@@ -14812,18 +14787,18 @@ end)()
 
         _G._AceAntiFling = {
             SetEnabled = function(enabled)
-                _G._VynxAntiFling = enabled ~= false
+                _G._TweakHubAntiFling = enabled ~= false
                 if VisualSetters and VisualSetters.AntiFling then
-                    pcall(VisualSetters.AntiFling, _G._VynxAntiFling)
+                    pcall(VisualSetters.AntiFling, _G._TweakHubAntiFling)
                 end
             end,
-            IsEnabled = function() return _G._VynxAntiFling == true end,
+            IsEnabled = function() return _G._TweakHubAntiFling == true end,
             SetThreshold = function(v) st.threshold = tonumber(v) or st.threshold end,
             SetSpinThreshold = function(v) st.spinThreshold = tonumber(v) or st.spinThreshold end,
             Destroy = function()
                 if st.connection then st.connection:Disconnect(); st.connection = nil end
                 if st.collideConn then st.collideConn:Disconnect(); st.collideConn = nil end
-                _G._VynxAntiFling = false
+                _G._TweakHubAntiFling = false
             end,
         }
         _G._CandyAntiFling = _G._AceAntiFling
@@ -14936,7 +14911,7 @@ end)()
         end
 
         startAntiDie = function()
-            _G._VynxAntiDie = true
+            _G._TweakHubAntiDie = true
             if AntiDie.enabled and AntiDie.loop then return end
             AntiDie.enabled = true
             if AntiDie.loop then AntiDie.loop:Disconnect(); AntiDie.loop = nil end
@@ -14965,7 +14940,7 @@ end)()
         end
 
         stopAntiDie = function()
-            _G._VynxAntiDie = false
+            _G._TweakHubAntiDie = false
             AntiDie.enabled = false
             if AntiDie.loop then AntiDie.loop:Disconnect(); AntiDie.loop = nil end
             if AntiDie.healthConn then AntiDie.healthConn:Disconnect(); AntiDie.healthConn = nil end
@@ -14991,7 +14966,7 @@ end)()
 
         local lastDie = nil
         hubConnect(RunService.Heartbeat, LPH_NO_VIRTUALIZE(function()
-            local want = _G._VynxAntiDie == true
+            local want = _G._TweakHubAntiDie == true
             if want == lastDie then return end
             lastDie = want
             if want then startAntiDie() else stopAntiDie() end
@@ -15146,7 +15121,7 @@ end)()
             local countdown = self:IsRoundCountdownActive()
             local holding = self:IsHoldingBrainrot()
             state.countdown, state.holding = countdown, holding
-            self.Enabled = (_G._VynxSafeMode == true)
+            self.Enabled = (_G._TweakHubSafeMode == true)
             if not self.Enabled then return end
             local reason = self:GetBlockReason()
             if not reason then return end
@@ -15156,8 +15131,8 @@ end)()
         end
 
         function SafeMode:SetEnabled(enabled)
-            _G._VynxSafeMode = enabled == true
-            self.Enabled = _G._VynxSafeMode
+            _G._TweakHubSafeMode = enabled == true
+            self.Enabled = _G._TweakHubSafeMode
             if VisualSetters and VisualSetters.SafeMode then
                 pcall(VisualSetters.SafeMode, self.Enabled)
             end
@@ -15170,7 +15145,7 @@ end)()
         function SafeMode:_watchCarryState()
             local function evaluateSoon()
                 task.defer(function()
-                    if SafeMode._running and _G._VynxSafeMode == true then
+                    if SafeMode._running and _G._TweakHubSafeMode == true then
                         pcall(function() SafeMode:Evaluate() end)
                     end
                 end)
@@ -15208,40 +15183,40 @@ end)()
             self._running = true
             self:_watchCarryState()
             self._connections.monitor = hubConnect(RunService.Heartbeat, LPH_NO_VIRTUALIZE(function()
-                if _G._VynxSafeMode ~= true or os.clock() - SafeMode._lastCheck < 0.1 then return end
+                if _G._TweakHubSafeMode ~= true or os.clock() - SafeMode._lastCheck < 0.1 then return end
                 SafeMode._lastCheck = os.clock()
                 pcall(function() SafeMode:Evaluate() end)
             end))
-            self.Enabled = (_G._VynxSafeMode == true)
+            self.Enabled = (_G._TweakHubSafeMode == true)
             if self.Enabled then self:Evaluate() end
             return self
         end
 
         SafeMode:BindAction("Bat Aimbot",
-            function() return autoBatToggled == true or _G._VezyBatAimbotOn == true end,
+            function() return autoBatToggled == true or _G._TweakHubBatAimbotOn == true end,
             function(on)
                 autoBatToggled = on and true or false
-                _G._VezyBatAimbotOn = autoBatToggled
+                _G._TweakHubBatAimbotOn = autoBatToggled
                 if on then
-                    if _G.VezyStartBatAimbotDispatch then pcall(_G.VezyStartBatAimbotDispatch) end
+                    if _G.TweakHubStartBatAimbotDispatch then pcall(_G.TweakHubStartBatAimbotDispatch) end
                 else
-                    if _G.VezyStopBatAimbot then pcall(_G.VezyStopBatAimbot) end
+                    if _G.TweakHubStopBatAimbot then pcall(_G.TweakHubStopBatAimbot) end
                 end
                 if VisualSetters and VisualSetters.AutoBat then pcall(VisualSetters.AutoBat, autoBatToggled) end
             end)
 
 
         SafeMode:BindAction("Auto Swing",
-            function() return autoSwingEnabled == true or _G._VezyAutoSwingEnabled == true end,
+            function() return autoSwingEnabled == true or _G._TweakHubAutoSwingEnabled == true end,
             function(on)
                 autoSwingEnabled = on and true or false
-                _G._VezyAutoSwingEnabled = autoSwingEnabled
+                _G._TweakHubAutoSwingEnabled = autoSwingEnabled
                 if VisualSetters and VisualSetters.AutoSwing then pcall(VisualSetters.AutoSwing, autoSwingEnabled) end
             end)
 
         local safeGateAt, safeGateValue = 0, false
         local function safeGateBlocked()
-            if _G._VynxSafeMode ~= true then return false end
+            if _G._TweakHubSafeMode ~= true then return false end
             local now = os.clock()
             if now - safeGateAt < 0.015 then return safeGateValue end
             safeGateAt = now
@@ -15279,14 +15254,14 @@ end)()
 
     do
         local KW = {
-            enabled = _G._VynxKickWarning == true,
+            enabled = _G._TweakHubKickWarning == true,
             active = false,
             wasLow = false,
             generation = 0,
             gui = nil,
             connection = nil,
         }
-        _G._VioletteccKickWarningState = KW
+        _G._TweakHubccKickWarningState = KW
 
         local function destroyWarning()
             KW.generation = KW.generation + 1
@@ -15305,7 +15280,7 @@ end)()
             if not parent then KW.active = false; return end
 
             local warningGui = Instance.new("ScreenGui")
-            warningGui.Name = "VioletteKickWarning"
+            warningGui.Name = "TweakHubKickWarning"
             warningGui.ResetOnSpawn = false
             warningGui.IgnoreGuiInset = true
             warningGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
@@ -15407,9 +15382,9 @@ end)()
             end)
         end
 
-        _G._VioletteccKickWarningSet = function(on)
+        _G._TweakHubccKickWarningSet = function(on)
             KW.enabled = on == true
-            _G._VynxKickWarning = KW.enabled
+            _G._TweakHubKickWarning = KW.enabled
             if not KW.enabled then
                 destroyWarning()
             else
@@ -15418,11 +15393,11 @@ end)()
                 KW.wasLow = hum and hum.WalkSpeed < 25 or false
             end
         end
-        _G._VioletteccDestroyKickWarning = destroyWarning
+        _G._TweakHubccDestroyKickWarning = destroyWarning
 
         KW.connection = hubConnect(RunService.Heartbeat, LPH_NO_VIRTUALIZE(function()
-            if KW.enabled ~= (_G._VynxKickWarning == true) then
-                _G._VioletteccKickWarningSet(_G._VynxKickWarning == true)
+            if KW.enabled ~= (_G._TweakHubKickWarning == true) then
+                _G._TweakHubccKickWarningSet(_G._TweakHubKickWarning == true)
             end
             local char = LP.Character
             local hum = char and char:FindFirstChildOfClass("Humanoid")
@@ -15446,14 +15421,14 @@ end)()
             end
         end))
 
-        _G._VioletteccKickWarningRuntime = {
+        _G._TweakHubccKickWarningRuntime = {
             Destroy = function()
                 destroyWarning()
                 if KW.connection then pcall(function() KW.connection:Disconnect() end); KW.connection = nil end
-                _G._VioletteccKickWarningRuntime = nil
+                _G._TweakHubccKickWarningRuntime = nil
             end,
         }
-        _G._VioletteccKickWarningSet(KW.enabled)
+        _G._TweakHubccKickWarningSet(KW.enabled)
     end
 
     do
@@ -15533,23 +15508,23 @@ end)()
         AG.Sync()
     end
 
-    _G._VioletteccGuardsRuntime = {
+    _G._TweakHubccGuardsRuntime = {
         Destroy = function()
             pcall(function() if _G._AceAntiFling then _G._AceAntiFling.Destroy() end end)
             pcall(function() if _G.stopAntiDie then _G.stopAntiDie() end end)
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccGuardsRuntime = nil
+            _G._TweakHubccGuardsRuntime = nil
         end,
     }
 
-    if _G._VynxAntiDie == true then startAntiDie() end
+    if _G._TweakHubAntiDie == true then startAntiDie() end
 end)()
 
 
 ;(function()
 
-    _G._AdaptSkyOrder = _G._VezySkyThemeNames or {
+    _G._AdaptSkyOrder = _G._TweakHubSkyThemeNames or {
         "Off","Crimson","Neon City","Amethyst","Golden Hour","Frost Moon","Rose Gold",
         "Abyss","Matrix","Candy","Retro Sun","Night","Aurora","Sunset","Galaxy","Cyber",
         "Sakura","Pink Night","Blood Moon","Emerald Dawn","Volcanic","Arctic",
@@ -15594,7 +15569,7 @@ end)()
         ["Mint Sky"]={clock=10,brightness=3.2,ambient={180,230,210},outAmb={190,240,220},sky={sun=10},atm={dens=0.32,color={150,255,210},decay={100,220,180},glare=1.6,haze=1.6},clouds={cover=0.55,dens=0.45,color={240,255,250}}},
     }
 
-    _G._AdaptSkyMode = _G._VezyCustomSkyMode or _G._AdaptSkyMode or "Off"
+    _G._AdaptSkyMode = _G._TweakHubCustomSkyMode or _G._AdaptSkyMode or "Off"
 
     _G._AdaptClearSky = function()
         for _, v in ipairs(Lighting:GetChildren()) do
@@ -15620,7 +15595,7 @@ end)()
                 L.Brightness = 2; L.ClockTime = 14; L.GlobalShadows = true
                 L.Ambient = Color3.fromRGB(0, 0, 0); L.OutdoorAmbient = Color3.fromRGB(127, 127, 127)
             end)
-            _G._AdaptSkyMode = "Off"; _G._VezyCustomSkyMode = "Off"
+            _G._AdaptSkyMode = "Off"; _G._TweakHubCustomSkyMode = "Off"
             return
         end
         pcall(function()
@@ -15659,7 +15634,7 @@ end)()
             end)
         end
         _G._AdaptSkyMode = mode
-        _G._VezyCustomSkyMode = mode
+        _G._TweakHubCustomSkyMode = mode
     end
 
     _G._AdaptStopSky = function()
@@ -15670,20 +15645,20 @@ end)()
             Lighting.OutdoorAmbient = Color3.fromRGB(127, 127, 127)
         end)
         _G._AdaptSkyMode = "Off"
-        _G._VezyCustomSkyMode = "Off"
+        _G._TweakHubCustomSkyMode = "Off"
     end
 
     _G._AdaptSkyApply = _G._AdaptStartSky
     _G._AdaptSkyClear = _G._AdaptStopSky
 
-    _G.VezyApplyCustomSky = function(mode)
-        _G._VezyCustomSkyMode = mode or "Off"
-        _G._AdaptStartSky(_G._VezyCustomSkyMode)
-        if _G._VezyRefreshSkyTheme then pcall(_G._VezyRefreshSkyTheme) end
+    _G.TweakHubApplyCustomSky = function(mode)
+        _G._TweakHubCustomSkyMode = mode or "Off"
+        _G._AdaptStartSky(_G._TweakHubCustomSkyMode)
+        if _G._TweakHubRefreshSkyTheme then pcall(_G._TweakHubRefreshSkyTheme) end
     end
 
-    if _G._VezyCustomSkyMode and _G._VezyCustomSkyMode ~= "Off" then
-        pcall(_G._AdaptStartSky, _G._VezyCustomSkyMode)
+    if _G._TweakHubCustomSkyMode and _G._TweakHubCustomSkyMode ~= "Off" then
+        pcall(_G._AdaptStartSky, _G._TweakHubCustomSkyMode)
     end
 end)()
 
@@ -15691,8 +15666,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccVisualRuntime and _G._VioletteccVisualRuntime.Destroy then
-        pcall(_G._VioletteccVisualRuntime.Destroy)
+    if _G._TweakHubccVisualRuntime and _G._TweakHubccVisualRuntime.Destroy then
+        pcall(_G._TweakHubccVisualRuntime.Destroy)
     end
 
     local _conns = {}
@@ -16015,14 +15990,14 @@ end)()
     local function startStretch()
         Util.stretch = true
         if _stretchConn then _stretchConn:Disconnect(); _stretchConn = nil end
-        _G._VynxStretchValue = math.clamp(tonumber(_G._VynxStretchValue) or 0.70, 0.3, 1.0)
+        _G._TweakHubStretchValue = math.clamp(tonumber(_G._TweakHubStretchValue) or 0.70, 0.3, 1.0)
         _stretchConn = RunService.RenderStepped:Connect(LPH_NO_VIRTUALIZE(function()
             if not Util.stretch then return end
             local cam = workspace.CurrentCamera
             if not cam then return end
-            local value = math.clamp(tonumber(_G._VynxStretchValue) or 0.70, 0.3, 1.0)
+            local value = math.clamp(tonumber(_G._TweakHubStretchValue) or 0.70, 0.3, 1.0)
             pcall(function()
-                local wantFov = math.clamp(tonumber(_G._VezyStretchFOV) or 120, 70, 120)
+                local wantFov = math.clamp(tonumber(_G._TweakHubStretchFOV) or 120, 70, 120)
                 if cam.FieldOfView ~= wantFov then cam.FieldOfView = wantFov end
                 cam.CFrame = cam.CFrame * CFrame.new(0, 0, 0, 1, 0, 0, 0, value, 0, 0, 0, 1)
             end)
@@ -16040,7 +16015,7 @@ end)()
         _fovConn = RunService.RenderStepped:Connect(LPH_NO_VIRTUALIZE(function()
             if not Util.fov then return end
             local c = workspace.CurrentCamera
-            local want = math.clamp(tonumber(_G._VezyCustomFOV) or 120, 70, 120)
+            local want = math.clamp(tonumber(_G._TweakHubCustomFOV) or 120, 70, 120)
             if c and c.FieldOfView ~= want then pcall(function() c.FieldOfView = want end) end
         end))
     end
@@ -16050,10 +16025,10 @@ end)()
         pcall(function() workspace.CurrentCamera.FieldOfView = 70 end)
     end
 
-    _G.VezyEnableFOV          = startFov
-    _G.VezyDisableFOV         = stopFov
-    _G._VynxEnableStretchRez  = startStretch
-    _G._VynxDisableStretchRez = stopStretch
+    _G.TweakHubEnableFOV          = startFov
+    _G.TweakHubDisableFOV         = stopFov
+    _G._TweakHubEnableStretchRez  = startStretch
+    _G._TweakHubDisableStretchRez = stopStretch
 
     local function setNoCamCollision(on)
         pcall(function()
@@ -16322,11 +16297,11 @@ end)()
     end
 
     do
-        _G._AdaptESPColor = _G._VioletteccAccent or ACC
-        _G._AdaptESPEnabled = _G._VynxAuraESP == true
-        _G._AdaptESPShowBox = _G._VynxBoxedESP == true
+        _G._AdaptESPColor = _G._TweakHubccAccent or ACC
+        _G._AdaptESPEnabled = _G._TweakHubAuraESP == true
+        _G._AdaptESPShowBox = _G._TweakHubBoxedESP == true
         if type(_G._AdaptESPBoxFill) ~= "number" then _G._AdaptESPBoxFill = 0.72 end
-        _G._AdaptESPShowTracer = _G._VynxShowTracker == true
+        _G._AdaptESPShowTracer = _G._TweakHubShowTracker == true
 
         local espData = {}
         local espSG = Instance.new("ScreenGui")
@@ -16536,7 +16511,7 @@ end)()
         for _, p in ipairs(Players:GetPlayers()) do
             if p ~= LP then pcall(createForPlayer, p) end
         end
-        _G._AdaptESPSetEnabled(_G._VynxAuraESP == true)
+        _G._AdaptESPSetEnabled(_G._TweakHubAuraESP == true)
     end
 
     enableOptimizer  = function() Util.antilag = true;  Enabled.Optimizer = true;  pcall(_G._AdaptStartAntiLag)   end
@@ -16549,8 +16524,8 @@ end)()
     _G._AdaptSetNoCamCollision = setNoCamCollision
     _G._AdaptSetAuraESP  = function(on) pcall(_G._AdaptESPSetEnabled, on) end
     _G._AdaptSetHeadless = function(on)
-        _G._VynxHeadless = on and true or false
-        pcall(setHeadless, LP.Character, _G._VynxHeadless)
+        _G._TweakHubHeadless = on and true or false
+        pcall(setHeadless, LP.Character, _G._TweakHubHeadless)
     end
     _G._AdaptSetKorblox  = function(m) pcall(_G._RaVeApplyKorblox, m or "Off") end
     _G._AdaptSetAntiLag  = function(on) if on then enableOptimizer() else disableOptimizer() end end
@@ -16568,35 +16543,35 @@ end)()
             if acc < 0.2 then return end
             acc = 0
 
-            local esp = _G._VynxAuraESP == true
+            local esp = _G._TweakHubAuraESP == true
             if esp ~= lastESP then lastESP = esp; pcall(_G._AdaptESPSetEnabled, esp) end
 
-            local box = _G._VynxBoxedESP == true
+            local box = _G._TweakHubBoxedESP == true
             if box ~= lastBox then lastBox = box; _G._AdaptESPShowBox = box end
 
-            local trk = _G._VynxShowTracker == true
+            local trk = _G._TweakHubShowTracker == true
             if trk ~= lastTrk then lastTrk = trk; _G._AdaptESPShowTracer = trk end
 
-            local hl = _G._VynxHeadless == true
+            local hl = _G._TweakHubHeadless == true
             if hl ~= lastHeadless then
                 lastHeadless = hl
                 pcall(setHeadless, LP.Character, hl)
             end
 
-            local kb = _G._VynxKorblox or "Off"
+            local kb = _G._TweakHubKorblox or "Off"
             if kb ~= lastKorblox then lastKorblox = kb; pcall(_G._RaVeApplyKorblox, kb) end
 
-            local dark = _G._VynxDarkModeOn == true
+            local dark = _G._TweakHubDarkModeOn == true
             if dark ~= lastDark then lastDark = dark; pcall(_G._RaVeSetDarkMode, dark) end
 
-            local lvl = tonumber(_G._VynxDarkness) or 2
+            local lvl = tonumber(_G._TweakHubDarkness) or 2
             if lvl ~= lastDarkLevel then lastDarkLevel = lvl; pcall(_G._RaVeSetDarkLevel, lvl) end
         end))
     end
 
     hubConnect(LP.CharacterAdded, function(char)
         task.wait(0.3)
-        if _G._VynxHeadless then pcall(setHeadless, char, true) end
+        if _G._TweakHubHeadless then pcall(setHeadless, char, true) end
         for _ = 1, 10 do
             task.wait(0.5)
             if char.Parent == nil then return end
@@ -16608,7 +16583,7 @@ end)()
         end
     end)
 
-    _G._VioletteccVisualRuntime = {
+    _G._TweakHubccVisualRuntime = {
         Destroy = function()
             pcall(_G._AdaptStopAntiLag)
             pcall(_G._AdaptStopVisualStrip)
@@ -16617,23 +16592,23 @@ end)()
             pcall(stopFov); pcall(stopStretch)
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccVisualRuntime = nil
+            _G._TweakHubccVisualRuntime = nil
         end,
     }
 
     if Enabled.Optimizer then enableOptimizer() end
-    if _G._VezyDisplayMode == "FOV" then startFov()
-    elseif _G._VezyDisplayMode == "STRETCH" then startStretch() end
+    if _G._TweakHubDisplayMode == "FOV" then startFov()
+    elseif _G._TweakHubDisplayMode == "STRETCH" then startStretch() end
     if noCamCollisionEnabled then setNoCamCollision(true) end
 end)()
 
 ;(function()
 
     local LP = LocalPlayer
-    local SAVE_FILE = "VioletteHub_Auto.json"
+    local SAVE_FILE = "TweakHubHub_Auto.json"
 
-    if _G._VioletteccAutoSaveRuntime and _G._VioletteccAutoSaveRuntime.Destroy then
-        pcall(_G._VioletteccAutoSaveRuntime.Destroy)
+    if _G._TweakHubccAutoSaveRuntime and _G._TweakHubccAutoSaveRuntime.Destroy then
+        pcall(_G._TweakHubccAutoSaveRuntime.Destroy)
     end
 
     local _conns = {}
@@ -16647,36 +16622,36 @@ end)()
     local canRead  = (readfile ~= nil and isfile ~= nil)
 
     local GLOBAL_KEYS = {
-        "_VynxSpeedMethod", "NormalSpeed_Normal", "NormalSpeed_Carry",
+        "_TweakHubSpeedMethod", "NormalSpeed_Normal", "NormalSpeed_Carry",
         "LaggerSpeed_Normal", "LaggerSpeed_Carry",
-        "_VynxAutoSpeedOn", "_VynxAutoSpeedMode", "_VynxAutoSpeedRange",
-        "_VioletteccFakeSpeed",
-        "_VynxAutoStealMode", "_VynxAutoGrabPause", "_VynxRagdollSteal", "_AdaptStealBarScale",
-        "_VynxStealRadiusNormal", "_VynxStealRadiusSemi", "_VynxStealDelayRadius",
-        "_VezyBatAimbotSpeed", "_VezyBatAimbotSpeedLagger",
-        "_VezyBatAimbotMode", "_VezyBatAimbotOn", "_VezyAutoSwingEnabled",
-        "_VioletteccAimbotAutoSwing", "_VioletteccAutoMedusa",
-        "_VezyBatCounterOn",
-        "_VynxMirrorTPDown", "_VynxRemoveCamShake",
-        "_VezyBypassChaseSpeed",
-        "_VezyJumpMode", "_AdaptInfJumpMode", "_VynxRagdollMode",
-        "_VynxDropType", "_VynxTPDownMode",
-        "_VynxAutoTPDownEnabled", "_VynxAutoTPDownHeightTrigger",
-        "_VynxAnimPack", "_AdaptAnimPack",
-        "_VioletteccIntroSong", "_VioletteccSkipIntro",
-        "_VynxAntiDie", "_VynxAntiFling", "_VynxSafeMode", "_VynxKickWarning",
+        "_TweakHubAutoSpeedOn", "_TweakHubAutoSpeedMode", "_TweakHubAutoSpeedRange",
+        "_TweakHubccFakeSpeed",
+        "_TweakHubAutoStealMode", "_TweakHubAutoGrabPause", "_TweakHubRagdollSteal", "_AdaptStealBarScale",
+        "_TweakHubStealRadiusNormal", "_TweakHubStealRadiusSemi", "_TweakHubStealDelayRadius",
+        "_TweakHubBatAimbotSpeed", "_TweakHubBatAimbotSpeedLagger",
+        "_TweakHubBatAimbotMode", "_TweakHubBatAimbotOn", "_TweakHubAutoSwingEnabled",
+        "_TweakHubccAimbotAutoSwing", "_TweakHubccAutoMedusa",
+        "_TweakHubBatCounterOn",
+        "_TweakHubMirrorTPDown", "_TweakHubRemoveCamShake",
+        "_TweakHubBypassChaseSpeed",
+        "_TweakHubJumpMode", "_AdaptInfJumpMode", "_TweakHubRagdollMode",
+        "_TweakHubDropType", "_TweakHubTPDownMode",
+        "_TweakHubAutoTPDownEnabled", "_TweakHubAutoTPDownHeightTrigger",
+        "_TweakHubAnimPack", "_AdaptAnimPack",
+        "_TweakHubccIntroSong", "_TweakHubccSkipIntro",
+        "_TweakHubAntiDie", "_TweakHubAntiFling", "_TweakHubSafeMode", "_TweakHubKickWarning",
         "_AdaptAutoPlayMode", "_KawatanPathMode",
-        "_VezyDisplayMode", "_VezyCustomFOV", "_VezyStretchFOV", "_VynxStretchValue",
-        "_VezyCustomSkyMode", "_VynxAuraESP", "_VynxBoxedESP", "_VynxShowTracker",
-        "_VynxHeadless", "_VynxKorblox", "_VynxDarkModeOn", "_VynxDarkness",
-        "_VynxCustomSkin", "_KawatanSkinColor", "_VlonEBodyType",
-        "_VynxAvatarESP", "_VynxRagdollCountdown",
-        "_VynxESPSelection", "_VynxESPOn",
-        "_VynxBodyLockOn", "_VynxBodyLockRange",
-        "_VioletteccSpinBotOn", "_VioletteccSpinBotSpeed", "_VioletteccSpinBotRadius", "_VioletteccSpinBotAutoOnSteal",
-        "_VynxMobileBtnScale", "_VynxMobileCircle", "_VezyHideSideBtns",
-        "_VezyBgOpacity", "_VezyBtnOpacity", "_VezyBgImageId",
-        "_VynxInstaResetKey", "_VynxUILocked",
+        "_TweakHubDisplayMode", "_TweakHubCustomFOV", "_TweakHubStretchFOV", "_TweakHubStretchValue",
+        "_TweakHubCustomSkyMode", "_TweakHubAuraESP", "_TweakHubBoxedESP", "_TweakHubShowTracker",
+        "_TweakHubHeadless", "_TweakHubKorblox", "_TweakHubDarkModeOn", "_TweakHubDarkness",
+        "_TweakHubCustomSkin", "_KawatanSkinColor", "_VlonEBodyType",
+        "_TweakHubAvatarESP", "_TweakHubRagdollCountdown",
+        "_TweakHubESPSelection", "_TweakHubESPOn",
+        "_TweakHubBodyLockOn", "_TweakHubBodyLockRange",
+        "_TweakHubccSpinBotOn", "_TweakHubccSpinBotSpeed", "_TweakHubccSpinBotRadius", "_TweakHubccSpinBotAutoOnSteal",
+        "_TweakHubMobileBtnScale", "_TweakHubMobileCircle", "_TweakHubHideSideBtns",
+        "_TweakHubBgOpacity", "_TweakHubBtnOpacity", "_TweakHubBgImageId",
+        "_TweakHubInstaResetKey", "_TweakHubUILocked",
     }
 
     local function isScalar(v)
@@ -16726,30 +16701,30 @@ end)()
         end)
 
         pcall(function()
-            local c = _G._VioletteccAccent
+            local c = _G._TweakHubccAccent
             if typeof(c) == "Color3" then
                 cfg.accent = { math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5) }
             end
-            if type(_G._VioletteccThemeName) == "string" then
-                cfg.themeName = _G._VioletteccThemeName
+            if type(_G._TweakHubccThemeName) == "string" then
+                cfg.themeName = _G._TweakHubccThemeName
             end
         end)
 
         cfg.ui = {}
         pcall(function() cfg.ui.scale = UI_SCALE end)
         pcall(function()
-            local outer = _G.VynxOuterRef
+            local outer = _G.TweakHubOuterRef
             if outer and outer.Parent then
                 local p, s = outer.Position, outer.Size
                 cfg.ui.winPos  = { p.X.Scale, p.X.Offset, p.Y.Scale, p.Y.Offset }
                 cfg.ui.winSize = { s.X.Scale, s.X.Offset, s.Y.Scale, s.Y.Offset }
                 -- Only persist an intentional user hide. Never save "hidden"
                 -- just because the intro still has the hub closed.
-                if _G._VioletteccIntroActive == true then
+                if _G._TweakHubccIntroActive == true then
                     cfg.ui.winVisible = true
-                    cfg.ui.userHidHub = _G._VioletteccUserHidHub == true
+                    cfg.ui.userHidHub = _G._TweakHubccUserHidHub == true
                 else
-                    cfg.ui.userHidHub = _G._VioletteccUserHidHub == true
+                    cfg.ui.userHidHub = _G._TweakHubccUserHidHub == true
                     if cfg.ui.userHidHub then
                         cfg.ui.winVisible = false
                     else
@@ -16767,7 +16742,7 @@ end)()
         end)
 
         pcall(function()
-            local frame = _G._VezyMobileButtonsFrame
+            local frame = _G._TweakHubMobileButtonsFrame
             local parent = frame and frame.Parent
             if parent then
                 local out = {}
@@ -16779,23 +16754,23 @@ end)()
                 end
                 if next(out) then
                     cfg.mobileBtnPos = out
-                    cfg.mobileBtnLayout = _G._VynxMobileLayoutVersion
+                    cfg.mobileBtnLayout = _G._TweakHubMobileLayoutVersion
                 end
-                if type(_G._VynxMobileShown) == "table" then
+                if type(_G._TweakHubMobileShown) == "table" then
                     local hidden = {}
-                    for k, v in pairs(_G._VynxMobileShown) do
+                    for k, v in pairs(_G._TweakHubMobileShown) do
                         if v == false then hidden[k] = false end
                     end
                     if next(hidden) then cfg.mobileBtnShown = hidden end
                 end
                 -- Do not persist frame.Visible — it is false during intro and
                 -- was poisoning later sessions on some executors.
-                cfg.ui.mobileVisible = (_G._VezyHideSideBtns ~= true)
+                cfg.ui.mobileVisible = (_G._TweakHubHideSideBtns ~= true)
             end
         end)
 
         pcall(function()
-            if _G._VioletteccCollectPanels then cfg.panels = _G._VioletteccCollectPanels() end
+            if _G._TweakHubccCollectPanels then cfg.panels = _G._TweakHubccCollectPanels() end
         end)
 
         return cfg
@@ -16834,27 +16809,27 @@ end)()
         end
 
         if type(cfg.themeName) == "string" and cfg.themeName ~= "" then
-            _G._VioletteccThemeName = cfg.themeName
-            if _G._VioletteccSetTheme then
-                pcall(_G._VioletteccSetTheme, cfg.themeName)
+            _G._TweakHubccThemeName = cfg.themeName
+            if _G._TweakHubccSetTheme then
+                pcall(_G._TweakHubccSetTheme, cfg.themeName)
             end
         elseif type(cfg.accent) == "table" and #cfg.accent == 3 then
             pcall(function()
                 local c = Color3.fromRGB(cfg.accent[1], cfg.accent[2], cfg.accent[3])
-                if _G._VioletteccApplyAccent then _G._VioletteccApplyAccent(c)
-                elseif _G._VioletteccSetTagColor then _G._VioletteccSetTagColor(c) end
+                if _G._TweakHubccApplyAccent then _G._TweakHubccApplyAccent(c)
+                elseif _G._TweakHubccSetTagColor then _G._TweakHubccSetTagColor(c) end
             end)
         end
-        if _G._VioletteccRefreshThemeChips then pcall(_G._VioletteccRefreshThemeChips) end
+        if _G._TweakHubccRefreshThemeChips then pcall(_G._TweakHubccRefreshThemeChips) end
 
         if type(cfg.ui) == "table" then
             pcall(function()
-                if tonumber(cfg.ui.scale) and _G._VynxApplyUIScale then
-                    _G._VynxApplyUIScale(math.clamp(tonumber(cfg.ui.scale), 0.5, 2.0))
+                if tonumber(cfg.ui.scale) and _G._TweakHubApplyUIScale then
+                    _G._TweakHubApplyUIScale(math.clamp(tonumber(cfg.ui.scale), 0.5, 2.0))
                 end
             end)
             pcall(function()
-                local outer = _G.VynxOuterRef
+                local outer = _G.TweakHubOuterRef
                 if not (outer and outer.Parent) then return end
                 local p, s = cfg.ui.winPos, cfg.ui.winSize
                 if type(p) == "table" and #p == 4 then
@@ -16869,37 +16844,37 @@ end)()
                 -- NEVER call SetMinimized here — that was leaving the hub permanently
                 -- hidden for users whose config was saved mid-intro (common on Delta).
                 if cfg.ui.userHidHub ~= nil then
-                    _G._VioletteccUserHidHub = cfg.ui.userHidHub == true
+                    _G._TweakHubccUserHidHub = cfg.ui.userHidHub == true
                 elseif cfg.ui.winVisible == false then
                     -- Legacy: ignore sticky hide from old poisoned configs.
                     -- Treat as not-user-hidden so GUI shows after intro.
-                    _G._VioletteccUserHidHub = false
+                    _G._TweakHubccUserHidHub = false
                 end
-                _G._VioletteccWantMinimized = _G._VioletteccUserHidHub == true
+                _G._TweakHubccWantMinimized = _G._TweakHubccUserHidHub == true
             end)
         end
 
         pcall(function()
             if type(cfg.stealBarPos) == "table" and #cfg.stealBarPos == 4 then
                 _G._VlPbPos = cfg.stealBarPos
-                if _G._VynxApplyStealBarPos then _G._VynxApplyStealBarPos() end
+                if _G._TweakHubApplyStealBarPos then _G._TweakHubApplyStealBarPos() end
             end
             local sc = tonumber(cfg.stealBarScale)
             if sc then
                 _G._AdaptStealBarScale = sc
-                if _G._RaVeSetStealBarScale then _G._RaVeSetStealBarScale(sc * 100 * (_G._VioletteccDeviceScale or 1)) end
-                if _G._VynxRefreshStealBarScale then pcall(_G._VynxRefreshStealBarScale) end
+                if _G._RaVeSetStealBarScale then _G._RaVeSetStealBarScale(sc * 100 * (_G._TweakHubccDeviceScale or 1)) end
+                if _G._TweakHubRefreshStealBarScale then pcall(_G._TweakHubRefreshStealBarScale) end
             end
         end)
 
         pcall(function()
             if type(cfg.mobileBtnPos) ~= "table" then return end
-            if cfg.mobileBtnLayout ~= _G._VynxMobileLayoutVersion then
-                _G._VezyMobileBtnPos = nil
+            if cfg.mobileBtnLayout ~= _G._TweakHubMobileLayoutVersion then
+                _G._TweakHubMobileBtnPos = nil
                 return
             end
-            _G._VezyMobileBtnPos = cfg.mobileBtnPos
-            local frame = _G._VezyMobileButtonsFrame
+            _G._TweakHubMobileBtnPos = cfg.mobileBtnPos
+            local frame = _G._TweakHubMobileButtonsFrame
             local parent = frame and frame.Parent
             if not parent then return end
             for key, pos in pairs(cfg.mobileBtnPos) do
@@ -16912,28 +16887,28 @@ end)()
         pcall(function()
             -- mobileVisible is no longer applied from config (could stick false).
             -- Visibility is controlled only by Hide Mobile Buttons after intro.
-            _G._VynxMobileShown = _G._VynxMobileShown or {}
+            _G._TweakHubMobileShown = _G._TweakHubMobileShown or {}
             if type(cfg.mobileBtnShown) == "table" then
                 for k, v in pairs(cfg.mobileBtnShown) do
-                    if v == false then _G._VynxMobileShown[k] = false end
+                    if v == false then _G._TweakHubMobileShown[k] = false end
                 end
             end
-            if _G._VynxApplyMobileBtnScale and tonumber(_G._VynxMobileBtnScale) then
-                _G._VynxApplyMobileBtnScale(_G._VynxMobileBtnScale)
+            if _G._TweakHubApplyMobileBtnScale and tonumber(_G._TweakHubMobileBtnScale) then
+                _G._TweakHubApplyMobileBtnScale(_G._TweakHubMobileBtnScale)
             end
             if VisualSetters.MobileCircle then
-                pcall(VisualSetters.MobileCircle, _G._VynxMobileCircle == true)
+                pcall(VisualSetters.MobileCircle, _G._TweakHubMobileCircle == true)
             end
-            if _G._VynxApplyHideMobile then
-                pcall(_G._VynxApplyHideMobile, _G._VezyHideSideBtns == true)
+            if _G._TweakHubApplyHideMobile then
+                pcall(_G._TweakHubApplyHideMobile, _G._TweakHubHideSideBtns == true)
             end
             if VisualSetters.HideSideBtns then
-                pcall(VisualSetters.HideSideBtns, _G._VezyHideSideBtns == true)
+                pcall(VisualSetters.HideSideBtns, _G._TweakHubHideSideBtns == true)
             end
             if VisualSetters.SkipIntro then
-                pcall(VisualSetters.SkipIntro, _G._VioletteccSkipIntro == true)
+                pcall(VisualSetters.SkipIntro, _G._TweakHubccSkipIntro == true)
             end
-            if _G._VynxRefreshMobilePickRows then pcall(_G._VynxRefreshMobilePickRows) end
+            if _G._TweakHubRefreshMobilePickRows then pcall(_G._TweakHubRefreshMobilePickRows) end
         end)
 
         pcall(function()
@@ -16950,7 +16925,7 @@ end)()
         end)
 
         pcall(function()
-            if en.InfiniteJump then _G.VezyEnableInfJump() end
+            if en.InfiniteJump then _G.TweakHubEnableInfJump() end
             if en.AntiRagdoll then startAntiRagdoll() end
             if en.AutoSteal then startAutoSteal() end
             if en.Optimizer then enableOptimizer() end
@@ -16959,18 +16934,18 @@ end)()
             if en.Unwalk then startUnwalk() end
             if fl.noCamCollision then noCamCollisionEnabled = true; enableNoCameraCollision() end
             if fl.medusaCounter then medusaCounterEnabled = true; setupMedusaCounter(LP.Character) end
-            if fl.batCounter then _G.VezyStartBatCounter() end
-            if _G._VynxBodyLockOn and _G._VioletteccStartBodyLock then _G._VioletteccStartBodyLock() end
-            if _G._VioletteccSpinBotOn and _G._VioletteccStartSpinBot then _G._VioletteccStartSpinBot() end
-            if _G._VioletteccSetAvatarESP then _G._VioletteccSetAvatarESP(_G._VynxAvatarESP == true) end
+            if fl.batCounter then _G.TweakHubStartBatCounter() end
+            if _G._TweakHubBodyLockOn and _G._TweakHubccStartBodyLock then _G._TweakHubccStartBodyLock() end
+            if _G._TweakHubccSpinBotOn and _G._TweakHubccStartSpinBot then _G._TweakHubccStartSpinBot() end
+            if _G._TweakHubccSetAvatarESP then _G._TweakHubccSetAvatarESP(_G._TweakHubAvatarESP == true) end
             if fl.autoSwing then
                 autoSwingEnabled = true
-                _G._VezyAutoSwingEnabled = true
+                _G._TweakHubAutoSwingEnabled = true
             end
             if fl.autoBat then
                 autoBatToggled = true
-                _G._VezyBatAimbotOn = true
-                if _G.VezyStartBatAimbotDispatch then _G.VezyStartBatAimbotDispatch() end
+                _G._TweakHubBatAimbotOn = true
+                if _G.TweakHubStartBatAimbotDispatch then _G.TweakHubStartBatAimbotDispatch() end
             end
         end)
 
@@ -16981,80 +16956,80 @@ end)()
             end
             if VisualSetters.AutoBat then pcall(VisualSetters.AutoBat, fl.autoBat == true) end
             if VisualSetters.AutoSwing then pcall(VisualSetters.AutoSwing, fl.autoSwing == true) end
-            if VisualSetters.AimbotAutoSwing then pcall(VisualSetters.AimbotAutoSwing, _G._VioletteccAimbotAutoSwing ~= false) end
-            if VisualSetters.AimbotAutoMedusa then pcall(VisualSetters.AimbotAutoMedusa, _G._VioletteccAutoMedusa ~= false) end
+            if VisualSetters.AimbotAutoSwing then pcall(VisualSetters.AimbotAutoSwing, _G._TweakHubccAimbotAutoSwing ~= false) end
+            if VisualSetters.AimbotAutoMedusa then pcall(VisualSetters.AimbotAutoMedusa, _G._TweakHubccAutoMedusa ~= false) end
             if VisualSetters.MedusaCounter then pcall(VisualSetters.MedusaCounter, fl.medusaCounter == true) end
             if VisualSetters.BatCounter then pcall(VisualSetters.BatCounter, fl.batCounter == true) end
-            if VisualSetters.BodyLock then pcall(VisualSetters.BodyLock, _G._VynxBodyLockOn == true) end
-            if VisualSetters.SpinBot then pcall(VisualSetters.SpinBot, _G._VioletteccSpinBotOn == true) end
-            if VisualSetters.SpinBotAuto then pcall(VisualSetters.SpinBotAuto, _G._VioletteccSpinBotAutoOnSteal == true) end
-            if _G._VioletteccRefreshSpinBotBoxes then pcall(_G._VioletteccRefreshSpinBotBoxes) end
+            if VisualSetters.BodyLock then pcall(VisualSetters.BodyLock, _G._TweakHubBodyLockOn == true) end
+            if VisualSetters.SpinBot then pcall(VisualSetters.SpinBot, _G._TweakHubccSpinBotOn == true) end
+            if VisualSetters.SpinBotAuto then pcall(VisualSetters.SpinBotAuto, _G._TweakHubccSpinBotAutoOnSteal == true) end
+            if _G._TweakHubccRefreshSpinBotBoxes then pcall(_G._TweakHubccRefreshSpinBotBoxes) end
             if VisualSetters.NoCam then pcall(VisualSetters.NoCam, fl.noCamCollision == true) end
             if VisualSetters.UltraMode then pcall(VisualSetters.UltraMode, fl.ultraMode == true) end
-            if VisualSetters.AntiDie then pcall(VisualSetters.AntiDie, _G._VynxAntiDie == true) end
-            if VisualSetters.AntiFling then pcall(VisualSetters.AntiFling, _G._VynxAntiFling == true) end
-            if VisualSetters.LockUI then pcall(VisualSetters.LockUI, _G._VynxUILocked == true) end
-            if VisualSetters.SafeMode then pcall(VisualSetters.SafeMode, _G._VynxSafeMode == true) end
-            if VisualSetters.MirrorTPDown then pcall(VisualSetters.MirrorTPDown, _G._VynxMirrorTPDown == true) end
-            if VisualSetters.RemoveCamShake then pcall(VisualSetters.RemoveCamShake, _G._VynxRemoveCamShake == true) end
-            if VisualSetters.Headless then pcall(VisualSetters.Headless, _G._VynxHeadless == true) end
-            if VisualSetters.DarkMode then pcall(VisualSetters.DarkMode, _G._VynxDarkModeOn == true) end
-            if VisualSetters.AutoSpeed then pcall(VisualSetters.AutoSpeed, _G._VynxAutoSpeedOn == true) end
-            if VisualSetters.RagdollSteal then pcall(VisualSetters.RagdollSteal, _G._VynxRagdollSteal == true) end
-            if VisualSetters.CustomSkin then pcall(VisualSetters.CustomSkin, _G._VynxCustomSkin == true) end
-            if _G._VlonEBodyType and _G._VlonEBodyType ~= "OFF" and _G._VioletteccSetBodyType then
-                task.spawn(function() pcall(_G._VioletteccSetBodyType, _G._VlonEBodyType) end)
+            if VisualSetters.AntiDie then pcall(VisualSetters.AntiDie, _G._TweakHubAntiDie == true) end
+            if VisualSetters.AntiFling then pcall(VisualSetters.AntiFling, _G._TweakHubAntiFling == true) end
+            if VisualSetters.LockUI then pcall(VisualSetters.LockUI, _G._TweakHubUILocked == true) end
+            if VisualSetters.SafeMode then pcall(VisualSetters.SafeMode, _G._TweakHubSafeMode == true) end
+            if VisualSetters.MirrorTPDown then pcall(VisualSetters.MirrorTPDown, _G._TweakHubMirrorTPDown == true) end
+            if VisualSetters.RemoveCamShake then pcall(VisualSetters.RemoveCamShake, _G._TweakHubRemoveCamShake == true) end
+            if VisualSetters.Headless then pcall(VisualSetters.Headless, _G._TweakHubHeadless == true) end
+            if VisualSetters.DarkMode then pcall(VisualSetters.DarkMode, _G._TweakHubDarkModeOn == true) end
+            if VisualSetters.AutoSpeed then pcall(VisualSetters.AutoSpeed, _G._TweakHubAutoSpeedOn == true) end
+            if VisualSetters.RagdollSteal then pcall(VisualSetters.RagdollSteal, _G._TweakHubRagdollSteal == true) end
+            if VisualSetters.CustomSkin then pcall(VisualSetters.CustomSkin, _G._TweakHubCustomSkin == true) end
+            if _G._VlonEBodyType and _G._VlonEBodyType ~= "OFF" and _G._TweakHubccSetBodyType then
+                task.spawn(function() pcall(_G._TweakHubccSetBodyType, _G._VlonEBodyType) end)
             end
-            if _G._VynxCustomSkin == true and _G._VioletteccSetCustomSkin then
-                task.spawn(function() pcall(_G._VioletteccSetCustomSkin, true) end)
+            if _G._TweakHubCustomSkin == true and _G._TweakHubccSetCustomSkin then
+                task.spawn(function() pcall(_G._TweakHubccSetCustomSkin, true) end)
             end
-            if VisualSetters.AutoTPDown then pcall(VisualSetters.AutoTPDown, _G._VynxAutoTPDownEnabled == true) end
+            if VisualSetters.AutoTPDown then pcall(VisualSetters.AutoTPDown, _G._TweakHubAutoTPDownEnabled == true) end
         end)
 
         pcall(function()
             for name, lbl in pairs(KB) do
                 local kc = Keybinds[name]
                 if lbl and lbl.Parent then
-                    lbl.Text = _G._VioletteccKeyName(kc)
+                    lbl.Text = _G._TweakHubccKeyName(kc)
                 end
             end
         end)
         for _, fn in ipairs({
-            "_VynxRefreshSpeedModes", "_VynxRefreshSpeedMethod", "_VynxRefreshAutoSpeedMode",
-            "_VynxRefreshAutoStealMode", "_VynxRefreshRagdollMode",
-            "_VynxRefreshAimbotModeBtns",
-            "_VynxRefreshAimbotSpeedInputs",
-            "_VezyRefreshJumpModeBtns", "_VynxRefreshDropType", "_VynxRefreshAnimPack",
-            "_VynxRefreshIntroSong",
-            "_VezyRefreshSkyTheme", "_VezyRefreshDisplayMode", "_VynxRefreshDarkness",
-            "_VezyRefreshCustomFOV", "_VezyRefreshStretchFOV",
-            "_VynxRefreshESPKind", "_VynxSyncESPRow", "_VynxRefreshBodyLockRange",
-            "_VynxRefreshCustomSkin", "_VynxRefreshBodyType",
-            "_VynxRefreshHdrLockIcon",
+            "_TweakHubRefreshSpeedModes", "_TweakHubRefreshSpeedMethod", "_TweakHubRefreshAutoSpeedMode",
+            "_TweakHubRefreshAutoStealMode", "_TweakHubRefreshRagdollMode",
+            "_TweakHubRefreshAimbotModeBtns",
+            "_TweakHubRefreshAimbotSpeedInputs",
+            "_TweakHubRefreshJumpModeBtns", "_TweakHubRefreshDropType", "_TweakHubRefreshAnimPack",
+            "_TweakHubRefreshIntroSong",
+            "_TweakHubRefreshSkyTheme", "_TweakHubRefreshDisplayMode", "_TweakHubRefreshDarkness",
+            "_TweakHubRefreshCustomFOV", "_TweakHubRefreshStretchFOV",
+            "_TweakHubRefreshESPKind", "_TweakHubSyncESPRow", "_TweakHubRefreshBodyLockRange",
+            "_TweakHubRefreshCustomSkin", "_TweakHubRefreshBodyType",
+            "_TweakHubRefreshHdrLockIcon",
             "_AdaptRefreshAutoPlayMode",
-            "_VynxRefreshInstaResetKey", "_VynxRefreshDuelLaggerKey", "_VezyRefreshStealBarScale",
-            "_VioletteccSyncMobileSpeedBtns", "_VynxSyncMobileBtns",
-            "_VynxRefreshSpeedInputs", "_VynxRefreshUISizeButtons",
-            "_VynxRefreshMobileBtnSizeButtons", "_VynxRefreshUIToggleKey",
-            "VezySyncBgPicker", "_VynxRefreshAutoSteal", "_VynxRefreshKorblox",
-            "_VynxRefreshAutoGrabPause",
-            "_VynxRefreshStealRadius",
+            "_TweakHubRefreshInstaResetKey", "_TweakHubRefreshDuelLaggerKey", "_TweakHubRefreshStealBarScale",
+            "_TweakHubccSyncMobileSpeedBtns", "_TweakHubSyncMobileBtns",
+            "_TweakHubRefreshSpeedInputs", "_TweakHubRefreshUISizeButtons",
+            "_TweakHubRefreshMobileBtnSizeButtons", "_TweakHubRefreshUIToggleKey",
+            "TweakHubSyncBgPicker", "_TweakHubRefreshAutoSteal", "_TweakHubRefreshKorblox",
+            "_TweakHubRefreshAutoGrabPause",
+            "_TweakHubRefreshStealRadius",
         }) do
             if type(_G[fn]) == "function" then pcall(_G[fn]) end
         end
 
         task.delay(0.6, function()
             pcall(function()
-                if _G.VezyApplyCustomSky and _G._VezyCustomSkyMode then
-                    _G.VezyApplyCustomSky(_G._VezyCustomSkyMode)
+                if _G.TweakHubApplyCustomSky and _G._TweakHubCustomSkyMode then
+                    _G.TweakHubApplyCustomSky(_G._TweakHubCustomSkyMode)
                 end
-                if _G._RaVeApplySelectedAnimation and _G._VynxAnimPack then
-                    _G._RaVeApplySelectedAnimation(_G._VynxAnimPack)
+                if _G._RaVeApplySelectedAnimation and _G._TweakHubAnimPack then
+                    _G._RaVeApplySelectedAnimation(_G._TweakHubAnimPack)
                 end
-                if _G._VezyDisplayMode == "FOV" and _G.VezyEnableFOV then _G.VezyEnableFOV()
-                elseif _G._VezyDisplayMode == "STRETCH" and _G._VynxEnableStretchRez then _G._VynxEnableStretchRez() end
-                if _G._VioletteccRestorePanels then _G._VioletteccRestorePanels(cfg.panels) end
-                if _G._VioletteccRefreshPanelBtns then _G._VioletteccRefreshPanelBtns() end
+                if _G._TweakHubDisplayMode == "FOV" and _G.TweakHubEnableFOV then _G.TweakHubEnableFOV()
+                elseif _G._TweakHubDisplayMode == "STRETCH" and _G._TweakHubEnableStretchRez then _G._TweakHubEnableStretchRez() end
+                if _G._TweakHubccRestorePanels then _G._TweakHubccRestorePanels(cfg.panels) end
+                if _G._TweakHubccRefreshPanelBtns then _G._TweakHubccRefreshPanelBtns() end
             end)
         end)
     end
@@ -17062,12 +17037,12 @@ end)()
     local lastJson = nil
     local pending = false
 
-    _G._VioletteccBootDone = false
+    _G._TweakHubccBootDone = false
 
     local function writeNow()
         if not canWrite then return end
-        if not _G._VioletteccBootDone then return end
-        if _G._VioletteccSettingsReset == true then return end
+        if not _G._TweakHubccBootDone then return end
+        if _G._TweakHubccSettingsReset == true then return end
         pending = false
         local ok, json = pcall(function() return HttpService:JSONEncode(collect()) end)
         if not ok or type(json) ~= "string" then return end
@@ -17087,9 +17062,9 @@ end)()
     _G.KRIXSaveNow        = writeSoon
     _G.KRIXSaveNowInstant = writeNow
     saveConfig            = writeSoon
-    _G._VioletteccSaveNow      = writeNow
-    _G._VioletteccCollectConfig = collect
-    _G._VioletteccApplyConfig  = apply
+    _G._TweakHubccSaveNow      = writeNow
+    _G._TweakHubccCollectConfig = collect
+    _G._TweakHubccApplyConfig  = apply
 
     local acc = 0
     hubConnect(RunService.Heartbeat, LPH_NO_VIRTUALIZE(function(dt)
@@ -17108,11 +17083,11 @@ end)()
         game:BindToClose(function() writeNow() end)
     end)
 
-    _G._VioletteccAutoSaveRuntime = {
+    _G._TweakHubccAutoSaveRuntime = {
         Destroy = function()
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccAutoSaveRuntime = nil
+            _G._TweakHubccAutoSaveRuntime = nil
         end,
     }
 
@@ -17120,12 +17095,12 @@ end)()
         task.spawn(function()
             local ok, raw = pcall(readfile, SAVE_FILE)
             if not ok or type(raw) ~= "string" then
-                task.wait(2); _G._VioletteccBootDone = true
+                task.wait(2); _G._TweakHubccBootDone = true
                 return
             end
             local ok2, cfg = pcall(function() return HttpService:JSONDecode(raw) end)
             if not ok2 or type(cfg) ~= "table" then
-                task.wait(2); _G._VioletteccBootDone = true
+                task.wait(2); _G._TweakHubccBootDone = true
                 return
             end
             lastJson = raw
@@ -17136,11 +17111,11 @@ end)()
                 for name, lbl in pairs(KB) do
                     local kc = Keybinds[name]
                     if lbl and lbl.Parent then
-                        lbl.Text = _G._VioletteccKeyName(kc)
+                        lbl.Text = _G._TweakHubccKeyName(kc)
                     end
                 end
             end)
-            _G._VioletteccBootDone = true
+            _G._TweakHubccBootDone = true
         end)
     else
         task.spawn(function()
@@ -17148,30 +17123,30 @@ end)()
             local DEFAULT_CFG = {
                 version = 1,
                 globals = {
-                    _VynxSpeedMethod = "V2", _VynxAutoSpeedOn = false,
+                    _TweakHubSpeedMethod = "V2", _TweakHubAutoSpeedOn = false,
                     NormalSpeed_Normal = 60, NormalSpeed_Carry = 29,
                     LaggerSpeed_Normal = 50, LaggerSpeed_Carry = 25,
-                    _VynxAutoStealMode = "Normal", _VynxAutoGrabPause = 75, _VynxRagdollSteal = false,
-                    _VezyBatAimbotOn = false, _VezyBatAimbotMode = "new",
-                    _VezyBatAimbotSpeed = 58, _VezyBatAimbotSpeedLagger = 40,
-                    _VioletteccAimbotAutoSwing = true, _VioletteccAutoMedusa = true,
-                    _VynxMirrorTPDown = false,
-                    _VynxRemoveCamShake = false,
-                    _VezyJumpMode = "Manual", _VynxRagdollMode = nil,
-                    _VynxDropType = "Jump Drop",
-                    _VynxAutoTPDownEnabled = false, _VynxAutoTPDownHeightTrigger = 20,
-                    _VynxBodyLockOn = false, _VynxBodyLockRange = 15,
-                    _VioletteccSpinBotOn = false, _VioletteccSpinBotSpeed = 360, _VioletteccSpinBotRadius = 0, _VioletteccSpinBotAutoOnSteal = false,
-                    _VynxAnimPack = "Off",
-                    _VynxAntiDie = false, _VynxAntiFling = false, _VynxSafeMode = false, _VynxKickWarning = false,
-                    _VynxUILocked = false,
+                    _TweakHubAutoStealMode = "Normal", _TweakHubAutoGrabPause = 75, _TweakHubRagdollSteal = false,
+                    _TweakHubBatAimbotOn = false, _TweakHubBatAimbotMode = "new",
+                    _TweakHubBatAimbotSpeed = 58, _TweakHubBatAimbotSpeedLagger = 40,
+                    _TweakHubccAimbotAutoSwing = true, _TweakHubccAutoMedusa = true,
+                    _TweakHubMirrorTPDown = false,
+                    _TweakHubRemoveCamShake = false,
+                    _TweakHubJumpMode = "Manual", _TweakHubRagdollMode = nil,
+                    _TweakHubDropType = "Jump Drop",
+                    _TweakHubAutoTPDownEnabled = false, _TweakHubAutoTPDownHeightTrigger = 20,
+                    _TweakHubBodyLockOn = false, _TweakHubBodyLockRange = 15,
+                    _TweakHubccSpinBotOn = false, _TweakHubccSpinBotSpeed = 360, _TweakHubccSpinBotRadius = 0, _TweakHubccSpinBotAutoOnSteal = false,
+                    _TweakHubAnimPack = "Off",
+                    _TweakHubAntiDie = false, _TweakHubAntiFling = false, _TweakHubSafeMode = false, _TweakHubKickWarning = false,
+                    _TweakHubUILocked = false,
                     _AdaptAutoPlayMode = "Normal",
-                    _VezyCustomSkyMode = "Off", _VynxHeadless = false, _VynxKorblox = "Off",
-                    _VynxCustomSkin = false, _KawatanSkinColor = "1", _VlonEBodyType = "OFF",
-                    _VynxAuraESP = false, _VynxBoxedESP = false, _VynxShowTracker = false,
-                    _VynxAvatarESP = false, _VynxRagdollCountdown = false, _VynxESPOn = false,
-                    _VioletteccIntroSong = "Song 1",
-                    _VynxInstaResetKey = nil,
+                    _TweakHubCustomSkyMode = "Off", _TweakHubHeadless = false, _TweakHubKorblox = "Off",
+                    _TweakHubCustomSkin = false, _KawatanSkinColor = "1", _VlonEBodyType = "OFF",
+                    _TweakHubAuraESP = false, _TweakHubBoxedESP = false, _TweakHubShowTracker = false,
+                    _TweakHubAvatarESP = false, _TweakHubRagdollCountdown = false, _TweakHubESPOn = false,
+                    _TweakHubccIntroSong = "Song 1",
+                    _TweakHubInstaResetKey = nil,
                 },
                 enabled = {
                     AutoSteal = false, InfiniteJump = false, AntiRagdoll = false,
@@ -17187,7 +17162,7 @@ end)()
             }
             pcall(apply, DEFAULT_CFG)
             task.wait(0.8)
-            _G._VioletteccBootDone = true
+            _G._TweakHubccBootDone = true
             writeNow()
         end)
     end
@@ -17197,8 +17172,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccAvatarESPRuntime and _G._VioletteccAvatarESPRuntime.Destroy then
-        pcall(_G._VioletteccAvatarESPRuntime.Destroy)
+    if _G._TweakHubccAvatarESPRuntime and _G._TweakHubccAvatarESPRuntime.Destroy then
+        pcall(_G._TweakHubccAvatarESPRuntime.Destroy)
     end
 
     local _conns = {}
@@ -17211,7 +17186,7 @@ end)()
     local billboards = {}
 
     local holder = Instance.new("ScreenGui")
-    holder.Name = "VioletteAvatarESP"
+    holder.Name = "TweakHubAvatarESP"
     holder.ResetOnSpawn = false
     holder.IgnoreGuiInset = true
     holder.DisplayOrder = -999
@@ -17219,7 +17194,7 @@ end)()
     if not holder.Parent then holder.Parent = LP:WaitForChild("PlayerGui") end
 
     local function accent()
-        return _G._VioletteccAccent or _G._AdaptESPColor or Color3.fromRGB(46, 166, 255)
+        return _G._TweakHubccAccent or _G._AdaptESPColor or Color3.fromRGB(46, 166, 255)
     end
 
     local function createAvatarBillboard(player)
@@ -17287,7 +17262,7 @@ end)()
     local AVA_MAX  = 1.9
 
     hubConnect(RunService.Heartbeat, LPH_NO_VIRTUALIZE(function()
-        local on = _G._VynxAvatarESP == true
+        local on = _G._TweakHubAvatarESP == true
         local cam = workspace.CurrentCamera
         local camPos = cam and cam.CFrame.Position
         for _, player in ipairs(Players:GetPlayers()) do
@@ -17316,8 +17291,8 @@ end)()
     end))
 
     local function setEnabled(on)
-        _G._VynxAvatarESP = on and true or false
-        if _G._VynxAvatarESP then
+        _G._TweakHubAvatarESP = on and true or false
+        if _G._TweakHubAvatarESP then
             for _, p in ipairs(Players:GetPlayers()) do
                 if p ~= LP then pcall(createAvatarBillboard, p) end
             end
@@ -17328,7 +17303,7 @@ end)()
         end
     end
 
-    _G._VioletteccRefreshAvatarESPColor = function()
+    _G._TweakHubccRefreshAvatarESPColor = function()
         local col = accent()
         for _, bb in pairs(billboards) do
             if bb and bb.Parent then
@@ -17339,19 +17314,19 @@ end)()
         end
     end
 
-    _G._VioletteccSetAvatarESP = setEnabled
-    _G._VioletteccAvatarESPRuntime = {
+    _G._TweakHubccSetAvatarESP = setEnabled
+    _G._TweakHubccAvatarESPRuntime = {
         Destroy = function()
             for _, bb in pairs(billboards) do pcall(function() bb:Destroy() end) end
             billboards = {}
             pcall(function() holder:Destroy() end)
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccAvatarESPRuntime = nil
+            _G._TweakHubccAvatarESPRuntime = nil
         end,
     }
 
-    if _G._VynxAvatarESP then setEnabled(true) end
+    if _G._TweakHubAvatarESP then setEnabled(true) end
 end)()
 
 ;(function()
@@ -17360,18 +17335,18 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local LocalPlayer = Players.LocalPlayer
 
-if _G._VioletteccBodyLockRuntime and _G._VioletteccBodyLockRuntime.Destroy then
-    pcall(_G._VioletteccBodyLockRuntime.Destroy)
+if _G._TweakHubccBodyLockRuntime and _G._TweakHubccBodyLockRuntime.Destroy then
+    pcall(_G._TweakHubccBodyLockRuntime.Destroy)
 end
 
 local BodyLock = {
     Enabled = false,
     PlayersOnly = true,
     UseRange = true,
-    Range = tonumber(_G._VynxBodyLockRange) or 9,
+    Range = tonumber(_G._TweakHubBodyLockRange) or 9,
     TurnSpeed = 30,
 }
-_G._VioletteccBodyLock = BodyLock
+_G._TweakHubccBodyLock = BodyLock
 
 local connection
 local charConn
@@ -17395,7 +17370,7 @@ local function validTarget(targetHumanoid, targetRoot)
 end
 
 local function getTarget()
-    BodyLock.Range = tonumber(_G._VynxBodyLockRange) or BodyLock.Range
+    BodyLock.Range = tonumber(_G._TweakHubBodyLockRange) or BodyLock.Range
 
     for _, model in ipairs(workspace:GetChildren()) do
         if model ~= character then
@@ -17420,7 +17395,7 @@ end
 
 local function stop()
     BodyLock.Enabled = false
-    _G._VynxBodyLockOn = false
+    _G._TweakHubBodyLockOn = false
 
     if connection then
         connection:Disconnect()
@@ -17438,7 +17413,7 @@ end
 
 local function start()
     BodyLock.Enabled = true
-    _G._VynxBodyLockOn = true
+    _G._TweakHubBodyLockOn = true
 
     if connection then
         connection:Disconnect()
@@ -17515,20 +17490,20 @@ BodyLock.Toggle = function(enabled)
     return BodyLock.Enabled
 end
 
-_G._VioletteccStartBodyLock  = start
-_G._VioletteccStopBodyLock   = stop
-_G._VioletteccToggleBodyLock = BodyLock.Toggle
+_G._TweakHubccStartBodyLock  = start
+_G._TweakHubccStopBodyLock   = stop
+_G._TweakHubccToggleBodyLock = BodyLock.Toggle
 
-_G._VioletteccBodyLockRuntime = {
+_G._TweakHubccBodyLockRuntime = {
     Destroy = function()
         stop()
         if charConn then pcall(function() charConn:Disconnect() end) end
         charConn = nil
-        _G._VioletteccBodyLockRuntime = nil
+        _G._TweakHubccBodyLockRuntime = nil
     end,
 }
 
-if _G._VynxBodyLockOn then start() end
+if _G._TweakHubBodyLockOn then start() end
 end)()
 
 ;(function()
@@ -17536,8 +17511,8 @@ end)()
 local LP = LocalPlayer
 local UIS = UserInputService
 
-if _G._VioletteccAutoPathRuntime and _G._VioletteccAutoPathRuntime.Destroy then
-    pcall(_G._VioletteccAutoPathRuntime.Destroy)
+if _G._TweakHubccAutoPathRuntime and _G._TweakHubccAutoPathRuntime.Destroy then
+    pcall(_G._TweakHubccAutoPathRuntime.Destroy)
 end
 
 local _conns = {}
@@ -18152,16 +18127,16 @@ local function setAutoRight(on)
     end
 end
 
-_G._VynxStartFullAutoLeft  = function() setAutoLeft(true)   end
-_G._VynxStopFullAutoLeft   = function() setAutoLeft(false)  end
-_G._VynxStartFullAutoRight = function() setAutoRight(true)  end
-_G._VynxStopFullAutoRight  = function() setAutoRight(false) end
-_G._VynxToggleAutoLeft     = function() setAutoLeft(not AP.L)  end
-_G._VynxToggleAutoRight    = function() setAutoRight(not AP.R) end
+_G._TweakHubStartFullAutoLeft  = function() setAutoLeft(true)   end
+_G._TweakHubStopFullAutoLeft   = function() setAutoLeft(false)  end
+_G._TweakHubStartFullAutoRight = function() setAutoRight(true)  end
+_G._TweakHubStopFullAutoRight  = function() setAutoRight(false) end
+_G._TweakHubToggleAutoLeft     = function() setAutoLeft(not AP.L)  end
+_G._TweakHubToggleAutoRight    = function() setAutoRight(not AP.R) end
 _G._AdaptSetAutoLeft  = setAutoLeft
 _G._AdaptSetAutoRight = setAutoRight
 
-_G._VynxOnPathModeChanged = function()
+_G._TweakHubOnPathModeChanged = function()
     setAutoLeft(false)
     setAutoRight(false)
     pathIsAutoPlay()
@@ -18181,18 +18156,18 @@ hubConnect(UIS.InputBegan, function(input, gp)
     end
 end)
 
-_G._VioletteccAutoPathActive = function()
+_G._TweakHubccAutoPathActive = function()
     return AP.L == true or AP.R == true
 end
 
-_G._VioletteccAutoPathRuntime = {
+_G._TweakHubccAutoPathRuntime = {
     Destroy = function()
         pcall(AP.stopL); pcall(AP.stopR)
         pcall(releaseAssists)
         destroySpeedActuator()
         for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
         _conns = {}
-        _G._VioletteccAutoPathRuntime = nil
+        _G._TweakHubccAutoPathRuntime = nil
     end,
 }
 end)()
@@ -18201,8 +18176,8 @@ end)()
 
     local LP = LocalPlayer
 
-    if _G._VioletteccRagdollCDRuntime and _G._VioletteccRagdollCDRuntime.Destroy then
-        pcall(_G._VioletteccRagdollCDRuntime.Destroy)
+    if _G._TweakHubccRagdollCDRuntime and _G._TweakHubccRagdollCDRuntime.Destroy then
+        pcall(_G._TweakHubccRagdollCDRuntime.Destroy)
     end
 
     local _conns = {}
@@ -18218,7 +18193,7 @@ end)()
     local lbl = nil
 
     local function accent()
-        return _G._VioletteccAccent or _G._AdaptESPColor or Color3.fromRGB(46, 166, 255)
+        return _G._TweakHubccAccent or _G._AdaptESPColor or Color3.fromRGB(46, 166, 255)
     end
 
     local function buildTag(char)
@@ -18257,7 +18232,7 @@ end)()
         pcall(function() buildTag(char) end)
     end)
 
-    _G._VioletteccRefreshRagdollCDColor = function()
+    _G._TweakHubccRefreshRagdollCDColor = function()
         if lbl and lbl.Parent then
             local g = lbl:FindFirstChild("CDTint")
             if g then g.Color = ColorSequence.new(accent()) end
@@ -18309,8 +18284,8 @@ end)()
         local hum  = char and char:FindFirstChildOfClass("Humanoid")
         local root = char and char:FindFirstChild("HumanoidRootPart")
 
-        _G._RaVeRagdollCountdown = _G._VynxRagdollCountdown == true
-        if _G._VynxRagdollCountdown ~= true then
+        _G._RaVeRagdollCountdown = _G._TweakHubRagdollCountdown == true
+        if _G._TweakHubRagdollCountdown ~= true then
             if lbl and lbl.Parent and lbl.Text ~= "" then lbl.Text = "" end
             active, locked, wasTriggered, goUntil = false, false, false, 0
             return
@@ -18367,7 +18342,7 @@ end)()
         end,
     }
 
-    _G._VioletteccRagdollCDRuntime = {
+    _G._TweakHubccRagdollCDRuntime = {
         Destroy = function()
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
@@ -18376,7 +18351,7 @@ end)()
             local bb = head and head:FindFirstChild("RaVeRagdollBB")
             if bb then pcall(function() bb:Destroy() end) end
             lbl = nil
-            _G._VioletteccRagdollCDRuntime = nil
+            _G._TweakHubccRagdollCDRuntime = nil
         end,
     }
 end)()
@@ -18387,39 +18362,39 @@ end)()
     local SoundService = game:GetService("SoundService")
     local TweenService = game:GetService("TweenService")
 
-    _G._VioletteccIntroSongOrder = {
+    _G._TweakHubccIntroSongOrder = {
         "Off",
         "Song 1",
     }
 
-    _G._VioletteccIntroSongs = {
-        ["Song 1"] = { url = "https://files.catbox.moe/fjtzoq.mp3", file = "VioletteIntroSong_fjtzoq.mp3" },
+    _G._TweakHubccIntroSongs = {
+        ["Song 1"] = { url = "https://files.catbox.moe/fjtzoq.mp3", file = "TweakHubIntroSong_fjtzoq.mp3" },
     }
 
     local INTRO_VOLUME = 0.65
     local MAX_PLAY     = 10
 
-    if not _G._VioletteccIntroSongs[_G._VioletteccIntroSong] and _G._VioletteccIntroSong ~= "Off" then
-        _G._VioletteccIntroSong = "Song 1"
+    if not _G._TweakHubccIntroSongs[_G._TweakHubccIntroSong] and _G._TweakHubccIntroSong ~= "Off" then
+        _G._TweakHubccIntroSong = "Song 1"
     end
-    _G._VioletteccIntroSongCache = _G._VioletteccIntroSongCache or {}
-    _G._VioletteccIntroSongToken = _G._VioletteccIntroSongToken or 0
+    _G._TweakHubccIntroSongCache = _G._TweakHubccIntroSongCache or {}
+    _G._TweakHubccIntroSongToken = _G._TweakHubccIntroSongToken or 0
 
-    _G._VioletteccStopIntroSong = function()
-        _G._VioletteccIntroSongToken = (_G._VioletteccIntroSongToken or 0) + 1
-        local snd = _G._VioletteccIntroSound
-        _G._VioletteccIntroSound = nil
+    _G._TweakHubccStopIntroSong = function()
+        _G._TweakHubccIntroSongToken = (_G._TweakHubccIntroSongToken or 0) + 1
+        local snd = _G._TweakHubccIntroSound
+        _G._TweakHubccIntroSound = nil
         if snd then
             pcall(function() snd:Stop() end)
             pcall(function() snd:Destroy() end)
         end
     end
 
-    _G._VioletteccFadeIntroSong = function(dur)
+    _G._TweakHubccFadeIntroSong = function(dur)
         dur = tonumber(dur) or 0.42
-        local snd = _G._VioletteccIntroSound
-        _G._VioletteccIntroSongToken = (_G._VioletteccIntroSongToken or 0) + 1
-        _G._VioletteccIntroSound = nil
+        local snd = _G._TweakHubccIntroSound
+        _G._TweakHubccIntroSongToken = (_G._TweakHubccIntroSongToken or 0) + 1
+        _G._TweakHubccIntroSound = nil
         if not snd then return end
         pcall(function()
             TweenService:Create(snd, TweenInfo.new(dur, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {Volume = 0}):Play()
@@ -18430,10 +18405,10 @@ end)()
         end)
     end
 
-    _G._VioletteccGetIntroSongAsset = function(name)
-        local entry = _G._VioletteccIntroSongs[name]
+    _G._TweakHubccGetIntroSongAsset = function(name)
+        local entry = _G._TweakHubccIntroSongs[name]
         if not entry then return nil end
-        if _G._VioletteccIntroSongCache[name] then return _G._VioletteccIntroSongCache[name] end
+        if _G._TweakHubccIntroSongCache[name] then return _G._TweakHubccIntroSongCache[name] end
 
         local asset = getcustomasset or getsynasset
         if type(asset) ~= "function" or type(writefile) ~= "function" then return nil end
@@ -18450,41 +18425,41 @@ end)()
 
         local ok, id = pcall(asset, entry.file)
         if not ok or not id then return nil end
-        _G._VioletteccIntroSongCache[name] = id
+        _G._TweakHubccIntroSongCache[name] = id
         return id
     end
 
-    _G._VioletteccPlayIntroSong = function(name, preview)
-        _G._VioletteccStopIntroSong()
-        if name == nil then name = _G._VioletteccIntroSong end
-        if name == "Off" then _G._VioletteccIntroSong = "Off"; return end
-        if not _G._VioletteccIntroSongs[name] then return end
-        _G._VioletteccIntroSong = name
+    _G._TweakHubccPlayIntroSong = function(name, preview)
+        _G._TweakHubccStopIntroSong()
+        if name == nil then name = _G._TweakHubccIntroSong end
+        if name == "Off" then _G._TweakHubccIntroSong = "Off"; return end
+        if not _G._TweakHubccIntroSongs[name] then return end
+        _G._TweakHubccIntroSong = name
 
-        local token = _G._VioletteccIntroSongToken
+        local token = _G._TweakHubccIntroSongToken
         task.spawn(function()
-            local id = _G._VioletteccGetIntroSongAsset(name)
-            if token ~= _G._VioletteccIntroSongToken or not id then return end
+            local id = _G._TweakHubccGetIntroSongAsset(name)
+            if token ~= _G._TweakHubccIntroSongToken or not id then return end
             local snd = Instance.new("Sound")
-            snd.Name    = preview and "VioletteIntroPreview" or "VioletteIntroMusic"
+            snd.Name    = preview and "TweakHubIntroPreview" or "TweakHubIntroMusic"
             snd.SoundId = id
             snd.Volume  = INTRO_VOLUME
             snd.Looped  = false
             snd.Parent  = SoundService
-            _G._VioletteccIntroSound = snd
+            _G._TweakHubccIntroSound = snd
             pcall(function() snd:Play() end)
             task.delay(MAX_PLAY - 1, function()
-                if token == _G._VioletteccIntroSongToken then _G._VioletteccFadeIntroSong(1) end
+                if token == _G._TweakHubccIntroSongToken then _G._TweakHubccFadeIntroSong(1) end
             end)
         end)
     end
 
-    _G._RaVeIntroSong         = _G._VioletteccIntroSong
-    _G._RaVeIntroSongOrder    = _G._VioletteccIntroSongOrder
-    _G._RaVeIntroSongs        = _G._VioletteccIntroSongs
-    _G._RaVePlayIntroSong     = _G._VioletteccPlayIntroSong
-    _G._RaVeStopIntroSong     = _G._VioletteccStopIntroSong
-    _G._RaVeGetIntroSongAsset = _G._VioletteccGetIntroSongAsset
+    _G._RaVeIntroSong         = _G._TweakHubccIntroSong
+    _G._RaVeIntroSongOrder    = _G._TweakHubccIntroSongOrder
+    _G._RaVeIntroSongs        = _G._TweakHubccIntroSongs
+    _G._RaVePlayIntroSong     = _G._TweakHubccPlayIntroSong
+    _G._RaVeStopIntroSong     = _G._TweakHubccStopIntroSong
+    _G._RaVeGetIntroSongAsset = _G._TweakHubccGetIntroSongAsset
 end)()
 
 
@@ -18502,7 +18477,7 @@ end)()
     local _vp0  = _cam0 and _cam0.ViewportSize or Vector2.new(1280, 720)
     local isSmall = isPhone and math.min(_vp0.X, _vp0.Y) < 600
 
-    local function accent() return _G._VioletteccAccent or Color3.fromRGB(235, 235, 235) end
+    local function accent() return _G._TweakHubccAccent or Color3.fromRGB(235, 235, 235) end
     local function isGamepad(input)
         local t = input.UserInputType
         return t == Enum.UserInputType.Gamepad1 or t == Enum.UserInputType.Gamepad2
@@ -18516,15 +18491,15 @@ end)()
     local C_DIM     = Color3.fromRGB(150, 150, 160)
     local C_TXT     = Color3.fromRGB(238, 238, 242)
 
-    _G._VioletteccDuelLagger  = _G._VioletteccDuelLagger  or { enabled = false, mode = "LOW", key = "T", scale = 1.0, minimized = false, locked = false }
-    if not _G._VioletteccDuelLagger.mode then _G._VioletteccDuelLagger.mode = "LOW" end
-    if not tonumber(_G._VioletteccDuelLagger.scale) then _G._VioletteccDuelLagger.scale = 1.0 end
-    _G._VioletteccSpeedBypass = _G._VioletteccSpeedBypass or { enabled = false, power = 100000, key = nil }
-    if not tonumber(_G._VioletteccSpeedBypass.power) then _G._VioletteccSpeedBypass.power = 100000 end
-    _G._VioletteccSpeedBypass.power = math.clamp(math.floor(_G._VioletteccSpeedBypass.power), 10000, 150000)
-    _G._VioletteccPingLagger  = _G._VioletteccPingLagger  or { enabled = false, speed = 100000, interval = 0.125, autoBrainrot = false, key = nil }
-    _G._VioletteccPanelOpen   = _G._VioletteccPanelOpen   or {}
-    _G._VioletteccPanelPos    = _G._VioletteccPanelPos    or {}
+    _G._TweakHubccDuelLagger  = _G._TweakHubccDuelLagger  or { enabled = false, mode = "LOW", key = "T", scale = 1.0, minimized = false, locked = false }
+    if not _G._TweakHubccDuelLagger.mode then _G._TweakHubccDuelLagger.mode = "LOW" end
+    if not tonumber(_G._TweakHubccDuelLagger.scale) then _G._TweakHubccDuelLagger.scale = 1.0 end
+    _G._TweakHubccSpeedBypass = _G._TweakHubccSpeedBypass or { enabled = false, power = 100000, key = nil }
+    if not tonumber(_G._TweakHubccSpeedBypass.power) then _G._TweakHubccSpeedBypass.power = 100000 end
+    _G._TweakHubccSpeedBypass.power = math.clamp(math.floor(_G._TweakHubccSpeedBypass.power), 10000, 150000)
+    _G._TweakHubccPingLagger  = _G._TweakHubccPingLagger  or { enabled = false, speed = 100000, interval = 0.125, autoBrainrot = false, key = nil }
+    _G._TweakHubccPanelOpen   = _G._TweakHubccPanelOpen   or {}
+    _G._TweakHubccPanelPos    = _G._TweakHubccPanelPos    or {}
 
     local function blockRemote()
         local rrs = game:FindFirstChild("RobloxReplicatedStorage")
@@ -18576,7 +18551,7 @@ end)()
         if sbState.running then return end
         sbState.running = true
         pcall(function() NetworkClient:SetOutgoingKBPSLimit(math.huge) end)
-        local power = math.clamp(tonumber(_G._VioletteccSpeedBypass and _G._VioletteccSpeedBypass.power) or 100000, 10000, 150000)
+        local power = math.clamp(tonumber(_G._TweakHubccSpeedBypass and _G._TweakHubccSpeedBypass.power) or 100000, 10000, 150000)
         sbState.bomb = sbBuild(power, SB_DEPTH)
         sbState.thread = task.spawn(function()
             while sbState.running do
@@ -18585,7 +18560,7 @@ end)()
             end
         end)
     end
-    _G._VioletteccSpeedBypassApply = function(on) if on then sbStart() else sbStop() end end
+    _G._TweakHubccSpeedBypassApply = function(on) if on then sbStart() else sbStop() end end
 
     local DL_MODES = { "LOW", "MID", "HIGH", "ULTRA" }
     local DL_IS_PC = UIS.KeyboardEnabled and UIS.MouseEnabled and not UIS.TouchEnabled
@@ -18624,8 +18599,8 @@ end)()
     local function dlStart()
         dlStop()
         dlThread = task.spawn(function()
-            while _G._VioletteccDuelLagger.enabled do
-                local mode = _G._VioletteccDuelLagger.mode or "LOW"
+            while _G._TweakHubccDuelLagger.enabled do
+                local mode = _G._TweakHubccDuelLagger.mode or "LOW"
                 if DL_IS_PC then
                     local cfg = DL_PC[mode] or DL_PC.LOW
                     pcall(function() NetworkClient:SetOutgoingKBPSLimit(math.huge) end)
@@ -18641,7 +18616,7 @@ end)()
             dlThread = nil
         end)
     end
-    _G._VioletteccDuelLaggerApply = function(on)
+    _G._TweakHubccDuelLaggerApply = function(on)
         if on then dlStart() else dlStop() end
     end
 
@@ -18658,7 +18633,7 @@ end)()
         return main
     end
     local function plLoop()
-        local st = _G._VioletteccPingLagger
+        local st = _G._TweakHubccPingLagger
         local delay = tonumber(st and st.interval) or 0.125
         while plState.running do
             if not (plState.remote and plState.remote.Parent) then plState.remote = plFindRemote() end
@@ -18681,9 +18656,9 @@ end)()
     end
     local function plStop() plState.running = false end
 
-    _G._VioletteccPingLaggerFlip = function(state, isManual)
+    _G._TweakHubccPingLaggerFlip = function(state, isManual)
         state = state == true
-        local st = _G._VioletteccPingLagger
+        local st = _G._TweakHubccPingLagger
         if isManual then
             plManualOverride = plBrainrotMode and not state or false
         end
@@ -18693,13 +18668,13 @@ end)()
         else
             plStop()
         end
-        if _G._VioletteccPingLaggerRefresh then pcall(_G._VioletteccPingLaggerRefresh) end
+        if _G._TweakHubccPingLaggerRefresh then pcall(_G._TweakHubccPingLaggerRefresh) end
     end
-    _G._VioletteccPingLaggerApply = function(on) _G._VioletteccPingLaggerFlip(on, false) end
+    _G._TweakHubccPingLaggerApply = function(on) _G._TweakHubccPingLaggerFlip(on, false) end
 
     RunService.Heartbeat:Connect(LPH_NO_VIRTUALIZE(function()
-        local st = _G._VioletteccPingLagger
-        if not st or not st.autoBrainrot or _G._VioletteccPanelOpen.pingLagger ~= true then
+        local st = _G._TweakHubccPingLagger
+        if not st or not st.autoBrainrot or _G._TweakHubccPanelOpen.pingLagger ~= true then
             if plBrainrotMode then plBrainrotMode, plLastBrainrot = false, false end
             return
         end
@@ -18709,10 +18684,10 @@ end)()
         local hasBrainrot = hum.WalkSpeed < 25
         if hasBrainrot and not plLastBrainrot then
             plBrainrotMode, plLastBrainrot, plManualOverride = true, true, false
-            _G._VioletteccPingLaggerFlip(true, false)
+            _G._TweakHubccPingLaggerFlip(true, false)
         elseif not hasBrainrot and plLastBrainrot then
             plBrainrotMode, plLastBrainrot, plManualOverride = false, false, false
-            _G._VioletteccPingLaggerFlip(false, false)
+            _G._TweakHubccPingLaggerFlip(false, false)
         end
     end))
 
@@ -18747,7 +18722,7 @@ end)()
     local function pnlDrag(frame, handle, key)
         local held, from, start, ref
         pnlHomes[key] = { frame = frame, home = frame.Position }
-        local saved = _G._VioletteccPanelPos and _G._VioletteccPanelPos[key]
+        local saved = _G._TweakHubccPanelPos and _G._TweakHubccPanelPos[key]
         if type(saved) == "table" and #saved == 4 then
             frame.Position = UDim2.new(saved[1], saved[2], saved[3], saved[4])
         end
@@ -18768,8 +18743,8 @@ end)()
             if held and (p == ref or p.UserInputType == Enum.UserInputType.MouseButton1 or p.UserInputType == Enum.UserInputType.Touch) then
                 held, ref = false, nil
                 local la = frame.Position
-                _G._VioletteccPanelPos = _G._VioletteccPanelPos or {}
-                _G._VioletteccPanelPos[key] = { la.X.Scale, la.X.Offset, la.Y.Scale, la.Y.Offset }
+                _G._TweakHubccPanelPos = _G._TweakHubccPanelPos or {}
+                _G._TweakHubccPanelPos[key] = { la.X.Scale, la.X.Offset, la.Y.Scale, la.Y.Offset }
                 if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
             end
         end)
@@ -18777,11 +18752,11 @@ end)()
 
     local function newPanel(key, titleText, anchorX, anchorY, onClose)
         local gui = Instance.new("ScreenGui")
-        gui.Name = "ViolettePanel_" .. key
+        gui.Name = "TweakHubPanel_" .. key
         gui.ResetOnSpawn = false
         gui.IgnoreGuiInset = true
         gui.Enabled = false
-        if _G._VioletteccMountOnTop then _G._VioletteccMountOnTop(gui, 999998) else gui.Parent = LP:WaitForChild("PlayerGui") end
+        if _G._TweakHubccMountOnTop then _G._TweakHubccMountOnTop(gui, 999998) else gui.Parent = LP:WaitForChild("PlayerGui") end
 
         local card = Instance.new("Frame", gui)
         card.Name = "Panel"
@@ -18851,10 +18826,10 @@ end)()
         end)
         closeBtn.MouseButton1Click:Connect(function()
             gui.Enabled = false
-            _G._VioletteccPanelOpen[key] = false
+            _G._TweakHubccPanelOpen[key] = false
             if onClose then pcall(onClose) end
-            if _G._VioletteccSyncPanelBtn then pcall(_G._VioletteccSyncPanelBtn, key) end
-            if _G._VioletteccRefreshPanelBtns then pcall(_G._VioletteccRefreshPanelBtns) end
+            if _G._TweakHubccSyncPanelBtn then pcall(_G._TweakHubccSyncPanelBtn, key) end
+            if _G._TweakHubccRefreshPanelBtns then pcall(_G._TweakHubccRefreshPanelBtns) end
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end)
 
@@ -18937,9 +18912,9 @@ end)()
     end
 
     local function panelTag(st)
-        if st == _G._VioletteccDuelLagger  then return "panel:duelLagger"
-        elseif st == _G._VioletteccPingLagger  then return "panel:pingLagger"
-        elseif st == _G._VioletteccSpeedBypass then return "panel:speedBypass" end
+        if st == _G._TweakHubccDuelLagger  then return "panel:duelLagger"
+        elseif st == _G._TweakHubccPingLagger  then return "panel:pingLagger"
+        elseif st == _G._TweakHubccSpeedBypass then return "panel:speedBypass" end
         return nil
     end
     local panelKeyDraws = {}
@@ -18947,22 +18922,22 @@ end)()
     local function bindKey(chip, state, onPress)
         local function draw()
             local kc = state.key and Enum.KeyCode[state.key]
-            chip.Text = kc and _G._VioletteccKeyName(kc) or "None"
+            chip.Text = kc and _G._TweakHubccKeyName(kc) or "None"
         end
         draw()
         panelKeyDraws[#panelKeyDraws + 1] = draw
         chip.MouseButton1Click:Connect(function()
             chip.Text = "..."
-            if _G._VioletteccBeginKeyCapture then _G._VioletteccBeginKeyCapture() end
+            if _G._TweakHubccBeginKeyCapture then _G._TweakHubccBeginKeyCapture() end
             local conn; conn = UIS.InputBegan:Connect(function(i, g)
                 if not (i.UserInputType == Enum.UserInputType.Keyboard or isGamepad(i)) then return end
                 local kc = i.KeyCode
                 if kc == Enum.KeyCode.Escape then
-                    draw(); if _G._VioletteccEndKeyCapture then _G._VioletteccEndKeyCapture() end; conn:Disconnect(); return
+                    draw(); if _G._TweakHubccEndKeyCapture then _G._TweakHubccEndKeyCapture() end; conn:Disconnect(); return
                 end
                 if kc == Enum.KeyCode.Backspace then
                     state.key = nil; draw()
-                    if _G._VioletteccEndKeyCapture then _G._VioletteccEndKeyCapture() end
+                    if _G._TweakHubccEndKeyCapture then _G._TweakHubccEndKeyCapture() end
                     conn:Disconnect()
                     if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
                     return
@@ -18971,7 +18946,7 @@ end)()
                 state.key = kc.Name
                 if _G._AdaptKeybindSteal then pcall(_G._AdaptKeybindSteal, kc, panelTag(state)) end
                 draw()
-                if _G._VioletteccEndKeyCapture then _G._VioletteccEndKeyCapture() end
+                if _G._TweakHubccEndKeyCapture then _G._TweakHubccEndKeyCapture() end
                 conn:Disconnect()
                 if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
             end)
@@ -18980,12 +18955,12 @@ end)()
         return draw
     end
 
-    _G._VioletteccRefreshAllPanelKeys = function()
+    _G._TweakHubccRefreshAllPanelKeys = function()
         for _, d in ipairs(panelKeyDraws) do pcall(d) end
     end
 
     do
-        local st = _G._VioletteccDuelLagger
+        local st = _G._TweakHubccDuelLagger
         local gui, body, card, setLit = newPanel("duelLagger", "Duel Lagger", -270, 0, function()
             st.enabled = false
         end)
@@ -18997,7 +18972,7 @@ end)()
             if want and not gui.Enabled then want = false end
             st.enabled = want
             power.SetVisual(st.enabled)
-            pcall(_G._VioletteccDuelLaggerApply, st.enabled)
+            pcall(_G._TweakHubccDuelLaggerApply, st.enabled)
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end
 
@@ -19055,17 +19030,17 @@ end)()
         power.SetVisual(st.enabled)
         refreshModes()
 
-        _G._VioletteccShowDuelLagger = function(on)
+        _G._TweakHubccShowDuelLagger = function(on)
             gui.Enabled = on == true
             if not gui.Enabled then flip(false) end
         end
-        _G._VioletteccDuelLaggerRefresh = function()
+        _G._TweakHubccDuelLaggerRefresh = function()
             drawKey(); refreshModes(); power.SetVisual(st.enabled)
         end
     end
 
     do
-        local st = _G._VioletteccPingLagger
+        local st = _G._TweakHubccPingLagger
         local gui, body, card, setLit = newPanel("pingLagger", "Ping Lagger", 0, 0, function()
             st.enabled = false
         end)
@@ -19074,7 +19049,7 @@ end)()
             local want = force
             if want == nil then want = not st.enabled end
             if want and not gui.Enabled then want = false end
-            pcall(_G._VioletteccPingLaggerFlip, want, true)
+            pcall(_G._TweakHubccPingLaggerFlip, want, true)
             power.SetVisual(st.enabled)
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end
@@ -19107,11 +19082,11 @@ end)()
         drawKey = bindKey(keyChip, st, function() flip() end)
         power.Refresh = function() power.SetVisual(st.enabled) end
         power.SetVisual(st.enabled)
-        _G._VioletteccShowPingLagger = function(on)
+        _G._TweakHubccShowPingLagger = function(on)
             gui.Enabled = on == true
             if not gui.Enabled then flip(false) end
         end
-        _G._VioletteccPingLaggerRefresh = function()
+        _G._TweakHubccPingLaggerRefresh = function()
             drawKey()
             powChip.Text = tostring(st.speed)
             delChip.Text = tostring(st.interval)
@@ -19121,7 +19096,7 @@ end)()
     end
 
     do
-        local st = _G._VioletteccSpeedBypass
+        local st = _G._TweakHubccSpeedBypass
         local gui, body, card, setLit = newPanel("speedBypass", "Speed Bypass", 270, 0, function()
             st.enabled = false
         end)
@@ -19132,7 +19107,7 @@ end)()
             if want and not gui.Enabled then want = false end
             st.enabled = want
             power.SetVisual(st.enabled)
-            pcall(_G._VioletteccSpeedBypassApply, st.enabled)
+            pcall(_G._TweakHubccSpeedBypassApply, st.enabled)
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end
         power = addPower(card, 1, function() flip() end, setLit)
@@ -19143,8 +19118,8 @@ end)()
             st.power = n and math.clamp(math.floor(n), 10000, 150000) or 100000
             powChip.Text = tostring(st.power)
             if st.enabled then
-                pcall(_G._VioletteccSpeedBypassApply, false)
-                pcall(_G._VioletteccSpeedBypassApply, true)
+                pcall(_G._TweakHubccSpeedBypassApply, false)
+                pcall(_G._TweakHubccSpeedBypassApply, true)
             end
             if _G.KRIXSaveNow then pcall(_G.KRIXSaveNow) end
         end)
@@ -19153,60 +19128,60 @@ end)()
         drawKey = bindKey(keyChip, st, function() flip() end)
         power.Refresh = function() power.SetVisual(st.enabled) end
         power.SetVisual(st.enabled)
-        _G._VioletteccShowSpeedBypass = function(on)
+        _G._TweakHubccShowSpeedBypass = function(on)
             gui.Enabled = on == true
             flip(false)
         end
-        _G._VioletteccSpeedBypassRefresh = function()
+        _G._TweakHubccSpeedBypassRefresh = function()
             drawKey(); powChip.Text = tostring(st.power); power.SetVisual(st.enabled)
         end
     end
 
-    _G._VioletteccShowPanel = function(key, on)
-        if on and _G._VioletteccIntroActive then
-            _G._VioletteccPanelOpen[key] = true
+    _G._TweakHubccShowPanel = function(key, on)
+        if on and _G._TweakHubccIntroActive then
+            _G._TweakHubccPanelOpen[key] = true
             return
         end
-        if key == "duelLagger"  and _G._VioletteccShowDuelLagger  then _G._VioletteccShowDuelLagger(on)
-        elseif key == "pingLagger"  and _G._VioletteccShowPingLagger  then _G._VioletteccShowPingLagger(on)
-        elseif key == "speedBypass" and _G._VioletteccShowSpeedBypass then _G._VioletteccShowSpeedBypass(on) end
+        if key == "duelLagger"  and _G._TweakHubccShowDuelLagger  then _G._TweakHubccShowDuelLagger(on)
+        elseif key == "pingLagger"  and _G._TweakHubccShowPingLagger  then _G._TweakHubccShowPingLagger(on)
+        elseif key == "speedBypass" and _G._TweakHubccShowSpeedBypass then _G._TweakHubccShowSpeedBypass(on) end
     end
 
-    _G._VioletteccRefreshPanels = function()
+    _G._TweakHubccRefreshPanels = function()
         for _, fn in ipairs(pnlRefresh) do pcall(fn) end
     end
-    _G._VioletteccResetPanels = function()
-        _G._VioletteccPanelPos = {}
+    _G._TweakHubccResetPanels = function()
+        _G._TweakHubccPanelPos = {}
         for _, nh in pairs(pnlHomes) do pcall(function() nh.frame.Position = nh.home end) end
         for _, key in ipairs({ "duelLagger", "pingLagger", "speedBypass" }) do
-            _G._VioletteccPanelOpen[key] = false
-            pcall(_G._VioletteccShowPanel, key, false)
+            _G._TweakHubccPanelOpen[key] = false
+            pcall(_G._TweakHubccShowPanel, key, false)
         end
-        if _G._VioletteccRefreshPanelBtns then pcall(_G._VioletteccRefreshPanelBtns) end
+        if _G._TweakHubccRefreshPanelBtns then pcall(_G._TweakHubccRefreshPanelBtns) end
     end
 
-    _G._VioletteccRevealPanels = function()
+    _G._TweakHubccRevealPanels = function()
         local queue = {
-            { "duelLagger", _G._VioletteccPanelOpen.duelLagger == true },
-            { "pingLagger", _G._VioletteccPanelOpen.pingLagger == true },
-            { "speedBypass", _G._VioletteccPanelOpen.speedBypass == true },
+            { "duelLagger", _G._TweakHubccPanelOpen.duelLagger == true },
+            { "pingLagger", _G._TweakHubccPanelOpen.pingLagger == true },
+            { "speedBypass", _G._TweakHubccPanelOpen.speedBypass == true },
         }
         local step = 0
         for _, q in ipairs(queue) do
             if q[2] then
-                task.delay(step * 0.12, function() pcall(_G._VioletteccShowPanel, q[1], true) end)
+                task.delay(step * 0.12, function() pcall(_G._TweakHubccShowPanel, q[1], true) end)
                 step = step + 1
             else
-                pcall(_G._VioletteccShowPanel, q[1], false)
+                pcall(_G._TweakHubccShowPanel, q[1], false)
             end
         end
-        if _G._VioletteccRefreshPanels then pcall(_G._VioletteccRefreshPanels) end
-        if _G._VioletteccRefreshPanelBtns then pcall(_G._VioletteccRefreshPanelBtns) end
+        if _G._TweakHubccRefreshPanels then pcall(_G._TweakHubccRefreshPanels) end
+        if _G._TweakHubccRefreshPanelBtns then pcall(_G._TweakHubccRefreshPanelBtns) end
     end
 
     UIS.InputBegan:Connect(function(input, gpe)
         if gpe then return end
-        if _G._VioletteccKeyCaptureActive and _G._VioletteccKeyCaptureActive() then return end
+        if _G._TweakHubccKeyCaptureActive and _G._TweakHubccKeyCaptureActive() then return end
         if not (input.UserInputType == Enum.UserInputType.Keyboard or isGamepad(input)) then return end
         local name = input.KeyCode.Name
         for _, p in ipairs(panelList) do
@@ -19214,15 +19189,15 @@ end)()
         end
     end)
 
-    _G._VioletteccCollectPanels = function()
-        local dl, sb, pl = _G._VioletteccDuelLagger, _G._VioletteccSpeedBypass, _G._VioletteccPingLagger
+    _G._TweakHubccCollectPanels = function()
+        local dl, sb, pl = _G._TweakHubccDuelLagger, _G._TweakHubccSpeedBypass, _G._TweakHubccPingLagger
         return {
             open = {
-                duelLagger  = _G._VioletteccPanelOpen.duelLagger == true,
-                pingLagger  = _G._VioletteccPanelOpen.pingLagger == true,
-                speedBypass = _G._VioletteccPanelOpen.speedBypass == true,
+                duelLagger  = _G._TweakHubccPanelOpen.duelLagger == true,
+                pingLagger  = _G._TweakHubccPanelOpen.pingLagger == true,
+                speedBypass = _G._TweakHubccPanelOpen.speedBypass == true,
             },
-            pos = _G._VioletteccPanelPos,
+            pos = _G._TweakHubccPanelPos,
             keys = { duelLagger = dl.key, speedBypass = sb.key, pingLagger = pl.key },
             bypassPower = sb.power,
             pingSpeed = pl.speed, pingDelay = pl.interval, pingAuto = pl.autoBrainrot == true,
@@ -19230,10 +19205,10 @@ end)()
             duelMini = dl.minimized == true, duelLocked = dl.locked == true,
         }
     end
-    _G._VioletteccRestorePanels = function(saved)
+    _G._TweakHubccRestorePanels = function(saved)
         if type(saved) ~= "table" then return end
         if type(saved.pos) == "table" then
-            _G._VioletteccPanelPos = saved.pos
+            _G._TweakHubccPanelPos = saved.pos
             for key, nh in pairs(pnlHomes) do
                 local p = saved.pos[key]
                 if nh.frame and type(p) == "table" and #p == 4 then
@@ -19242,9 +19217,9 @@ end)()
             end
         end
         if type(saved.open) == "table" then
-            for k, v in pairs(saved.open) do _G._VioletteccPanelOpen[k] = v == true end
+            for k, v in pairs(saved.open) do _G._TweakHubccPanelOpen[k] = v == true end
         end
-        local dl, sb, pl = _G._VioletteccDuelLagger, _G._VioletteccSpeedBypass, _G._VioletteccPingLagger
+        local dl, sb, pl = _G._TweakHubccDuelLagger, _G._TweakHubccSpeedBypass, _G._TweakHubccPingLagger
         if type(saved.keys) == "table" then
             dl.key, sb.key, pl.key = saved.keys.duelLagger, saved.keys.speedBypass, saved.keys.pingLagger
         end
@@ -19259,10 +19234,10 @@ end)()
         if tonumber(saved.pingSpeed) then pl.speed = math.clamp(math.floor(saved.pingSpeed), 1000, 500000) end
         if tonumber(saved.pingDelay) then pl.interval = math.clamp(saved.pingDelay, 0.01, 1) end
         pl.autoBrainrot = saved.pingAuto == true
-        if _G._VioletteccDuelLaggerRefresh then pcall(_G._VioletteccDuelLaggerRefresh) end
-        if _G._VioletteccPingLaggerRefresh then pcall(_G._VioletteccPingLaggerRefresh) end
-        if _G._VioletteccSpeedBypassRefresh then pcall(_G._VioletteccSpeedBypassRefresh) end
-        if _G._VioletteccRevealPanels then pcall(_G._VioletteccRevealPanels) end
+        if _G._TweakHubccDuelLaggerRefresh then pcall(_G._TweakHubccDuelLaggerRefresh) end
+        if _G._TweakHubccPingLaggerRefresh then pcall(_G._TweakHubccPingLaggerRefresh) end
+        if _G._TweakHubccSpeedBypassRefresh then pcall(_G._TweakHubccSpeedBypassRefresh) end
+        if _G._TweakHubccRevealPanels then pcall(_G._TweakHubccRevealPanels) end
     end
 end)()
 
@@ -19271,8 +19246,8 @@ end)()
     local LP  = LocalPlayer
     local UIS = UserInputService
 
-    if _G._VioletteccCosmeticsRuntime and _G._VioletteccCosmeticsRuntime.Destroy then
-        pcall(_G._VioletteccCosmeticsRuntime.Destroy)
+    if _G._TweakHubccCosmeticsRuntime and _G._TweakHubccCosmeticsRuntime.Destroy then
+        pcall(_G._TweakHubccCosmeticsRuntime.Destroy)
     end
 
     local _conns = {}
@@ -20221,14 +20196,14 @@ hubConnect(LP.CharacterAdded, function(character)
 end)
 end
 
-    _G._VioletteccSetCustomSkin = function(on) return setVlonESkinEnabled(on) end
-    _G._VioletteccSetBodyType   = function(mode) return setVlonEBodyType(mode) end
+    _G._TweakHubccSetCustomSkin = function(on) return setVlonESkinEnabled(on) end
+    _G._TweakHubccSetBodyType   = function(mode) return setVlonEBodyType(mode) end
 
-    _G._VioletteccCosmeticsRuntime = {
+    _G._TweakHubccCosmeticsRuntime = {
         Destroy = function()
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccCosmeticsRuntime = nil
+            _G._TweakHubccCosmeticsRuntime = nil
         end,
     }
 end)()
@@ -20239,8 +20214,8 @@ end)()
     local LP  = LocalPlayer
     local UIS = UserInputService
 
-    if _G._VioletteccSkinGalleryRuntime and _G._VioletteccSkinGalleryRuntime.Destroy then
-        pcall(_G._VioletteccSkinGalleryRuntime.Destroy)
+    if _G._TweakHubccSkinGalleryRuntime and _G._TweakHubccSkinGalleryRuntime.Destroy then
+        pcall(_G._TweakHubccSkinGalleryRuntime.Destroy)
     end
 
     local _conns = {}
@@ -20276,7 +20251,7 @@ end)()
     local CAT_TEXT   = Color3.fromRGB(255, 255, 255)
     local CAT_DIM    = Color3.fromRGB(150, 150, 155)
     local function accent()
-        local a = _G._VioletteccAccent
+        local a = _G._TweakHubccAccent
         return (typeof(a) == "Color3") and a or CAT_ACCENT
     end
 
@@ -20665,11 +20640,11 @@ end)()
     end
 end)()
 
-    _G._VioletteccSkinGalleryRuntime = {
+    _G._TweakHubccSkinGalleryRuntime = {
         Destroy = function()
             for _, c in ipairs(_conns) do pcall(function() c:Disconnect() end) end
             _conns = {}
-            _G._VioletteccSkinGalleryRuntime = nil
+            _G._TweakHubccSkinGalleryRuntime = nil
         end,
     }
 end)()
