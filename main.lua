@@ -405,6 +405,7 @@ ACC           = Color3.fromRGB(255, 255, 255)
 local SW_OFF  = Color3.fromRGB(40, 40, 40)
 local WHITE   = Color3.fromRGB(255,255,255)
 local DIM     = Color3.fromRGB(150, 150, 155)
+local TWEAK_THEME_ASSET = "rbxassetid://102280721687339"
 
 local G_29 = 1
 
@@ -545,15 +546,15 @@ _G._TweakHubBgImageId  = _G._TweakHubBgImageId  or "71792293290595"
 local bgGrad = Instance.new("Frame", innerPanel)
 bgGrad.Name = "BgGradient"
 bgGrad.Size = UDim2.new(1, 0, 1, 0)
-bgGrad.BackgroundColor3 = Color3.fromRGB(15, 10, 18)
+bgGrad.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
 bgGrad.BorderSizePixel = 0
 bgGrad.ZIndex = 0
 Instance.new("UICorner", bgGrad).CornerRadius = UDim.new(0, 24)
 local grad = Instance.new("UIGradient", bgGrad)
 grad.Color = ColorSequence.new({
-    ColorSequenceKeypoint.new(0,   Color3.fromRGB(26, 26, 26)),
+    ColorSequenceKeypoint.new(0,   Color3.fromRGB(24, 24, 24)),
     ColorSequenceKeypoint.new(0.5, Color3.fromRGB(12, 12, 12)),
-    ColorSequenceKeypoint.new(1,   Color3.fromRGB(22, 22, 22)),
+    ColorSequenceKeypoint.new(1,   Color3.fromRGB(18, 18, 18)),
 })
 grad.Rotation = 135
 
@@ -595,19 +596,19 @@ bgImg.Size = UDim2.new(1, 0, 1, 0)
 bgImg.Position = UDim2.new(0, 0, 0, 0)
 bgImg.BackgroundColor3 = Color3.fromRGB(15, 10, 18)
 bgImg.BackgroundTransparency = 1
-bgImg.Image = ""
+bgImg.Image = TWEAK_THEME_ASSET
 bgImg.ImageColor3 = _G._TweakHubBgTintFor(ACC)
 bgImg.ScaleType = Enum.ScaleType.Stretch
 bgImg.ImageTransparency = 1 - _G._TweakHubBgOpacity
-bgImg.Visible = false
+bgImg.Visible = true
 bgImg.ZIndex = 2
 Instance.new("UICorner", bgImg).CornerRadius = UDim.new(0, 24)
 _G._TweakHubBgImageRef = bgImg
 if _G._TweakHubBgImageId and _G._TweakHubBgImageId ~= "" then
     bgImg.Image = "rbxassetid://" .. tostring(_G._TweakHubBgImageId)
-    bgImg.Visible = true
-    bgImg.ImageTransparency = 1 - (_G._TweakHubBgOpacity or 1)
 end
+bgImg.ImageTransparency = 0.18
+_G._TweakHubBgImageId = "102280721687339"
 
 _G.TweakHubSetBgOpacity = function(v)
     v = math.clamp(v, 0, 1)
@@ -774,6 +775,18 @@ do
     hdrWordmark[1] = logo
 
     _G._TweakHubccApplyLogoTheme(logo, ACC, true)
+    local word = Instance.new("TextLabel", hdrBanner)
+    word.Name = "TweakHubWordmarkText"
+    word.BackgroundTransparency = 1
+    word.Size = UDim2.fromScale(1, 1)
+    word.Position = UDim2.fromScale(0, 0)
+    word.Text = "TWEAK HUB"
+    word.Font = Enum.Font.Fantasy
+    word.TextColor3 = Color3.fromRGB(255, 255, 255)
+    word.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    word.TextStrokeTransparency = 0.15
+    word.TextScaled = true
+    word.ZIndex = 8
 end
 
 
@@ -783,7 +796,7 @@ xb.Size = UDim2.new(0,30,0,24); xb.Position = UDim2.new(1,-40,0,36)
 xb.BackgroundTransparency = 1; xb.BorderSizePixel = 0
 xb.AutoButtonColor = false
 xb.Text = "-"
-xb.TextColor3 = Color3.fromRGB(104, 62, 150)
+xb.TextColor3 = Color3.fromRGB(190, 190, 190)
 xb.Font = Enum.Font.GothamBold
 xb.TextSize = 24
 xb.ZIndex = 8
@@ -3048,6 +3061,19 @@ do
 
     local _pauseRow = makeRowBase(pSteal, 33)
     _pauseRow.Name = "AutoGrabPauseRow"
+    _pauseRow.BackgroundColor3 = Color3.fromRGB(8, 8, 8)
+    local grabArtwork = Instance.new("ImageLabel")
+    grabArtwork.Name = "TweakHubAutoGrabArtwork"
+    grabArtwork.BackgroundTransparency = 1
+    grabArtwork.BorderSizePixel = 0
+    grabArtwork.Size = UDim2.fromScale(1, 1)
+    grabArtwork.Position = UDim2.fromScale(0, 0)
+    grabArtwork.Image = TWEAK_THEME_ASSET
+    grabArtwork.ImageColor3 = Color3.fromRGB(220, 220, 220)
+    grabArtwork.ImageTransparency = 0.72
+    grabArtwork.ScaleType = Enum.ScaleType.Crop
+    grabArtwork.ZIndex = (_pauseRow.ZIndex or 1)
+    grabArtwork.Parent = _pauseRow
     nameWithUnderline(_pauseRow, "Grab Pause")
 
     local _pauseCustomTb
@@ -4446,11 +4472,11 @@ local manualOverride    = false
 -- ══════════════════════════════════════════════════════════════════════
 local C = {
 	bg      = Color3.fromRGB(8, 8, 8),
-	panel   = Color3.fromRGB(14, 12, 18),
+	panel   = Color3.fromRGB(14, 14, 14),
 	card    = Color3.fromRGB(18, 18, 18),
 	card2   = Color3.fromRGB(28, 28, 34),
 	accent  = Color3.fromRGB(255, 255, 255),
-	accent2 = Color3.fromRGB(140, 70, 220),
+	accent2 = Color3.fromRGB(170, 170, 170),
 	white   = Color3.fromRGB(255, 255, 255),
 	dim     = Color3.fromRGB(150, 150, 155),
 	green   = Color3.fromRGB(100, 255, 160),
@@ -8616,12 +8642,12 @@ do
     local MB_H = math.floor(MB_BASE_H * _bsize() + 0.5)
     local MB_GX = math.floor(MB_BASE_GX * _bsize() + 0.5)
     local MB_GY = math.floor(MB_BASE_GY * _bsize() + 0.5)
-    local MB_BG        = Color3.fromRGB(115, 60, 200)
-    local MB_BG_LIGHT  = Color3.fromRGB(165, 110, 245)
-    local MB_BG_HOV    = Color3.fromRGB(130, 55, 220)
-    local MB_ACTIVE    = Color3.fromRGB(80, 30, 150)
-    local MB_ACTIVE_L  = Color3.fromRGB(120, 70, 200)
-    local MB_TXT       = Color3.fromRGB(240, 235, 255)
+    local MB_BG        = Color3.fromRGB(12, 12, 12)
+    local MB_BG_LIGHT  = Color3.fromRGB(55, 55, 55)
+    local MB_BG_HOV    = Color3.fromRGB(75, 75, 75)
+    local MB_ACTIVE    = Color3.fromRGB(30, 30, 30)
+    local MB_ACTIVE_L  = Color3.fromRGB(90, 90, 90)
+    local MB_TXT       = Color3.fromRGB(255, 255, 255)
     local MB_TXT_ON    = Color3.fromRGB(255, 255, 255)
     -- Theme-aware lookup: the constants above are the original purple shades
     local function MBc(c)
@@ -8700,6 +8726,17 @@ do
         btn.TextWrapped = true
         btn.AutoButtonColor = false
         btn.ZIndex = 101
+        local btnArtwork = Instance.new("ImageLabel", btn)
+        btnArtwork.Name = "TweakHubMobileButtonBackground"
+        btnArtwork.BackgroundTransparency = 1
+        btnArtwork.BorderSizePixel = 0
+        btnArtwork.Size = UDim2.fromScale(1, 1)
+        btnArtwork.Position = UDim2.fromScale(0, 0)
+        btnArtwork.Image = TWEAK_THEME_ASSET
+        btnArtwork.ImageColor3 = Color3.fromRGB(235, 235, 235)
+        btnArtwork.ImageTransparency = 0.68
+        btnArtwork.ScaleType = Enum.ScaleType.Crop
+        btnArtwork.ZIndex = 100
         local btnCorner = Instance.new("UICorner", btn)
         btnCorner.CornerRadius = UDim.new(0, 14)
         btn.TextStrokeColor3 = Color3.fromRGB(45, 18, 86)
@@ -9066,6 +9103,18 @@ pb.BorderSizePixel = 0
 pb.Active = true
 pb.ClipsDescendants = false
 pb.ZIndex = 50
+local pbArtwork = Instance.new("ImageLabel", pb)
+pbArtwork.Name = "TweakHubAutoGrabBackground"
+pbArtwork.BackgroundTransparency = 1
+pbArtwork.BorderSizePixel = 0
+pbArtwork.Size = UDim2.fromScale(1, 1)
+pbArtwork.Position = UDim2.fromScale(0, 0)
+pbArtwork.Image = TWEAK_THEME_ASSET
+pbArtwork.ImageColor3 = Color3.fromRGB(230, 230, 230)
+pbArtwork.ImageTransparency = 0.78
+pbArtwork.ScaleType = Enum.ScaleType.Crop
+pbArtwork.ZIndex = 49
+Instance.new("UICorner", pbArtwork).CornerRadius = UDim.new(0, 16)
 Instance.new("UICorner", pb).CornerRadius = UDim.new(0, 16)
 local pbGrad = Instance.new("UIGradient", pb)
 pbGrad.Rotation = 90
@@ -10803,128 +10852,150 @@ playTweakHubLoadIntro = function(onFinished)
     if _G._TweakHubccPlayIntroSong then
         pcall(_G._TweakHubccPlayIntroSong, _G._TweakHubccIntroSong or "Song 1", false)
     end
-
-    local playerGui=LocalPlayer:WaitForChild("PlayerGui")
-    local old=playerGui:FindFirstChild("TweakHubLoadIntro")
+    local playerGui = LocalPlayer:WaitForChild("PlayerGui")
+    local old = playerGui:FindFirstChild("TweakHubLoadIntro")
     if old then old:Destroy() end
-    local oldBlur=Lighting:FindFirstChild("TweakHubLoadIntroBlur")
+    local oldBlur = Lighting:FindFirstChild("TweakHubLoadIntroBlur")
     if oldBlur then oldBlur:Destroy() end
 
-    local introGui=Instance.new("ScreenGui")
-    introGui.Name="TweakHubLoadIntro"
-    introGui.IgnoreGuiInset=true
-    introGui.ResetOnSpawn=false
-    introGui.DisplayOrder=1000005
-    introGui.ZIndexBehavior=Enum.ZIndexBehavior.Global
-    if _G._TweakHubccMountOnTop then _G._TweakHubccMountOnTop(introGui,1000005) else introGui.Parent=playerGui end
+    local introGui = Instance.new("ScreenGui")
+    introGui.Name = "TweakHubLoadIntro"
+    introGui.IgnoreGuiInset = true
+    introGui.ResetOnSpawn = false
+    introGui.DisplayOrder = 1000005
+    introGui.ZIndexBehavior = Enum.ZIndexBehavior.Global
+    if _G._TweakHubccMountOnTop then _G._TweakHubccMountOnTop(introGui, 1000005) else introGui.Parent = playerGui end
 
-    local backdrop=Instance.new("Frame")
-    backdrop.Size=UDim2.fromScale(1,1)
-    backdrop.BackgroundColor3=Color3.fromRGB(3,3,5)
-    backdrop.BackgroundTransparency=1
-    backdrop.BorderSizePixel=0
-    backdrop.ZIndex=1000
-    backdrop.Parent=introGui
+    local backdrop = Instance.new("Frame")
+    backdrop.Name = "TweakDuelsIntroBackground"
+    backdrop.Size = UDim2.fromScale(1, 1)
+    backdrop.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    backdrop.BackgroundTransparency = 1
+    backdrop.BorderSizePixel = 0
+    backdrop.ZIndex = 1000
+    backdrop.Parent = introGui
 
-    local isMobile=UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
-    local assets={
-        "rbxassetid://72470206565935", -- V
-        "rbxassetid://123059111001347", -- I
-        "rbxassetid://78385626674154", -- O
-        "rbxassetid://104430751385643", -- L
-        "rbxassetid://136325811114003", -- E
-        "rbxassetid://136506862700598", -- T
-        "rbxassetid://136506862700598", -- T
-        "rbxassetid://136325811114003", -- E
-    }
-    local letters={}
-    local size=isMobile and 76 or 160
-    local spacing=isMobile and 57 or 122
-    for index,assetId in ipairs(assets) do
-        local image=Instance.new("ImageLabel")
-        image.Name="TweakHubLetter"..index
-        image.AnchorPoint=Vector2.new(.5,.5)
-        image.Size=UDim2.fromOffset(size,size)
-        image.Position=UDim2.new(.5,(index-(#assets+1)/2)*spacing,.5,0)
-        image.BackgroundTransparency=1
-        image.BorderSizePixel=0
-        image.Image=assetId
-        image.ScaleType=Enum.ScaleType.Fit
-        image.ImageTransparency=1
-        image.ZIndex=1003
-        image.Parent=backdrop
-        letters[index]={image=image,base=image.Position,index=index}
-        task.delay((index-1)*.075,function()
-            if image.Parent then
-                TweenService:Create(image,TweenInfo.new(.42,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),{ImageTransparency=0}):Play()
-            end
-        end)
-    end
+    local artwork = Instance.new("ImageLabel", backdrop)
+    artwork.Name = "TweakDuelsIntroArtwork"
+    artwork.BackgroundTransparency = 1
+    artwork.Size = UDim2.fromScale(1, 1)
+    artwork.Position = UDim2.fromScale(0, 0)
+    artwork.Image = TWEAK_THEME_ASSET
+    artwork.ImageColor3 = Color3.fromRGB(230, 230, 230)
+    artwork.ImageTransparency = 0.82
+    artwork.ScaleType = Enum.ScaleType.Crop
+    artwork.ZIndex = 1001
 
-    local blur=Instance.new("BlurEffect")
-    blur.Name="TweakHubLoadIntroBlur"
-    blur.Size=0
-    blur.Parent=Lighting
-    local finished=false
-    local floatConn
+    local isMobile = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+    local title = Instance.new("TextLabel", backdrop)
+    title.Name = "TweakDuelsTitle"
+    title.AnchorPoint = Vector2.new(0.5, 0.5)
+    title.Position = UDim2.fromScale(0.5, 0.46)
+    title.Size = isMobile and UDim2.new(0.92, 0, 0, 74) or UDim2.new(0.8, 0, 0, 130)
+    title.BackgroundTransparency = 1
+    title.Text = "TWEAK DUELS"
+    title.TextColor3 = Color3.fromRGB(255, 255, 255)
+    title.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    title.TextStrokeTransparency = 0.05
+    title.Font = Enum.Font.Fantasy
+    title.TextScaled = true
+    title.TextTransparency = 1
+    title.ZIndex = 1003
+
+    local subtitle = Instance.new("TextLabel", backdrop)
+    subtitle.Name = "TweakDuelsSubtitle"
+    subtitle.AnchorPoint = Vector2.new(0.5, 0.5)
+    subtitle.Position = UDim2.fromScale(0.5, 0.57)
+    subtitle.Size = UDim2.new(0.8, 0, 0, 24)
+    subtitle.BackgroundTransparency = 1
+    subtitle.Text = "TWEAK HUB  •  DUELS"
+    subtitle.TextColor3 = Color3.fromRGB(190, 190, 190)
+    subtitle.Font = Enum.Font.GothamBold
+    subtitle.TextSize = isMobile and 11 or 14
+    subtitle.TextTransparency = 1
+    subtitle.ZIndex = 1003
+
+    local line = Instance.new("Frame", backdrop)
+    line.AnchorPoint = Vector2.new(0.5, 0.5)
+    line.Position = UDim2.fromScale(0.5, 0.64)
+    line.Size = UDim2.new(0, 0, 0, 2)
+    line.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    line.BorderSizePixel = 0
+    line.ZIndex = 1003
+
+    local skip = Instance.new("TextButton", backdrop)
+    skip.Name = "SkipIntro"
+    skip.AnchorPoint = Vector2.new(1, 1)
+    skip.Position = UDim2.new(1, -18, 1, -16)
+    skip.Size = UDim2.fromOffset(76, 28)
+    skip.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+    skip.BackgroundTransparency = 0.2
+    skip.BorderSizePixel = 0
+    skip.Text = "SKIP  ›"
+    skip.TextColor3 = Color3.fromRGB(255, 255, 255)
+    skip.Font = Enum.Font.GothamBold
+    skip.TextSize = 11
+    skip.ZIndex = 1005
+    Instance.new("UICorner", skip).CornerRadius = UDim.new(0, 8)
+    local skipStroke = Instance.new("UIStroke", skip)
+    skipStroke.Color = Color3.fromRGB(180, 180, 180)
+    skipStroke.Transparency = 0.45
+
+    local blur = Instance.new("BlurEffect")
+    blur.Name = "TweakHubLoadIntroBlur"
+    blur.Size = 0
+    blur.Parent = Lighting
+    local finished = false
+    local pulseConn
     local function finish()
         if finished then return end
-        finished=true
-        if floatConn then floatConn:Disconnect(); floatConn=nil end
-        if _G._TweakHubccFadeIntroSong then pcall(_G._TweakHubccFadeIntroSong,.45) end
-        for _,entry in ipairs(letters) do
-            if entry.image.Parent then TweenService:Create(entry.image,TweenInfo.new(.28),{ImageTransparency=1}):Play() end
+        finished = true
+        if pulseConn then pulseConn:Disconnect(); pulseConn = nil end
+        if _G._TweakHubccFadeIntroSong then pcall(_G._TweakHubccFadeIntroSong, 0.45) end
+        for _, obj in ipairs({title, subtitle, line, artwork, skip, backdrop}) do
+            if obj and obj.Parent then
+                local props = obj:IsA("GuiObject") and {BackgroundTransparency = 1} or {}
+                if obj:IsA("TextLabel") or obj:IsA("TextButton") then props.TextTransparency = 1 end
+                if obj:IsA("ImageLabel") then props.ImageTransparency = 1 end
+                TweenService:Create(obj, TweenInfo.new(0.28), props):Play()
+            end
         end
-        TweenService:Create(backdrop,TweenInfo.new(.32),{BackgroundTransparency=1}):Play()
-        TweenService:Create(blur,TweenInfo.new(.28),{Size=0}):Play()
-        task.delay(.36,function()
+        TweenService:Create(blur, TweenInfo.new(0.25), {Size = 0}):Play()
+        task.delay(0.34, function()
             if introGui.Parent then introGui:Destroy() end
             if blur.Parent then blur:Destroy() end
-            _G._TweakHubccLoadIntroCleanup=nil
-            -- The main ScreenGui was disabled before construction, so turn it
-            -- on here as well as in revealHub.  This keeps the reveal robust
-            -- even if an optional callback has an error.
-            if gui and gui.Parent then gui.Enabled=true end
+            _G._TweakHubccLoadIntroCleanup = nil
+            if gui and gui.Parent then gui.Enabled = true end
             if _G._TweakHubccForceHudReveal then pcall(_G._TweakHubccForceHudReveal, true) end
             if onFinished then pcall(onFinished) end
         end)
     end
-
-    _G._TweakHubccLoadIntroCleanup=function()
+    _G._TweakHubccLoadIntroCleanup = function()
         if finished then return end
-        finished=true
-        if floatConn then floatConn:Disconnect() end
+        finished = true
+        if pulseConn then pulseConn:Disconnect() end
         if _G._TweakHubccStopIntroSong then pcall(_G._TweakHubccStopIntroSong) end
         if introGui.Parent then introGui:Destroy() end
         if blur.Parent then blur:Destroy() end
-        _G._TweakHubccLoadIntroCleanup=nil
+        _G._TweakHubccLoadIntroCleanup = nil
     end
 
-    -- BOOTS-style intro: letters float directly over the game, with no dark
-    -- overlay or blur behind them.
-    backdrop.BackgroundTransparency=1
-    blur.Size=0
-    local started=os.clock()
-    floatConn=RunService.RenderStepped:Connect(function()
-        local elapsed=os.clock()-started
-        for _,entry in ipairs(letters) do
-            local image=entry.image
-            if image.Parent then
-                local phase=elapsed*.9+entry.index*1.37
-                image.Position=entry.base+UDim2.fromOffset(math.sin(phase)*12,math.cos(phase*1.23)*15)
-                image.Rotation=math.sin(phase*.72)*6
-            end
-        end
-    end)
+    TweenService:Create(backdrop, TweenInfo.new(0.3), {BackgroundTransparency = 0.08}):Play()
+    TweenService:Create(artwork, TweenInfo.new(0.55), {ImageTransparency = 0.3}):Play()
+    TweenService:Create(title, TweenInfo.new(0.55, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {TextTransparency = 0}):Play()
+    TweenService:Create(subtitle, TweenInfo.new(0.45), {TextTransparency = 0.12}):Play()
+    TweenService:Create(line, TweenInfo.new(0.6, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {Size = UDim2.new(isMobile and 0.58 or 0.34, 0, 0, 2)}):Play()
+    TweenService:Create(blur, TweenInfo.new(0.35), {Size = 8}):Play()
 
-    local skip=Instance.new("TextButton")
-    skip.Size=UDim2.fromScale(1,1)
-    skip.BackgroundTransparency=1
-    skip.Text=""
-    skip.ZIndex=1010
-    skip.Parent=backdrop
+    local started = os.clock()
+    pulseConn = RunService.RenderStepped:Connect(function()
+        if finished or not title.Parent then return end
+        local t = os.clock() - started
+        title.Position = UDim2.fromScale(0.5, 0.46 + math.sin(t * 1.5) * 0.008)
+        title.Rotation = math.sin(t * 0.9) * 0.5
+    end)
     skip.MouseButton1Click:Connect(finish)
-    task.delay(7,finish)
+    task.delay(5.5, finish)
 end
 
 task.defer(function()
